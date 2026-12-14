@@ -1512,7 +1512,7 @@ window.renderFrame=function(t){
     // in: a one-frame colour flash, the photo snapping in a little large and settling at -4 degrees, the number typed
     // letter by letter, the brush stroke wiping across, the name after it; held: the dots fall, the photo pushes in;
     // out: the title and frame tear into green glitch slices in the last third of a second, then the cut
-    const rr=parts.rr, neon=parts.neon, gs=Math.max(.5,D-.34);
+    const rr=parts.rr, neon=parts.neon, gs=Math.max(.5,D-.42), ge=D-.1;   // the last frames clean: a card the timeline holds freezes on its last frame
     parts.nfl.style.opacity=(.92*(1-eo3(seg(t,0,.14))))+'';
     const back=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
     const pin=seg(t,.04,.46), s=(1.14-.14*back(pin))*(1+.045*eSine(seg(t,.46,D)));
@@ -1528,7 +1528,7 @@ window.renderFrame=function(t){
       for(let k=0;k<len;k++){const y=((y0+sp*t-k*18)%1300+1300)%1300-110; const a=(1-k/len)*(.16+.5*rr(i+k+500));
         cx.fillStyle=k===0?`rgba(210,255,200,${(a*1.2).toFixed(3)})`:`rgba(57,255,20,${a.toFixed(3)})`; cx.fillRect(x,y,3,3)}}
     // the glitch out: slices of the frame shoved sideways, a green block over the title, every other frame
-    if(t>=gs){const f=Math.floor(t*30), on=f%2===0; let g='';
+    if(t>=gs&&t<ge){const f=Math.floor(t*30), on=f%2===0; let g='';
       for(let k=0;k<5;k++){const y=Math.floor(rr(f*7+k)*1000), hh=14+Math.floor(rr(f*5+k+9)*70);
         g+=`<div class="abs" style="left:${Math.floor((rr(f+k*3)-.5)*160)}px;top:${y}px;width:1920px;height:${hh}px;background:${k%2?neon:'rgba(0,0,0,.8)'};opacity:${on?.85:.45};mix-blend-mode:${k%2?'screen':'normal'}"></div>`}
       g+=`<div class="abs" style="left:${560+Math.floor(rr(f+77)*300)}px;top:${72+Math.floor(rr(f+31)*40)}px;width:${300+Math.floor(rr(f+5)*500)}px;height:${46+Math.floor(rr(f+6)*40)}px;background:${neon}"></div>`;
@@ -2053,7 +2053,7 @@ def sound_marks(sc: dict) -> list:
             d_ = float(sc.get("duration", 3.4))
             return ([(0.0, "flash", -5.0), (0.02, "glitch", -4.0)]
                     + [(round(0.12 + i * 0.07, 2), "typekey", -13.0) for i in range(6)]
-                    + [(0.42, "whoosh", -10.0), (max(0.5, d_ - 0.34), "glitch", -5.0)])
+                    + [(0.42, "whoosh", -10.0), (max(0.5, d_ - 0.42), "glitch", -5.0)])
         if sc.get("layout") == "ribbon":      # the box wipes, the paper strip slides open, the pen line
             return [(0.05, "whoosh", -7.0), (0.3, "paper", -5.0)]
         if sc.get("vhs"):

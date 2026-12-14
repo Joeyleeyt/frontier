@@ -17327,6 +17327,16 @@ def _item_bar_events(job: Path, cfg: dict) -> tuple:
               f"Style: IbBox,Arial,10,{_ass_hex(str(cfg.get('box') or '#0A0A0A'), '18')},&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1",
               f"Style: IbTab,Arial,10,{_ass_hex(str(cfg.get('accent') or '#39FF14'))},&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1"]
     ev = []
+    slots = {}                                       # the card's real slot: the timeline may hold a card past its end
+    try:
+        t_ = 0.0
+        for e_ in json.loads((Path(job) / "plan.json").read_text(encoding="utf-8")):
+            nm_ = Path(str(e_[1])).name
+            if nm_.startswith("chapter_"):
+                slots[nm_] = (t_, float(e_[3]))
+            t_ += float(e_[3])
+    except (OSError, ValueError, TypeError, IndexError, KeyError):
+        slots = {}
     for i, c in enumerate(chapters):
         stamp = Path(job) / "motion" / f"chapter_{int(c.get('n') or 0):02d}.json"
         if not stamp.exists():
@@ -17336,6 +17346,9 @@ def _item_bar_events(job: Path, cfg: dict) -> tuple:
         except (OSError, ValueError, AttributeError):
             dur = 3.5
         a = float(c["t"]) + dur + 0.15
+        sl = slots.get(f"chapter_{int(c.get('n') or 0):02d}.mp4")
+        if sl:
+            a = max(a, sl[0] + sl[1] + 0.15)
         b = float(chapters[i + 1]["t"]) - 0.05 if i + 1 < len(chapters) else a + 50.0
         if b - a < 2.0:
             continue
