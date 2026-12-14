@@ -1,0 +1,173 @@
+{
+ "_template": "ember.crane_reveal",
+ "_slots": {
+  "place": "assets/places/lab_bg.jpg",
+  "foreground": "assets/places/lab_fg.png",
+  "person": "assets/people/oppenheimer_groves.png",
+  "title": "The Manhattan Project"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.6,
+ "duration": 4.6,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/lab_bg.jpg",
+   "max": 2400
+  },
+  "foreground": {
+   "src": "../assets/places/lab_fg.png",
+   "max": 1400
+  },
+  "person": {
+   "src": "../build/tone/019678541f8f5aa5.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene",
+   "t": 0.0,
+   "dur": 4.6,
+   "plate": "place",
+   "strip": "foreground",
+   "strip_z": 0.9,
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.012,
+   "push_tau": 2.5,
+   "push_delay": 3.0,
+   "pivot": [
+    0.64,
+    0.47
+   ],
+   "people": [
+    {
+     "src": "person",
+     "x": 0.64,
+     "y": 1.03,
+     "h": 0.64,
+     "z": 0.94,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "shadow": 0.38,
+     "shadow_dx": 34,
+     "shadow_dy": 6,
+     "shadow_blur": 40,
+     "wrap": 0.2
+    }
+   ],
+   "lights": [
+    {
+     "u": 0.5,
+     "v": 0.125,
+     "r": 0.13,
+     "alpha": 0.32,
+     "back": true
+    },
+    {
+     "u": 0.168,
+     "v": 0.665,
+     "r": 0.075,
+     "alpha": 0.34
+    },
+    {
+     "u": 0.865,
+     "v": 0.68,
+     "r": 0.075,
+     "alpha": 0.34
+    }
+   ],
+   "dust": 18
+  },
+  {
+   "skill": "crane_pullback_reveal",
+   "id": "crane",
+   "t": 0.0,
+   "dur": 4.6,
+   "from": [
+    0.5,
+    0.25,
+    2.1
+   ],
+   "peak_at": 1.05,
+   "tau": 0.85,
+   "start_speed": 0.5
+  },
+  {
+   "skill": "text_behind_subject",
+   "id": "title",
+   "t": 1.9,
+   "text": "The Manhattan Project",
+   "cap": 0.04523809523809524,
+   "weight": 500,
+   "at": [
+    0.39,
+    0.345
+   ],
+   "align": "center",
+   "ref_t": 4.6,
+   "color": "#E2E4E2"
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.crane_reveal (python3 -m xedit.library.expand spec ember.crane_reveal OUT.json); paths relative to this file"
+}

@@ -1,0 +1,293 @@
+{
+ "_template": "showcase.ink_epitaph",
+ "_slots": {
+  "place": "assets/places/mortuary.jpg",
+  "photo": "assets/cards/grave.jpg",
+  "title_lines": [
+   "Glyndwr",
+   "Michael"
+  ],
+  "payoff": "The man who never was.",
+  "kicker": "HUELVA, SPAIN"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 6.2,
+ "duration": 6.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/mortuary.jpg",
+   "max": 2400
+  },
+  "photo": {
+   "src": "../assets/cards/grave.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.2,
+   "vignette": 0.5,
+   "grain": 18,
+   "chroma_px": 2.0
+  },
+  {
+   "skill": "ember_scene",
+   "id": "set",
+   "t": 0.0,
+   "dur": 6.2,
+   "plate": "place",
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "dust": 8
+  },
+  {
+   "skill": "lib_ink_card",
+   "id": "ink",
+   "t": 0.9,
+   "dur": 5.3,
+   "base": "sc_ink_portrait",
+   "keep": "set",
+   "ink_op": 0.5,
+   "photo": "photo",
+   "photo_x": 0.69,
+   "photo_h": 1.06,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "origin": [
+    0.66,
+    0.62
+   ],
+   "gate": [
+    0.36,
+    0.47
+   ],
+   "push": 0.1,
+   "tone": "ember",
+   "flicker": 0.12,
+   "title": {
+    "id": "epi_title",
+    "lines": [
+     "Glyndwr",
+     "Michael"
+    ],
+    "font": "EB Garamond",
+    "weight": 600,
+    "size": 132,
+    "color": "#E9E1CF",
+    "leading": 1.0,
+    "glow": {
+     "color": "#EEE8DB",
+     "px": 24,
+     "alpha": 0.48
+    },
+    "shadow": {
+     "alpha": 0.5,
+     "blur": 18,
+     "dy": 6
+    },
+    "x": 150,
+    "y": 330,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "in": 0.95,
+    "reveal": {
+     "mode": "letter_cascade",
+     "t0": 1.0,
+     "per": 0.05,
+     "line_per": 0.4,
+     "dur": 0.3,
+     "blur": 12,
+     "scale": 1.1
+    }
+   },
+   "payoff": {
+    "id": "epi_payoff",
+    "text": "The man who never was.",
+    "font": "EB Garamond",
+    "style": "italic",
+    "weight": 500,
+    "size": 68.18181818181819,
+    "color": "#E7E324",
+    "glow": {
+     "color": "#E7E324",
+     "px": 22,
+     "alpha": 0.55
+    },
+    "x": 152,
+    "y": 700,
+    "anchor": [
+     0,
+     0.5
+    ],
+    "align": "left",
+    "in": 2.7,
+    "reveal": {
+     "mode": "word_blur",
+     "t0": 2.7,
+     "per": 0.23,
+     "dur": 0.4,
+     "blur": 12,
+     "dx": 24
+    }
+   }
+  }
+ ],
+ "layers": [
+  {
+   "id": "epi_kick",
+   "kind": "text",
+   "text": "HUELVA, SPAIN",
+   "font": "Courier Prime",
+   "weight": 700,
+   "size": 34,
+   "color": "#D2CABA",
+   "tracking": 4,
+   "space": "screen",
+   "x": 154,
+   "y": 498,
+   "anchor": [
+    0,
+    0.5
+   ],
+   "align": "left",
+   "in": 1.7,
+   "out": 6.2,
+   "dof": false,
+   "order": 103,
+   "reveal": {
+    "mode": "typewriter",
+    "t0": 1.7,
+    "per": 0.035,
+    "cursor": false
+   },
+   "tags": [
+    "text"
+   ]
+  },
+  {
+   "id": "epi_dust",
+   "kind": "particles",
+   "type": "dust",
+   "n": 46,
+   "space": "screen",
+   "colors": [
+    "#FFE6C0"
+   ],
+   "alpha_range": [
+    0.12,
+    0.45
+   ],
+   "size": [
+    2,
+    6
+   ],
+   "in": 0.7,
+   "out": 6.2,
+   "fade_in": 0.8,
+   "order": 102.2,
+   "dof": false,
+   "bands": false
+  },
+  {
+   "id": "epi_glint",
+   "kind": "streak",
+   "space": "screen",
+   "x": 968,
+   "y": 509,
+   "w": 560,
+   "h": 46,
+   "color": "#FFE2B0",
+   "alpha": 0.75,
+   "in": 0.6,
+   "out": 1.6,
+   "order": 102.5,
+   "keys": {
+    "dx": [
+     [
+      0.6,
+      0
+     ],
+     [
+      1.6,
+      600,
+      "inOutSine"
+     ]
+    ],
+    "op": [
+     [
+      0.6,
+      0
+     ],
+     [
+      0.85,
+      1
+     ],
+     [
+      1.6,
+      0,
+      "inQuad"
+     ]
+    ]
+   }
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "lib",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.ink_epitaph (python3 -m xedit.library.expand spec showcase.ink_epitaph OUT.json); paths relative to this file"
+}

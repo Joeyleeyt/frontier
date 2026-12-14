@@ -1,0 +1,193 @@
+{
+ "_template": "showcase.red_flood_map",
+ "_slots": {
+  "map": "assets/places/huelva_plan.jpg",
+  "region": "HUELVA",
+  "caption": "30 APRIL 1943"
+ },
+ "_options": {
+  "cu": 0.55,
+  "cv": 0.5,
+  "ru": 0.22,
+  "rv": 0.3
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "map": {
+   "src": "../assets/places/huelva_plan.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 3.4,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 3.4,
+   "amp": 0.4,
+   "fade": 0.15
+  },
+  {
+   "skill": "sc_camera",
+   "id": "cam",
+   "t": 0.0,
+   "keys": [
+    {
+     "t": 0.0,
+     "x": 0,
+     "y": 0,
+     "zoom": 1,
+     "d": 0,
+     "ease": "hold"
+    },
+    {
+     "t": 0.01,
+     "dur": 3.4,
+     "zmul": 1.07,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "skill": "sc_ink_tint",
+   "id": "flood",
+   "t": 0.8,
+   "wpos": [
+    0,
+    0
+   ],
+   "w": 1920,
+   "h": 1080,
+   "z": 1,
+   "tau": 0.45,
+   "alpha": 0.9,
+   "deep": 0.2,
+   "order": 14,
+   "res": 700,
+   "seeds": [
+    [
+     0.55,
+     0.5,
+     0,
+     0.5
+    ],
+    [
+     0.44000000000000006,
+     0.62,
+     0.18,
+     0.36
+    ],
+    [
+     0.66,
+     0.41000000000000003,
+     0.3,
+     0.3
+    ]
+   ],
+   "region": [
+    {
+     "type": "ellipse",
+     "u": 0.55,
+     "v": 0.5,
+     "ru": 0.22,
+     "rv": 0.3
+    }
+   ]
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "region",
+   "t": 0.3,
+   "text": "HUELVA",
+   "pos": [
+    0.49000000000000005,
+    0.14
+   ],
+   "size": 40,
+   "box": 0.6,
+   "until": 3.4
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "caption",
+   "t": 1.8,
+   "text": "30 APRIL 1943",
+   "pos": [
+    0.06,
+    0.9
+   ],
+   "size": 30,
+   "box": 0.6,
+   "until": 3.4
+  }
+ ],
+ "layers": [
+  {
+   "id": "map",
+   "kind": "image",
+   "src": "map",
+   "fit": "cover",
+   "z": 1,
+   "at": [
+    0.5,
+    0.5
+   ],
+   "grade": "sc_paper",
+   "tags": [
+    "plate"
+   ],
+   "in": 0.0,
+   "out": 3.4,
+   "dof": false,
+   "order": 0
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.red_flood_map (python3 -m xedit.library.expand spec showcase.red_flood_map OUT.json); paths relative to this file"
+}

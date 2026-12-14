@@ -1,0 +1,257 @@
+{
+  "name": "dispatch",
+  "order": 30,
+  "label": "DISPATCH — the soldier's war, on real film",
+  "description": "Educational war-history documentaries told from the ground: the everyday reality of the ordinary American infantryman in Vietnam, 1965-1973 — what he ate, carried, wore, feared, wrote home and did to stay alive, and why. Edited like a veterans' archive reel: nothing but real period film (16 mm and 8 mm colour film, Army and Marine Corps film, newsreels, soldiers' home movies) and real period photographs, cut every four to five seconds and matched closely to each sentence; old 4:3 film shown whole at full height on a blurred copy of itself; bold yellow captions; a small white slate at the top naming the place, unit and year; a quiet music bed under a calm narrator. No maps, no graphics, no collage, no effects — the film carries everything. Veterans watch this channel and every fact must hold.",
+  "tagline": "The soldier's war, told on real film.",
+  "points": [
+    "Real period film and photographs only, cut every 4-5 seconds",
+    "Old 4:3 film and photos shown whole on a blurred copy of themselves",
+    "Bold yellow captions, small place / unit / year slates",
+    "A calm narrator over a quiet music bed",
+    "Fact-checked for an audience that was there"
+  ],
+  "cost": "about $0.03 a minute with the Gemini free tier (voice only); about $0.40 a minute when footage is watched on paid credits",
+  "render_x": 3.8,
+  "language": "English",
+  "script_parts": true,
+  "voice": {
+    "provider": "ai33",
+    "engine": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "chunk_chars": 900,
+    "voice_id": "MFZUKuGQUsGJPQjTS4wC",
+    "voice_name": "Jon — Warm & Grounded Storyteller",
+    "wavespeed_voice": "Brian",
+    "note": "A warm, grounded American narrator. For an older, gravelly veteran voice pick another in the app's Voice step — never edit this block to change it.",
+    "gender": "male"
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "depth",
+      "objects",
+      "motion",
+      "vox",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound",
+      "avatar"
+    ],
+    "on": [
+      "youtube",
+      "motion",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "look": {
+    "graphics": "documentary",
+    "director": true,
+    "title_font": "'EB Garamond', Georgia, serif",
+    "title_weight": "500",
+    "accent": [
+      "#D9A441",
+      "#EFE6D2",
+      "#8E9C6C",
+      "#B5442C",
+      "#6B7748"
+    ],
+    "warn": "#B5442C",
+    "good": "#8E9C6C",
+    "skins": [
+      "noir"
+    ],
+    "caption_accent": "&H41A4D9&",
+    "captions": {
+      "font": "Poppins",
+      "size": 126,
+      "upper": false,
+      "karaoke": false,
+      "colour": "#FFE81C",
+      "italic": false,
+      "bold": true,
+      "outline": 1.1,
+      "outline_colour": "&H00000000",
+      "shadow": 0.7,
+      "line_chars": 34,
+      "margin_v": 78
+    },
+    "footage_grade": "gblur=sigma=1.8,eq=contrast=0.92:brightness=0.02:saturation=0.85:gamma=1.03,colorbalance=rs=-0.03:gs=0.02:bs=0.01:rm=-0.02:gm=0.02:bm=0.0,curves=all='0/0.06 1/0.94',noise=alls=9:allf=t",
+    "dust": false,
+    "vignette": false,
+    "leak": false,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "chapter_cards": false,
+      "title_card": false,
+      "year_cards": false,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 0,
+      "tv_every": 0,
+      "strobe_guard": true,
+      "pop_every": 0,
+      "pop_max": 0
+    },
+    "maps": {
+      "skin": "engraved_atlas",
+      "every_s": 50,
+      "gap_s": 5
+    },
+    "headlines": {
+      "press": true,
+      "real_only": true,
+      "every_s": 70,
+      "gap_s": 5
+    },
+    "photofx": {
+      "every_s": 600,
+      "gap_s": 3,
+      "keyline": "",
+      "draw_objects": false,
+      "matchcut": false,
+      "textcut": false
+    },
+    "sound": {
+      "sfx_db": -26,
+      "music_rel_db": -9,
+      "duck_db": -7
+    },
+    "youtube": {
+      "hook_s": 60,
+      "hook_window_s": 15,
+      "window_s": 25,
+      "candidates": 5,
+      "repeat": false,
+      "watcher": "gemini",
+      "sources": [
+        "youtube",
+        "archive"
+      ],
+      "fit": "pillar",
+      "archive_watch": 6,
+      "skip_words": [
+        "review",
+        "unboxing",
+        "unbox",
+        "collection",
+        "collector",
+        "collectors",
+        "my kit",
+        "loadout",
+        "load out",
+        "reenact",
+        "re-enact",
+        "reenactor",
+        "reenactment",
+        "living history",
+        "airsoft",
+        "replica",
+        "repro",
+        "reproduction",
+        "tutorial",
+        "how to",
+        "demonstration",
+        "showcase",
+        "what's in",
+        "whats in",
+        "haul",
+        "gear guide",
+        "surplus",
+        "militaria",
+        "ebay",
+        "auction",
+        "lecture",
+        "TED",
+        "TEDx",
+        "podcast",
+        "interview",
+        "reaction",
+        "gameplay",
+        "Rising Storm",
+        "Full Metal Jacket",
+        "Platoon (1986)",
+        "Apocalypse Now",
+        "Hamburger Hill",
+        "We Were Soldiers",
+        "Forrest Gump",
+        "trailer",
+        "museum",
+        "for sale",
+        "hands on",
+        "hands-on",
+        "field gear",
+        "kit review",
+        "MREs",
+        "MRE",
+        "ration review",
+        "taste test",
+        "Steve1989",
+        "survival"
+      ],
+      "judge_rule": "PERIOD FILM ONLY. This channel shows nothing but film and photographs made during the Vietnam War era (1955-1975). Anything filmed later is \"replace\" with problem \"era\", whatever it shows and however well it matches the words: modern colour video or HD sharpness, a present-day kitchen, table, floor, carpet, bedspread or garage, a modern can or package label, a collector's or presenter's hands handling gear, a museum display, a reenactor, an airsoft player, a modern veteran interview, a lecture, a war movie or TV drama, a video game. A piece of gear may only be shown in period film or a period photograph, being carried or used by men of the era."
+    },
+    "footage_taste": "real film of the period and the place above all: US Army and Marine Corps combat film, Department of Defense and National Archives reels, newsreels (British Pathé, AP, Universal), network news film of the war, soldiers' own 8 mm home movies; the real gear, rations, weapons, helicopters, firebases, paddies and jungle of the story. Colour 16 mm and 8 mm film of the period is the heart of it — faded Ektachrome and Kodachrome of real men in the field, at firebases, in paddies, on helicopters, in base camps; black-and-white film and real period photographs where colour film does not exist. Never modern reenactments, never war movies or TV dramas, never video games, never airsoft, never AI-made 'archive', never stock footage that only pretends to be old, never a presenter talking to camera, never modern hands showing gear on a table or a carpet, never collector reviews, unboxings, museum walkthroughs or gun-channel demonstrations — a piece of gear is shown in period film, in a period photograph or as a real object cut out on paper; never present-day footage of a company, a building or a place unless the narration is about today — the story is shown as it looked in 1965-1973; a piece of gear (a canteen, a C-ration can, a P-38 opener, a poncho, a pack) is shown being used by men in period film, never handled by a collector today.",
+    "options_note": "DISPATCH: real archival film and period photographs carry every video; graphics, diagrams and maps sit on aged field-manual paper. Stock footage and AI pictures are off — tick them only as a fallback for a topic with little film.",
+    "director_off": [
+      "graphic"
+    ],
+    "labels": {
+      "pos": "tc",
+      "font": "Inter SemiBold",
+      "sub_font": "Inter SemiBold",
+      "size": 34,
+      "sub_size": 24,
+      "colour": "#FFFFFF",
+      "box": "",
+      "rule": "",
+      "upper": true,
+      "enter": "blur",
+      "count": false,
+      "spacing": 1.5,
+      "only": [
+        "place"
+      ]
+    },
+    "real_stills": {
+      "share": 0.4,
+      "fetch_share": 0.9,
+      "fit": "pillar",
+      "rule": "Only PHOTOGRAPHS TAKEN DURING THE VIETNAM WAR ERA (1955-1975): real men, places and gear photographed at the time, in the field, at a base or on the way there — black-and-white or faded period colour. Never pick a modern photograph of the subject: no product or catalogue shot on a white or plain background, no collector's or museum display, no gear laid out on a table, floor, bed or shelf, no reproduction, no reenactor, no modern print or book cover, no illustration or drawing. Never a picture with a watermark or stock-library lettering (Adobe Stock, Shutterstock, Alamy, Getty, iStock) or a site logo across it, and never an AI-generated or staged studio picture. If none of the candidates is a period photograph, pick none."
+    }
+  },
+  "pacing": {
+    "graphic_every_min": 99,
+    "graphic_ratio": 0.0,
+    "graphic_dur_s": 6.4,
+    "graphic_max_s": 9.5,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 152,
+    "cut_s": 4.5,
+    "hook_s": 60,
+    "scene_share_hook": 0.0,
+    "scene_share_body": 0.0,
+    "hook_notes": "This channel is cut from real period film alone: no maps, graphics, collage, photos with effects or pages — only text slates. The hook is real film of exactly what the narration says, a new shot every three to five seconds. A slate (tool text, style place) the first time the story is somewhere specific: PLACE · REGION · YEAR in capitals, e.g. \"DONG TAM · MEKONG DELTA · 1967\".",
+    "body_notes": "Real period film carries every second; never a map, a graphic, a collage, a headline or a photo scene. Text labels are slates only, one every 40 to 90 seconds when the story moves to a new place, unit or year: style \"place\", text in capitals joined by \" · \" — PLACE · UNIT · YEAR (\"1/8th CAVALRY · 1966\", \"COMBAT RIFLE COMPANY · 25th INFANTRY DIVISION · 1968\", \"USARV DRUG ABUSE PROGRAM · 1971\"), never a person's name card, never a figure counting up, never a phrase, never a claim."
+  },
+  "stock_queries": [],
+  "prompts": {
+    "outline": "You are the head writer of an educational history documentary channel about the everyday reality of the ordinary soldier — above all the American infantryman, the grunt, in Vietnam from 1965 to 1973. The audience is veterans, their families and serious history fans: they know the subject, they will catch any mistake, and they come back for the small human truths no textbook tells.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nTitles on this channel come in two shapes. A single question (\"Why Grunts Stopped Wearing Underwear in Vietnam — and the Army Agreed\"): the episode is an investigation that answers it completely — the problem, why it happened, what men did, what the Army did, what it cost, and the answer the title promised, delivered in full. A numbered list (\"9 Things Grunts Did in Their Last 30 Days\"): exactly that many items, each its own small story with a reason, ordered so the strongest come in the middle and last, never padded.\n\nPlan the episode in plain prose, as numbered beats of about one minute each.\n- Everything is real: real units, real places, real dates, real gear with its real designation (M16A1, M1956 load-bearing equipment, C-ration B-2 unit, P-38 can opener, jungle fatigues), real numbers. Use only facts you are certain of. Where sources disagree, plan the widely cited figure with \"around\", or the range. Never invent a soldier, a quote, a letter or an anecdote; a remembered experience is attributed to veterans in general (\"many grunts remembered\", \"veterans' memoirs describe\").\n- Beat 1 is a cold open: drop the viewer into a concrete moment on the ground — a monsoon patrol, a firebase at night, a mail call — with a place and a year, then pull back to the question.\n- Every beat is anchored to things archival film and photographs can SHOW: a named place, a unit, a year, a piece of gear, a ration, a helicopter, a firebase, a document, a headline that ran. Footage of the real thing is searched for these, so name them precisely (\"1st Cavalry Division at An Khe, 1966\", \"Huey helicopter landing in a rice paddy\").\n- When a beat explains how something worked, say exactly what the explanation is in plain spoken words — the edit has only film to show it, so tie each explanation to men doing the thing on film.\n- Give the episode its FIGURES and DATES: every minute carries at least one concrete, verifiable number or date the edit can put on a graphic (how many days a patrol stayed out, the weight of a load, the length of a tour, the monsoon months, the year a policy or an item changed). Only figures you are sure of; otherwise a range or \"around\".\n- Build tension: every few beats a turn or a question the viewer wants answered, answered a beat later. The title's payoff is hinted at in the hook, at a third and at two thirds.\n- The last beat lands the answer or the last item, what it meant for the men, and returns to the image of the cold open.\nFor each beat, write the facts it states and the concrete things on screen that prove them.",
+    "script": "Write the complete narration for this documentary from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nHOW IT SOUNDS\n- A calm, warm, authoritative narrator who respects the men he talks about: plain American English, short declarative sentences, present tense for the moments on the ground, past tense for background. Fragments at turning points: \"Then the rain came.\" \"Nobody issued that.\"\n- The first words are the cold open: a place, a year, a concrete moment on the ground.\n- Explain things so a teenager understands and a veteran nods: what it was, how it worked, why it mattered, in that order. Use the soldiers' own words (grunt, the bush, the World, short-timer, FNG, Freedom Bird) and explain each the first time.\n- Every sentence carries something concrete: a place, a unit, a year, a number, a piece of gear — something the edit can show.\n- Real facts only. No invented quotes, letters, soldiers or figures; disputed figures are rounded and said with \"around\". Experiences are attributed to veterans in general, never to an invented man.\n- Never mock the soldiers, never glorify killing, never take a political side; the war is told as the men on the ground lived it.\n- Plain spoken text only: no headings, no stage directions, no speaker labels, no lists, no quotation marks around dialogue.\n- Write dates and numbers the way a narrator reads them aloud (\"nineteen sixty-seven\", \"sixty pounds\", \"three hundred and sixty-five days\"), never digits or symbols.\n- In a numbered episode, announce each item clearly (\"Number four.\") and give every item its reason.\n- Every minute or two, a question the viewer wants answered, answered soon after.\n- Never say \"in this video\". End on the answer, back at the image of the cold open; then one short line asking viewers to subscribe for the next story from the ground."
+  },
+  "thumbnail": {
+    "brief": "A real period colour photograph of an American soldier in Vietnam, 1965-1973, warm faded Ektachrome tones, the man and the one object the title turns on large and close (a helmet with writing on it, a C-ration can, a letter, a rifle, a pack), natural light, a quiet human moment rather than combat. Two to five words of headline in a heavy condensed sans, off-white, one word in mustard (#D9A441), on the darkest part of the picture. Faint film grain. No arrows, no circles, no emoji, no cartoon, no modern objects.",
+    "accent": "#D9A441"
+  },
+  "script_craft": "story"
+}

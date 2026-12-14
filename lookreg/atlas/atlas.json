@@ -1,0 +1,7558 @@
+{
+ "version": "3.0-grammar",
+ "entries": {
+  "preset:documentary": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F7"
+     ]
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J6",
+     "s": [
+      "J2"
+     ]
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#E3B25B",
+    "accent2": "#9DB1BA",
+    "fonts": {
+     "display": "EB Garamond",
+     "label": "EB Garamond",
+     "caption": "Roboto Condensed",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:3d": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J6",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L4",
+     "s": []
+    },
+    "map": {
+     "p": "?",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O3",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    },
+    "threed": {
+     "p": "Q1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#D9A93F",
+    "accent2": "#9DB1BA",
+    "fonts": {
+     "display": "EB Garamond",
+     "label": "EB Garamond",
+     "caption": "Roboto Condensed",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:courtside": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B4",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G7",
+     "s": []
+    },
+    "colour": {
+     "p": "H10",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J4",
+     "s": [
+      "J5"
+     ]
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L1",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M6",
+     "s": []
+    },
+    "sound": {
+     "p": "O3",
+     "s": []
+    },
+    "pacing": {
+     "p": "P4",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#F26D21",
+    "accent2": "#8FA5B4",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:dossier": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A2",
+     "s": [
+      "A11"
+     ]
+    },
+    "objects": {
+     "p": "B4",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": [
+      "D8"
+     ]
+    },
+    "captions": {
+     "p": "E1",
+     "s": [
+      "OV3"
+     ]
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I6",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J5",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#141210",
+    "ink": "#F2EEE6",
+    "accent": "#E3231B",
+    "accent2": "#F5E14A",
+    "fonts": {
+     "display": "Cinzel",
+     "label": "Cinzel",
+     "caption": "Special Elite",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:kinetic": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A11",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "B7",
+     "s": []
+    },
+    "type": {
+     "p": "C3",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": []
+    },
+    "captions": {
+     "p": "E2",
+     "s": [
+      "KW"
+     ]
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J8",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "L1",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M9",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P1",
+     "s": []
+    },
+    "layout": {
+     "p": "S6",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#1F2A24",
+    "ink": "#F2EEE6",
+    "accent": "#F2C230",
+    "accent2": "#E5322D",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Kode Mono",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:atlas": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A4",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "B9",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D8",
+     "s": []
+    },
+    "captions": {
+     "p": "E3",
+     "s": []
+    },
+    "joint": {
+     "p": "F11",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K4",
+     "s": []
+    },
+    "hook": {
+     "p": "L1",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M6",
+     "s": []
+    },
+    "sound": {
+     "p": "O5",
+     "s": []
+    },
+    "pacing": {
+     "p": "P1",
+     "s": []
+    },
+    "layout": {
+     "p": "S6",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#F3E3C3",
+    "ink": "#1A1814",
+    "accent": "#D93B2B",
+    "accent2": "#6DB33F",
+    "fonts": {
+     "display": "Bangers",
+     "label": "Bangers",
+     "caption": "Lilita One",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:deep": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A10",
+     "s": [
+      "A5"
+     ]
+    },
+    "objects": {
+     "p": "B8",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J4",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L2",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M7",
+     "s": []
+    },
+    "sound": {
+     "p": "O7",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S5",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0B1C22",
+    "ink": "#F2EEE6",
+    "accent": "#E8532A",
+    "accent2": "#4FE3FF",
+    "fonts": {
+     "display": "Saira Stencil One",
+     "label": "Saira Stencil One",
+     "caption": "Barlow Condensed",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:legend": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B4",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": [
+      "OV1"
+     ]
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J2",
+     "s": []
+    },
+    "structure": {
+     "p": "K7",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "?",
+     "s": []
+    },
+    "info": {
+     "p": "M6",
+     "s": []
+    },
+    "sound": {
+     "p": "O3",
+     "s": []
+    },
+    "pacing": {
+     "p": "P7",
+     "s": []
+    },
+    "layout": {
+     "p": "S3",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#1B1712",
+    "ink": "#F2EEE6",
+    "accent": "#C99A3B",
+    "accent2": "#2F6B3A",
+    "fonts": {
+     "display": "DM Serif Display",
+     "label": "DM Serif Display",
+     "caption": "Lora",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:hustle": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A4",
+     "s": [
+      "A11"
+     ]
+    },
+    "objects": {
+     "p": "B9",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": []
+    },
+    "captions": {
+     "p": "E3",
+     "s": [
+      "KW"
+     ]
+    },
+    "joint": {
+     "p": "F8",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J8",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "L1",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M8",
+     "s": []
+    },
+    "sound": {
+     "p": "O5",
+     "s": []
+    },
+    "pacing": {
+     "p": "P1",
+     "s": []
+    },
+    "layout": {
+     "p": "S6",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#1E3A8A",
+    "ink": "#F2EEE6",
+    "accent": "#E8232A",
+    "accent2": "#FFD400",
+    "fonts": {
+     "display": "Poppins",
+     "label": "Poppins",
+     "caption": "Poppins",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:almanac": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A2",
+     "s": [
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H1",
+     "s": []
+    },
+    "texture": {
+     "p": "I2",
+     "s": [
+      "V0"
+     ]
+    },
+    "container": {
+     "p": "J5",
+     "s": []
+    },
+    "structure": {
+     "p": "K5",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M6",
+     "s": []
+    },
+    "sound": {
+     "p": "O6",
+     "s": []
+    },
+    "pacing": {
+     "p": "P7",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#282828",
+    "ink": "#F2EEE6",
+    "accent": "#E6BE61",
+    "accent2": "#151515",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:horizon": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B8",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F2"
+     ]
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H6",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K6",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M1",
+     "s": []
+    },
+    "sound": {
+     "p": "O7",
+     "s": []
+    },
+    "pacing": {
+     "p": "P5",
+     "s": []
+    },
+    "layout": {
+     "p": "S1",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0B1220",
+    "ink": "#F2EEE6",
+    "accent": "#E0434C",
+    "accent2": "#F2B84B",
+    "fonts": {
+     "display": "Playfair Display",
+     "label": "Playfair Display",
+     "caption": "Poppins",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:pulse": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A3",
+     "s": [
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B6",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": [
+      "D11"
+     ]
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H6",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J7",
+     "s": []
+    },
+    "structure": {
+     "p": "K10",
+     "s": []
+    },
+    "hook": {
+     "p": "L8",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M9",
+     "s": []
+    },
+    "sound": {
+     "p": "O5",
+     "s": []
+    },
+    "pacing": {
+     "p": "P3",
+     "s": []
+    },
+    "layout": {
+     "p": "S6",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0D0D0D",
+    "ink": "#F2EEE6",
+    "accent": "#E0483B",
+    "accent2": null,
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:strata": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A1",
+     "s": [
+      "A4"
+     ]
+    },
+    "objects": {
+     "p": "B8",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F2",
+     "s": []
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H9",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "K2",
+     "s": []
+    },
+    "hook": {
+     "p": "L6",
+     "s": []
+    },
+    "map": {
+     "p": "N5",
+     "s": []
+    },
+    "info": {
+     "p": "M7",
+     "s": []
+    },
+    "sound": {
+     "p": "O7",
+     "s": []
+    },
+    "pacing": {
+     "p": "P5",
+     "s": []
+    },
+    "layout": {
+     "p": "S6",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#1A373F",
+    "ink": "#F2EEE6",
+    "accent": "#D9A06B",
+    "accent2": "#1A373F",
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:folio": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A4",
+     "s": []
+    },
+    "objects": {
+     "p": "B9",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F4",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H4",
+     "s": []
+    },
+    "texture": {
+     "p": "I2",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "K8",
+     "s": []
+    },
+    "hook": {
+     "p": "L6",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M6",
+     "s": []
+    },
+    "sound": {
+     "p": "O4",
+     "s": []
+    },
+    "pacing": {
+     "p": "P6",
+     "s": []
+    },
+    "layout": {
+     "p": "S6",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#E5DEC4",
+    "ink": "#1A1814",
+    "accent": "#E8A33A",
+    "accent2": "#6EA2CA",
+    "fonts": {
+     "display": "EB Garamond",
+     "label": "EB Garamond",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:hacker": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A3",
+     "s": []
+    },
+    "objects": {
+     "p": "B3",
+     "s": []
+    },
+    "type": {
+     "p": "C3",
+     "s": []
+    },
+    "build": {
+     "p": "D3",
+     "s": [
+      "D10"
+     ]
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F5"
+     ]
+    },
+    "motion": {
+     "p": "G3",
+     "s": []
+    },
+    "colour": {
+     "p": "H1",
+     "s": []
+    },
+    "texture": {
+     "p": "I7",
+     "s": []
+    },
+    "container": {
+     "p": "J7",
+     "s": []
+    },
+    "structure": {
+     "p": "K10",
+     "s": []
+    },
+    "hook": {
+     "p": "L1",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M3",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P1",
+     "s": []
+    },
+    "layout": {
+     "p": "S4",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#000000",
+    "ink": "#F2EEE6",
+    "accent": "#2FD84A",
+    "accent2": "#2F8BFF",
+    "fonts": {
+     "display": "Archivo",
+     "label": "Archivo",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:history": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A7"
+     ]
+    },
+    "objects": {
+     "p": "B10",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F2",
+     "s": []
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I6",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K7",
+     "s": []
+    },
+    "hook": {
+     "p": "L2",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M6",
+     "s": []
+    },
+    "sound": {
+     "p": "O7",
+     "s": []
+    },
+    "pacing": {
+     "p": "P5",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#2A2118",
+    "ink": "#F2EEE6",
+    "accent": "#E9D6C4",
+    "accent2": "#AD9662",
+    "fonts": {
+     "display": "Cinzel",
+     "label": "Cinzel",
+     "caption": "EB Garamond",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:quest": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A4",
+     "s": []
+    },
+    "objects": {
+     "p": "B9",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D8",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F4",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H4",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "K4",
+     "s": []
+    },
+    "hook": {
+     "p": "L4",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M7",
+     "s": []
+    },
+    "sound": {
+     "p": "O5",
+     "s": []
+    },
+    "pacing": {
+     "p": "P6",
+     "s": []
+    },
+    "layout": {
+     "p": "S5",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    },
+    "threed": {
+     "p": "Q3",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#3E6FB0",
+    "ink": "#F2EEE6",
+    "accent": "#E9B44C",
+    "accent2": "#8B6CF0",
+    "fonts": {
+     "display": "Cinzel",
+     "label": "Cinzel",
+     "caption": "Montserrat",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:nocturne": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A3",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "B10",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F8",
+     "s": [
+      "F6"
+     ]
+    },
+    "motion": {
+     "p": "G7",
+     "s": []
+    },
+    "colour": {
+     "p": "H5",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J6",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L4",
+     "s": []
+    },
+    "map": {
+     "p": "N8",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O1",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    },
+    "threed": {
+     "p": "Q1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#EFEAE0",
+    "accent2": "#6F8FE0",
+    "fonts": {
+     "display": "EB Garamond",
+     "label": "EB Garamond",
+     "caption": "Roboto Condensed",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:analog": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B4",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J5",
+     "s": [
+      "J7"
+     ]
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O6",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#F28A1E",
+    "accent2": "#E1382C",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:tape": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A8",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "B6",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J7",
+     "s": []
+    },
+    "structure": {
+     "p": "K10",
+     "s": []
+    },
+    "hook": {
+     "p": "L1",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M7",
+     "s": []
+    },
+    "sound": {
+     "p": "O5",
+     "s": []
+    },
+    "pacing": {
+     "p": "P1",
+     "s": []
+    },
+    "layout": {
+     "p": "S5",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#17181C",
+    "ink": "#F2EEE6",
+    "accent": "#FF0033",
+    "accent2": "#9AA0A6",
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Montserrat",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:workshop": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A7"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J5",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M6",
+     "s": []
+    },
+    "sound": {
+     "p": "O3",
+     "s": []
+    },
+    "pacing": {
+     "p": "P7",
+     "s": []
+    },
+    "layout": {
+     "p": "S3",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#EFE4CE",
+    "ink": "#1A1814",
+    "accent": "#B3301F",
+    "accent2": "#2E7D32",
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Barlow Condensed",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:surge": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "?",
+     "s": []
+    },
+    "type": {
+     "p": "?",
+     "s": []
+    },
+    "build": {
+     "p": "?",
+     "s": []
+    },
+    "captions": {
+     "p": "E2",
+     "s": [
+      "E3"
+     ]
+    },
+    "joint": {
+     "p": "F8",
+     "s": []
+    },
+    "motion": {
+     "p": "G3",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "?",
+     "s": []
+    },
+    "hook": {
+     "p": "L1",
+     "s": []
+    },
+    "map": {
+     "p": "?",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P1",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0A0C0C",
+    "ink": "#F2EEE6",
+    "accent": "#FCFCFB",
+    "accent2": "#A49404",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:terra": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A5",
+     "s": []
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F3",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H1",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "K4",
+     "s": []
+    },
+    "hook": {
+     "p": "L3",
+     "s": []
+    },
+    "map": {
+     "p": "N5",
+     "s": [
+      "N2"
+     ]
+    },
+    "info": {
+     "p": "M8",
+     "s": []
+    },
+    "sound": {
+     "p": "O5",
+     "s": []
+    },
+    "pacing": {
+     "p": "P6",
+     "s": []
+    },
+    "layout": {
+     "p": "S4",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#3C79B8",
+    "ink": "#F2EEE6",
+    "accent": "#F0C91B",
+    "accent2": "#5290D4",
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Montserrat",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:meridian": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A5",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "B2",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D1",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H1",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K6",
+     "s": []
+    },
+    "hook": {
+     "p": "L3",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": [
+      "N8",
+      "N9"
+     ]
+    },
+    "info": {
+     "p": "M3",
+     "s": []
+    },
+    "sound": {
+     "p": "O1",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S4",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#05080C",
+    "ink": "#F2EEE6",
+    "accent": "#E0281E",
+    "accent2": "#2F7CFF",
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Montserrat",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:zimna-wojna": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I6",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J6",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#B3261E",
+    "accent2": "#1B1917",
+    "fonts": {
+     "display": "Saira Stencil One",
+     "label": "Saira Stencil One",
+     "caption": "Courier Prime",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:north-korea": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F7"
+     ]
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J6",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#C8373E",
+    "accent2": "#8EA3B4",
+    "fonts": {
+     "display": "EB Garamond",
+     "label": "EB Garamond",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:jung": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "?",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "?",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "S1",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#C9B896",
+    "accent2": "#7D9A86",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "preset:stories": {
+   "kind": "preset",
+   "fp": {
+    "stage": {
+     "p": "A4",
+     "s": []
+    },
+    "objects": {
+     "p": "B9",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "?",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "?",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#F0E6D2",
+    "ink": "#1A1814",
+    "accent": "#F2C14E",
+    "accent2": "#4F8A6B",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "world:case_file": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A2"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I6",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#E6DCC4",
+    "ink": "#1A1814",
+    "accent": "#D0473C",
+    "accent2": "#E8C547",
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Inter",
+     "mono": "Courier Prime",
+     "quote": "EB Garamond"
+    }
+   }
+  },
+  "world:glass_tower": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D10",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R2",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0B1016",
+    "ink": "#EEF2F6",
+    "accent": "#3D8BFF",
+    "accent2": "#9BE7FF",
+    "fonts": {
+     "display": "Archivo",
+     "label": "Archivo",
+     "caption": "Inter",
+     "mono": "Kode Mono",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:cold_war_paper": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A2"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I6",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J2",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#E9E1CC",
+    "ink": "#1A1814",
+    "accent": "#C8352C",
+    "accent2": "#D9D2C0",
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Inter",
+     "mono": "Courier Prime",
+     "quote": "EB Garamond"
+    }
+   }
+  },
+  "world:newsroom_1980s": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D10",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I2",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J6",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#DEDBD2",
+    "ink": "#1A1814",
+    "accent": "#E2B13C",
+    "accent2": "#D8432F",
+    "fonts": {
+     "display": "Zilla Slab",
+     "label": "Zilla Slab",
+     "caption": "Inter",
+     "mono": "Courier Prime",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:dark_globe": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D7",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R2",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#070B14",
+    "ink": "#E8EEF6",
+    "accent": "#4FC3F7",
+    "accent2": "#F2C14E",
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Roboto Condensed",
+     "mono": "Courier Prime",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:ops_room": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D12",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0E120F",
+    "ink": "#E6EBE2",
+    "accent": "#A6D86E",
+    "accent2": "#E0B44C",
+    "fonts": {
+     "display": "Barlow Condensed",
+     "label": "Barlow Condensed",
+     "caption": "Barlow Condensed",
+     "mono": "Space Mono",
+     "quote": "EB Garamond"
+    }
+   }
+  },
+  "world:blueprint_lab": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D12",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0A1A2E",
+    "ink": "#E9F2FB",
+    "accent": "#5FD4FF",
+    "accent2": "#FFFFFF",
+    "fonts": {
+     "display": "Archivo",
+     "label": "Archivo",
+     "caption": "Inter",
+     "mono": "Kode Mono",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:museum_exhibit": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121110",
+    "ink": "#F2ECE2",
+    "accent": "#D9A441",
+    "accent2": "#8FA7B3",
+    "fonts": {
+     "display": "DM Serif Display",
+     "label": "DM Serif Display",
+     "caption": "Inter",
+     "mono": "Courier Prime",
+     "quote": "EB Garamond"
+    }
+   }
+  },
+  "world:broadcast_archive": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D7",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J6",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#101012",
+    "ink": "#F4F0E6",
+    "accent": "#F2A33A",
+    "accent2": "#5AA9E6",
+    "fonts": {
+     "display": "Bebas Neue",
+     "label": "Bebas Neue",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Playfair Display"
+    }
+   }
+  },
+  "world:neon_city": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D7",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N4",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R2",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#06060A",
+    "ink": "#F3F0FF",
+    "accent": "#FF3EA5",
+    "accent2": "#3DDCFF",
+    "fonts": {
+     "display": "Archivo",
+     "label": "Archivo",
+     "caption": "Inter",
+     "mono": "Kode Mono",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:sun_bleached_atlas": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A2"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D7",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I6",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J2",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#E8DCC3",
+    "ink": "#1A1814",
+    "accent": "#E08A34",
+    "accent2": "#5E8C8A",
+    "fonts": {
+     "display": "DM Serif Display",
+     "label": "DM Serif Display",
+     "caption": "Inter",
+     "mono": "Courier Prime",
+     "quote": "EB Garamond"
+    }
+   }
+  },
+  "world:courtroom_sketch": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D11",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I6",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R2",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#F4F1E8",
+    "ink": "#1A1814",
+    "accent": "#E6B85C",
+    "accent2": "#5F86C8",
+    "fonts": {
+     "display": "Zilla Slab",
+     "label": "Zilla Slab",
+     "caption": "Inter",
+     "mono": "Courier Prime",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:frontline_dispatch": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A7"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D7",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#EDEAE4",
+    "accent": "#E8B04A",
+    "accent2": "#C6463A",
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Roboto Condensed",
+     "mono": "Courier Prime",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:arcade_hud": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D10",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N4",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#05060A",
+    "ink": "#F0F6FF",
+    "accent": "#7CFF4F",
+    "accent2": "#FFD23F",
+    "fonts": {
+     "display": "Bebas Neue",
+     "label": "Bebas Neue",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Playfair Display"
+    }
+   }
+  },
+  "world:trading_floor": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D10",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0A0A0B",
+    "ink": "#F2EFE8",
+    "accent": "#FFB000",
+    "accent2": "#E5484D",
+    "fonts": {
+     "display": "Anton",
+     "label": "Anton",
+     "caption": "Montserrat",
+     "mono": "Space Mono",
+     "quote": "Playfair Display"
+    }
+   }
+  },
+  "world:editorial_white": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D7",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#F5F4EF",
+    "ink": "#1A1814",
+    "accent": "#E0552F",
+    "accent2": "#4C82E8",
+    "fonts": {
+     "display": "Playfair Display",
+     "label": "Playfair Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Playfair Display"
+    }
+   }
+  },
+  "world:signal_intercept": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0A0F12",
+    "ink": "#E6F1F2",
+    "accent": "#35E0C2",
+    "accent2": "#F25F4C",
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Inter",
+     "mono": "Courier Prime",
+     "quote": "EB Garamond"
+    }
+   }
+  },
+  "world:hour_by_hour": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A7"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D10",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R2",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#101112",
+    "ink": "#ECEAE6",
+    "accent": "#F2A541",
+    "accent2": "#9AA5AE",
+    "fonts": {
+     "display": "Lora",
+     "label": "Lora",
+     "caption": "Inter",
+     "mono": "Kode Mono",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:deep_field": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A3"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D7",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R2",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#060914",
+    "ink": "#EEF2FA",
+    "accent": "#8FB8FF",
+    "accent2": "#FFD27A",
+    "fonts": {
+     "display": "Lora",
+     "label": "Lora",
+     "caption": "Inter",
+     "mono": "Kode Mono",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:state_archive": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A7"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D7",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J6",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#110F0F",
+    "ink": "#EEE9E2",
+    "accent": "#E0483B",
+    "accent2": "#D9B44A",
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Roboto Condensed",
+     "mono": "Courier Prime",
+     "quote": "Lora"
+    }
+   }
+  },
+  "world:nocturne_dossier": {
+   "kind": "world",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A2"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#E6DCC4",
+    "ink": "#1A1814",
+    "accent": "#C8322A",
+    "accent2": "#6F8FE0",
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Inter",
+     "mono": "Courier Prime",
+     "quote": "EB Garamond"
+    }
+   }
+  },
+  "learned:business_brandglow": {
+   "kind": "learned",
+   "fp": {
+    "stage": {
+     "p": "A3",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "B3",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D6",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F5"
+     ]
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "K6",
+     "s": []
+    },
+    "hook": {
+     "p": "L8",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M3",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P3",
+     "s": []
+    },
+    "layout": {
+     "p": "S1",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#E0483B",
+    "accent2": null,
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "learned:disaster_film_gate": {
+   "kind": "learned",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B4",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F7",
+     "s": []
+    },
+    "motion": {
+     "p": "G7",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J2",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N6",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O3",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#E0483B",
+    "accent2": null,
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "learned:espionage_void": {
+   "kind": "learned",
+   "fp": {
+    "stage": {
+     "p": "A3",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "B5",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F8"
+     ]
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J4",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L7",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S3",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#E0483B",
+    "accent2": null,
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "learned:money_gulf_atlas": {
+   "kind": "learned",
+   "fp": {
+    "stage": {
+     "p": "A5",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "B5",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J6",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L3",
+     "s": []
+    },
+    "map": {
+     "p": "N8",
+     "s": [
+      "N1"
+     ]
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O3",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "S4",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#E0483B",
+    "accent2": null,
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "learned:mit_12_endings": {
+   "kind": "learned",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B7",
+     "s": []
+    },
+    "type": {
+     "p": "C3",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": []
+    },
+    "captions": {
+     "p": "E1",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J7",
+     "s": []
+    },
+    "structure": {
+     "p": "K10",
+     "s": []
+    },
+    "hook": {
+     "p": "L8",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M9",
+     "s": []
+    },
+    "sound": {
+     "p": "O5",
+     "s": []
+    },
+    "pacing": {
+     "p": "P3",
+     "s": []
+    },
+    "layout": {
+     "p": "S6",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#F2EEE6",
+    "accent": "#E0483B",
+    "accent2": null,
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:t1_attention_a": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B4",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "-",
+     "s": []
+    },
+    "captions": {
+     "p": "E2",
+     "s": []
+    },
+    "joint": {
+     "p": "F8",
+     "s": []
+    },
+    "motion": {
+     "p": "G3",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J4",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "L1",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "O8",
+     "s": []
+    },
+    "pacing": {
+     "p": "P1",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#130B10",
+    "ink": "#EDEDED",
+    "accent": "#CC510F",
+    "accent2": "#A49404",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Gelasio",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:t2_attention_b": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B1",
+     "s": [
+      "B7"
+     ]
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D11",
+     "s": []
+    },
+    "captions": {
+     "p": "E3",
+     "s": [
+      "E6"
+     ]
+    },
+    "joint": {
+     "p": "F8",
+     "s": []
+    },
+    "motion": {
+     "p": "G3",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "L1",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0D111E",
+    "ink": "#FEFEFE",
+    "accent": "#9F515E",
+    "accent2": "#A49404",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Playfair Display",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:t3_4nes_intro": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A7",
+     "s": []
+    },
+    "objects": {
+     "p": "B5",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F3",
+     "s": []
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I2",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "L7",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M5",
+     "s": []
+    },
+    "sound": {
+     "p": "O5",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "S3",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#DBE6E9",
+    "ink": "#0A0B10",
+    "accent": "#2E7D4F",
+    "accent2": null,
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:t4_bradyfilms": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A7",
+     "s": []
+    },
+    "objects": {
+     "p": "B5",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D6",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F3",
+     "s": []
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I1",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "L7",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M6",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "S2",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#DEDEE0",
+    "ink": "#3C3E42",
+    "accent": "#E1141E",
+    "accent2": null,
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:t5_marvixmotion": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A7",
+     "s": []
+    },
+    "objects": {
+     "p": "B5",
+     "s": [
+      "B3"
+     ]
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": [
+      "D11"
+     ]
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F3",
+     "s": [
+      "F11"
+     ]
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "L7",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "P6",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#A8B6C3",
+    "ink": "#01194F",
+    "accent": "#E1931B",
+    "accent2": "#53B2D2",
+    "fonts": {
+     "display": "Bebas Neue",
+     "label": "Bebas Neue",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:t6_skyvirtue": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "-",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "-",
+     "s": []
+    },
+    "captions": {
+     "p": "E4",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "?",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I5",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "?",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#180D1B",
+    "ink": "#FFFFFF",
+    "accent": "#A2113A",
+    "accent2": null,
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Montserrat",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:t7_thednyx": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A8",
+     "s": []
+    },
+    "objects": {
+     "p": "B6",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F3",
+     "s": [
+      "F4"
+     ]
+    },
+    "motion": {
+     "p": "G6",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "?",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "O5",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#E5E4E9",
+    "ink": "#1A1A15",
+    "accent": "#4465F4",
+    "accent2": null,
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:t8_b3neditsz": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "-",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "-",
+     "s": []
+    },
+    "captions": {
+     "p": "E5",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": [
+      "F10"
+     ]
+    },
+    "motion": {
+     "p": "G7",
+     "s": []
+    },
+    "colour": {
+     "p": "H10",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "?",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#121212",
+    "ink": "#FFFFFF",
+    "accent": "#D9D2C0",
+    "accent2": null,
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y01_doc_editing": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A5",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "?",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": [
+      "OV1"
+     ]
+    },
+    "joint": {
+     "p": "F7",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H8",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J6",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N1",
+     "s": []
+    },
+    "info": {
+     "p": "M1",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "P2",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R2",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#10100C",
+    "ink": "#E7E1E1",
+    "accent": "#F87641",
+    "accent2": "#55A6FE",
+    "fonts": {
+     "display": "Archivo",
+     "label": "Archivo",
+     "caption": "Gelasio",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y02_2d_style": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A4",
+     "s": []
+    },
+    "objects": {
+     "p": "B9",
+     "s": []
+    },
+    "type": {
+     "p": "C3",
+     "s": []
+    },
+    "build": {
+     "p": "D3",
+     "s": [
+      "D12"
+     ]
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F4",
+     "s": []
+    },
+    "motion": {
+     "p": "G4",
+     "s": []
+    },
+    "colour": {
+     "p": "H4",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "?",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "P6",
+     "s": []
+    },
+    "layout": {
+     "p": "S6",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0D0A42",
+    "ink": "#F2F2F2",
+    "accent": "#FF1506",
+    "accent2": "#B0D505",
+    "fonts": {
+     "display": "Kode Mono",
+     "label": "Kode Mono",
+     "caption": "Montserrat",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y03_fern": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A3",
+     "s": []
+    },
+    "objects": {
+     "p": "B10",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D6",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": [
+      "OV4"
+     ]
+    },
+    "joint": {
+     "p": "F9",
+     "s": []
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H7",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J5",
+     "s": []
+    },
+    "structure": {
+     "p": "K2",
+     "s": []
+    },
+    "hook": {
+     "p": "L2",
+     "s": []
+    },
+    "map": {
+     "p": "N8",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R2",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0D1215",
+    "ink": "#D5ECD4",
+    "accent": "#DEDA2A",
+    "accent2": null,
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y04_branded": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A5",
+     "s": []
+    },
+    "objects": {
+     "p": "B2",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D1",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H1",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J1",
+     "s": []
+    },
+    "structure": {
+     "p": "K9",
+     "s": []
+    },
+    "hook": {
+     "p": "L8",
+     "s": []
+    },
+    "map": {
+     "p": "N2",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "O1",
+     "s": []
+    },
+    "pacing": {
+     "p": "P7",
+     "s": []
+    },
+    "layout": {
+     "p": "S3",
+     "s": [
+      "S2"
+     ]
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#181D22",
+    "ink": "#EBEBEB",
+    "accent": "#E04626",
+    "accent2": "#0690CE",
+    "fonts": {
+     "display": "Barlow Condensed",
+     "label": "Barlow Condensed",
+     "caption": "Montserrat",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y05_intro_30fps": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "?",
+     "s": []
+    },
+    "type": {
+     "p": "C4",
+     "s": []
+    },
+    "build": {
+     "p": "D4",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G2",
+     "s": []
+    },
+    "colour": {
+     "p": "H3",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J7",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "L3",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "M10",
+     "s": []
+    },
+    "sound": {
+     "p": "O2",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "S1",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#050505",
+    "ink": "#DFDEDF",
+    "accent": "#C8181A",
+    "accent2": "#D6DB0D",
+    "fonts": {
+     "display": "Inter Display",
+     "label": "Inter Display",
+     "caption": "Gelasio",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y06_matchcuts_3d": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A3",
+     "s": [
+      "A10"
+     ]
+    },
+    "objects": {
+     "p": "B4",
+     "s": [
+      "B10"
+     ]
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F6",
+     "s": []
+    },
+    "motion": {
+     "p": "G7",
+     "s": []
+    },
+    "colour": {
+     "p": "H10",
+     "s": []
+    },
+    "texture": {
+     "p": "I6",
+     "s": [
+      "V1"
+     ]
+    },
+    "container": {
+     "p": "J4",
+     "s": [
+      "J5"
+     ]
+    },
+    "structure": {
+     "p": "K1",
+     "s": []
+    },
+    "hook": {
+     "p": "L2",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#D8DAD7",
+    "ink": "#1C1C1C",
+    "accent": "#8B2E1E",
+    "accent2": null,
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y07_storytelling": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": [
+      "A11"
+     ]
+    },
+    "objects": {
+     "p": "B8",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D2",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": [
+      "OV3"
+     ]
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "?",
+     "s": []
+    },
+    "colour": {
+     "p": "H5",
+     "s": []
+    },
+    "texture": {
+     "p": "I7",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "K3",
+     "s": []
+    },
+    "hook": {
+     "p": "?",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0C1017",
+    "ink": "#F9F7FE",
+    "accent": "#F7BC0D",
+    "accent2": "#EE0000",
+    "fonts": {
+     "display": "Courier Prime",
+     "label": "Courier Prime",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y08_best_intros": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B8",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "-",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "?",
+     "s": []
+    },
+    "colour": {
+     "p": "H6",
+     "s": []
+    },
+    "texture": {
+     "p": "?",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "K4",
+     "s": []
+    },
+    "hook": {
+     "p": "L4",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "O3",
+     "s": []
+    },
+    "pacing": {
+     "p": "P4",
+     "s": []
+    },
+    "layout": {
+     "p": "S5",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0B0B0B",
+    "ink": "#F2F2F2",
+    "accent": "#FDDE00",
+    "accent2": "#00D5FF",
+    "fonts": {
+     "display": "VT323",
+     "label": "VT323",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y09_3d_footage": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A3",
+     "s": [
+      "A11"
+     ]
+    },
+    "objects": {
+     "p": "B7",
+     "s": []
+    },
+    "type": {
+     "p": "C3",
+     "s": []
+    },
+    "build": {
+     "p": "D6",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F9",
+     "s": []
+    },
+    "motion": {
+     "p": "G7",
+     "s": []
+    },
+    "colour": {
+     "p": "H1",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J5",
+     "s": []
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "?",
+     "s": []
+    },
+    "map": {
+     "p": "N10",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#0B0F0E",
+    "ink": "#F2F2F2",
+    "accent": "#16E6C8",
+    "accent2": "#E80005",
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Poppins",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y10_inspo": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A3",
+     "s": [
+      "A2"
+     ]
+    },
+    "objects": {
+     "p": "B8",
+     "s": [
+      "B10"
+     ]
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D3",
+     "s": [
+      "D5"
+     ]
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F9",
+     "s": []
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H6",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "-",
+     "s": []
+    },
+    "structure": {
+     "p": "K8",
+     "s": []
+    },
+    "hook": {
+     "p": "L6",
+     "s": []
+    },
+    "map": {
+     "p": "N10",
+     "s": []
+    },
+    "info": {
+     "p": "M7",
+     "s": []
+    },
+    "sound": {
+     "p": "O7",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "S4",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#030609",
+    "ink": "#F7F7F7",
+    "accent": "#990011",
+    "accent2": "#58FFED",
+    "fonts": {
+     "display": "Oswald",
+     "label": "Oswald",
+     "caption": "Cinzel",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y11_inspo": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A2",
+     "s": []
+    },
+    "objects": {
+     "p": "B1",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D8",
+     "s": [
+      "D11"
+     ]
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H2",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J8",
+     "s": []
+    },
+    "structure": {
+     "p": "K5",
+     "s": []
+    },
+    "hook": {
+     "p": "L3",
+     "s": []
+    },
+    "map": {
+     "p": "N9",
+     "s": []
+    },
+    "info": {
+     "p": "M2",
+     "s": []
+    },
+    "sound": {
+     "p": "O6",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#EADDB7",
+    "ink": "#151008",
+    "accent": "#FFC407",
+    "accent2": null,
+    "fonts": {
+     "display": "Barlow Condensed",
+     "label": "Barlow Condensed",
+     "caption": "Courier Prime",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y12_insane": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A5",
+     "s": [
+      "A6"
+     ]
+    },
+    "objects": {
+     "p": "B2",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": [
+      "OV2"
+     ]
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H6",
+     "s": []
+    },
+    "texture": {
+     "p": "I4",
+     "s": []
+    },
+    "container": {
+     "p": "J3",
+     "s": []
+    },
+    "structure": {
+     "p": "K6",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "N3",
+     "s": [
+      "N4",
+      "N6"
+     ]
+    },
+    "info": {
+     "p": "M3",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "?",
+     "s": []
+    },
+    "layout": {
+     "p": "S4",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#083D51",
+    "ink": "#FBE7B5",
+    "accent": "#E2C1AE",
+    "accent2": "#0B5584",
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y13_insane": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A5",
+     "s": [
+      "A3",
+      "A9"
+     ]
+    },
+    "objects": {
+     "p": "B3",
+     "s": []
+    },
+    "type": {
+     "p": "C1",
+     "s": []
+    },
+    "build": {
+     "p": "D7",
+     "s": [
+      "D3"
+     ]
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F5",
+     "s": []
+    },
+    "motion": {
+     "p": "G3",
+     "s": []
+    },
+    "colour": {
+     "p": "H1",
+     "s": []
+    },
+    "texture": {
+     "p": "I3",
+     "s": []
+    },
+    "container": {
+     "p": "J8",
+     "s": []
+    },
+    "structure": {
+     "p": "K10",
+     "s": []
+    },
+    "hook": {
+     "p": "L8",
+     "s": []
+    },
+    "map": {
+     "p": "N7",
+     "s": []
+    },
+    "info": {
+     "p": "M9",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "P3",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": [
+      "R3"
+     ]
+    }
+   },
+   "surface": {
+    "base": "#EFEDEE",
+    "ink": "#21355C",
+    "accent": "#C1000C",
+    "accent2": "#FBD885",
+    "fonts": {
+     "display": "Montserrat",
+     "label": "Montserrat",
+     "caption": "Courier Prime",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y14_channel_views": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A6",
+     "s": []
+    },
+    "objects": {
+     "p": "B4",
+     "s": []
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D5",
+     "s": []
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F1",
+     "s": []
+    },
+    "motion": {
+     "p": "G5",
+     "s": []
+    },
+    "colour": {
+     "p": "H6",
+     "s": []
+    },
+    "texture": {
+     "p": "?",
+     "s": [
+      "V2"
+     ]
+    },
+    "container": {
+     "p": "J2",
+     "s": []
+    },
+    "structure": {
+     "p": "K7",
+     "s": []
+    },
+    "hook": {
+     "p": "L5",
+     "s": []
+    },
+    "map": {
+     "p": "-",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "?",
+     "s": []
+    },
+    "pacing": {
+     "p": "P7",
+     "s": []
+    },
+    "layout": {
+     "p": "S1",
+     "s": [
+      "S4"
+     ]
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#070707",
+    "ink": "#EFEFEF",
+    "accent": "#C9C9C9",
+    "accent2": null,
+    "fonts": {
+     "display": "Archivo",
+     "label": "Archivo",
+     "caption": "Inter",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  },
+  "ref:y15_smooth_insane": {
+   "kind": "ref",
+   "fp": {
+    "stage": {
+     "p": "A1",
+     "s": []
+    },
+    "objects": {
+     "p": "B6",
+     "s": [
+      "B8"
+     ]
+    },
+    "type": {
+     "p": "C2",
+     "s": []
+    },
+    "build": {
+     "p": "D9",
+     "s": [
+      "D5"
+     ]
+    },
+    "captions": {
+     "p": "?",
+     "s": []
+    },
+    "joint": {
+     "p": "F2",
+     "s": []
+    },
+    "motion": {
+     "p": "G1",
+     "s": []
+    },
+    "colour": {
+     "p": "H9",
+     "s": []
+    },
+    "texture": {
+     "p": "I0",
+     "s": []
+    },
+    "container": {
+     "p": "J3",
+     "s": [
+      "J4"
+     ]
+    },
+    "structure": {
+     "p": "-",
+     "s": []
+    },
+    "hook": {
+     "p": "?",
+     "s": []
+    },
+    "map": {
+     "p": "N5",
+     "s": []
+    },
+    "info": {
+     "p": "?",
+     "s": []
+    },
+    "sound": {
+     "p": "O4",
+     "s": []
+    },
+    "pacing": {
+     "p": "P5",
+     "s": []
+    },
+    "layout": {
+     "p": "?",
+     "s": []
+    },
+    "frame": {
+     "p": "R1",
+     "s": []
+    }
+   },
+   "surface": {
+    "base": "#1B3C3E",
+    "ink": "#E6FEFE",
+    "accent": "#FD926D",
+    "accent2": null,
+    "fonts": {
+     "display": "Barlow Condensed",
+     "label": "Barlow Condensed",
+     "caption": "Space Mono",
+     "mono": "Space Mono",
+     "quote": "Gelasio"
+    }
+   }
+  }
+ },
+ "calibration": {
+  "q25": 0.172,
+  "median": 0.239,
+  "lum_mu": [
+   36.32325441164189,
+   0.4478421491702742,
+   223.5151948051948,
+   0.617754320236416,
+   0.22729815044704757,
+   26.55756213404501
+  ],
+  "lum_sd": [
+   12.249672322498812,
+   0.1859676947316815,
+   18.552649850317987,
+   0.24145010271803707,
+   0.09945989887613375,
+   8.80813936590067
+  ],
+  "hp_sd": 2.8362216784135486,
+  "peak_sd": 52.40519880936645
+ },
+ "nn": {
+  "preset:documentary": [
+   0.168,
+   "preset:north-korea"
+  ],
+  "preset:3d": [
+   0.169,
+   "preset:documentary"
+  ],
+  "preset:courtside": [
+   0.205,
+   "preset:jung"
+  ],
+  "preset:dossier": [
+   0.346,
+   "preset:zimna-wojna"
+  ],
+  "preset:kinetic": [
+   0.322,
+   "learned:mit_12_endings"
+  ],
+  "preset:atlas": [
+   0.424,
+   "preset:almanac"
+  ],
+  "preset:deep": [
+   0.371,
+   "learned:espionage_void"
+  ],
+  "preset:legend": [
+   0.299,
+   "ref:y14_channel_views"
+  ],
+  "preset:hustle": [
+   0.372,
+   "preset:tape"
+  ],
+  "preset:almanac": [
+   0.217,
+   "preset:analog"
+  ],
+  "preset:horizon": [
+   0.307,
+   "preset:meridian"
+  ],
+  "preset:pulse": [
+   0.131,
+   "learned:mit_12_endings"
+  ],
+  "preset:strata": [
+   0.286,
+   "ref:y15_smooth_insane"
+  ],
+  "preset:folio": [
+   0.344,
+   "preset:stories"
+  ],
+  "preset:hacker": [
+   0.352,
+   "ref:y14_channel_views"
+  ],
+  "preset:history": [
+   0.327,
+   "ref:y06_matchcuts_3d"
+  ],
+  "preset:quest": [
+   0.413,
+   "preset:history"
+  ],
+  "preset:nocturne": [
+   0.191,
+   "preset:documentary"
+  ],
+  "preset:analog": [
+   0.217,
+   "preset:almanac"
+  ],
+  "preset:tape": [
+   0.239,
+   "preset:meridian"
+  ],
+  "preset:workshop": [
+   0.392,
+   "preset:almanac"
+  ],
+  "preset:surge": [
+   0.128,
+   "ref:t2_attention_b"
+  ],
+  "preset:terra": [
+   0.305,
+   "ref:t3_4nes_intro"
+  ],
+  "preset:meridian": [
+   0.239,
+   "preset:tape"
+  ],
+  "preset:zimna-wojna": [
+   0.266,
+   "world:newsroom_1980s"
+  ],
+  "preset:north-korea": [
+   0.168,
+   "preset:documentary"
+  ],
+  "preset:jung": [
+   0.18,
+   "learned:mit_12_endings"
+  ],
+  "preset:stories": [
+   0.283,
+   "preset:almanac"
+  ],
+  "world:case_file": [
+   0.141,
+   "world:signal_intercept"
+  ],
+  "world:glass_tower": [
+   0.124,
+   "world:neon_city"
+  ],
+  "world:cold_war_paper": [
+   0.148,
+   "world:case_file"
+  ],
+  "world:newsroom_1980s": [
+   0.241,
+   "world:broadcast_archive"
+  ],
+  "world:dark_globe": [
+   0.184,
+   "world:frontline_dispatch"
+  ],
+  "world:ops_room": [
+   0.226,
+   "world:signal_intercept"
+  ],
+  "world:blueprint_lab": [
+   0.192,
+   "world:neon_city"
+  ],
+  "world:museum_exhibit": [
+   0.112,
+   "world:sun_bleached_atlas"
+  ],
+  "world:broadcast_archive": [
+   0.172,
+   "world:arcade_hud"
+  ],
+  "world:neon_city": [
+   0.124,
+   "world:glass_tower"
+  ],
+  "world:sun_bleached_atlas": [
+   0.112,
+   "world:museum_exhibit"
+  ],
+  "world:courtroom_sketch": [
+   0.241,
+   "world:glass_tower"
+  ],
+  "world:frontline_dispatch": [
+   0.153,
+   "world:state_archive"
+  ],
+  "world:arcade_hud": [
+   0.172,
+   "world:broadcast_archive"
+  ],
+  "world:trading_floor": [
+   0.186,
+   "world:arcade_hud"
+  ],
+  "world:editorial_white": [
+   0.297,
+   "world:blueprint_lab"
+  ],
+  "world:signal_intercept": [
+   0.141,
+   "world:case_file"
+  ],
+  "world:hour_by_hour": [
+   0.096,
+   "world:deep_field"
+  ],
+  "world:deep_field": [
+   0.096,
+   "world:hour_by_hour"
+  ],
+  "world:state_archive": [
+   0.153,
+   "world:frontline_dispatch"
+  ],
+  "world:nocturne_dossier": [
+   0.194,
+   "world:case_file"
+  ],
+  "learned:business_brandglow": [
+   0.22,
+   "preset:jung"
+  ],
+  "learned:disaster_film_gate": [
+   0.241,
+   "learned:money_gulf_atlas"
+  ],
+  "learned:espionage_void": [
+   0.228,
+   "learned:business_brandglow"
+  ],
+  "learned:money_gulf_atlas": [
+   0.241,
+   "learned:disaster_film_gate"
+  ],
+  "learned:mit_12_endings": [
+   0.131,
+   "preset:pulse"
+  ],
+  "ref:t1_attention_a": [
+   0.209,
+   "ref:t2_attention_b"
+  ],
+  "ref:t2_attention_b": [
+   0.128,
+   "preset:surge"
+  ],
+  "ref:t3_4nes_intro": [
+   0.212,
+   "ref:t4_bradyfilms"
+  ],
+  "ref:t4_bradyfilms": [
+   0.212,
+   "ref:t3_4nes_intro"
+  ],
+  "ref:t5_marvixmotion": [
+   0.279,
+   "ref:t7_thednyx"
+  ],
+  "ref:t6_skyvirtue": [
+   0.306,
+   "preset:jung"
+  ],
+  "ref:t7_thednyx": [
+   0.279,
+   "ref:t5_marvixmotion"
+  ],
+  "ref:t8_b3neditsz": [
+   0.215,
+   "preset:jung"
+  ],
+  "ref:y01_doc_editing": [
+   0.348,
+   "learned:disaster_film_gate"
+  ],
+  "ref:y02_2d_style": [
+   0.421,
+   "preset:hustle"
+  ],
+  "ref:y03_fern": [
+   0.248,
+   "ref:y09_3d_footage"
+  ],
+  "ref:y04_branded": [
+   0.386,
+   "ref:t6_skyvirtue"
+  ],
+  "ref:y05_intro_30fps": [
+   0.227,
+   "preset:jung"
+  ],
+  "ref:y06_matchcuts_3d": [
+   0.327,
+   "preset:history"
+  ],
+  "ref:y07_storytelling": [
+   0.371,
+   "preset:hacker"
+  ],
+  "ref:y08_best_intros": [
+   0.297,
+   "learned:mit_12_endings"
+  ],
+  "ref:y09_3d_footage": [
+   0.248,
+   "ref:y03_fern"
+  ],
+  "ref:y10_inspo": [
+   0.367,
+   "preset:history"
+  ],
+  "ref:y11_inspo": [
+   0.443,
+   "preset:folio"
+  ],
+  "ref:y12_insane": [
+   0.245,
+   "preset:meridian"
+  ],
+  "ref:y13_insane": [
+   0.37,
+   "preset:terra"
+  ],
+  "ref:y14_channel_views": [
+   0.299,
+   "preset:legend"
+  ],
+  "ref:y15_smooth_insane": [
+   0.286,
+   "preset:strata"
+  ]
+ }
+}

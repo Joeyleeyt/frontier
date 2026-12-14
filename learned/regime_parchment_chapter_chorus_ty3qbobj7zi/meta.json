@@ -1,0 +1,86 @@
+{
+ "id": "regime_parchment_chapter_chorus_ty3qbobj7zi",
+ "status": "auto",
+ "kind": "reflearn",
+ "version": "1.1-reflearn",
+ "genre": "regime",
+ "niche_tags": [
+  "pyongyang",
+  "kim jong-un",
+  "kim jong-il",
+  "dmz",
+  "succession",
+  "workers party",
+  "state funeral",
+  "missile parade",
+  "border",
+  "juche",
+  "archive newsreel",
+  "satellite map"
+ ],
+ "fits": [
+  "regime",
+  "geopolitics",
+  "history_modern"
+ ],
+ "avoid": [
+  "internet",
+  "gaming",
+  "sports",
+  "nature"
+ ],
+ "tones": [
+  "serious",
+  "tense"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "Parchment Chapter Chorus",
+ "reference": "How The Middle East Became So Chaotic | History Documentary (ty3QbOBj7zI)",
+ "video": "ty3QbOBj7zI",
+ "views": 2007981,
+ "ratio": 77.23,
+ "channel_hidden": true,
+ "channel_key": "9ed63c5c50e9",
+ "briefs": [],
+ "first_title": "Armáda, která rozhodne, kdo bude vládnout po Kim Čong-unovi",
+ "titles": [
+  "armada-ktera-rozhodne-kdo-bude-vladnout-po-kim-cong-unovi"
+ ],
+ "written": "2026-10-16 12:24",
+ "valid": {
+  "browser": true,
+  "kept": [
+   "parchment_mat",
+   "chapter_black",
+   "leader_triptyc",
+   "sat_dive",
+   "archive_gate",
+   "typed_docket",
+   "border_trace",
+   "paper_stack",
+   "title"
+  ],
+  "critique": {
+   "score": 4,
+   "verdict": "The kit has solid structure but suffers from undersized type, cramped layouts, illegible labels, missing shadow/depth on flat elements, and timid motion that doesn't match the reference's confident pacing.",
+   "problems": [
+    "parchment_mat: label text (38px) is too small and sits too low (y=900, nearly touching the 940 safe zone), making it cramped and hard to read; reference uses larger, more prominent captions with breathing room",
+    "chapter_black: statement text (140px) is undersized for a hero statement card; reference uses much bolder, larger type that commands the frame, and the year sits closer to the statement for visual cohesion",
+    "leader_triptyc: name plates are thin (44px height) and the gold background fights legibility; reference uses thicker, darker plates with more padding and stronger contrast, and labels are positioned lower for better composition",
+    "sat_dive: place label (380x52px, 38px type) is too narrow and sits awkwardly at y=830; reference uses wider, taller labels positioned lower, and the crosshair appears too early without a gradual reveal",
+    "typed_docket: lines appear too quickly (0.15s transitions) and the card fades out abruptly at 5.5s; reference holds dockets longer with slower, more deliberate typing reveals and no premature fade",
+    "border_trace: endpoint labels lack background weight and visual anchoring; reference uses thicker background panels, larger type, and labels positioned with more deliberate alignment to the line endpoints"
+   ],
+   "after": {
+    "score": 8,
+    "verdict": "Strong execution with premium typography, restrained motion graphics, and legible archival treatment that matches the reference's serious documentary tone, though the parchment mats could use slightly more texture depth."
+   }
+  }
+ },
+ "minutes": 12.39,
+ "usd": 0.5095
+}

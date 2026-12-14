@@ -1,0 +1,102 @@
+{
+ "_template": "roster.colour_drain",
+ "_slots": {
+  "hero": "assets/roster/hero/stalin_colour_bust.png"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.0,
+ "duration": 3.0,
+ "seed": 7,
+ "background": "#07090A",
+ "images": {
+  "hero": {
+   "src": "../assets/roster/hero/stalin_colour_bust.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "rs_ground",
+   "id": "dust",
+   "t": 0.0,
+   "style": "dust",
+   "z": 3,
+   "tag": "ground"
+  },
+  {
+   "skill": "hero_rise",
+   "id": "hero",
+   "t": 0.0,
+   "dur": 0.01,
+   "subject": "hero",
+   "from": 0.0
+  },
+  {
+   "skill": "bw_drain",
+   "id": "bw_drain_2",
+   "t": 0.15,
+   "dur": 0.7
+  },
+  {
+   "skill": "rs_cam",
+   "id": "rs_cam_3",
+   "t": 0.8499,
+   "dur": 2.1499,
+   "zmul": 1.03,
+   "ease": "linear"
+  },
+  {
+   "skill": "defocus_through_black",
+   "id": "defocus_through_black_4",
+   "t": 2.65,
+   "dur": 0.35,
+   "mode": "out",
+   "blur": 40,
+   "dark": 0.9
+  }
+ ],
+ "roster": true,
+ "roster_post": {
+  "scan": 0.05,
+  "period": 3,
+  "dust": 0.45
+ },
+ "post": {
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "roster"
+ ],
+ "_about": "example spec of library template roster.colour_drain (python3 -m xedit.library.expand spec roster.colour_drain OUT.json); paths relative to this file"
+}

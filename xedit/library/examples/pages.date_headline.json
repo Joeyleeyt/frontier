@@ -1,0 +1,259 @@
+{
+ "_template": "pages.date_headline",
+ "_slots": {
+  "date": "December 7, 1941",
+  "page": "assets/pages/ww2_paper.jpg",
+  "backdrop": "assets/pages/arizona_backdrop.jpg"
+ },
+ "_options": {
+  "look": "pg_white"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 5.0,
+ "duration": 5.0,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "page": {
+   "src": "../assets/pages/ww2_paper.jpg",
+   "max": 4600
+  },
+  "backdrop": {
+   "src": "../assets/pages/arizona_backdrop.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "pg_look",
+   "id": "pg_look_0",
+   "t": 0.0,
+   "preset": "pg_teal",
+   "dur": 0.05,
+   "vignette": 0.62,
+   "scan": {
+    "period": 14,
+    "amp": 0.026
+   }
+  },
+  {
+   "skill": "pg_look",
+   "id": "pg_look_1",
+   "t": 2.1,
+   "preset": "pg_white",
+   "dur": 0.6,
+   "vignette": 0.95,
+   "scan": {
+    "period": 14,
+    "amp": 0.026
+   }
+  },
+  {
+   "skill": "pg_ground",
+   "id": "pg_ground_2",
+   "t": 0.0,
+   "dur": 5.0,
+   "backdrop": "backdrop",
+   "backdrop_op": [
+    [
+     0.0,
+     0.34
+    ],
+    [
+     1.75,
+     0.2
+    ],
+    [
+     2.5,
+     0
+    ]
+   ],
+   "blur": 26,
+   "scale": 1.2
+  },
+  {
+   "skill": "screen_plane_3d",
+   "id": "plane",
+   "t": 0.0,
+   "dur": 5.0,
+   "surface": "plane",
+   "page": "page",
+   "persp": 1700,
+   "cam": [
+    [
+     0.0,
+     {
+      "at": "headline",
+      "ax": 0,
+      "zoom": 1.2,
+      "fdx": -0.23,
+      "fdy": 1.0,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0
+     }
+    ]
+   ],
+   "dof": {
+    "px": [
+     [
+      0.0,
+      0
+     ],
+     [
+      2.75,
+      0
+     ],
+     [
+      3.3000000000000003,
+      5
+     ]
+    ],
+    "band": 0.36,
+    "ramp": 0.32,
+    "far": 1,
+    "near": 0.75
+   },
+   "focus": "headline",
+   "drift": {
+    "zoom": 0.008
+   },
+   "shutter": 0.024
+  },
+  {
+   "skill": "type_date_follow",
+   "id": "type_date_follow_4",
+   "t": 0.08,
+   "dur": 1.7,
+   "surface": "plane",
+   "text": "December 7, 1941",
+   "at": "headline",
+   "screens": 1.0,
+   "zoom_ref": 1.2,
+   "width": 0.84,
+   "font": "Lora",
+   "weight": 700,
+   "cps": 10.0,
+   "follow": {
+    "from": 0.27,
+    "to": 0.08,
+    "tau": 0.5
+   },
+   "click": "click_ui",
+   "db": -30
+  },
+  {
+   "skill": "s_curve_travel",
+   "id": "s_curve_travel_5",
+   "t": 1.9,
+   "dur": 1.0,
+   "surface": "plane",
+   "to": {
+    "at": "headline",
+    "fit": 0.55,
+    "fdx": 0.02,
+    "rx": 6,
+    "ry": -8,
+    "rz": -1.5
+   },
+   "accel": 0.4,
+   "pin": 4,
+   "pout": 3
+  },
+  {
+   "skill": "brush_marker",
+   "id": "brush_marker_6",
+   "t": 2.925,
+   "dur": 0.45,
+   "surface": "plane",
+   "page": "page",
+   "box": "headline",
+   "pad_x": 0.06,
+   "pad_y": 0.12
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_7",
+   "t": 3.4,
+   "dur": 1.5,
+   "surface": "plane",
+   "ease": "inOutSine",
+   "zmul": 0.82,
+   "dy": 60
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "pages"
+ ],
+ "pages": {
+  "page": {
+   "img": "page",
+   "w": 2200,
+   "h": 1226,
+   "theme": "light",
+   "boxes": {
+    "headline": [
+     120,
+     318,
+     1040,
+     346
+    ],
+    "headline2": [
+     56,
+     700,
+     1774,
+     268
+    ],
+    "headline3": [
+     216,
+     980,
+     1864,
+     240
+    ],
+    "masthead": [
+     75,
+     121,
+     2014,
+     171
+    ],
+    "date": [
+     1180,
+     330,
+     370,
+     22
+    ]
+   },
+   "words": {},
+   "chars": {},
+   "lines": {}
+  }
+ },
+ "_about": "example spec of library template pages.date_headline (expand + pages_prep.attach); paths relative to this file"
+}

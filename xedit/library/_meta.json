@@ -1,0 +1,4949 @@
+{
+ "blueprint.callouts": {
+  "cost": {
+   "draw_ms": 28.4,
+   "draws": 1.0,
+   "max_ms": 28.8,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 28.4,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.card_stack": {
+  "cost": {
+   "draw_ms": 27.9,
+   "draws": 1.0,
+   "max_ms": 28.5,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 27.9,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.clock_time": {
+  "cost": {
+   "draw_ms": 29.7,
+   "draws": 1.0,
+   "max_ms": 30.6,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 29.7,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.hero_blast": {
+  "cost": {
+   "draw_ms": 36.7,
+   "draws": 1.0,
+   "max_ms": 45.6,
+   "stamp": "2026-10-16 02:24"
+  },
+  "cost_ms_per_frame": 36.7,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.hero_build": {
+  "cost": {
+   "draw_ms": 30.3,
+   "draws": 1.0,
+   "max_ms": 33.1,
+   "stamp": "2026-10-16 02:24"
+  },
+  "cost_ms_per_frame": 30.3,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.hero_measure": {
+  "cost": {
+   "draw_ms": 27.5,
+   "draws": 1.0,
+   "max_ms": 28.1,
+   "stamp": "2026-10-16 02:24"
+  },
+  "cost_ms_per_frame": 27.5,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.hero_to_map": {
+  "cost": {
+   "draw_ms": 55.2,
+   "draws": 1.0,
+   "max_ms": 82.0,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 55.2,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.icon_row": {
+  "cost": {
+   "draw_ms": 27.8,
+   "draws": 1.0,
+   "max_ms": 28.8,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 27.8,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.map_highlight": {
+  "cost": {
+   "draw_ms": 61.2,
+   "draws": 1.0,
+   "max_ms": 74.5,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 61.2,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.map_inset": {
+  "cost": {
+   "draw_ms": 41.1,
+   "draws": 1.0,
+   "max_ms": 55.6,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 41.1,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.map_ring": {
+  "cost": {
+   "draw_ms": 32.5,
+   "draws": 1.0,
+   "max_ms": 33.7,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 32.5,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.map_tags": {
+  "cost": {
+   "draw_ms": 30.1,
+   "draws": 1.0,
+   "max_ms": 30.6,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 30.1,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.map_to_hero": {
+  "cost": {
+   "draw_ms": 57.7,
+   "draws": 1.0,
+   "max_ms": 74.8,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 57.7,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.number_count": {
+  "cost": {
+   "draw_ms": 28.4,
+   "draws": 1.0,
+   "max_ms": 28.8,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 28.4,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.number_waffle": {
+  "cost": {
+   "draw_ms": 28.5,
+   "draws": 1.0,
+   "max_ms": 29.5,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 28.5,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.photo_lens": {
+  "cost": {
+   "draw_ms": 30.0,
+   "draws": 1.0,
+   "max_ms": 31.0,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 30.0,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.photo_tag_hero": {
+  "cost": {
+   "draw_ms": 32.2,
+   "draws": 1.0,
+   "max_ms": 37.5,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 32.2,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.stat_row": {
+  "cost": {
+   "draw_ms": 27.7,
+   "draws": 1.0,
+   "max_ms": 28.8,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 27.7,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.title_card": {
+  "cost": {
+   "draw_ms": 32.6,
+   "draws": 1.0,
+   "max_ms": 33.5,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 32.6,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.title_hero": {
+  "cost": {
+   "draw_ms": 35.8,
+   "draws": 1.0,
+   "max_ms": 37.1,
+   "stamp": "2026-10-16 02:24"
+  },
+  "cost_ms_per_frame": 35.8,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "blueprint.year_hero": {
+  "cost": {
+   "draw_ms": 31.4,
+   "draws": 1.0,
+   "max_ms": 32.4,
+   "stamp": "2026-10-16 02:25"
+  },
+  "cost_ms_per_frame": 31.4,
+  "looks": [
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "casefile.desktop_caption": {
+  "cost": {
+   "draw_ms": 36.5,
+   "draws": 1.0,
+   "max_ms": 39.9,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 36.5,
+  "looks": [
+   "dark-archival",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "casefile.fact_block": {
+  "cost": {
+   "draw_ms": 86.1,
+   "draws": 1.0,
+   "max_ms": 177.3,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 86.1,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "casefile.folder_title": {
+  "cost": {
+   "draw_ms": 33.1,
+   "draws": 1.0,
+   "max_ms": 33.9,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 33.1,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "casefile.paint_mark": {
+  "cost": {
+   "draw_ms": 57.6,
+   "draws": 1.0,
+   "max_ms": 67.0,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 57.6,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "casefile.photo_pull": {
+  "cost": {
+   "draw_ms": 35.6,
+   "draws": 1.0,
+   "max_ms": 36.9,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 35.6,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "casefile.x_case_open": {
+  "cost": {
+   "draw_ms": 51.9,
+   "draws": 1.0,
+   "max_ms": 67.7,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 51.9,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "cobra.arrest_bars": {
+  "cost": {
+   "draw_ms": 26.1,
+   "draws": 1.8,
+   "max_ms": 28.3,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 47.0,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.chapter_turn": {
+  "cost": {
+   "draw_ms": 26.3,
+   "draws": 1.8,
+   "max_ms": 30.8,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 47.3,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.06
+  }
+ },
+ "cobra.charges_list": {
+  "cost": {
+   "draw_ms": 36.9,
+   "draws": 1.8,
+   "max_ms": 59.0,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 66.4,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.coin_money": {
+  "cost": {
+   "draw_ms": 31.8,
+   "draws": 1.8,
+   "max_ms": 37.8,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 57.2,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "cobra.coin_shatter": {
+  "cost": {
+   "draw_ms": 40.3,
+   "draws": 1.8,
+   "max_ms": 46.3,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 72.5,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "cobra.cracked_rain": {
+  "cost": {
+   "draw_ms": 60.3,
+   "draws": 1.8,
+   "max_ms": 97.7,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 108.5,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.crash_arrows": {
+  "cost": {
+   "draw_ms": 32.4,
+   "draws": 1.8,
+   "max_ms": 33.2,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 58.3,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.date_stamp": {
+  "cost": {
+   "draw_ms": 23.8,
+   "draws": 1.8,
+   "max_ms": 25.8,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 42.8,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.document_proof": {
+  "cost": {
+   "draw_ms": 28.0,
+   "draws": 1.8,
+   "max_ms": 31.5,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 50.4,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "cobra.face_scan": {
+  "cost": {
+   "draw_ms": 23.9,
+   "draws": 1.8,
+   "max_ms": 27.0,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 43.0,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.flatlay_era": {
+  "cost": {
+   "draw_ms": 33.7,
+   "draws": 1.8,
+   "max_ms": 34.4,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 60.7,
+  "looks": [
+   "diorama",
+   "painted"
+  ],
+  "needs": {
+   "cutout": 9,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.036
+  }
+ },
+ "cobra.intro_name_date": {
+  "cost": {
+   "draw_ms": 24.7,
+   "draws": 1.8,
+   "max_ms": 25.7,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 44.5,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.iris_flashback": {
+  "cost": {
+   "draw_ms": 33.7,
+   "draws": 1.8,
+   "max_ms": 50.8,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 60.7,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "cobra.memory_glow": {
+  "cost": {
+   "draw_ms": 28.3,
+   "draws": 1.8,
+   "max_ms": 33.3,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 50.9,
+  "looks": [
+   "diorama",
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.mood_dim": {
+  "cost": {
+   "draw_ms": 36.4,
+   "draws": 1.8,
+   "max_ms": 45.0,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 65.5,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.name_cascade": {
+  "cost": {
+   "draw_ms": 26.0,
+   "draws": 1.8,
+   "max_ms": 29.2,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 46.8,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.occluder_travel": {
+  "cost": {
+   "draw_ms": 35.9,
+   "draws": 1.8,
+   "max_ms": 60.8,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 64.6,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.068
+  }
+ },
+ "cobra.pair_intro": {
+  "cost": {
+   "draw_ms": 30.8,
+   "draws": 1.8,
+   "max_ms": 41.3,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 55.4,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.038
+  }
+ },
+ "cobra.photo_rise": {
+  "cost": {
+   "draw_ms": 28.5,
+   "draws": 1.8,
+   "max_ms": 38.1,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 51.3,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.038
+  }
+ },
+ "cobra.place_card": {
+  "cost": {
+   "draw_ms": 32.0,
+   "draws": 1.8,
+   "max_ms": 35.7,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 57.6,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "cobra.place_swap": {
+  "cost": {
+   "draw_ms": 40.2,
+   "draws": 1.8,
+   "max_ms": 73.5,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 72.4,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.064
+  }
+ },
+ "cobra.status_swap": {
+  "cost": {
+   "draw_ms": 21.9,
+   "draws": 1.8,
+   "max_ms": 22.1,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 39.4,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.068
+  }
+ },
+ "cobra.tilt_to_desk": {
+  "cost": {
+   "draw_ms": 54.6,
+   "draws": 1.8,
+   "max_ms": 107.1,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 98.3,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 10,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.07
+  }
+ },
+ "cobra.time_jump_title": {
+  "cost": {
+   "draw_ms": 25.0,
+   "draws": 1.8,
+   "max_ms": 28.6,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 45.0,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.x_downfall": {
+  "cost": {
+   "draw_ms": 34.2,
+   "draws": 1.8,
+   "max_ms": 57.4,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 61.6,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.x_online_origin": {
+  "cost": {
+   "draw_ms": 25.4,
+   "draws": 1.8,
+   "max_ms": 27.9,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 45.7,
+  "looks": [
+   "diorama",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "cobra.x_person_open": {
+  "cost": {
+   "draw_ms": 27.3,
+   "draws": 1.8,
+   "max_ms": 30.7,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 49.1,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "cobra.x_place_date": {
+  "cost": {
+   "draw_ms": 24.8,
+   "draws": 1.8,
+   "max_ms": 27.2,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 44.6,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.064
+  }
+ },
+ "cobra.x_rise_fall": {
+  "cost": {
+   "draw_ms": 68.8,
+   "draws": 1.8,
+   "max_ms": 171.7,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 123.8,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.038
+  }
+ },
+ "cobra.yt_pair": {
+  "cost": {
+   "draw_ms": 24.0,
+   "draws": 1.8,
+   "max_ms": 33.2,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 43.2,
+  "looks": [
+   "diorama",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "cobra.yt_proof": {
+  "cost": {
+   "draw_ms": 27.6,
+   "draws": 1.8,
+   "max_ms": 46.2,
+   "stamp": "2026-10-16 02:06"
+  },
+  "cost_ms_per_frame": 49.7,
+  "looks": [
+   "diorama",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.decode_line": {
+  "cost": {
+   "draw_ms": 39.8,
+   "draws": 1.0,
+   "max_ms": 40.7,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 39.8,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.detail_reveal": {
+  "cost": {
+   "draw_ms": 48.2,
+   "draws": 1.0,
+   "max_ms": 56.6,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 48.2,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.evidence_desk": {
+  "cost": {
+   "draw_ms": 74.3,
+   "draws": 1.0,
+   "max_ms": 78.2,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 74.3,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.fracture_hook": {
+  "cost": {
+   "draw_ms": 46.6,
+   "draws": 1.0,
+   "max_ms": 48.6,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 46.6,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.front_page": {
+  "cost": {
+   "draw_ms": 54.3,
+   "draws": 1.0,
+   "max_ms": 61.8,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 54.3,
+  "looks": [
+   "dark-archival",
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.glitch_reframe": {
+  "cost": {
+   "draw_ms": 38.7,
+   "draws": 1.0,
+   "max_ms": 58.5,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 38.7,
+  "looks": [
+   "dark-archival",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.ink_map": {
+  "cost": {
+   "draw_ms": 70.1,
+   "draws": 1.0,
+   "max_ms": 81.4,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 70.1,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "dossier.page_stain": {
+  "cost": {
+   "draw_ms": 56.4,
+   "draws": 1.0,
+   "max_ms": 71.0,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 56.4,
+  "looks": [
+   "dark-archival",
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.polaroid_labels": {
+  "cost": {
+   "draw_ms": 37.6,
+   "draws": 1.0,
+   "max_ms": 40.1,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 37.6,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.question_box": {
+  "cost": {
+   "draw_ms": 45.7,
+   "draws": 1.0,
+   "max_ms": 46.2,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 45.7,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.tear_to_face": {
+  "cost": {
+   "draw_ms": 49.9,
+   "draws": 1.0,
+   "max_ms": 52.6,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 49.9,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.vanish_decode": {
+  "cost": {
+   "draw_ms": 46.6,
+   "draws": 1.0,
+   "max_ms": 49.8,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 46.6,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "dossier.x_desk_to_map": {
+  "cost": {
+   "draw_ms": 76.2,
+   "draws": 1.0,
+   "max_ms": 80.8,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 76.2,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "dossier.x_glitch_year": {
+  "cost": {
+   "draw_ms": 28.5,
+   "draws": 1.0,
+   "max_ms": 48.5,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 28.5,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.x_page_turn": {
+  "cost": {
+   "draw_ms": 58.2,
+   "draws": 1.0,
+   "max_ms": 63.2,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 58.2,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.x_r04_teaser": {
+  "cost": {
+   "draw_ms": 57.0,
+   "draws": 1.0,
+   "max_ms": 69.7,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 57.0,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.x_r05_teaser": {
+  "cost": {
+   "draw_ms": 60.2,
+   "draws": 1.0,
+   "max_ms": 79.0,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 60.2,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "dossier.x_year_question": {
+  "cost": {
+   "draw_ms": 54.7,
+   "draws": 1.0,
+   "max_ms": 86.0,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 54.7,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "dossier.year_behind": {
+  "cost": {
+   "draw_ms": 45.4,
+   "draws": 1.0,
+   "max_ms": 46.5,
+   "stamp": "2026-10-16 02:14"
+  },
+  "cost_ms_per_frame": 45.4,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "ember.caption_scene": {
+  "cost": {
+   "draw_ms": 39.2,
+   "draws": 1.8,
+   "max_ms": 40.4,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 70.6,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "ember.crane_reveal": {
+  "cost": {
+   "draw_ms": 54.2,
+   "draws": 1.8,
+   "max_ms": 66.7,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 97.6,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "ember.cut_on_drop": {
+  "cost": {
+   "draw_ms": 34.0,
+   "draws": 1.8,
+   "max_ms": 34.5,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 61.2,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.06
+  }
+ },
+ "ember.date_card": {
+  "cost": {
+   "draw_ms": 38.8,
+   "draws": 1.8,
+   "max_ms": 39.1,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 69.8,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "ember.guilty_ink": {
+  "cost": {
+   "draw_ms": 69.2,
+   "draws": 1.8,
+   "max_ms": 82.7,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 124.6,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 3,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.042
+  }
+ },
+ "ember.ink_swap": {
+  "cost": {
+   "draw_ms": 74.1,
+   "draws": 1.8,
+   "max_ms": 78.7,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 133.4,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.06
+  }
+ },
+ "ember.number_card": {
+  "cost": {
+   "draw_ms": 70.8,
+   "draws": 1.8,
+   "max_ms": 95.7,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 127.4,
+  "looks": [
+   "painted",
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "ember.occluder_pan": {
+  "cost": {
+   "draw_ms": 47.6,
+   "draws": 1.8,
+   "max_ms": 65.7,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 85.7,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.064
+  }
+ },
+ "ember.over_shoulder": {
+  "cost": {
+   "draw_ms": 90.0,
+   "draws": 1.8,
+   "max_ms": 151.4,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 162.0,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.064
+  }
+ },
+ "ember.person_intro": {
+  "cost": {
+   "draw_ms": 37.5,
+   "draws": 1.8,
+   "max_ms": 38.0,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 67.5,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "ember.portrait_title": {
+  "cost": {
+   "draw_ms": 70.3,
+   "draws": 1.8,
+   "max_ms": 93.6,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 126.5,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "ember.quote_card": {
+  "cost": {
+   "draw_ms": 70.6,
+   "draws": 1.8,
+   "max_ms": 93.7,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 127.1,
+  "looks": [
+   "painted",
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "ember.text_behind": {
+  "cost": {
+   "draw_ms": 41.3,
+   "draws": 1.8,
+   "max_ms": 41.7,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 74.3,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "ember.three_suspects": {
+  "cost": {
+   "draw_ms": 41.1,
+   "draws": 1.8,
+   "max_ms": 41.7,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 74.0,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 3,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.042
+  }
+ },
+ "ember.verdict_tear": {
+  "cost": {
+   "draw_ms": 47.4,
+   "draws": 1.8,
+   "max_ms": 73.8,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 85.3,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.06
+  }
+ },
+ "ember.x_date_person": {
+  "cost": {
+   "draw_ms": 38.8,
+   "draws": 1.8,
+   "max_ms": 39.7,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 69.8,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.064
+  }
+ },
+ "ember.x_guilty_verdict": {
+  "cost": {
+   "draw_ms": 57.3,
+   "draws": 1.8,
+   "max_ms": 84.4,
+   "stamp": "2026-10-16 01:43"
+  },
+  "cost_ms_per_frame": 103.1,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 3,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.072
+  }
+ },
+ "faces.backlit_hero": {
+  "cost": {
+   "draw_ms": 42.4,
+   "draws": 1.8,
+   "max_ms": 47.2,
+   "stamp": "2026-10-16 02:16"
+  },
+  "cost_ms_per_frame": 76.3,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "faces.bg_swap": {
+  "cost": {
+   "draw_ms": 40.7,
+   "draws": 1.8,
+   "max_ms": 48.9,
+   "stamp": "2026-10-16 02:16"
+  },
+  "cost_ms_per_frame": 73.3,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.064
+  }
+ },
+ "faces.card_fan": {
+  "cost": {
+   "draw_ms": 52.9,
+   "draws": 1.8,
+   "max_ms": 89.5,
+   "stamp": "2026-10-16 02:16"
+  },
+  "cost_ms_per_frame": 95.2,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 4,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.046
+  }
+ },
+ "faces.whip_pair": {
+  "cost": {
+   "draw_ms": 61.9,
+   "draws": 1.8,
+   "max_ms": 152.5,
+   "stamp": "2026-10-16 02:16"
+  },
+  "cost_ms_per_frame": 111.4,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.038
+  }
+ },
+ "faces.x_fan_whip": {
+  "cost": {
+   "draw_ms": 66.6,
+   "draws": 1.8,
+   "max_ms": 167.6,
+   "stamp": "2026-10-16 02:16"
+  },
+  "cost_ms_per_frame": 119.9,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 5,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.05
+  }
+ },
+ "faces.x_hero_fan": {
+  "cost": {
+   "draw_ms": 40.6,
+   "draws": 1.8,
+   "max_ms": 41.7,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 73.1,
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 4,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.046
+  }
+ },
+ "gallery.disc_wipe": {
+  "cost": {
+   "draw_ms": 38.9,
+   "draws": 1.0,
+   "max_ms": 40.4,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 38.9,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.06
+  }
+ },
+ "gallery.ember_hold": {
+  "cost": {
+   "draw_ms": 43.8,
+   "draws": 1.0,
+   "max_ms": 44.4,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 43.8,
+  "looks": [
+   "painted",
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "gallery.leak_montage": {
+  "cost": {
+   "draw_ms": 55.1,
+   "draws": 1.0,
+   "max_ms": 68.5,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 55.1,
+  "looks": [
+   "painted",
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gallery.occluder_dolly": {
+  "cost": {
+   "draw_ms": 59.3,
+   "draws": 1.0,
+   "max_ms": 60.7,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 59.3,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "gallery.portal_pullback": {
+  "cost": {
+   "draw_ms": 58.6,
+   "draws": 1.0,
+   "max_ms": 69.4,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 58.6,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.06
+  }
+ },
+ "gallery.print_in": {
+  "cost": {
+   "draw_ms": 45.9,
+   "draws": 1.0,
+   "max_ms": 49.2,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 45.9,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gallery.print_out": {
+  "cost": {
+   "draw_ms": 43.2,
+   "draws": 1.0,
+   "max_ms": 45.7,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 43.2,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gallery.roofline_number": {
+  "cost": {
+   "draw_ms": 62.3,
+   "draws": 1.0,
+   "max_ms": 66.0,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 62.3,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gallery.stack_tilt": {
+  "cost": {
+   "draw_ms": 37.9,
+   "draws": 1.0,
+   "max_ms": 39.0,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 37.9,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.06
+  }
+ },
+ "gallery.wall_truck": {
+  "cost": {
+   "draw_ms": 44.5,
+   "draws": 1.0,
+   "max_ms": 45.9,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 44.5,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gallery.x_leak_print": {
+  "cost": {
+   "draw_ms": 45.4,
+   "draws": 1.0,
+   "max_ms": 49.2,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 45.4,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gallery.x_number_portal": {
+  "cost": {
+   "draw_ms": 53.7,
+   "draws": 1.0,
+   "max_ms": 66.2,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 53.7,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "gallery.x_print_tour": {
+  "cost": {
+   "draw_ms": 45.5,
+   "draws": 1.0,
+   "max_ms": 47.4,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 45.5,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gallery.x_tilt_disc_print": {
+  "cost": {
+   "draw_ms": 39.0,
+   "draws": 1.0,
+   "max_ms": 46.7,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 39.0,
+  "looks": [
+   "painted"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 3,
+   "usd": 0.09
+  }
+ },
+ "gambit.board_end": {
+  "cost": {
+   "draw_ms": 47.5,
+   "draws": 1.0,
+   "max_ms": 51.9,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 47.5,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.calendar": {
+  "cost": {
+   "draw_ms": 32.4,
+   "draws": 1.0,
+   "max_ms": 33.4,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 32.4,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.chapter_slam": {
+  "cost": {
+   "draw_ms": 36.4,
+   "draws": 1.0,
+   "max_ms": 37.4,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 36.4,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.countdown": {
+  "cost": {
+   "draw_ms": 37.5,
+   "draws": 1.0,
+   "max_ms": 40.5,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 37.5,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.crowd_rows": {
+  "cost": {
+   "draw_ms": 30.7,
+   "draws": 1.0,
+   "max_ms": 31.1,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 30.7,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.document_stamp": {
+  "cost": {
+   "draw_ms": 30.7,
+   "draws": 1.0,
+   "max_ms": 33.5,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 30.7,
+  "looks": [
+   "paper-collage",
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.escalation": {
+  "cost": {
+   "draw_ms": 30.1,
+   "draws": 1.0,
+   "max_ms": 30.7,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 30.1,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.headline_strip": {
+  "cost": {
+   "draw_ms": 32.1,
+   "draws": 1.0,
+   "max_ms": 33.4,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 32.1,
+  "looks": [
+   "paper-collage",
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.hotline": {
+  "cost": {
+   "draw_ms": 43.3,
+   "draws": 1.0,
+   "max_ms": 43.4,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 43.3,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.008
+  }
+ },
+ "gambit.number_stat": {
+  "cost": {
+   "draw_ms": 32.7,
+   "draws": 1.0,
+   "max_ms": 33.4,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 32.7,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.person_intro": {
+  "cost": {
+   "draw_ms": 34.0,
+   "draws": 1.0,
+   "max_ms": 35.6,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 34.0,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.place_window": {
+  "cost": {
+   "draw_ms": 33.5,
+   "draws": 1.0,
+   "max_ms": 34.4,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 33.5,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.power_pyramid": {
+  "cost": {
+   "draw_ms": 74.0,
+   "draws": 1.0,
+   "max_ms": 137.1,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 74.0,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.quote": {
+  "cost": {
+   "draw_ms": 33.0,
+   "draws": 1.0,
+   "max_ms": 34.1,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 33.0,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.ranking": {
+  "cost": {
+   "draw_ms": 28.8,
+   "draws": 1.0,
+   "max_ms": 29.1,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 28.8,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 3,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.012
+  }
+ },
+ "gambit.redaction_memo": {
+  "cost": {
+   "draw_ms": 36.7,
+   "draws": 1.0,
+   "max_ms": 37.3,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 36.7,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.shrine_arsenal": {
+  "cost": {
+   "draw_ms": 32.7,
+   "draws": 1.0,
+   "max_ms": 33.2,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 32.7,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.008
+  }
+ },
+ "gambit.shrine_fall": {
+  "cost": {
+   "draw_ms": 47.0,
+   "draws": 1.0,
+   "max_ms": 77.4,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 47.0,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.008
+  }
+ },
+ "gambit.shrine_money": {
+  "cost": {
+   "draw_ms": 32.9,
+   "draws": 1.0,
+   "max_ms": 33.0,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 32.9,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.008
+  }
+ },
+ "gambit.surveillance": {
+  "cost": {
+   "draw_ms": 34.9,
+   "draws": 1.0,
+   "max_ms": 35.6,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 34.9,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.timeline": {
+  "cost": {
+   "draw_ms": 30.0,
+   "draws": 1.0,
+   "max_ms": 30.4,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 30.0,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.title_stage": {
+  "cost": {
+   "draw_ms": 31.1,
+   "draws": 1.0,
+   "max_ms": 31.2,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 31.1,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.token_fall": {
+  "cost": {
+   "draw_ms": 43.4,
+   "draws": 1.0,
+   "max_ms": 44.2,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 43.4,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.tv_stage": {
+  "cost": {
+   "draw_ms": 34.1,
+   "draws": 1.0,
+   "max_ms": 38.4,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 34.1,
+  "looks": [
+   "paper-collage",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "gambit.two_worlds": {
+  "cost": {
+   "draw_ms": 41.9,
+   "draws": 1.0,
+   "max_ms": 64.5,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 41.9,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.008
+  }
+ },
+ "gambit.verdict_stamp": {
+  "cost": {
+   "draw_ms": 34.7,
+   "draws": 1.0,
+   "max_ms": 40.2,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 34.7,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.versus_board": {
+  "cost": {
+   "draw_ms": 43.8,
+   "draws": 1.0,
+   "max_ms": 43.9,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 43.8,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.008
+  }
+ },
+ "gambit.versus_ring": {
+  "cost": {
+   "draw_ms": 30.5,
+   "draws": 1.0,
+   "max_ms": 30.8,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 30.5,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.008
+  }
+ },
+ "gambit.x_showdown": {
+  "cost": {
+   "draw_ms": 40.0,
+   "draws": 1.0,
+   "max_ms": 45.1,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 40.0,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.008
+  }
+ },
+ "gambit.x_title_rank": {
+  "cost": {
+   "draw_ms": 30.0,
+   "draws": 1.0,
+   "max_ms": 32.5,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 30.0,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 4,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.016
+  }
+ },
+ "gambit.x_when_who": {
+  "cost": {
+   "draw_ms": 37.2,
+   "draws": 1.0,
+   "max_ms": 42.2,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 37.2,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 2,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.008
+  }
+ },
+ "gambit.year_landmark": {
+  "cost": {
+   "draw_ms": 39.4,
+   "draws": 1.0,
+   "max_ms": 40.7,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 39.4,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.year_person": {
+  "cost": {
+   "draw_ms": 39.4,
+   "draws": 1.0,
+   "max_ms": 40.8,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 39.4,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "gambit.year_tilt": {
+  "cost": {
+   "draw_ms": 46.6,
+   "draws": 1.0,
+   "max_ms": 49.3,
+   "stamp": "2026-10-16 01:44"
+  },
+  "cost_ms_per_frame": 46.6,
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "heads.board_vanish": {
+  "cost": {
+   "draw_ms": 62.0,
+   "draws": 1.0,
+   "max_ms": 75.8,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 62.0,
+  "looks": [
+   "paper-collage",
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "heads.print_vanish": {
+  "cost": {
+   "draw_ms": 53.7,
+   "draws": 1.0,
+   "max_ms": 63.4,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 53.7,
+  "looks": [
+   "paper-collage",
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "heads.verdict_triptych": {
+  "cost": {
+   "draw_ms": 64.3,
+   "draws": 1.0,
+   "max_ms": 70.1,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 64.3,
+  "looks": [
+   "paper-collage",
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.annotate_detail": {
+  "cost": {
+   "draw_ms": 31.5,
+   "draws": 1.0,
+   "max_ms": 32.0,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 31.5,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.bullet_facts": {
+  "cost": {
+   "draw_ms": 31.6,
+   "draws": 1.0,
+   "max_ms": 32.2,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 31.6,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.case_board": {
+  "cost": {
+   "draw_ms": 61.9,
+   "draws": 1.0,
+   "max_ms": 91.5,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 61.9,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.curl_print": {
+  "cost": {
+   "draw_ms": 28.1,
+   "draws": 1.0,
+   "max_ms": 28.9,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 28.1,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.dateline": {
+  "cost": {
+   "draw_ms": 31.7,
+   "draws": 1.0,
+   "max_ms": 31.9,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 31.7,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.decode_photo": {
+  "cost": {
+   "draw_ms": 17.4,
+   "draws": 1.0,
+   "max_ms": 21.9,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 17.4,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.dossier_card": {
+  "cost": {
+   "draw_ms": 40.2,
+   "draws": 1.0,
+   "max_ms": 58.3,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 40.2,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.evidence_board": {
+  "cost": {
+   "draw_ms": 46.9,
+   "draws": 1.0,
+   "max_ms": 47.5,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 46.9,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.flight_dossier": {
+  "cost": {
+   "draw_ms": 37.9,
+   "draws": 1.0,
+   "max_ms": 39.9,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 37.9,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "intel.flight_map": {
+  "cost": {
+   "draw_ms": 37.0,
+   "draws": 1.0,
+   "max_ms": 37.4,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 37.0,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "intel.inspect_punch": {
+  "cost": {
+   "draw_ms": 26.8,
+   "draws": 1.0,
+   "max_ms": 32.9,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 26.8,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.kicker_title": {
+  "cost": {
+   "draw_ms": 32.2,
+   "draws": 1.0,
+   "max_ms": 32.8,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 32.2,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.manila_dossier": {
+  "cost": {
+   "draw_ms": 48.0,
+   "draws": 1.0,
+   "max_ms": 53.0,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 48.0,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.map_callouts": {
+  "cost": {
+   "draw_ms": 35.0,
+   "draws": 1.0,
+   "max_ms": 35.5,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 35.0,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.name_poster": {
+  "cost": {
+   "draw_ms": 54.1,
+   "draws": 1.0,
+   "max_ms": 55.3,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 54.1,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.neon_mark": {
+  "cost": {
+   "draw_ms": 101.9,
+   "draws": 1.0,
+   "max_ms": 156.0,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 101.9,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.network_arrows": {
+  "cost": {
+   "draw_ms": 39.7,
+   "draws": 1.0,
+   "max_ms": 42.4,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 39.7,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.newspaper_flyin": {
+  "cost": {
+   "draw_ms": 41.9,
+   "draws": 1.0,
+   "max_ms": 44.5,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 41.9,
+  "looks": [
+   "dark-archival",
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.number_badge": {
+  "cost": {
+   "draw_ms": 31.3,
+   "draws": 1.0,
+   "max_ms": 31.3,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 31.3,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.org_chart": {
+  "cost": {
+   "draw_ms": 50.9,
+   "draws": 1.0,
+   "max_ms": 111.2,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 50.9,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.polaroid_desk": {
+  "cost": {
+   "draw_ms": 34.1,
+   "draws": 1.0,
+   "max_ms": 35.6,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 34.1,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.portrait_fracture": {
+  "cost": {
+   "draw_ms": 36.1,
+   "draws": 1.0,
+   "max_ms": 36.9,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 36.1,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.protected_source": {
+  "cost": {
+   "draw_ms": 19.4,
+   "draws": 1.0,
+   "max_ms": 19.9,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 19.4,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.quote_page": {
+  "cost": {
+   "draw_ms": 32.6,
+   "draws": 1.0,
+   "max_ms": 33.6,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 32.6,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.red_strings": {
+  "cost": {
+   "draw_ms": 38.9,
+   "draws": 1.0,
+   "max_ms": 39.3,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 38.9,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.spy_ring": {
+  "cost": {
+   "draw_ms": 75.5,
+   "draws": 1.0,
+   "max_ms": 176.3,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 75.5,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.stamp_file": {
+  "cost": {
+   "draw_ms": 42.8,
+   "draws": 1.0,
+   "max_ms": 45.6,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 42.8,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.surveillance_frame": {
+  "cost": {
+   "draw_ms": 31.8,
+   "draws": 1.0,
+   "max_ms": 32.2,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 31.8,
+  "looks": [
+   "dark-archival",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.unknown_collage": {
+  "cost": {
+   "draw_ms": 107.7,
+   "draws": 1.0,
+   "max_ms": 176.2,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 107.7,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.unmask": {
+  "cost": {
+   "draw_ms": 128.3,
+   "draws": 1.0,
+   "max_ms": 265.8,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 128.3,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "intel.whip_cut": {
+  "cost": {
+   "draw_ms": 49.4,
+   "draws": 1.0,
+   "max_ms": 85.7,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 49.4,
+  "looks": [
+   "dark-archival",
+   "paper-collage",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.06
+  }
+ },
+ "intel.x_case_intro": {
+  "cost": {
+   "draw_ms": 40.8,
+   "draws": 1.0,
+   "max_ms": 59.8,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 40.8,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "intel.x_unknown_to_name": {
+  "cost": {
+   "draw_ms": 207.2,
+   "draws": 1.0,
+   "max_ms": 332.1,
+   "stamp": "2026-10-16 01:45"
+  },
+  "cost_ms_per_frame": 207.2,
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "meta.counter": {
+  "cost": {
+   "draw_ms": 52.7,
+   "draws": 1.8,
+   "max_ms": 64.1,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 94.9,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.face_arrive": {
+  "cost": {
+   "draw_ms": 53.9,
+   "draws": 1.8,
+   "max_ms": 90.6,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 97.0,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "meta.face_rise": {
+  "cost": {
+   "draw_ms": 51.5,
+   "draws": 1.8,
+   "max_ms": 62.3,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 92.7,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "meta.glitch_cut": {
+  "cost": {
+   "draw_ms": 69.9,
+   "draws": 1.8,
+   "max_ms": 154.9,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 125.8,
+  "looks": [
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.icon_flow": {
+  "cost": {
+   "draw_ms": 36.2,
+   "draws": 1.8,
+   "max_ms": 46.4,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 65.2,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.money_burst": {
+  "cost": {
+   "draw_ms": 57.7,
+   "draws": 1.8,
+   "max_ms": 81.4,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 103.9,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.neon_amount": {
+  "cost": {
+   "draw_ms": 51.2,
+   "draws": 1.8,
+   "max_ms": 85.9,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 92.2,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.phone_reveal": {
+  "cost": {
+   "draw_ms": 52.2,
+   "draws": 1.8,
+   "max_ms": 76.2,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 94.0,
+  "looks": [
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.polaroid_line": {
+  "cost": {
+   "draw_ms": 48.2,
+   "draws": 1.8,
+   "max_ms": 72.2,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 86.8,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.screen_turn": {
+  "cost": {
+   "draw_ms": 44.2,
+   "draws": 1.8,
+   "max_ms": 53.0,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 79.6,
+  "looks": [
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.screen_words": {
+  "cost": {
+   "draw_ms": 53.2,
+   "draws": 1.8,
+   "max_ms": 63.2,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 95.8,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "meta.serif_quote": {
+  "cost": {
+   "draw_ms": 34.3,
+   "draws": 1.8,
+   "max_ms": 35.4,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 61.7,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.web_card": {
+  "cost": {
+   "draw_ms": 44.4,
+   "draws": 1.8,
+   "max_ms": 47.7,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 79.9,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.x_card_phone_money": {
+  "cost": {
+   "draw_ms": 57.8,
+   "draws": 1.8,
+   "max_ms": 71.5,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 104.0,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "meta.x_face_web": {
+  "cost": {
+   "draw_ms": 43.0,
+   "draws": 1.8,
+   "max_ms": 49.0,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 77.4,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "meta.x_list_face_glitch": {
+  "cost": {
+   "draw_ms": 41.2,
+   "draws": 1.8,
+   "max_ms": 57.8,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 74.2,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "meta.x_quote_counter": {
+  "cost": {
+   "draw_ms": 48.4,
+   "draws": 1.8,
+   "max_ms": 64.2,
+   "stamp": "2026-10-16 02:15"
+  },
+  "cost_ms_per_frame": 87.1,
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.censor_scroll": {
+  "cost": {
+   "draw_ms": 103.1,
+   "draws": 1.8,
+   "max_ms": 136.0,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 185.6,
+  "looks": [
+   "page",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.date_headline": {
+  "cost": {
+   "draw_ms": 90.1,
+   "draws": 1.8,
+   "max_ms": 99.1,
+   "stamp": "2026-10-16 01:57"
+  },
+  "cost_ms_per_frame": 162.2,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.date_portrait_open": {
+  "cost": {
+   "draw_ms": 89.5,
+   "draws": 1.8,
+   "max_ms": 134.1,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 161.1,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.headline_brush": {
+  "cost": {
+   "draw_ms": 99.9,
+   "draws": 1.8,
+   "max_ms": 111.6,
+   "stamp": "2026-10-16 01:57"
+  },
+  "cost_ms_per_frame": 179.8,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.marker_read": {
+  "cost": {
+   "draw_ms": 102.4,
+   "draws": 1.8,
+   "max_ms": 109.0,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 184.3,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.number_count": {
+  "cost": {
+   "draw_ms": 86.0,
+   "draws": 1.8,
+   "max_ms": 86.3,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 154.8,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.photo_card": {
+  "cost": {
+   "draw_ms": 90.6,
+   "draws": 1.8,
+   "max_ms": 101.4,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 163.1,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.portrait_reveal": {
+  "cost": {
+   "draw_ms": 82.4,
+   "draws": 1.8,
+   "max_ms": 103.0,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 148.3,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.post_over_page": {
+  "cost": {
+   "draw_ms": 117.3,
+   "draws": 1.8,
+   "max_ms": 157.5,
+   "stamp": "2026-10-16 01:55"
+  },
+  "cost_ms_per_frame": 211.1,
+  "looks": [
+   "page",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 2,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.progress_race": {
+  "cost": {
+   "draw_ms": 96.5,
+   "draws": 1.8,
+   "max_ms": 108.6,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 173.7,
+  "looks": [
+   "page",
+   "screen-digital"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.quote_select": {
+  "cost": {
+   "draw_ms": 86.6,
+   "draws": 1.8,
+   "max_ms": 87.9,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 155.9,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.scan_closeup": {
+  "cost": {
+   "draw_ms": 97.6,
+   "draws": 1.8,
+   "max_ms": 133.1,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 175.7,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 2,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.strike_correction": {
+  "cost": {
+   "draw_ms": 86.7,
+   "draws": 1.8,
+   "max_ms": 87.1,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 156.1,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.title_type": {
+  "cost": {
+   "draw_ms": 95.7,
+   "draws": 1.8,
+   "max_ms": 122.8,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 172.3,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 1,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.whip_pair": {
+  "cost": {
+   "draw_ms": 100.6,
+   "draws": 1.8,
+   "max_ms": 130.6,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 181.1,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 2,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.x_day_of": {
+  "cost": {
+   "draw_ms": 100.9,
+   "draws": 1.8,
+   "max_ms": 137.3,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 181.6,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 2,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "pages.x_profile_open": {
+  "cost": {
+   "draw_ms": 102.6,
+   "draws": 1.8,
+   "max_ms": 119.6,
+   "stamp": "2026-10-16 01:46"
+  },
+  "cost_ms_per_frame": 184.7,
+  "looks": [
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 2,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "roster.alias_cards": {
+  "cost": {
+   "draw_ms": 51.0,
+   "draws": 1.8,
+   "max_ms": 59.3,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 91.8,
+  "looks": [
+   "screen-digital",
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "roster.camps_arrows": {
+  "cost": {
+   "draw_ms": 55.6,
+   "draws": 1.8,
+   "max_ms": 75.9,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 100.1,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 7,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.028
+  }
+ },
+ "roster.colour_drain": {
+  "cost": {
+   "draw_ms": 38.8,
+   "draws": 1.8,
+   "max_ms": 45.1,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 69.8,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "roster.crowd_rise": {
+  "cost": {
+   "draw_ms": 45.4,
+   "draws": 1.8,
+   "max_ms": 49.0,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 81.7,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 7,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.028
+  }
+ },
+ "roster.hero_name": {
+  "cost": {
+   "draw_ms": 26.1,
+   "draws": 1.8,
+   "max_ms": 27.4,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 47.0,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "roster.hook_title": {
+  "cost": {
+   "draw_ms": 42.5,
+   "draws": 1.8,
+   "max_ms": 44.8,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 76.5,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 7,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.028
+  }
+ },
+ "roster.list_intro": {
+  "cost": {
+   "draw_ms": 49.3,
+   "draws": 1.8,
+   "max_ms": 56.0,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 88.7,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 7,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.028
+  }
+ },
+ "roster.polaroid_lineup": {
+  "cost": {
+   "draw_ms": 45.0,
+   "draws": 1.8,
+   "max_ms": 78.3,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 81.0,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "roster.red_drips": {
+  "cost": {
+   "draw_ms": 32.6,
+   "draws": 1.8,
+   "max_ms": 34.0,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 58.7,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "roster.spot_colour": {
+  "cost": {
+   "draw_ms": 25.1,
+   "draws": 1.8,
+   "max_ms": 25.5,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 45.2,
+  "looks": [
+   "dark-archival"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "roster.string_board": {
+  "cost": {
+   "draw_ms": 36.2,
+   "draws": 1.8,
+   "max_ms": 49.3,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 65.2,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "roster.versus_split": {
+  "cost": {
+   "draw_ms": 32.7,
+   "draws": 1.8,
+   "max_ms": 40.8,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 58.9,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "roster.x_hero_drain": {
+  "cost": {
+   "draw_ms": 36.2,
+   "draws": 1.8,
+   "max_ms": 50.4,
+   "stamp": "2026-10-16 01:47"
+  },
+  "cost_ms_per_frame": 65.2,
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.004
+  }
+ },
+ "showcase.case_folder": {
+  "cost": {
+   "draw_ms": 38.0,
+   "draws": 1.8,
+   "max_ms": 39.3,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 68.4,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "showcase.cold_open": {
+  "cost": {
+   "draw_ms": 60.1,
+   "draws": 1.8,
+   "max_ms": 62.9,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 108.2,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.desk_tilt_in": {
+  "cost": {
+   "draw_ms": 36.9,
+   "draws": 1.8,
+   "max_ms": 57.7,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 66.4,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 7,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.058
+  }
+ },
+ "showcase.dossier_photo": {
+  "cost": {
+   "draw_ms": 36.1,
+   "draws": 1.8,
+   "max_ms": 42.7,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 65.0,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.evidence_desk": {
+  "cost": {
+   "draw_ms": 37.4,
+   "draws": 1.8,
+   "max_ms": 42.0,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 67.3,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 8,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.032
+  }
+ },
+ "showcase.facts_on_photo": {
+  "cost": {
+   "draw_ms": 28.6,
+   "draws": 1.8,
+   "max_ms": 29.1,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 51.5,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.ink_epitaph": {
+  "cost": {
+   "draw_ms": 104.6,
+   "draws": 1.8,
+   "max_ms": 124.0,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 188.3,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.iris_out": {
+  "cost": {
+   "draw_ms": 26.1,
+   "draws": 1.8,
+   "max_ms": 28.5,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 47.0,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.named_tags": {
+  "cost": {
+   "draw_ms": 26.1,
+   "draws": 1.8,
+   "max_ms": 29.0,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 47.0,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "showcase.neon_mark_face": {
+  "cost": {
+   "draw_ms": 30.7,
+   "draws": 1.8,
+   "max_ms": 33.9,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 55.3,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "showcase.network_board": {
+  "cost": {
+   "draw_ms": 31.9,
+   "draws": 1.8,
+   "max_ms": 34.8,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 57.4,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "showcase.night_water": {
+  "cost": {
+   "draw_ms": 55.7,
+   "draws": 1.8,
+   "max_ms": 60.2,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 100.3,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.notes_on_photo": {
+  "cost": {
+   "draw_ms": 29.0,
+   "draws": 1.8,
+   "max_ms": 29.7,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 52.2,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.object_glint": {
+  "cost": {
+   "draw_ms": 25.4,
+   "draws": 1.8,
+   "max_ms": 27.2,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 45.7,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.034
+  }
+ },
+ "showcase.occluder_to_map": {
+  "cost": {
+   "draw_ms": 47.2,
+   "draws": 1.8,
+   "max_ms": 64.7,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 85.0,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.064
+  }
+ },
+ "showcase.officer_swap": {
+  "cost": {
+   "draw_ms": 33.1,
+   "draws": 1.8,
+   "max_ms": 37.3,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 59.6,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.page_highlight": {
+  "cost": {
+   "draw_ms": 59.2,
+   "draws": 1.8,
+   "max_ms": 79.5,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 106.6,
+  "looks": [
+   "painted",
+   "page"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "showcase.photo_cascade": {
+  "cost": {
+   "draw_ms": 52.1,
+   "draws": 1.8,
+   "max_ms": 78.3,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 93.8,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 0,
+   "usd": 0.0
+  }
+ },
+ "showcase.red_flood_map": {
+  "cost": {
+   "draw_ms": 46.2,
+   "draws": 1.8,
+   "max_ms": 58.7,
+   "stamp": "2026-10-16 01:49"
+  },
+  "cost_ms_per_frame": 83.2,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.unknown_card": {
+  "cost": {
+   "draw_ms": 36.6,
+   "draws": 1.8,
+   "max_ms": 42.8,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 65.9,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ },
+ "showcase.x_cold_open": {
+  "cost": {
+   "draw_ms": 45.7,
+   "draws": 1.8,
+   "max_ms": 59.0,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 82.3,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 1,
+   "footage": 0,
+   "page": 0,
+   "plate": 2,
+   "usd": 0.064
+  }
+ },
+ "showcase.x_photos_facts": {
+  "cost": {
+   "draw_ms": 32.5,
+   "draws": 1.8,
+   "max_ms": 41.7,
+   "stamp": "2026-10-16 01:48"
+  },
+  "cost_ms_per_frame": 58.5,
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "needs": {
+   "cutout": 0,
+   "footage": 0,
+   "page": 0,
+   "plate": 1,
+   "usd": 0.03
+  }
+ }
+}

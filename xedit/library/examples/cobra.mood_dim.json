@@ -1,0 +1,116 @@
+{
+ "_template": "cobra.mood_dim",
+ "_slots": {
+  "person": "assets/people/marina_june.png",
+  "place": "assets/places/mist_park.jpg",
+  "title": "Then the knock came"
+ },
+ "_options": {
+  "side": "right",
+  "grade": "teal_past",
+  "particles": "ash",
+  "rain": "no"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/marina_june.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/mist_park.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.4,
+   "plate": "place",
+   "grade": "teal_past",
+   "occluder": null,
+   "particles": "ash",
+   "n": 16,
+   "push": 0.03,
+   "drift": 8,
+   "fade_in": 0.25,
+   "plate_dof": 0.9,
+   "by": "height",
+   "h_frac": 0.84,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.69
+  },
+  {
+   "skill": "mood_dim",
+   "id": "dim",
+   "t": 0.5,
+   "dur": 1.87,
+   "to_brightness": 0.42,
+   "to_saturation": 0.4,
+   "subject_to": 0.85,
+   "push": 0.05,
+   "drift": 0
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "title",
+   "t": 1.224,
+   "dur": 2.026,
+   "text": "Then the knock came",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 78.94736842105263,
+   "pos": [
+    0.3,
+    0.5
+   ],
+   "word_gap": 0.3,
+   "exit": 0.25,
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.42,
+  "grain": 0.05,
+  "bloom": 0.15
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.mood_dim (python3 -m xedit.library.expand spec cobra.mood_dim OUT.json); paths relative to this file"
+}

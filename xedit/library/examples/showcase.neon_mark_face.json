@@ -1,0 +1,144 @@
+{
+ "_template": "showcase.neon_mark_face",
+ "_slots": {
+  "person": "assets/people/oswald_mug.png",
+  "place": "assets/places/red_corridor.jpg",
+  "label": "the suspect",
+  "tag": "PRIME SUSPECT"
+ },
+ "_options": {
+  "grade": "teal_past"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/oswald_mug.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/red_corridor.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 3.4,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 3.4,
+   "amp": 0.45,
+   "fade": 0.15
+  },
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.4,
+   "plate": "place",
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.36,
+   "grade": "teal_past",
+   "occluder": null,
+   "particles": null,
+   "push": 0.0,
+   "drift": 0,
+   "fade_in": 0.15,
+   "plate_dof": 1.0
+  },
+  {
+   "skill": "sc_neon_loop",
+   "id": "loop",
+   "t": 0.5,
+   "dur": 0.65,
+   "wpos": [
+    -256.480224,
+    -101.34719999999993
+   ],
+   "rx": 141.57026232,
+   "ry": 194.2032,
+   "off_at": 2.8
+  },
+  {
+   "skill": "sc_neon_text",
+   "id": "label",
+   "t": 1.0,
+   "text": "the suspect",
+   "wpos": [
+    163.51977599999998,
+    -221.34719999999993
+   ],
+   "size": 110,
+   "rot": -5,
+   "per": 0.05,
+   "off_at": 2.8,
+   "color": "#F8F7BD",
+   "glow": "#ADAA1B"
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "tag",
+   "t": 1.7,
+   "text": "PRIME SUSPECT",
+   "pos": [
+    0.55,
+    0.86
+   ],
+   "size": 34,
+   "until": 3.4
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "lib",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.neon_mark_face (python3 -m xedit.library.expand spec showcase.neon_mark_face OUT.json); paths relative to this file"
+}

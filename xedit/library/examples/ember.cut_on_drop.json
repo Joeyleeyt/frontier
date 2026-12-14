@@ -1,0 +1,180 @@
+{
+ "_template": "ember.cut_on_drop",
+ "_slots": {
+  "place_a": "assets/places/kitchen_bg.jpg",
+  "place_b": "assets/places/street_rain.jpg",
+  "date": "1950",
+  "caption": "The Spy Ring Collapses"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.8,
+ "duration": 4.8,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place_a": {
+   "src": "../assets/places/kitchen_bg.jpg",
+   "max": 2400
+  },
+  "place_b": {
+   "src": "../assets/places/street_rain.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene_a",
+   "t": 0.0,
+   "dur": 1.6,
+   "plate": "place_a",
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "dust": 10
+  },
+  {
+   "skill": "cut_on_drop",
+   "id": "drop",
+   "t": 1.6667,
+   "settle": 0.03,
+   "settle_dur": 0.5,
+   "next": {
+    "id": "scene_b",
+    "plate": "place_b",
+    "grade": "ember_night",
+    "frame": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "dur": 3.1332999999999998,
+    "push": 0.012,
+    "pivot": [
+     0.48,
+     0.58
+    ],
+    "lights": [
+     {
+      "u": 0.342,
+      "v": 0.591,
+      "r": 0.05,
+      "alpha": 0.4,
+      "color": "#FFE7C2"
+     },
+     {
+      "u": 0.482,
+      "v": 0.587,
+      "r": 0.05,
+      "alpha": 0.4,
+      "color": "#FFE7C2"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "ember_caption",
+   "id": "year",
+   "t": 1.92,
+   "text": "1950",
+   "cap": 0.06,
+   "weight": 600,
+   "at": [
+    0.1,
+    0.17
+   ],
+   "align": "left",
+   "ref_t": 2.2,
+   "color": "#E2E4E2",
+   "exit": {
+    "t": 2.9,
+    "per": 0.07,
+    "dur": 0.2
+   }
+  },
+  {
+   "skill": "punch_in_cut",
+   "id": "punch",
+   "t": 3.0667,
+   "dur": 1.2667,
+   "k": 1.25,
+   "push": 0.08,
+   "pivot": [
+    0.47,
+    0.6
+   ],
+   "recentre": 0.3
+  },
+  {
+   "skill": "ember_caption",
+   "id": "cap",
+   "t": 3.12,
+   "text": "The Spy Ring Collapses",
+   "cap": 0.03818181818181818,
+   "weight": 600,
+   "at": [
+    0.1,
+    0.17
+   ],
+   "align": "left",
+   "ref_t": 3.4,
+   "color": "#E2E4E2"
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.cut_on_drop (python3 -m xedit.library.expand spec ember.cut_on_drop OUT.json); paths relative to this file"
+}

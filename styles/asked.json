@@ -1,0 +1,265 @@
+{
+  "name": "asked",
+  "order": 33,
+  "label": "ASKED — when legends were asked about a star",
+  "description": "\"When Hollywood Legends Were Asked About <star>\" compilations: about half of every video is real interview answers of OTHER famous people talking about one star — co-stars, directors, rivals, friends and family on talk shows, in interviews, tributes and junkets — each answer 10 to 28 seconds with its own sound, inside a film-strip frame, with the speaker's name low on the left and what they say in yellow capitals. Between the answers a dramatic narrator introduces each speaker and carries the star's real story on, over real footage of the star's films and appearances and real photos. Every fact is real; every answer is a real recording.",
+  "tagline": "What the legends said about a legend.",
+  "points": [
+    "Real interview answers of stars talking about one star",
+    "A narrator introduces each speaker and carries the story",
+    "Film-strip frame, name titles, yellow captions",
+    "Real footage of the star's films between the answers"
+  ],
+  "cost": "not measured yet",
+  "render_x": 3.8,
+  "language": "English",
+  "script_parts": false,
+  "voice": {
+    "provider": "ai33",
+    "engine": "elevenlabs",
+    "model": "eleven_monolingual_v1",
+    "chunk_chars": 900,
+    "voice_id": "29vD33N1CtxCmqQRPOHJ",
+    "voice_name": "Drew (Legacy)",
+    "wavespeed_voice": "Brian",
+    "note": "Drew, as the channel's guidelines ask (ElevenLabs legacy voice). To change it pick another in the app's Voice step — never edit this block.",
+    "gender": "male",
+    "ai33_model": "eleven_monolingual_v1"
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "depth",
+      "objects",
+      "motion",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound",
+      "avatar"
+    ],
+    "on": [
+      "youtube",
+      "motion",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "look": {
+    "graphics": "documentary",
+    "director": true,
+    "title_font": "'Roboto Condensed', 'Arial Narrow', sans-serif",
+    "title_weight": "700",
+    "accent": [
+      "#FFD400",
+      "#FFFFFF",
+      "#3FA34D",
+      "#E5322D",
+      "#1B2A4A"
+    ],
+    "warn": "#E5322D",
+    "good": "#3FA34D",
+    "skins": [
+      "noir"
+    ],
+    "caption_accent": "&H00D4FF&",
+    "captions": {
+      "colour": "#FFD400",
+      "upper": true,
+      "karaoke": false,
+      "font": "Montserrat ExtraBold",
+      "size": 60,
+      "outline": 3.2,
+      "shadow": 1.6,
+      "line_chars": 34
+    },
+    "footage_grade": "eq=contrast=1.05:saturation=1.04:gamma=0.98",
+    "dust": false,
+    "vignette": true,
+    "leak": false,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "chapter_cards": false,
+      "title_card": false,
+      "year_cards": false,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 0,
+      "tv_every": 0,
+      "strobe_guard": true,
+      "pop_every": 0,
+      "pop_max": 0,
+      "layouts": {
+        "splits_per_min": 3,
+        "four_every": 3,
+        "bg_per_min": 2.5,
+        "skip_s": 7,
+        "click_every": 3,
+        "text_splits": true,
+        "framed_per_min": 2,
+        "photo_bg_all": true
+      }
+    },
+    "headlines": {
+      "real_only": true,
+      "every_s": 90,
+      "gap_s": 5
+    },
+    "photofx": {
+      "every_s": 90,
+      "gap_s": 3,
+      "keyline": "",
+      "draw_objects": false,
+      "matchcut": false,
+      "textcut": false
+    },
+    "sound": {
+      "sfx_db": -20,
+      "music_rel_db": -15,
+      "duck_db": -8,
+      "track": "Six Seasons"
+    },
+    "youtube": {
+      "hook_s": 60,
+      "hook_window_s": 10,
+      "window_s": 20,
+      "candidates": 8,
+      "repeat": false,
+      "watcher": "openlux",
+      "sources": [
+        "youtube"
+      ],
+      "archive_watch": 0,
+      "fit": "pillar",
+      "skip_words": [
+        "reaction",
+        "reacts",
+        "react to",
+        "commentary",
+        "gameplay",
+        "fan edit",
+        "fanmade",
+        "fan made",
+        "edit audio",
+        "tiktok",
+        "deepfake",
+        "parody",
+        "lookalike",
+        "look alike",
+        "impersonator",
+        "impression",
+        "cosplay",
+        "karaoke",
+        "cover by",
+        "slideshow",
+        "tribute video",
+        "AI generated",
+        "AI voice",
+        "speed paint",
+        "drawing",
+        "cartoon"
+      ],
+      "judge_rule": "REAL FOOTAGE OF THE REAL PEOPLE ONLY. Good: the named star and the people the narration names in real material — scenes from their films and TV shows, talk-show and news interviews, red carpets, award shows, press conferences, news reports, concerts, home video, paparazzi video. Everything else is \"replace\": another YouTuber's face-cam, reaction or commentary video, a slideshow of photos with music, a fan edit with effects or big text over it, an AI-made or deepfake clip, a lookalike, impersonator or cosplay, a parody or sketch about the star, a cartoon or drawing, a video game. A shot of a DIFFERENT person than the sentence names is \"replace\" — a star's sentence never shows someone else; but a sentence about a show, a film, a band or an event may show its cast, its scenes and its audience, and a sentence about the star's career may show any real scene of the star's work. Huge burned-in subtitles or another channel's title cards across the picture are \"replace\"; a small news-channel logo in a corner is fine. A shot that prominently shows famous people the narration does not name (other stars posing on a red carpet, another show's cast, a host) is \"replace\" too: for an event, a place or a year, show the event itself — its stage, its logo, its crowd — or the people the story is about at it.",
+      "brief": "A celebrity biography: real footage of the star across their whole career and of everyone and everything the narration names. A CHARACTER IS THE ACTOR: a shot of a role the star played (Diane Chambers on Cheers is Shelley Long; Jay Pritchett is Ed O'Neill) shows that person — name the actor as the shot's person even when the clip's title only names the show or the character. A sentence about the star with no footage of its own takes a shot of the star from about that period (an interview, a role, a red carpet) as an illustrative match. An establishing shot of an event (an awards show, a premiere, a reunion) shows the event itself or the story's own people at it — never other celebrities posing whom the narration does not name.",
+      "pick_taste": "THE FIRST SHOT IS THE STAR: the opening seconds of the video show the star himself or herself — a close shot from their films, an interview or a red carpet — never a skyline, a building, a city view or a place, whatever the first sentence names. Prefer the star on screen: their own scenes, interviews and appearances over places and objects; close shots of faces over wide shots; the right decade of the star's life for the sentence.",
+      "kinds": [
+        "drama",
+        "interview"
+      ],
+      "source_share": {
+        "every_s": 20,
+        "per_win": 8
+      },
+      "clip_min_s": 1.6,
+      "same_limit": 0.9,
+      "literal_videos": 60,
+      "literal_shots": 45,
+      "adjacent_ok": true,
+      "second_search": true,
+      "reuse_before_photos": true,
+      "photo_again_within": 0
+    },
+    "footage_taste": "real footage of the exact people the narration names, from the moment it talks about: their own film and TV scenes of that era, talk-show and news interviews (the star speaking about the very thing the sentence says, when one exists), red carpets, award shows, premieres, press conferences, court-house steps, network and entertainment news reports (Entertainment Tonight, Access Hollywood, Inside Edition, local and national news), concerts and performances, home video and paparazzi video. Young footage for the early years, recent footage for today. Never another YouTuber's commentary or reaction video, never photo slideshows with music, never fan edits, never AI-made or deepfake video, never lookalikes, parodies or impersonators, never cartoons or games, never generic stock footage of strangers standing in for the star. Match the picture to what the sentence names: a person — that person; a TV show — the show itself; a film — scenes or the poster of that film; a song — the artist performing it; a place — the place; an age (\"at 34\", \"in her twenties\") — the star at that age; an event (a wedding, a funeral, a trial, an award) — real footage of that event, or of that kind of event when the real one was never filmed.",
+    "options_note": "ASKED: real interview answers of other stars carry half of every video; real footage and real press photos of the star carry the narration between them.",
+    "director_off": [
+      "graphic"
+    ],
+    "labels": {
+      "mode": "popup",
+      "pos": "bc",
+      "font": "Montserrat ExtraBold",
+      "size": 76,
+      "box": "#F9C387",
+      "box_text": "#111111",
+      "upper": true,
+      "per_min": 1.5,
+      "only": [
+        "date",
+        "number",
+        "place"
+      ],
+      "note": "Names come from the answers' own name titles (asked.py), so the pop-up boxes carry only dates, figures and places."
+    },
+    "real_stills": {
+      "share": 0.35,
+      "fetch_share": 0.9,
+      "fit": "pillar",
+      "rule": "Only REAL PHOTOGRAPHS of the person or moment the sentence names: press and red-carpet photos, award shows, film and TV stills, publicity portraits, wedding and family photos that were published, paparazzi pictures, news photos — from the right period of their life (young photos for the early years, recent ones for today). The person must be the one named: check the caption, never a lookalike. Never a fan drawing, illustration or caricature, never an AI-generated or edited picture, never a meme or a picture with text across it, never a YouTube thumbnail, never a collage of several photos, never a picture with a watermark or stock-library lettering (Getty, Shutterstock, Alamy, Adobe Stock, iStock) or a site logo across it. Match what the sentence names: a company — its logo, clean on a plain background; a TV show — its title card, poster or a cast photo; a film — its poster or a still; a song or album — its cover art; a place — a real photo of that place; an age — the star photographed at about that age. Never a photo whose main faces are celebrities the sentence does not name. If none of the candidates is a real photo of the right person, pick none.",
+      "per_subject": 8,
+      "gaps_only": false
+    },
+    "soundbites": {
+      "montage": false,
+      "quotes": 60,
+      "max_s": 30.0,
+      "soundups": 0
+    },
+    "asked": {
+      "clip_share": 0.5,
+      "clip_min_s": 9.0,
+      "clip_max_s": 28.0,
+      "avg_s": 18.0,
+      "per_speaker": 2,
+      "per_video": 2,
+      "people": 18,
+      "videos_max": 80,
+      "frame": "filmstrip",
+      "skip_channels": [
+        "Sovrenza"
+      ],
+      "note": "A separate mode (asked.py): the answers are found and cut first, the script is written around them, then each plays where its [[clip: #n]] line stands. asked/CLIPS.md lists them for review."
+    }
+  },
+  "pacing": {
+    "graphic_every_min": 99,
+    "graphic_ratio": 0.0,
+    "graphic_dur_s": 6.4,
+    "graphic_max_s": 9.5,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 150,
+    "cut_s": 4.5,
+    "hook_s": 60,
+    "scene_share_hook": 0.0,
+    "scene_share_body": 0.0,
+    "hook_notes": "THE FIRST SHOT IS THE STAR: the opening seconds of the video show the star himself or herself — a close shot from their films, an interview or a red carpet — never a skyline, a building, a city view or a place, whatever the first sentence names. Between the interview answers: real footage and real photos of exactly what each sentence names, a new picture every two to four seconds. Text labels (tool text) are short pop-up boxes in the middle of the frame, one line, no sub: a year or date that matters (style date, \"MARCH 1973\"), a figure that matters (style number, \"$9 BILLION\") and a place when the story moves (style place, \"HONG KONG\"). Never a name label: the answers carry their own name titles.",
+    "body_notes": "Real footage and real photos carry every second of narration; never a map, a graphic, a collage or a headline page. Text labels (tool text) only for dates, figures and places, each a short pop-up box of one line, no sub. Offer one every 30 to 40 seconds. Never a name label, never a phrase, never a claim."
+  },
+  "stock_queries": [],
+  "prompts": {
+    "outline": "You are the head writer of a channel that makes compilations titled \"When Hollywood Legends Were Asked About <star>\": real interview answers of famous people talking about one star, joined by a narrator who tells the star's real story between them. The audience grew up with these stars and comes for what their peers really said about them.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nThe interview answers are listed below this brief — they are the backbone. Plan the video as numbered beats, one beat per answer: for each beat, which answer it leads to (write [CLIP: #n] at the end of the beat), the speaker and who they are to the star, the real moment of the star's life or career that sets the answer up (a film and its year, a fight, a set, a meeting), and the turn to the next beat.\n- Choose the order that tells the best story: a striking answer or a striking real moment first (the hook), the star's rise and peak in the middle, the hardest or most moving answers late, and a closing beat that lands what these people agree the star was.\n- Everything is real: real names, films, shows, fights and records with their years, real places. Only facts you are certain of. Never invent a quote, an event or a relationship. A rumour is called a rumour.\n- Name films, shows and events precisely (\"Enter the Dragon, 1973\", \"The Tonight Show, 1987\") so real footage can be found for them.\n- The last beat is narration only: the closing thought and a line inviting comments.",
+    "script": "Write the complete narration for this video from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nHOW IT IS BUILT\n- Short narration paragraphs between the interview answers, each answer marked by a line holding only [[clip: #n]] as the plan and the answer list below say.\n- Before an answer: two to five sentences that name the speaker, say who they are to the star, and set up the moment — without saying what they are about to say.\n- After an answer: a sentence that lands it, then on to the star's story and the next person.\n\nHOW IT SOUNDS\n- A deep, dramatic, respectful narrator: plain English, short declarative sentences, fragments at turning points (\"Nobody had seen anything like it.\").\n- The first words are the hook: the most striking real moment of the STAR HIMSELF OR HERSELF — a stunt, a fight, a famous line, a turning point the footage can show with the star on screen — then the promise of what the legends said. Never open on a date, a city or a production fact (\"London, 2018. The set of…\").\n- Every sentence carries something concrete the edit can show: a name, a film or show, a year, a place.\n- Real facts only. Never invent a quote, a death, an illness, an arrest or a fortune; never describe a living person as dead; never mock anyone's looks, illness or grief.\n- Plain spoken text only, apart from the [[clip: #n]] lines: no headings, no stage directions, no speaker labels, no lists.\n- Write dates and numbers the way a narrator reads them aloud (\"nineteen seventy-three\", \"twelve million dollars\").\n- Never say \"in this video\". End on narration: what these people agree the star was, then one short line asking viewers which answer surprised them most, in the comments."
+  },
+  "thumbnail": {
+    "brief": "A real photo of the star, large and sharp in the centre or left, looking at the camera or in a famous pose. Two or three smaller real photos of famous people who talk about them in the video, cut out or in thin white frames on the right. A short line of two to four words in heavy condensed sans capitals, bright yellow with a thick black outline. Dark, warm background. No arrows, no emoji, no invented scene.",
+    "accent": "#FFD400"
+  },
+  "script_craft": "story"
+}

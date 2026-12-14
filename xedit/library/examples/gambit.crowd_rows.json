@@ -1,0 +1,909 @@
+{
+ "_template": "gambit.crowd_rows",
+ "_slots": {
+  "soldier": "assets/gambit/people/khr_waist.png",
+  "title": "The army"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 0.1,
+   "sound": "rumble",
+   "db": -22
+  },
+  {
+   "t": 0.413,
+   "sound": "pop",
+   "db": -21
+  },
+  {
+   "t": 0.497,
+   "sound": "pop",
+   "db": -21
+  },
+  {
+   "t": 0.58,
+   "sound": "pop",
+   "db": -21
+  },
+  {
+   "t": 0.663,
+   "sound": "pop",
+   "db": -21
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "soldier": {
+   "src": "../build/gambit/f5abb5b15eca3519__gambit.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fx_cut",
+   "t": 0.0,
+   "dur": 0.1,
+   "kind": "cut"
+  },
+  {
+   "skill": "lib_gb_layers",
+   "id": "raw",
+   "t": 0.0,
+   "layers": [
+    {
+     "id": "paper",
+     "kind": "procedural",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 0,
+     "dof": false,
+     "gen": "gb_paper",
+     "w": 1920,
+     "h": 1080,
+     "fit": "cover",
+     "x": 0,
+     "y": 0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ],
+     "seed": "paper"
+    },
+    {
+     "id": "s0_0",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -1075.2,
+     "y": -151.2,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_1",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -844.8,
+     "y": -151.2,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_2",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -614.4,
+     "y": -151.2,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_3",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -384.0,
+     "y": -151.2,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_4",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -153.6,
+     "y": -151.2,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_5",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 76.8,
+     "y": -151.2,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_6",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 307.2,
+     "y": -151.2,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_7",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 537.6,
+     "y": -151.2,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_8",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 768.0,
+     "y": -151.2,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_9",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 998.4,
+     "y": -151.2,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s0_10",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 12,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 1228.8,
+     "y": -151.2,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        -268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_0",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -1075.2,
+     "y": 572.4,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_1",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -844.8,
+     "y": 572.4,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_2",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -614.4,
+     "y": 572.4,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_3",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -384.0,
+     "y": 572.4,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_4",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": -153.6,
+     "y": 572.4,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_5",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 76.8,
+     "y": 572.4,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_6",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 307.2,
+     "y": 572.4,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_7",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 537.6,
+     "y": 572.4,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_8",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 768.0,
+     "y": 572.4,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_9",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 998.4,
+     "y": 572.4,
+     "flip": false,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s1_10",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 13,
+     "dof": false,
+     "src": "soldier",
+     "h": 330,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 1228.8,
+     "y": 572.4,
+     "flip": true,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.0,
+        0
+       ],
+       [
+        3.2,
+        268.8,
+        "linear"
+       ]
+      ]
+     }
+    }
+   ],
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "title",
+   "t": 0.35,
+   "dur": 2.85,
+   "wrap": "letter_pop_rise",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "The army",
+   "cap_top": 0.43,
+   "cap_h": 0.16,
+   "max_w": 0.8
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0.0,
+   "y": 0.0,
+   "sx": 0.0,
+   "sy": 0.0,
+   "zoom": 1.0,
+   "d": 0,
+   "rot": 0,
+   "ease": "hold"
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.crowd_rows (python3 -m xedit.library.expand spec gambit.crowd_rows OUT.json); paths relative to this file"
+}

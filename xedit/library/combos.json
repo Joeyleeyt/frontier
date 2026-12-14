@@ -1,0 +1,2405 @@
+[
+ {
+  "id": "cobra.x_online_origin",
+  "family": "cobra",
+  "title": "r12 act 1-3: two real video cards on the icon wall → the spotlight opens on the photo where it began",
+  "use_when": "Opening on a story the internet already knows: two real YouTube cards about it rise on the icon wall with a carousel pan, then a hard cut to the origin photo, a spotlight iris opening on it with the date.",
+  "slots": {
+   "thumbnail_a": {
+    "type": "photo",
+    "required": true
+   },
+   "title_a": {
+    "type": "text",
+    "required": true,
+    "max_chars": 64
+   },
+   "views_a": {
+    "type": "number",
+    "required": true
+   },
+   "thumbnail_b": {
+    "type": "photo",
+    "required": true
+   },
+   "title_b": {
+    "type": "text",
+    "required": true,
+    "max_chars": 64
+   },
+   "views_b": {
+    "type": "number",
+    "required": true
+   },
+   "channel": {
+    "type": "text",
+    "required": true,
+    "max_chars": 32
+   },
+   "origin": {
+    "type": "photo",
+    "required": true,
+    "doc": "the real photo where the story began (the stage, the lab, the first office)"
+   },
+   "date": {
+    "type": "date",
+    "required": true,
+    "max_chars": 28
+   },
+   "caption": {
+    "type": "text",
+    "max_chars": 28,
+    "doc": "optional line under the date"
+   }
+  },
+  "parts": [
+   {
+    "template": "cobra.yt_pair",
+    "slots": {
+     "thumbnail_a": "thumbnail_a",
+     "title_a": "title_a",
+     "views_a": "views_a",
+     "thumbnail_b": "thumbnail_b",
+     "title_b": "title_b",
+     "views_b": "views_b",
+     "channel": "channel"
+    }
+   },
+   {
+    "template": "cobra.iris_flashback",
+    "slots": {
+     "photo": "origin",
+     "date": "date",
+     "caption": "caption"
+    }
+   }
+  ],
+  "dur": [
+   7.0,
+   9.4
+  ],
+  "dur_default": 8.2,
+  "brand": [
+   "display_font",
+   "ink",
+   "accent",
+   "accent2"
+  ],
+  "example": {
+   "thumbnail_a": "assets/cards/seraph.jpg",
+   "title_a": "What Made the Seraph So Secret?",
+   "views_a": "1.1M views",
+   "thumbnail_b": "assets/cards/moscow_gum.jpg",
+   "title_b": "How Spies Really Crossed the Border?",
+   "views_b": "181K views",
+   "channel": "Naval History",
+   "origin": "assets/cards/moscow_gum.jpg",
+   "date": "October 1959",
+   "caption": "Moscow"
+  },
+  "notes": "replicas/r12 0-8.4 s (theranos R12 1:1): the cards are the proof it is big, the iris is the way back to the start. Study r12 §1-3.",
+  "looks": [
+   "diorama"
+  ],
+  "preview_t": [
+   1.2,
+   3.6,
+   5.6,
+   7.4
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "fbcd0af94a46"
+ },
+ {
+  "id": "cobra.x_rise_fall",
+  "family": "cobra",
+  "title": "r12 act 3-4: the neon coin springs, flips, cracks and shatters → red arrows crash behind the person",
+  "use_when": "A rise and fall in money (a valuation, a fortune) and the person who carries it: the neon coin with the figure springs up, flips, cracks and shatters over the photo, then the person stands in their world while red arrows crash behind them.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "doc": "the story photo behind the coin"
+   },
+   "object": {
+    "type": "cutout_object",
+    "required": true,
+    "doc": "the object on the coin's back"
+   },
+   "ring": {
+    "type": "text",
+    "required": true,
+    "max_chars": 60
+   },
+   "person": {
+    "type": "cutout_person",
+    "required": true
+   },
+   "place": {
+    "type": "place_photo",
+    "required": true
+   },
+   "stat": {
+    "type": "number",
+    "doc": "optional figure that counts up on the other side: {value: -62, suffix: '%'}"
+   }
+  },
+  "parts": [
+   {
+    "template": "cobra.coin_shatter",
+    "slots": {
+     "photo": "photo",
+     "object": "object",
+     "ring": "ring"
+    }
+   },
+   {
+    "template": "cobra.crash_arrows",
+    "slots": {
+     "person": "person",
+     "place": "place",
+     "stat": "stat"
+    }
+   }
+  ],
+  "dur": [
+   6.6,
+   9.2
+  ],
+  "dur_default": 7.7,
+  "brand": [
+   "display_font",
+   "ink",
+   "accent2"
+  ],
+  "example": {
+   "photo": "assets/cards/seraph.jpg",
+   "object": "assets/props/briefcase.png",
+   "ring": "A FORTUNE IN ONE BRIEFCASE",
+   "person": "assets/people/mcdivitt.png",
+   "place": "assets/places/main_street.jpg",
+   "stat": {
+    "value": -62,
+    "suffix": "%"
+   }
+  },
+  "notes": "replicas/r12 8.4-17.8 s: coin_flip_reveal → crack_shatter → the subject in front of the tinted set with crash_arrows_behind. Study r12 §4-5.",
+  "looks": [
+   "diorama"
+  ],
+  "preview_t": [
+   1.0,
+   2.6,
+   4.2,
+   5.6,
+   7.2
+  ],
+  "needs": {
+   "cutout": 2,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.038
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "c627a4c4b076"
+ },
+ {
+  "id": "cobra.x_person_open",
+  "family": "cobra",
+  "title": "r06 introduction: the place enters as a glow card → the person, the date and the name in their world",
+  "use_when": "First meeting with a person in their place and time: a glow card names the place over the painted world, then the person stands there, the date types, the name cascades beside them and the face is scanned.",
+  "slots": {
+   "place_card": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real photo of the place (shown as the glowing card)"
+   },
+   "place": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "backplate behind the card"
+   },
+   "place_name": {
+    "type": "place_name",
+    "doc": "optional name glowing in after the card settles"
+   },
+   "person": {
+    "type": "cutout_person",
+    "required": true
+   },
+   "name_lines": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 3,
+    "max_chars": 13
+   },
+   "date": {
+    "type": "date",
+    "required": false,
+    "max_chars": 28,
+    "doc": "optional: empty = no date row (the name comes first)"
+   }
+  },
+  "parts": [
+   {
+    "template": "cobra.place_card",
+    "slots": {
+     "photo": "place_card",
+     "place": "place",
+     "place_name": "place_name"
+    }
+   },
+   {
+    "template": "cobra.intro_name_date",
+    "slots": {
+     "person": "person",
+     "place": "place",
+     "name_lines": "name_lines",
+     "date": "date"
+    }
+   }
+  ],
+  "dur": [
+   5.4,
+   8.4
+  ],
+  "dur_default": 6.6,
+  "brand": [
+   "display_font",
+   "ink",
+   "accent"
+  ],
+  "example": {
+   "place_card": "assets/cards/admiralty.jpg",
+   "place": "assets/places/london_night.jpg",
+   "place_name": {
+    "name": "The Admiralty, London"
+   },
+   "person": "assets/people/mcdivitt.png",
+   "name_lines": [
+    "James",
+    "McDivitt"
+   ],
+   "date": "June 3, 1965"
+  },
+  "notes": "replicas/r06_oswald: place card → introduction (date, name stack, face scan) in ONE painted world (the same plate).",
+  "looks": [
+   "diorama"
+  ],
+  "preview_t": [
+   0.8,
+   2.2,
+   4.0,
+   5.8
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.034
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "42743749ded4"
+ },
+ {
+  "id": "cobra.x_downfall",
+  "family": "cobra",
+  "title": "r06 downfall: the charges float as headline strips round the person → the cell doors close",
+  "use_when": "A person's fall in two beats: the charges / headlines float as strips round them in their world, then cell bars close across the frame with the date.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true
+   },
+   "place": {
+    "type": "place_photo",
+    "required": true
+   },
+   "lines": {
+    "type": "text_lines",
+    "required": true,
+    "min": 3,
+    "max": 10,
+    "max_chars": 46,
+    "doc": "the entries, short and factual (from the narration)"
+   },
+   "date": {
+    "type": "date",
+    "max_chars": 28,
+    "doc": "optional date typed before the doors close"
+   }
+  },
+  "parts": [
+   {
+    "template": "cobra.charges_list",
+    "slots": {
+     "person": "person",
+     "place": "place",
+     "lines": "lines"
+    }
+   },
+   {
+    "template": "cobra.arrest_bars",
+    "slots": {
+     "person": "person",
+     "place": "place",
+     "date": "date"
+    }
+   }
+  ],
+  "dur": [
+   5.6,
+   9.0
+  ],
+  "dur_default": 7.2,
+  "brand": [
+   "display_font",
+   "ink",
+   "accent2",
+   "ground"
+  ],
+  "example": {
+   "person": "assets/people/oswald_arrest.png",
+   "place": "assets/places/depository.jpg",
+   "lines": [
+    "Murder of the President",
+    "Murder of Officer J. D. Tippit",
+    "Arrested in the Texas Theatre"
+   ],
+   "date": "November 22, 1963"
+  },
+  "notes": "replicas/r06_oswald (arrest act): charges_list → arrest_bars on the same plate, the bars cut in on the hard seam.",
+  "looks": [
+   "diorama"
+  ],
+  "preview_t": [
+   0.8,
+   2.6,
+   4.6,
+   6.0
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.034
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "840fa0cfc25c"
+ },
+ {
+  "id": "pages.x_day_of",
+  "family": "pages",
+  "title": "WW2 pages: the date types over the defocused front page → the headline is brushed → a line of the article is marked",
+  "use_when": "Opening on a day and what was written about it: the date types over the real front page, the camera pushes onto its headline and a red brush marks it, then a hard cut to a real article whose key line is marked word by word.",
+  "slots": {
+   "date": {
+    "type": "date",
+    "required": true,
+    "max_chars": 22,
+    "doc": "the date as it reads: 'December 7, 1941'"
+   },
+   "front": {
+    "type": "document",
+    "required": true,
+    "pagecap": true,
+    "max_px": 4600,
+    "doc": "pagecap capture of the day's front page (box 'headline')",
+    "focus_box": "headline"
+   },
+   "backdrop": {
+    "type": "photo",
+    "required": false,
+    "doc": "a real photo of the event, far out of focus behind the page's edges"
+   },
+   "article": {
+    "type": "document",
+    "required": true,
+    "pagecap": true,
+    "max_px": 4600,
+    "doc": "pagecap capture of an article / record (words 'hl' = the line read)"
+   }
+  },
+  "parts": [
+   {
+    "template": "pages.date_headline",
+    "slots": {
+     "date": "date",
+     "page": "front",
+     "backdrop": "backdrop"
+    }
+   },
+   {
+    "template": "pages.marker_read",
+    "slots": {
+     "page": "article"
+    },
+    "options": {
+     "look": "pg_white"
+    }
+   }
+  ],
+  "dur": [
+   6.0,
+   11.5
+  ],
+  "dur_default": 8.2,
+  "brand": [
+   "display_font",
+   "ink",
+   "accent",
+   "accent2"
+  ],
+  "example": {
+   "date": "December 7, 1941",
+   "front": "assets/pages/ww2_paper.jpg",
+   "backdrop": "assets/pages/arizona_backdrop.jpg",
+   "article": "assets/pages/ww2_milestone.jpg"
+  },
+  "notes": "replicas/ww2_pages: the date → the day's paper → the record. Study ww2_pages: one fact per page, the camera never rests.",
+  "looks": [
+   "page"
+  ],
+  "preview_t": [
+   0.6,
+   2.6,
+   4.4,
+   6.4,
+   7.6
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 2,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "a85ecd1de1d0"
+ },
+ {
+  "id": "pages.x_profile_open",
+  "family": "pages",
+  "title": "r14 opener: a date types → S-curve travel to the round portrait → the real page reveals → a line on the next page is marked",
+  "use_when": "Intro of a person / channel / institution through their real pages: a date types, the camera travels down to the round portrait alone, their page reveals around it, then a hard cut to a second page whose key line is marked.",
+  "slots": {
+   "date": {
+    "type": "date",
+    "required": true,
+    "max_chars": 24,
+    "doc": "'15th of October, 2026' / 'December 7, 1941'"
+   },
+   "page": {
+    "type": "document",
+    "required": true,
+    "pagecap": true,
+    "max_px": 4600,
+    "doc": "pagecap capture; box 'avatar' = the round picture of the page or a free margin spot"
+   },
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "doc": "the person's face (square, real photo)"
+   },
+   "backdrop": {
+    "type": "photo",
+    "required": false,
+    "doc": "a real photo far out of focus behind the date"
+   },
+   "page2": {
+    "type": "document",
+    "required": true,
+    "pagecap": true,
+    "max_px": 4600,
+    "doc": "pagecap capture of the second page (words 'hl' = the line read)"
+   }
+  },
+  "parts": [
+   {
+    "template": "pages.date_portrait_open",
+    "slots": {
+     "date": "date",
+     "page": "page",
+     "portrait": "portrait",
+     "backdrop": "backdrop"
+    }
+   },
+   {
+    "template": "pages.marker_read",
+    "slots": {
+     "page": "page2"
+    },
+    "options": {
+     "look": "pg_white"
+    }
+   }
+  ],
+  "dur": [
+   6.6,
+   12.5
+  ],
+  "dur_default": 9.2,
+  "brand": [
+   "display_font",
+   "accent",
+   "accent2"
+  ],
+  "example": {
+   "date": "15th of October, 2026",
+   "page": "assets/pages/yt_channel.jpg",
+   "portrait": "assets/pages/yt_avatar.jpg",
+   "page2": "assets/pages/ww2_milestone.jpg"
+  },
+  "notes": "replicas/r14_mrbeast 0-9 s: type → travel → isolate/reveal, then the cut to the watch page with the marker.",
+  "looks": [
+   "page"
+  ],
+  "preview_t": [
+   1.0,
+   3.0,
+   5.2,
+   7.0,
+   8.6
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 2,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "0c16c9cf029b"
+ },
+ {
+  "id": "ember.x_date_person",
+  "family": "ember",
+  "title": "r08: the year glows behind the candle → the person in a backlit doorway",
+  "use_when": "Opening a chapter on a year and the person it belongs to: the year glows behind a candle on the painted desk, then a hard cut to the person standing in a backlit doorway with their place-and-year kicker and name.",
+  "slots": {
+   "place": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "painted desk with a candle (a ledger, a dark wall above)"
+   },
+   "foreground": {
+    "type": "cutout_object",
+    "crop": "none",
+    "doc": "optional: the candle cut out of the plate, SAME size and registration, so the flame sits in front of the digits"
+   },
+   "date": {
+    "type": "date",
+    "required": true,
+    "max_chars": 18,
+    "doc": "the year or a short date ('1943', '30 April 1943')"
+   },
+   "date_kicker": {
+    "type": "text",
+    "max_chars": 28,
+    "doc": "optional: the small line under the year ('Los Alamos')"
+   },
+   "place_b": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the painted doorway set the person stands in"
+   },
+   "person": {
+    "type": "cutout_person",
+    "tone": "ember",
+    "crop": "tight",
+    "fade": {
+     "bottom": 0.14
+    },
+    "required": true,
+    "doc": "a real person, bust or full body (toned amber automatically)"
+   },
+   "kicker": {
+    "type": "text",
+    "required": true,
+    "max_chars": 30,
+    "doc": "'Los Alamos, 1944' · 'The Judge'"
+   },
+   "name": {
+    "type": "text",
+    "required": true,
+    "max_chars": 24,
+    "doc": "the name, as spoken"
+   }
+  },
+  "parts": [
+   {
+    "template": "ember.date_card",
+    "slots": {
+     "place": "place",
+     "foreground": "foreground",
+     "date": "date",
+     "kicker": "date_kicker"
+    }
+   },
+   {
+    "template": "ember.person_intro",
+    "slots": {
+     "place": "place_b",
+     "person": "person",
+     "kicker": "kicker",
+     "name": "name"
+    }
+   }
+  ],
+  "dur": [
+   6.0,
+   8.4
+  ],
+  "dur_default": 7.2,
+  "brand": [],
+  "example": {
+   "place": "assets/places/candle_desk.jpg",
+   "foreground": "assets/places/candle_desk_fg.png",
+   "date": "1943",
+   "date_kicker": "Los Alamos",
+   "place_b": "assets/places/doorway.jpg",
+   "person": "assets/people/fuchs.png",
+   "kicker": "Los Alamos, 1944",
+   "name": "Klaus Fuchs"
+  },
+  "notes": "replicas/r08_ember: date card → person intro, hard cut on the music beat; both painted sets.",
+  "looks": [
+   "painted"
+  ],
+  "preview_t": [
+   1.0,
+   2.8,
+   4.6,
+   6.4
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 2,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.064
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "bcb28a7a87c7"
+ },
+ {
+  "id": "ember.x_guilty_verdict",
+  "family": "ember",
+  "title": "r08: red ink floods the guilty → the ink closes and tears open on the verdict word",
+  "use_when": "The verdict on a group: red ink floods the people found guilty in their painted set, then black ink closes over it and tears open on the verdict word over the next set.",
+  "slots": {
+   "place": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "painted room, a table across the lower part"
+   },
+   "foreground": {
+    "type": "cutout_object",
+    "crop": "none",
+    "doc": "the table strip cut out of the same plate (same size)"
+   },
+   "people": {
+    "type": "cutout_person",
+    "tone": "ember",
+    "crop": "tight",
+    "fade": {
+     "bottom": 0.14
+    },
+    "required": true,
+    "doc": "the three people seated, left to right",
+    "multiple": true,
+    "min": 3,
+    "max": 3
+   },
+   "caption": {
+    "type": "text_lines",
+    "min": 1,
+    "max": 2,
+    "max_chars": 22,
+    "doc": "kicker + payoff ('A Machinist,' / 'David Greenglass')"
+   },
+   "place_b": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the final scene"
+   },
+   "verdict": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "ONE word ('Executed')"
+   }
+  },
+  "parts": [
+   {
+    "template": "ember.guilty_ink",
+    "slots": {
+     "place": "place",
+     "foreground": "foreground",
+     "people": "people",
+     "caption": "caption"
+    }
+   },
+   {
+    "template": "ember.verdict_tear",
+    "slots": {
+     "place_a": "place",
+     "place_b": "place_b",
+     "verdict": "verdict"
+    }
+   }
+  ],
+  "dur": [
+   7.6,
+   9.6
+  ],
+  "dur_default": 8.4,
+  "brand": [
+   "ink",
+   "accent"
+  ],
+  "example": {
+   "place": "assets/places/kitchen_bg.jpg",
+   "foreground": "assets/places/kitchen_fg.png",
+   "people": [
+    "assets/people/fuchs.png",
+    "assets/people/greenglass.png",
+    "assets/people/julius.png"
+   ],
+   "caption": [
+    "A Machinist,",
+    "David Greenglass"
+   ],
+   "place_b": "assets/places/prison.jpg",
+   "verdict": "Executed"
+  },
+  "notes": "replicas/r08_ember (verdict act): guilty_ink → verdict_tear; the tear reveals the next world instead of a cut to black.",
+  "looks": [
+   "painted"
+  ],
+  "preview_t": [
+   1.0,
+   3.0,
+   5.0,
+   7.2
+  ],
+  "needs": {
+   "cutout": 3,
+   "plate": 2,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.072
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "da2bb88c7c1d"
+ },
+ {
+  "id": "gambit.x_when_who",
+  "family": "gambit",
+  "title": "r07: a giant year behind the landmark → the person in the torn window with name tag and props",
+  "use_when": "Setting the scene and its main player: a giant year rises behind the landmark with the place, then a hard cut to the person in the torn blue window with their name, role and mirrored props.",
+  "slots": {
+   "year": {
+    "type": "text",
+    "required": true,
+    "max_chars": 6,
+    "doc": "the year or a short number ('1962')"
+   },
+   "location": {
+    "type": "place_name",
+    "required": true,
+    "doc": "the place as it should be typed ('Washington D.C.')"
+   },
+   "landmark": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 754,
+    "doc": "a WIDE cut-out of the landmark (a building, a skyline); the library prints it grayscale",
+    "print_w": 1650
+   },
+   "top": {
+    "type": "cutout_object",
+    "required": false,
+    "tone": "gambit",
+    "print_h": 274,
+    "doc": "optional: the top piece of the landmark (a dome, a flag, a spire) that rises into place — set top_x / top_y for where it sits"
+   },
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "a real photograph cut-out of the person, head and shoulders",
+    "print_h": 640
+   },
+   "name": {
+    "type": "text",
+    "required": true,
+    "max_chars": 26,
+    "doc": "the name ('JOHN F. KENNEDY')"
+   },
+   "role": {
+    "type": "text",
+    "max_chars": 30,
+    "doc": "optional second line ('35th President')"
+   },
+   "prop": {
+    "type": "cutout_object",
+    "crop": "none",
+    "default": "assets/gambit/kit/mic.png",
+    "doc": "optional attribute prop that flanks the window (mirrored); default = a microphone stand. Any cut-out: a flag, a medal, a gavel"
+   }
+  },
+  "parts": [
+   {
+    "template": "gambit.year_landmark",
+    "slots": {
+     "year": "year",
+     "location": "location",
+     "landmark": "landmark",
+     "top": "top"
+    }
+   },
+   {
+    "template": "gambit.person_intro",
+    "slots": {
+     "person": "person",
+     "name": "name",
+     "role": "role",
+     "prop": "prop"
+    },
+    "seam": {
+     "skill": "tear_away",
+     "dur": 0.25,
+     "params": {
+      "seed": 7
+     }
+    }
+   }
+  ],
+  "dur": [
+   6.4,
+   9.6
+  ],
+  "dur_default": 7.6,
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ],
+  "example": {
+   "year": "1962",
+   "location": "Washington D.C.",
+   "landmark": "assets/gambit/props/wh_base__gambit.png",
+   "top": "assets/gambit/props/wh_flag__gambit.png",
+   "person": "assets/gambit/people/jfk_waist.png",
+   "name": "John F. Kennedy",
+   "role": "35th President"
+  },
+  "notes": "replicas/r07_gambit: when/where poster → who poster; the first poster rips along a jagged tear and its halves slide off onto the next (tear_away on the seam, 0.25 s).",
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "preview_t": [
+   1.0,
+   3.0,
+   4.75,
+   5.4,
+   7.0
+  ],
+  "needs": {
+   "cutout": 2,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.008
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "3fb229f52bad"
+ },
+ {
+  "id": "gambit.x_showdown",
+  "family": "gambit",
+  "title": "r07: two head-tokens face off on the red board → the red verdict stamp hits the loser",
+  "use_when": "A conflict and its outcome: two head-tokens face each other on the red chess board with the title, then a hard cut to the loser in the torn window as a red stamp hits him.",
+  "slots": {
+   "head_a": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the first person: a real photograph cut-out, face visible (the library cuts the head and prints it)",
+    "crop": "head",
+    "print_h": 432
+   },
+   "head_b": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the second player — the one the verdict stamp hits (cut-out)",
+    "crop": "head",
+    "print_h": 432
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 18,
+    "doc": "1-3 words ('THE STANDOFF')"
+   },
+   "stamp": {
+    "type": "text",
+    "required": true,
+    "max_chars": 12,
+    "doc": "the verdict ('GUILTY', 'WANTED')"
+   },
+   "tag": {
+    "type": "text",
+    "max_chars": 28,
+    "doc": "optional typed tag ('TRIAL OF OCT 1962')"
+   }
+  },
+  "parts": [
+   {
+    "template": "gambit.versus_board",
+    "slots": {
+     "head_a": "head_a",
+     "head_b": "head_b",
+     "title": "title"
+    }
+   },
+   {
+    "template": "gambit.verdict_stamp",
+    "slots": {
+     "person": "head_b",
+     "stamp": "stamp",
+     "tag": "tag"
+    },
+    "seam": {
+     "skill": "smear_exit_cut",
+     "dur": 0.2,
+     "lead": 0.2,
+     "params": {
+      "px": 40,
+      "dir": [
+       1,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "dur": [
+   6.0,
+   8.8
+  ],
+  "dur_default": 7.0,
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ],
+  "example": {
+   "head_a": "assets/gambit/people/jfk_waist.png",
+   "head_b": "assets/gambit/people/khr_bust.png",
+   "title": "THE STANDOFF",
+   "stamp": "Removed",
+   "tag": "Politburo, 1964"
+  },
+  "notes": "replicas/r07_gambit: versus → verdict; the board streaks sideways for 3 pose steps before the hard cut (smear_exit_cut); head_b is the one the stamp hits.",
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "preview_t": [
+   1.0,
+   3.0,
+   4.8,
+   6.6
+  ],
+  "needs": {
+   "cutout": 2,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.008
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "697a21eb20db"
+ },
+ {
+  "id": "gambit.x_title_rank",
+  "family": "gambit",
+  "title": "r07: one object on the blue pedestal names the topic → it goes soft and cuts to the three-pedestal ranking",
+  "use_when": "A ranking introduced by its topic: one object stands on the blue pedestal with the title, the poster goes soft and a little bigger and hard-cuts on a sub-boom to the 3-2-1 ranking of three items.",
+  "slots": {
+   "object": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 330,
+    "doc": "one real object, cut out (a missile, a tank, a TV set…): the library prints it grayscale",
+    "print_w": 620
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 16,
+    "doc": "1-3 words ('THE MISSILES')"
+   },
+   "items": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 260,
+    "doc": "three real objects, cut out, in order: 1st, 2nd, 3rd place",
+    "multiple": true,
+    "min": 3,
+    "max": 3
+   },
+   "labels": {
+    "type": "text_lines",
+    "min": 3,
+    "max": 3,
+    "max_chars": 14,
+    "doc": "what each object is, in the same order (typed under its pedestal)"
+   }
+  },
+  "parts": [
+   {
+    "template": "gambit.title_stage",
+    "slots": {
+     "object": "object",
+     "title": "title"
+    }
+   },
+   {
+    "template": "gambit.ranking",
+    "slots": {
+     "items": "items",
+     "labels": "labels"
+    },
+    "seam": {
+     "skill": "blur_out_cut",
+     "dur": 0.13,
+     "lead": 0.13,
+     "params": {
+      "px": 12,
+      "zoom": 0.03
+     }
+    }
+   }
+  ],
+  "dur": [
+   5.6,
+   8.2
+  ],
+  "dur_default": 6.4,
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ],
+  "example": {
+   "object": "assets/gambit/props/r12.png",
+   "title": "THE MISSILES",
+   "items": [
+    "assets/gambit/props/u2a_side.png",
+    "assets/gambit/props/r12.png",
+    "assets/gambit/kit/tv.png"
+   ],
+   "labels": [
+    "U-2 SPY PLANE",
+    "R-12 MISSILE",
+    "TV SET"
+   ]
+  },
+  "notes": "replicas/r07_gambit: title stage → ranking; blur_out_cut (2-3 soft steps, +3 % scale) hides the cut (study r07 §8: never a dissolve).",
+  "looks": [
+   "paper-collage",
+   "flat-graphic"
+  ],
+  "preview_t": [
+   1.0,
+   2.6,
+   3.4,
+   5.0,
+   6.2
+  ],
+  "needs": {
+   "cutout": 4,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.016
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "87736a2ae95f"
+ },
+ {
+  "id": "intel.x_case_intro",
+  "family": "intel",
+  "title": "r02: the kicker types and the title flickers on → the dossier card → the stamp slams on the document",
+  "use_when": "Opening a case file: a small red kicker types and the title flickers on over the place, then the target's dossier card (seal, photo, typed bullets), then a red stamp slams on the real document.",
+  "slots": {
+   "place": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "a real photograph under the title (darkened with a vignette)"
+   },
+   "kicker": {
+    "type": "text",
+    "required": true,
+    "max_chars": 26,
+    "doc": "the small line above the title ('The Bombing Of', 'The Secret History Of')"
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the title ('FLIGHT 858')"
+   },
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "doc": "the picture on the card: a headshot, the aircraft, the ship"
+   },
+   "seal": {
+    "type": "cutout_object",
+    "crop": "none",
+    "doc": "the flag / agency seal shown in a red neon heptagon"
+   },
+   "label": {
+    "type": "text",
+    "required": true,
+    "max_chars": 5,
+    "doc": "the small plate under the seal ('KAL', 'CIA', 'KGB')"
+   },
+   "lines": {
+    "type": "text_lines",
+    "required": true,
+    "min": 3,
+    "max": 4,
+    "max_chars": 13,
+    "split": "none",
+    "doc": "the typed bullets ('KAL 858', 'Boeing 707', '115 on board', '29 Nov 1987')"
+   },
+   "doc": {
+    "type": "document",
+    "required": true,
+    "doc": "a scan or photograph of a real document page (kept in its own colours)"
+   },
+   "stamp": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the stamp ('TOP SECRET', 'DECLASSIFIED', 'NOT FOUND')"
+   },
+   "ref": {
+    "type": "text",
+    "required": false,
+    "max_chars": 30,
+    "doc": "optional typed file reference in the page margin ('FILE 62-109060')"
+   }
+  },
+  "parts": [
+   {
+    "template": "intel.kicker_title",
+    "slots": {
+     "place": "place",
+     "kicker": "kicker",
+     "title": "title"
+    }
+   },
+   {
+    "template": "intel.dossier_card",
+    "slots": {
+     "place": "place",
+     "photo": "photo",
+     "seal": "seal",
+     "label": "label",
+     "lines": "lines"
+    }
+   },
+   {
+    "template": "intel.stamp_file",
+    "slots": {
+     "doc": "doc",
+     "stamp": "stamp",
+     "ref": "ref",
+     "place": "place"
+    }
+   }
+  ],
+  "dur": [
+   7.6,
+   12.0
+  ],
+  "dur_default": 9.3,
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "example": {
+   "place": "assets/intel/places/pyongyang_square.jpg",
+   "kicker": "The Bombing Of",
+   "title": "Flight 858",
+   "photo": "assets/intel/people/ac_nose.jpg",
+   "seal": "assets/intel/kit/seal_kr.png",
+   "label": "KAL",
+   "lines": [
+    "KAL 858",
+    "Boeing 707",
+    "115 on board",
+    "29 Nov 1987"
+   ],
+   "doc": "assets/docs/telegram.png",
+   "stamp": "TOP SECRET",
+   "ref": "OPERATION MINCEMEAT 1943"
+  },
+  "notes": "replicas/r02_kal858: title → dossier → stamp, every beat a hard cut into motion.",
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "preview_t": [
+   1.0,
+   3.4,
+   5.6,
+   8.0
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.03
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "4931991fb0fb"
+ },
+ {
+  "id": "intel.x_unknown_to_name",
+  "family": "intel",
+  "title": "r11: an investigation collage round a crimson silhouette → the real photograph tears over it, relabelled with the name",
+  "use_when": "An unknown person becomes a name: the investigation collage builds round a crimson silhouette with the open question, then the real photograph tears over the silhouette and the neon label changes to the name.",
+  "slots": {
+   "paragraph": {
+    "type": "text",
+    "required": true,
+    "max_chars": 640,
+    "doc": "the real source paragraph that types on the dark page as wallpaper (footnote marks welcome)"
+   },
+   "place": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "a real photograph under the page (the place of the case; it is dimmed to 40 %)"
+   },
+   "profile": {
+    "type": "photo",
+    "required": true,
+    "doc": "a portrait: the library cuts a 1.9:1 profile strip round the face",
+    "face_crop": {
+     "aspect": 1.9,
+     "h": 2.1,
+     "dy": 0.05
+    },
+    "tone": "mono"
+   },
+   "frontal": {
+    "type": "photo",
+    "required": true,
+    "doc": "a portrait: the library cuts a 1.2:1 frontal face",
+    "face_crop": {
+     "aspect": 1.22,
+     "h": 2.0,
+     "dy": 0.05
+    },
+    "tone": "mono"
+   },
+   "eyes": {
+    "type": "photo",
+    "required": true,
+    "doc": "a portrait: the library cuts the 4:1 eyes strip (red-tinted)",
+    "face_crop": {
+     "aspect": 4.2,
+     "h": 0.34,
+     "dy": 0.02
+    },
+    "tone": "red_duo"
+   },
+   "mask": {
+    "type": "photo",
+    "required": false,
+    "doc": "optional: a 2.3:1 picture for the small 'withheld / masked' piece (a mask, a silhouette)"
+   },
+   "label": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the neon handwriting beside the silhouette ('the killer', 'the fifth?')"
+   },
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "doc": "the real portrait: the library cuts a square round the face and prints it mono",
+    "face_crop": {
+     "aspect": 1.0,
+     "h": 2.1,
+     "dy": 0.05
+    },
+    "tone": "mono"
+   },
+   "name": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the name the label changes to ('Kim Philby')"
+   }
+  },
+  "parts": [
+   {
+    "template": "intel.unknown_collage",
+    "slots": {
+     "paragraph": "paragraph",
+     "place": "place",
+     "profile": "profile",
+     "frontal": "frontal",
+     "eyes": "eyes",
+     "mask": "mask",
+     "label": "label"
+    }
+   },
+   {
+    "template": "intel.unmask",
+    "slots": {
+     "paragraph": "paragraph",
+     "place": "place",
+     "portrait": "portrait",
+     "label_before": "label",
+     "label": "name"
+    }
+   }
+  ],
+  "dur": [
+   5.8,
+   9.2
+  ],
+  "dur_default": 7.2,
+  "brand": [
+   "accent",
+   "accent2"
+  ],
+  "example": {
+   "paragraph": "The Cambridge Five was a spy ring in the United Kingdom that passed information to the Soviet Union during the Second World War and the Cold War and was active from the 1930s until at least the early 1950s.[1] None of the known members were ever prosecuted for spying.[2] The general public first became aware of the conspiracy in 1951 after the sudden flight of Donald Maclean and Guy Burgess to the Soviet Union.[3]",
+   "place": "assets/places/london_night.jpg",
+   "profile": "assets/intel/people/ring_burgess.jpg",
+   "frontal": "assets/intel/people/ring_maclean.jpg",
+   "eyes": "assets/intel/people/ring_philby.jpg",
+   "mask": "assets/intel/people/blunt_withheld.png",
+   "label": "the fifth?",
+   "portrait": "assets/intel/people/ring_philby.jpg",
+   "name": "Kim Philby"
+  },
+  "notes": "replicas/r11_fifthman: collage → unmask with the label carried over ('the fifth?' → 'Kim Philby').",
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "preview_t": [
+   1.0,
+   3.0,
+   5.0,
+   7.0
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.03
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "f122e020700f"
+ },
+ {
+  "id": "showcase.x_cold_open",
+  "family": "showcase",
+  "title": "Showcase cold open: crane onto the painted scene with the date hanging in it → place card, then the person rises with typed tags",
+  "use_when": "The film's first two beats: the camera cranes onto the painted scene where the date hangs, then a hard cut to the place card and the person rising with their typed name tags.",
+  "slots": {
+   "place": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "painted set (a room, a table) WITHOUT the foreground strip"
+   },
+   "foreground": {
+    "type": "cutout_object",
+    "crop": "none",
+    "doc": "optional foreground strip cut out of the same plate (same size)"
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 24,
+    "doc": "hangs in the set ('April 1943')"
+   },
+   "forms": {
+    "type": "text_lines",
+    "max": 2,
+    "max_chars": 24,
+    "doc": "optional typed form fields ('NAME  ________', 'RANK  ________')"
+   },
+   "place_b": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the set of the second beat (painted or real)"
+   },
+   "card": {
+    "type": "photo",
+    "required": true,
+    "doc": "real photo of the institution / place"
+   },
+   "card_tag": {
+    "type": "text",
+    "required": true,
+    "max_chars": 28,
+    "doc": "typed under the card ('THE ADMIRALTY, LONDON')"
+   },
+   "person": {
+    "type": "cutout_person",
+    "required": true
+   },
+   "tag": {
+    "type": "text",
+    "required": true,
+    "max_chars": 26,
+    "doc": "name tag ('EWEN MONTAGU')"
+   },
+   "sub": {
+    "type": "text",
+    "max_chars": 28,
+    "doc": "role under the name ('NAVAL INTELLIGENCE')"
+   }
+  },
+  "parts": [
+   {
+    "template": "showcase.cold_open",
+    "slots": {
+     "place": "place",
+     "foreground": "foreground",
+     "title": "title",
+     "forms": "forms"
+    }
+   },
+   {
+    "template": "showcase.named_tags",
+    "slots": {
+     "place": "place_b",
+     "card": "card",
+     "card_tag": "card_tag",
+     "person": "person",
+     "tag": "tag",
+     "sub": "sub"
+    }
+   }
+  ],
+  "dur": [
+   7.6,
+   10.8
+  ],
+  "dur_default": 9.0,
+  "brand": [
+   "display_font",
+   "ink"
+  ],
+  "example": {
+   "place": "assets/places/mortuary.jpg",
+   "title": "April 1943",
+   "forms": [
+    "NAME  ______________",
+    "RANK  ______________"
+   ],
+   "place_b": "assets/places/london_night.jpg",
+   "card": "assets/cards/admiralty.jpg",
+   "card_tag": "THE ADMIRALTY, LONDON",
+   "person": "assets/people/churchill_bust.png",
+   "tag": "WINSTON CHURCHILL",
+   "sub": "PRIME MINISTER"
+  },
+  "notes": "showcase film 0-10 s (study showcase): cold open → named tags.",
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "preview_t": [
+   1.2,
+   3.6,
+   6.0,
+   8.6
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 2,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.064
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "b53ac465b936"
+ },
+ {
+  "id": "showcase.x_photos_facts",
+  "family": "showcase",
+  "title": "Showcase: archive photos slam onto the wall on the beat → typed facts over the photo",
+  "use_when": "A run of evidence then what it proves: real archive photos slam onto the wall one per beat with a caption, then a hard cut to a photo with the documented facts typing over it.",
+  "slots": {
+   "cards": {
+    "type": "photo",
+    "required": true,
+    "multiple": true,
+    "min": 4,
+    "max": 9,
+    "doc": "real photographs; torn PNG cards with alpha also work"
+   },
+   "caption": {
+    "type": "text",
+    "max_chars": 36,
+    "doc": "optional typed line at the bottom ('10 JULY 1943 · SICILY')"
+   },
+   "place": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the real photo the facts are about"
+   },
+   "facts": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 4,
+    "max_chars": 30,
+    "doc": "the typed lines, real and short"
+   },
+   "tag": {
+    "type": "text",
+    "max_chars": 28,
+    "doc": "optional header tag ('THE FACTS')"
+   }
+  },
+  "parts": [
+   {
+    "template": "showcase.photo_cascade",
+    "slots": {
+     "cards": "cards",
+     "caption": "caption"
+    }
+   },
+   {
+    "template": "showcase.facts_on_photo",
+    "slots": {
+     "place": "place",
+     "facts": "facts",
+     "tag": "tag"
+    }
+   }
+  ],
+  "dur": [
+   6.2,
+   10.4
+  ],
+  "dur_default": 8.2,
+  "brand": [
+   "text_font",
+   "ink"
+  ],
+  "example": {
+   "cards": [
+    "assets/cards/sicily_a.png",
+    "assets/cards/sicily_b.png",
+    "assets/cards/sicily_c.png",
+    "assets/cards/sicily_d.png",
+    "assets/cards/sicily_e.png",
+    "assets/cards/sicily_f.png"
+   ],
+   "caption": "10 JULY 1943 · SICILY",
+   "place": "assets/places/mortuary.jpg",
+   "facts": [
+    "Found in a disused warehouse",
+    "near King's Cross, London.",
+    "Died 28 January 1943."
+   ],
+   "tag": "THE FACTS"
+  },
+  "notes": "showcase film (evidence act): photo_cascade → facts_on_photo.",
+  "looks": [
+   "painted",
+   "paper-collage"
+  ],
+  "preview_t": [
+   1.0,
+   3.0,
+   5.0,
+   7.4
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.03
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "436e46b33d30"
+ },
+ {
+  "id": "roster.x_hero_drain",
+  "family": "roster",
+  "title": "r13: the subject rises big, the real name types on → the colour drains out of him",
+  "use_when": "The main subject of a list video and the turn: he rises big in front of the dusty plate while his real name types on, then the colour drains out of him on the beat drop ('long before…').",
+  "slots": {
+   "hero": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "head-and-shoulders cut-out, complete shoulders, colour"
+   },
+   "name": {
+    "type": "text",
+    "required": true,
+    "max_chars": 26
+   }
+  },
+  "parts": [
+   {
+    "template": "roster.hero_name",
+    "slots": {
+     "hero": "hero",
+     "name": "name"
+    }
+   },
+   {
+    "template": "roster.colour_drain",
+    "slots": {
+     "hero": "hero"
+    }
+   }
+  ],
+  "dur": [
+   5.2,
+   8.3
+  ],
+  "dur_default": 6.5,
+  "brand": [],
+  "example": {
+   "hero": "assets/roster/hero/stalin_colour_bust.png",
+   "name": "Ioseb Jughashvili"
+  },
+  "notes": "replicas/r13_dictators: hero_name → colour_drain on the same cut-out.",
+  "looks": [
+   "dark-archival",
+   "diorama"
+  ],
+  "preview_t": [
+   1.0,
+   2.8,
+   4.6,
+   6.2
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.004
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "143c3ac5979c"
+ },
+ {
+  "id": "dossier.x_year_question",
+  "family": "dossier",
+  "title": "r04: the year pops huge beside the face → the hook question lands word by word in a red label",
+  "use_when": "Opening on a person and the question about them: the year of the event pops in huge grey digits beside the portrait with a red caption, then a hard cut and the hook question lands word by word in a red label beside the grey portrait.",
+  "slots": {
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "face": true,
+    "face_crop": {
+     "aspect": 0.8,
+     "h": 3.4,
+     "dy": 0.8
+    },
+    "doc": "a real portrait photograph of the person (head and shoulders or more); the library cuts a 4:5 frame round the face, prints it grey and makes the split-tone and negative copies",
+    "variants": {
+     "grey": {
+      "stops": [
+       [
+        0.0,
+        "#0C0C0C"
+       ],
+       [
+        1.0,
+        "#E8E8E8"
+       ]
+      ],
+      "fade": {
+       "left": 0.14,
+       "right": 0.2
+      }
+     }
+    }
+   },
+   "year": {
+    "type": "text",
+    "required": true,
+    "max_chars": 5,
+    "doc": "the year / date as digits ('1943')"
+   },
+   "caption": {
+    "type": "text",
+    "required": false,
+    "max_chars": 22,
+    "doc": "optional: what happened, typed small ('GIBRALTAR · 4 JULY')"
+   },
+   "hook": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 3,
+    "max_chars": 10,
+    "doc": "the question, 1-3 words, one per hit ('Who', 'Sent', 'Him?')"
+   },
+   "letters": {
+    "type": "text",
+    "required": false,
+    "max_chars": 5,
+    "doc": "optional: initials / a year behind"
+   }
+  },
+  "parts": [
+   {
+    "template": "dossier.year_behind",
+    "slots": {
+     "portrait": "portrait",
+     "year": "year",
+     "caption": "caption"
+    }
+   },
+   {
+    "template": "dossier.question_box",
+    "slots": {
+     "portrait": "portrait",
+     "hook": "hook",
+     "letters": "letters"
+    }
+   }
+  ],
+  "dur": [
+   4.2,
+   7.0
+  ],
+  "dur_default": 5.4,
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "example": {
+   "portrait": "assets/dossier/sikorski_portrait.jpg",
+   "year": "1943",
+   "caption": "GIBRALTAR · 4 JULY",
+   "hook": [
+    "Accident",
+    "or",
+    "Sabotage?"
+   ],
+   "letters": "WS"
+  },
+  "notes": "replicas/r04_sikorski 2.4-5.6 s: year + caption → question box on the same portrait (one portrait ≈ 5 s, study r04 §6.1).",
+  "looks": [
+   "dark-archival"
+  ],
+  "preview_t": [
+   0.8,
+   2.2,
+   3.6,
+   5.0
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "e1320557e45a"
+ },
+ {
+  "id": "gallery.x_leak_print",
+  "family": "gallery",
+  "title": "r01: real photos cut through film-burn light leaks → the last one shrinks into a framed print on the wall",
+  "use_when": "A quick run through the photos of an era that ends on one image kept: real photos cut through orange / pink light leaks, then the key picture shrinks into a framed print on a gallery wall with its label.",
+  "slots": {
+   "photos": {
+    "type": "photo",
+    "required": true,
+    "doc": "2-4 real photographs in order",
+    "multiple": true,
+    "min": 2,
+    "max": 4
+   },
+   "picture": {
+    "type": "photo",
+    "required": true,
+    "doc": "the photo that becomes the framed print (often the last of the montage)"
+   },
+   "label": {
+    "type": "text",
+    "required": false,
+    "max_chars": 32,
+    "doc": "optional: a short museum label typed under the print ('CIA BULLETIN · 2 AUG 1972')"
+   }
+  },
+  "parts": [
+   {
+    "template": "gallery.leak_montage",
+    "slots": {
+     "photos": "photos"
+    }
+   },
+   {
+    "template": "gallery.print_out",
+    "slots": {
+     "picture": "picture",
+     "label": "label"
+    }
+   }
+  ],
+  "dur": [
+   4.4,
+   9.6
+  ],
+  "dur_default": 6.2,
+  "brand": [
+   "text_font",
+   "accent",
+   "accent2",
+   "ground"
+  ],
+  "example": {
+   "photos": [
+    "assets/gallery/cia_map_1972.jpg",
+    "assets/gallery/borne_sulinowo_ramp.jpg",
+    "assets/gallery/bunker_3001.jpg"
+   ],
+   "picture": "assets/gallery/spychalski_1965.jpg",
+   "label": "MARIAN SPYCHALSKI · 1965"
+  },
+  "notes": "replicas/r01_bombs 20-29 s: the leak montage (cuts hidden in light) → print_out (the world becomes evidence).",
+  "looks": [
+   "painted"
+  ],
+  "preview_t": [
+   0.8,
+   2.4,
+   4.4,
+   5.8
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "d3f764c04196"
+ },
+ {
+  "id": "meta.x_quote_counter",
+  "family": "meta",
+  "title": "s01: a sentence lands word by word in serif caps over the darkened photo → big digits tick up to the number",
+  "use_when": "A claim and its number: the sentence lands word by word in Trajan-like caps over a darkened real photo, then a hard cut to big glowing digits ticking up honestly to the number with silhouettes behind.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real photograph under the words (shown darkened)"
+   },
+   "key": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 4,
+    "max_chars": 12,
+    "doc": "the key phrase, 1-4 words (red, line 1)"
+   },
+   "rest": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 5,
+    "max_chars": 12,
+    "doc": "the rest, 1-5 words (silver, line 2)"
+   },
+   "number": {
+    "type": "number",
+    "required": true,
+    "doc": "the value it lands on + an optional label ({value: 1000000, label: 'users'})"
+   },
+   "plate": {
+    "type": "photo",
+    "required": true,
+    "doc": "the photo behind the counter (blurred dark)"
+   }
+  },
+  "parts": [
+   {
+    "template": "meta.serif_quote",
+    "slots": {
+     "photo": "photo",
+     "key": "key",
+     "rest": "rest"
+    }
+   },
+   {
+    "template": "meta.counter",
+    "slots": {
+     "number": "number",
+     "plate": "plate"
+    }
+   }
+  ],
+  "dur": [
+   4.2,
+   10.0
+  ],
+  "dur_default": 6.2,
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "example": {
+   "photo": "assets/meta/zuckerberg_stage.jpg",
+   "key": [
+    "ONE",
+    "MAN"
+   ],
+   "rest": [
+    "CONTROLS",
+    "THEM",
+    "ALL"
+   ],
+   "number": {
+    "value": 1000000,
+    "label": "users in two months"
+   },
+   "plate": "assets/meta/instagram_founders.jpg"
+  },
+  "notes": "sam15 / s01: serif_quote → counter (text 3× in 40 s, counters honest and linear — study s01 §6).",
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "preview_t": [
+   1.0,
+   3.0,
+   4.4,
+   5.9
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "a70714866135"
+ },
+ {
+  "id": "faces.x_hero_fan",
+  "family": "faces",
+  "title": "r12 → r15: the hero rises in front of the colour-washed set → three cards with the people behind them fly out",
+  "use_when": "A person and the circle around them: the hero rises in front of the accent-washed set under a big light with the name, then a hard cut and three glowing cards with the real portraits of their backers fly out from behind them.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "the person (cut-out, colour or B&W)"
+   },
+   "set": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the set behind: a real place or a neutral AI plate (night city, hall, street) — shown defocused"
+   },
+   "name": {
+    "type": "text",
+    "required": false,
+    "max_chars": 24,
+    "doc": "optional: the name, built letter by letter beside them"
+   },
+   "kicker": {
+    "type": "text",
+    "required": false,
+    "max_chars": 28,
+    "doc": "optional: one small line above the name ('FOUNDER · 2003')"
+   },
+   "portraits": {
+    "type": "cutout_person",
+    "required": true,
+    "multiple": true,
+    "min": 3,
+    "max": 3,
+    "doc": "exactly 3 real portraits (cut-outs), in the order named: left card, right card, centre card"
+   }
+  },
+  "parts": [
+   {
+    "template": "faces.backlit_hero",
+    "slots": {
+     "person": "person",
+     "set": "set",
+     "name": "name",
+     "kicker": "kicker"
+    }
+   },
+   {
+    "template": "faces.card_fan",
+    "slots": {
+     "person": "person",
+     "set": "set",
+     "portraits": "portraits"
+    }
+   }
+  ],
+  "dur": [
+   5.5,
+   8.0
+  ],
+  "dur_default": 6.6,
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2"
+  ],
+  "example": {
+   "person": "assets/faces/holmes_2014.png",
+   "set": "assets/faces/set_night.jpg",
+   "name": "Elizabeth Holmes",
+   "kicker": "FOUNDER · 2003",
+   "portraits": [
+    "assets/faces/kissinger.png",
+    "assets/faces/mattis.png",
+    "assets/faces/shultz.png"
+   ]
+  },
+  "notes": "replicas/theranos r12 14.6 s (the hero) → r15 2.2 s (the fan) on the same set and the same cut-out.",
+  "looks": [
+   "diorama"
+  ],
+  "preview_t": [
+   0.6,
+   2.4,
+   4.2,
+   5.8
+  ],
+  "needs": {
+   "cutout": 4,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.046
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "44020b462e4b"
+ },
+ {
+  "id": "dossier.x_glitch_year",
+  "family": "dossier",
+  "title": "r04: a corrupted-file glitch snaps onto the face → the year pops huge beside it, a red caption types",
+  "use_when": "A person and the year everything changed: slivers tremble and a 4-frame corrupted-file cut snaps onto the real portrait, then the year pops in huge grey digits beside the face with a red caption.",
+  "slots": {
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real photograph with the person in it (the library prints it grey; the punch-in lands on the detected face)",
+    "face": true,
+    "variants": {
+     "grey": "grey_print"
+    }
+   },
+   "year": {
+    "type": "text",
+    "required": true,
+    "max_chars": 5,
+    "doc": "the year / date as digits ('1943')"
+   },
+   "caption": {
+    "type": "text",
+    "required": false,
+    "max_chars": 22,
+    "doc": "optional: what happened, typed small ('GIBRALTAR · 4 JULY')"
+   }
+  },
+  "parts": [
+   {
+    "template": "dossier.glitch_reframe",
+    "slots": {
+     "photo": "portrait"
+    }
+   },
+   {
+    "template": "dossier.year_behind",
+    "slots": {
+     "portrait": "portrait",
+     "year": "year",
+     "caption": "caption"
+    }
+   }
+  ],
+  "dur": [
+   3.8,
+   6.2
+  ],
+  "dur_default": 4.8,
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "example": {
+   "portrait": "assets/dossier/sikorski_gibraltar.jpg",
+   "year": "1943",
+   "caption": "GIBRALTAR · 4 JULY"
+  },
+  "notes": "replicas/r04_sikorski: glitch cuts reframe ONE asset (study r04 §6.6), then the year — the same portrait in both parts.",
+  "looks": [
+   "dark-archival"
+  ],
+  "preview_t": [
+   0.5,
+   1.6,
+   3.0,
+   4.2
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "814ff0e60f3e"
+ },
+ {
+  "id": "meta.x_face_web",
+  "family": "meta",
+  "title": "s01: the person rises big in front of the blurred picture → the web card with the line in soft caps",
+  "use_when": "A person and what was written about them: their colour cut-out rises big in front of a blurred real picture (optional LED glitch), then a hard cut to the darkened web picture nearly filling the frame with the line over it.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "a colour cut-out of the person (real photo), head and shoulders or more"
+   },
+   "plate": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real photograph of the context (shown blurred and dark behind everything)"
+   },
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "doc": "the real photo / page screenshot under the line (shown darkened)"
+   },
+   "lines": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 3,
+    "max_chars": 24,
+    "doc": "the line in 1-3 short lines of caps (≤ 24 characters each)",
+    "split": "none"
+   },
+   "caption": {
+    "type": "text",
+    "required": false,
+    "max_chars": 40,
+    "doc": "optional: a small grey caption above the card (who / where)"
+   }
+  },
+  "parts": [
+   {
+    "template": "meta.face_rise",
+    "slots": {
+     "person": "person",
+     "plate": "plate"
+    }
+   },
+   {
+    "template": "meta.web_card",
+    "slots": {
+     "photo": "photo",
+     "lines": "lines",
+     "caption": "caption"
+    }
+   }
+  ],
+  "dur": [
+   4.0,
+   8.0
+  ],
+  "dur_default": 5.6,
+  "brand": [
+   "text_font",
+   "ink"
+  ],
+  "example": {
+   "person": "assets/meta/zuckerberg_z1_cut.png",
+   "plate": "assets/meta/zuckerberg_stage.jpg",
+   "photo": "assets/meta/instagram_founders.jpg",
+   "lines": [
+    "IN 2010, TWO STANFORD",
+    "GRADUATES LAUNCHED",
+    "INSTAGRAM"
+   ],
+   "caption": "Kevin Systrom and Mike Krieger"
+  },
+  "notes": "sam15 / s01: face_rise → web_card (texture change = meaning change, study s01 §6).",
+  "looks": [
+   "screen-digital",
+   "diorama"
+  ],
+  "preview_t": [
+   0.8,
+   2.2,
+   3.6,
+   5.2
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.004
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "0a6f6f01a62e"
+ },
+ {
+  "id": "cobra.x_place_date",
+  "family": "cobra",
+  "title": "r06: the same person moves to a new place (swap) → the date types over the new world",
+  "use_when": "A person moves (to a new city, a new posting): the backplate swaps behind them with the place name, then the date types in over the new world as the camera keeps drifting.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true
+   },
+   "place_a": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "where the person is first"
+   },
+   "place_b": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "where the person goes"
+   },
+   "place_name": {
+    "type": "place_name",
+    "required": true,
+    "doc": "the new place, shown after the wipe"
+   },
+   "date": {
+    "type": "date",
+    "required": true,
+    "max_chars": 28
+   }
+  },
+  "parts": [
+   {
+    "template": "cobra.place_swap",
+    "slots": {
+     "person": "person",
+     "place_a": "place_a",
+     "place_b": "place_b",
+     "place_name": "place_name"
+    }
+   },
+   {
+    "template": "cobra.date_stamp",
+    "slots": {
+     "person": "person",
+     "place": "place_b",
+     "date": "date"
+    }
+   }
+  ],
+  "dur": [
+   4.4,
+   7.4
+  ],
+  "dur_default": 5.8,
+  "brand": [
+   "display_font",
+   "ink"
+  ],
+  "example": {
+   "person": "assets/people/oswald_minsk.png",
+   "place_a": "assets/places/main_street.jpg",
+   "place_b": "assets/places/mist_park.jpg",
+   "place_name": "Minsk, Soviet Union",
+   "date": "October 31, 1959"
+  },
+  "notes": "replicas/r06_oswald: place_swap (the place name) → date_stamp on the new plate (one world after the swap, one date).",
+  "looks": [
+   "diorama"
+  ],
+  "preview_t": [
+   0.8,
+   2.4,
+   4.2,
+   5.4
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 2,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.064
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "0a31063213fe"
+ }
+]

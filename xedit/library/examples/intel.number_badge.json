@@ -1,0 +1,172 @@
+{
+ "_template": "intel.number_badge",
+ "_slots": {
+  "place": "assets/intel/people/t_aircraft.jpg",
+  "number": 115,
+  "label": "on board"
+ },
+ "_options": {
+  "px": 0.62,
+  "py": 0.4
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.9,
+ "duration": 2.9,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/intel/people/t_aircraft.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.5,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 2.9
+  },
+  {
+   "skill": "map_pin_callout",
+   "id": "pin",
+   "t": 0.4,
+   "x": 230.39999999999998,
+   "y": -107.99999999999997,
+   "leg1": 76,
+   "leg2": 100,
+   "dir": -1
+  },
+  {
+   "skill": "lib_ix",
+   "id": "badge",
+   "t": 1.07,
+   "wrap": "neon_emblem_badge",
+   "fonts": {
+    "InterVar": "Courier Prime",
+    "Lora": "Courier Prime",
+    "Courier Prime": "Courier Prime",
+    "EB Garamond": "Courier Prime"
+   },
+   "x": 8.399999999999977,
+   "y": -48.99999999999997,
+   "r": 112,
+   "sx": 1.09,
+   "number": "115",
+   "number_font": "Anton",
+   "label": "ON BOARD",
+   "number_size": 130,
+   "label_size": 27,
+   "label_track": 0.06,
+   "label_dy": 1.02,
+   "stroke_px": 4.2,
+   "glow_px": 14,
+   "stroke": "#C8102E",
+   "order": 8,
+   "hold": 1.8299999999999998
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 2.9,
+   "x": 0,
+   "y": 0,
+   "zoom": 1,
+   "drift": [
+    -30,
+    0
+   ],
+   "entry": {
+    "dir": [
+     0,
+     1
+    ],
+    "dist": 300,
+    "T": 1.4,
+    "p": 2.16,
+    "fast": 0.2,
+    "tau_fast": 0.07
+   },
+   "whip_max": 200
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 2.9,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 2.9,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2700,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 2,
+   "op": 1,
+   "grade": {
+    "b": 0.5,
+    "c": 1.05,
+    "s": 0.55
+   },
+   "tags": [
+    "plate"
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.number_badge (python3 -m xedit.library.expand spec intel.number_badge OUT.json); paths relative to this file"
+}

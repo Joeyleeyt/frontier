@@ -1,0 +1,332 @@
+{
+ "name": "gen_mole",
+ "js": "kit.js",
+ "label": "VOID — learned from a viral spy documentary",
+ "fonts": [
+  [
+   "MO Sans",
+   "InterVar.ttf",
+   "100 900",
+   "normal"
+  ],
+  [
+   "MO Type",
+   "SpecialElite.ttf",
+   "400",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "lemon": "#F2EE1E",
+  "box": "#F6F024",
+  "gold": "#F0D206",
+  "red": "#D8232A",
+  "ink": "#F4F4F4",
+  "ink2": "#D0D0D0",
+  "haze": "#161616"
+ },
+ "types": {
+  "year": 4.6,
+  "portrait": 5.6,
+  "emblem": 5.0,
+  "money": 4.6,
+  "fallen": 6.0,
+  "hedcut": 5.0,
+  "icons": 5.6,
+  "beat": 3.6,
+  "bar": 4.0,
+  "onfootage": 4.2,
+  "glitch": 4.0,
+  "typewriter": 4.6,
+  "tv": 4.8
+ },
+ "min_s": {
+  "year": 2.6,
+  "portrait": 3.6,
+  "emblem": 3.0,
+  "money": 2.8,
+  "fallen": 4.0,
+  "hedcut": 3.0,
+  "icons": 3.4,
+  "beat": 2.0,
+  "bar": 2.4,
+  "onfootage": 2.2,
+  "glitch": 2.4,
+  "typewriter": 3.0,
+  "tv": 3.0
+ },
+ "prompt": "- graphic — a VOID graphic (2-8 s), learned from a viral spy documentary: a black void the camera keeps travelling\n  through, real people and things arriving in it as glowing cut-outs, the key words in lowercase heavy grotesk (white,\n  or lemon for money, names and the punch word) assembling letter by letter. Void scenes (year, portrait, emblem, money,\n  fallen, hedcut, icons) enter on a pan from the right and leave on a pan to the left: put 2-4 of them back to back\n  (one cue each) where the story moves fast through facts — they play as ONE continuous camera move. Between them and\n  the footage use beat / bar / onfootage. Words on screen are 1-6 words OF THE SENTENCE BEING SAID (never a summary),\n  in the narration's language (\"words\" stays the anchor phrase the graphic sits on). Never the same type twice in a row except void types. One of:\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"...\", \"type\": \"year\", \"value\": \"1979\", \"kicker\": \"short on money\", \"line\": \"new york\"}\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"...\", \"type\": \"year\", \"value\": \"2001\", \"kicker\": \"february 18\", \"line\": \"foxstone park, virginia\", \"icon\": \"bridge\"}\n  {\"tool\": \"graphic\", \"cue\": 2, \"words\": \"...\", \"type\": \"portrait\", \"subject\": \"Robert Hanssen\", \"query\": \"Robert Hanssen FBI portrait\", \"name\": \"Robert Hanssen\", \"role\": \"25 years in the FBI\", \"kicker\": \"the mole hunter\", \"badges\": [\"badge\", \"seal\"], \"seal_text\": \"FEDERAL BUREAU OF INVESTIGATION\"}\n  {\"tool\": \"graphic\", \"cue\": 4, \"words\": \"...\", \"type\": \"emblem\", \"emblem\": \"hammer_sickle\", \"lines\": [\"Soviet\", \"military\", \"intelligence\"], \"lemon\": 0}\n  {\"tool\": \"graphic\", \"cue\": 5, \"words\": \"...\", \"type\": \"emblem\", \"emblem\": \"shield\", \"lines\": [\"now\", \"the KGB\", \"Ramon Garcia\"], \"lemon\": 2}\n  {\"tool\": \"graphic\", \"cue\": 6, \"words\": \"...\", \"type\": \"money\", \"value\": \"$1.4\", \"unit\": \"million\", \"sub\": \"cash and diamonds\", \"icons\": [\"cash\", \"diamond\"]}\n  {\"tool\": \"graphic\", \"cue\": 7, \"words\": \"...\", \"type\": \"fallen\", \"count\": 3, \"word\": \"executed\", \"flag\": \"us\", \"note\": \"at least one agent\"}\n  {\"tool\": \"graphic\", \"cue\": 8, \"words\": \"...\", \"type\": \"hedcut\", \"subject\": \"Brian Kelley\", \"query\": \"Brian Kelley CIA officer\", \"name\": \"Brian Kelley\", \"role\": \"CIA officer, innocent\"}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"...\", \"type\": \"icons\", \"icons\": [\"no_meet\", \"bridge\", \"chalk\"], \"labels\": [\"never met\", \"dead drops\", \"a chalk mark\"], \"phrase\": [\"package\", \"ready\"]}\n  {\"tool\": \"graphic\", \"cue\": 10, \"words\": \"...\", \"type\": \"beat\", \"say\": [\"the\", \"man\", \"hunting\", \"the\", \"mole\"], \"payoff\": \"was the mole\"}\n  {\"tool\": \"graphic\", \"cue\": 11, \"words\": \"...\", \"type\": \"beat\", \"sub\": \"case\", \"payoff\": \"closed\", \"lemon\": true}\n  {\"tool\": \"graphic\", \"cue\": 12, \"words\": \"...\", \"type\": \"beat\", \"mode\": \"build\", \"words\": [\"twenty-two\", \"years\", \"one\", \"footbridge\"], \"key\": \"footbridge\"}\n  {\"tool\": \"graphic\", \"cue\": 13, \"words\": \"...\", \"type\": \"bar\", \"say\": [\"at home\", \"daily mass\", \"six children\", \"opus dei\"]}\n  {\"tool\": \"graphic\", \"cue\": 14, \"words\": \"...\", \"type\": \"onfootage\", \"lines\": [\"he never met\", \"his handlers\"], \"place\": \"tl\"}\n  {\"tool\": \"graphic\", \"cue\": 15, \"words\": \"...\", \"type\": \"onfootage\", \"lines\": [{\"t\": \"life without\"}, {\"t\": \"parole\", \"big\": true}], \"place\": \"c\"}\n  {\"tool\": \"graphic\", \"cue\": 16, \"words\": \"...\", \"type\": \"glitch\", \"phrases\": [\"he confessed to a priest\", \"he stopped\"]}\n  {\"tool\": \"graphic\", \"cue\": 17, \"words\": \"...\", \"type\": \"typewriter\", \"text\": \"RAMON GARCIA\", \"sub\": \"his letters' signature\"}\n  {\"tool\": \"graphic\", \"cue\": 18, \"words\": \"...\", \"type\": \"tv\", \"subject\": \"Robert Hanssen\", \"query\": \"Robert Hanssen 1970s photo\"}\n  year = a year or date arriving (time jumps, the cold open's date); icon optional (see icons).\n  portrait = the main person introduced: his real photo as a cut-out with badges/seals flying in (badge | seal | star | shield | hammer_sickle).\n  emblem = an organisation or side: hammer_sickle (Soviet/GRU), shield (KGB), star, seal (a US agency), badge (police); lines = 3 short lines, lemon = which line is the punch.\n  money = a sum (value as said, unit word apart); icons from: cash, diamond, coin_hand, file.\n  fallen = people who died or were executed because of it — silhouettes turn black over a flag (us | soviet | none).\n  hedcut = a second named person (engraved portrait + lemon name); without a photo the name stands alone.\n  icons = tradecraft and actions as white line icons: bridge, bag, chalk, cash, diamond, cuffs, file, print (fingerprint), church, phone_x, eye, envelope, target, no_meet, children, prison, tape, coin_hand, footsteps.\n  beat = pure black, \"say\" = the words of the sentence one at a time, then a big glowing payoff word (a turn, a reveal, the ending); build = one line gathering, key word in a lemon box.\n  bar = over the footage of that moment, a full-width black bar swapping 2-4 short \"say\" words as they are said (character, routine, a list).\n  onfootage = over the footage, the sentence's own words appearing as spoken (small, lowercase, second line italic); one big lemon word allowed.\n  glitch = doubt, a stop, a broken line (VHS breakup, 1-3 phrases).  typewriter = a written name / code word / signature typed in macro.\n  tv = an archive photo of the person on a red 1970s TV (his past, his family, the news).",
+ "photo_types": [
+  "portrait",
+  "hedcut",
+  "tv"
+ ],
+ "frame_types": [
+  "bar",
+  "onfootage",
+  "tv"
+ ],
+ "grounds": {
+  "bar": [
+   0,
+   1.0,
+   1.0
+  ],
+  "onfootage": [
+   0,
+   1.0,
+   1.0
+  ],
+  "tv": [
+   0,
+   1.0,
+   1.0
+  ]
+ },
+ "sounds": {
+  "year": [
+   [
+    0.0,
+    "whoosh",
+    -8
+   ],
+   [
+    0.5,
+    "hit",
+    -10
+   ],
+   [
+    -0.7,
+    "whoosh_out",
+    -12
+   ]
+  ],
+  "portrait": [
+   [
+    0.0,
+    "whoosh",
+    -8
+   ],
+   [
+    0.6,
+    "hit",
+    -12
+   ],
+   [
+    1.0,
+    "whoosh",
+    -14
+   ],
+   [
+    1.45,
+    "whoosh",
+    -14
+   ],
+   [
+    -0.7,
+    "whoosh_out",
+    -12
+   ]
+  ],
+  "emblem": [
+   [
+    0.0,
+    "whoosh",
+    -8
+   ],
+   [
+    0.55,
+    "hit",
+    -10
+   ],
+   [
+    -0.7,
+    "whoosh_out",
+    -12
+   ]
+  ],
+  "money": [
+   [
+    0.0,
+    "whoosh",
+    -8
+   ],
+   [
+    0.6,
+    "cash",
+    -12
+   ],
+   [
+    -0.7,
+    "whoosh_out",
+    -12
+   ]
+  ],
+  "fallen": [
+   [
+    0.2,
+    "riser",
+    -14
+   ],
+   [
+    1.4,
+    "hit",
+    -6
+   ],
+   [
+    2.05,
+    "hit",
+    -9
+   ]
+  ],
+  "hedcut": [
+   [
+    0.0,
+    "whoosh",
+    -8
+   ],
+   [
+    0.6,
+    "paper",
+    -10
+   ],
+   [
+    -0.7,
+    "whoosh_out",
+    -12
+   ]
+  ],
+  "icons": [
+   [
+    0.0,
+    "whoosh",
+    -8
+   ],
+   [
+    0.55,
+    "pop",
+    -16
+   ],
+   [
+    1.1,
+    "pop",
+    -16
+   ],
+   [
+    1.65,
+    "pop",
+    -16
+   ],
+   [
+    -0.7,
+    "whoosh_out",
+    -12
+   ]
+  ],
+  "beat": [
+   [
+    -0.12,
+    "shutter",
+    -10
+   ]
+  ],
+  "bar": [
+   [
+    0.1,
+    "click",
+    -14
+   ]
+  ],
+  "glitch": [
+   [
+    0.0,
+    "static",
+    -10
+   ],
+   [
+    1.6,
+    "static",
+    -14
+   ],
+   [
+    -0.6,
+    "tape",
+    -14
+   ]
+  ],
+  "typewriter": [
+   [
+    0.35,
+    "typekey",
+    -8
+   ],
+   [
+    0.5,
+    "typekey",
+    -8
+   ],
+   [
+    0.6499999999999999,
+    "typekey",
+    -8
+   ],
+   [
+    0.7999999999999999,
+    "typekey",
+    -8
+   ],
+   [
+    0.95,
+    "typekey",
+    -8
+   ],
+   [
+    1.1,
+    "typekey",
+    -8
+   ],
+   [
+    1.25,
+    "typekey",
+    -8
+   ],
+   [
+    1.4,
+    "typekey",
+    -8
+   ],
+   [
+    1.5499999999999998,
+    "typekey",
+    -8
+   ],
+   [
+    1.6999999999999997,
+    "typekey",
+    -8
+   ],
+   [
+    1.85,
+    "typekey",
+    -8
+   ],
+   [
+    2.0,
+    "typekey",
+    -8
+   ]
+  ],
+  "tv": [
+   [
+    0.0,
+    "static",
+    -16
+   ],
+   [
+    0.4,
+    "whoosh",
+    -14
+   ]
+  ]
+ }
+}

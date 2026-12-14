@@ -1,0 +1,77 @@
+{
+ "id": "fern_nocturne",
+ "status": "approved",
+ "style": "styles/nocturne.json",
+ "spec": "learned/fern_nocturne/STYLE.md",
+ "niche_tags": [
+  "3d_reconstruction",
+  "archival_film",
+  "night",
+  "dossier",
+  "ww2",
+  "espionage",
+  "assassination",
+  "resistance",
+  "cold_war",
+  "true_story",
+  "biography",
+  "regime"
+ ],
+ "fits": [
+  "war",
+  "espionage",
+  "assassination",
+  "resistance",
+  "true_crime",
+  "cold_war",
+  "history_modern",
+  "biography",
+  "regime"
+ ],
+ "avoid": [
+  "history_old",
+  "upbeat",
+  "playful",
+  "kids",
+  "tech",
+  "business",
+  "finance_scandal",
+  "gaming",
+  "sports",
+  "nature",
+  "health",
+  "internet",
+  "no_archival_coverage"
+ ],
+ "needs": {
+  "threed": true,
+  "archival": true
+ },
+ "threed_preset": "nocturne",
+ "keys": {
+  "look.threed": {
+   "share": 0.65,
+   "min_share": 0.55,
+   "max_share": 0.72,
+   "fill": false,
+   "archive_share": 0.3,
+   "archive_after_s": 8,
+   "archive_burst_s": 14,
+   "edge_fx": true,
+   "photos": true,
+   "photos_max": 5,
+   "preset": "nocturne"
+  },
+  "look.youtube.sources": [
+   "archive",
+   "youtube"
+  ],
+  "look.fx.grade": "mono_silver",
+  "look.credits": true
+ },
+ "reference": "fern — The Only Nazi Hitler Feared (VKXQnBlzqzs)",
+ "reference_study": "/Volumes/T7/f3d_v3/ref/REF_FERN.md",
+ "sheets": "/Volumes/T7/f3d_v3/ref/sheets/",
+ "written": "2026-10-04",
+ "approved": "2026-10-04 Robin: 'wtf to je extremne dobry' (3D v3 Anthropoid sample)"
+}

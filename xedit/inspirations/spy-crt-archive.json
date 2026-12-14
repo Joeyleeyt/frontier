@@ -1,0 +1,117 @@
+{
+ "id": "spy-crt-archive",
+ "title": "How 35 CIA Spies Mysteriously Disappeared in Russia (shnoop, 13:46, 1.5 M views)",
+ "source": "https://www.youtube.com/watch?v=tp39h9rRFuI",
+ "given": "Robin 2026-10-21",
+ "vibes": [
+  "spy",
+  "spies",
+  "espionage",
+  "cia",
+  "kgb",
+  "fbi",
+  "mi6",
+  "stb",
+  "mole",
+  "defector",
+  "defect",
+  "agent",
+  "intelligence",
+  "cold war",
+  "soviet",
+  "betray",
+  "traitor",
+  "double agent",
+  "executed",
+  "disappeared",
+  "mystery",
+  "secret service",
+  "špion",
+  "agent",
+  "zrad",
+  "přeběh",
+  "tajná služba",
+  "studená válka",
+  "szpieg",
+  "zdrada",
+  "wywiad",
+  "spion",
+  "verrat"
+ ],
+ "look": {
+  "group": "dark-archival",
+  "group2": "page",
+  "palette": [
+   "#0B0B0B",
+   "#E9E4DA",
+   "#C8102E"
+  ],
+  "framing": "every archive clip inside ONE old CRT television frame (rounded screen, dark bezel) — the film's identity",
+  "type": "quiet lower thirds bottom-left: NAME in small white caps + role under it; lists in a serif",
+  "grade": "archival TV, slight bloom, no dust on graphics"
+ },
+ "pacing": {
+  "cuts_per_min": 10.2,
+  "median_shot_s": 5.0,
+  "hook_cuts_per_min": 12.0,
+  "shots_over_6s": 47,
+  "host": true
+ },
+ "devices": {
+  "person_intro": [
+   "intel.curl_print",
+   "intel.manila_dossier",
+   "dossier.year_behind"
+  ],
+  "place": [
+   "intel.map_callouts",
+   "intel.place_pin",
+   "intel.flight_map",
+   "intel.dateline"
+  ],
+  "date_time": [
+   "intel.dateline",
+   "dossier.year_behind"
+  ],
+  "number": [
+   "intel.number_badge"
+  ],
+  "document": [
+   "intel.stamp_file",
+   "intel.newspaper_flyin",
+   "dossier.front_page"
+  ],
+  "quote": [
+   "intel.quote_page"
+  ],
+  "list": [
+   "intel.bullet_facts",
+   "intel.polaroid_desk"
+  ],
+  "cause_effect": [
+   "intel.spy_ring",
+   "intel.network_arrows",
+   "intel.red_strings"
+  ],
+  "mystery": [
+   "intel.unknown_collage",
+   "intel.protected_source",
+   "dossier.question_box"
+  ],
+  "turn": [
+   "intel.unmask",
+   "intel.x_unknown_to_name"
+  ],
+  "aftermath": [
+   "heads.print_vanish",
+   "dossier.vanish_decode"
+  ],
+  "versus": [
+   "roster.versus_split"
+  ],
+  "chapter": [
+   "intel.kicker_title"
+  ]
+ },
+ "notes": "Spy stories told through archive TV: every clip sits in the same CRT television frame; interviewees get small lower thirds (name + role); a word lands ON its object (MOLE in red letters over the agency's building); the victims are counted as a grid of silhouettes with one marked red; the people executed are a list of names with their fate; maps are plain, the country in red with pins. Long interview holds (median shot 5 s), a denser hook."
+}

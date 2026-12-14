@@ -1,0 +1,260 @@
+{
+ "_template": "intel.annotate_detail",
+ "_slots": {
+  "place": "assets/places/depository.jpg",
+  "note": "the sixth-floor window"
+ },
+ "_options": {
+  "tx": 0.563,
+  "ty": 0.748,
+  "rx": 90.0,
+  "ry": 105.0,
+  "note_dx": -520.0,
+  "note_dy": -300.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.3,
+ "duration": 3.3,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/places/depository.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.45,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 3.3
+  },
+  {
+   "skill": "marker_circle_face",
+   "id": "loop",
+   "t": 0.4,
+   "x": 126.00157499999989,
+   "y": 279.0,
+   "rx": 90.0,
+   "ry": 105.0,
+   "tilt": -8,
+   "color": "#C8102E",
+   "px": 6,
+   "glow_px": 4,
+   "end": 3.3
+  },
+  {
+   "skill": "hand_arrow_draw",
+   "id": "arrow",
+   "t": 1.0,
+   "end": 3.3,
+   "color": "#E7E324",
+   "px": 4.2,
+   "glow_px": 9,
+   "bulge": 0.2,
+   "centroid": [
+    0,
+    0
+   ],
+   "from": [
+    -314.70516012865306,
+    24.74611434885408
+   ],
+   "to": [
+    29.73526071365653,
+    223.46174175787883
+   ]
+  },
+  {
+   "skill": "casefile_typewriter_title",
+   "id": "note",
+   "t": 0.75,
+   "text": "the sixth-floor window",
+   "x": -393.9984250000001,
+   "y": -21.0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "cols": 24,
+   "size": 50,
+   "pitch": 1.2,
+   "font": "Courier Prime",
+   "weight": 700,
+   "color": "#E9E9E6",
+   "glow": 0,
+   "cps": 22,
+   "click_every": 2,
+   "order": 34,
+   "end": 3.3
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 3.3,
+   "x": 31.500393749999972,
+   "y": 69.75,
+   "zoom": 1.0,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    0,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.12,
+    "entry_tau": 0.25,
+    "entry": 0.15,
+    "creep": 0.8,
+    "exit": 0.0,
+    "exit_ramp": 0.1
+   }
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.3,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.3,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2000.025,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 0,
+   "op": 1,
+   "grade": {
+    "b": 0.9,
+    "c": 1.05,
+    "s": 0.8
+   },
+   "tags": [
+    "plate"
+   ]
+  },
+  {
+   "id": "plate",
+   "kind": "rect",
+   "z": 1,
+   "in": 0.75,
+   "out": 3.3,
+   "order": 33,
+   "dof": false,
+   "w": 730.0,
+   "h": 77.5,
+   "x": -393.9984250000001,
+   "y": -21.0,
+   "fill": "#0B0B0D",
+   "radius": 5,
+   "shadow": {
+    "blur": 18,
+    "dx": 4,
+    "dy": 8,
+    "alpha": 0.6
+   },
+   "tags": [
+    "card"
+   ],
+   "keys": {
+    "op": [
+     [
+      0.75,
+      0
+     ],
+     [
+      0.8167,
+      0.82
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bar",
+   "kind": "rect",
+   "z": 1,
+   "in": 0.75,
+   "out": 3.3,
+   "order": 33.5,
+   "dof": false,
+   "w": 8,
+   "h": 77.5,
+   "x": -754.9984250000001,
+   "y": -21.0,
+   "fill": "#C8102E",
+   "tags": [
+    "card"
+   ],
+   "keys": {
+    "op": [
+     [
+      0.75,
+      0
+     ],
+     [
+      0.8167,
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.annotate_detail (python3 -m xedit.library.expand spec intel.annotate_detail OUT.json); paths relative to this file"
+}

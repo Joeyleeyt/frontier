@@ -1,0 +1,254 @@
+{
+ "_template": "showcase.night_water",
+ "_slots": {
+  "place": "assets/places/night_sea.jpg",
+  "photo": "assets/cards/seraph.jpg",
+  "date": "30 April 1943 · 04:30",
+  "tag": "HMS SERAPH"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 5.0,
+ "duration": 5.0,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/night_sea.jpg",
+   "max": 2400
+  },
+  "photo": {
+   "src": "../assets/cards/seraph.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.2,
+   "vignette": 0.5,
+   "grain": 18,
+   "chroma_px": 2.0
+  },
+  {
+   "skill": "sc_chroma",
+   "id": "lens",
+   "t": 0.0,
+   "dur": 5.0,
+   "px": 1.8,
+   "fade": 0.5
+  },
+  {
+   "skill": "ember_scene",
+   "id": "sea",
+   "t": 0.0,
+   "dur": 5.0,
+   "plate": "place",
+   "grade": "ember_night",
+   "grade_amt": 0.9,
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.012,
+   "push_tau": 3.0,
+   "pivot": [
+    0.52,
+    0.56
+   ],
+   "dust": 0,
+   "lights": [
+    {
+     "u": 0.495,
+     "v": 0.206,
+     "r": 0.1,
+     "alpha": 0.22,
+     "color": "#FFE2B0",
+     "flicker": 0.03,
+     "back": true
+    }
+   ],
+   "moves": [
+    {
+     "t": 2.5,
+     "dur": 2.25,
+     "to": [
+      0.58,
+      0.62,
+      1.18
+     ],
+     "ease": "smoother"
+    }
+   ]
+  },
+  {
+   "skill": "sc_ripple",
+   "id": "surf_l",
+   "t": 0.3,
+   "dur": 2.4,
+   "wpos": [
+    -404,
+    160
+   ],
+   "r1": 330,
+   "n": 3,
+   "stagger": 0.35,
+   "squash": 0.16,
+   "order": 0.25
+  },
+  {
+   "skill": "sc_ripple",
+   "id": "surf_r",
+   "t": 0.55,
+   "dur": 2.4,
+   "wpos": [
+    263,
+    160
+   ],
+   "r1": 300,
+   "n": 3,
+   "stagger": 0.35,
+   "squash": 0.16,
+   "order": 0.25
+  },
+  {
+   "skill": "glow_card_slide",
+   "id": "card",
+   "t": 1.2,
+   "dur": 3.1,
+   "photo": "photo",
+   "to": [
+    0.765,
+    0.33
+   ],
+   "w_frac": 0.3,
+   "rot_to": -6,
+   "rot_from": -26,
+   "exit_at": 2.0,
+   "exit_dur": 0.45,
+   "z": 0.8,
+   "glow_alpha": 1.0
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "tag",
+   "t": 1.9,
+   "text": "HMS SERAPH",
+   "pos": [
+    0.668,
+    0.585
+   ],
+   "size": 32,
+   "box": 0.6,
+   "until": 3.8
+  },
+  {
+   "skill": "sc_end",
+   "id": "end_card",
+   "t": 3.25,
+   "dur": 0.5,
+   "ids": [
+    "card"
+   ]
+  },
+  {
+   "skill": "sc_ripple",
+   "id": "drop",
+   "t": 3.7,
+   "dur": 2.3,
+   "wpos": [
+    263,
+    162
+   ],
+   "r1": 320,
+   "n": 4,
+   "stagger": 0.3,
+   "squash": 0.2,
+   "order": 0.3
+  }
+ ],
+ "layers": [
+  {
+   "id": "wdate",
+   "kind": "text",
+   "text": "30 April 1943 · 04:30",
+   "font": "EB Garamond",
+   "weight": 500,
+   "size": 104,
+   "color": "#E9E1CF",
+   "space": "screen",
+   "x": 118,
+   "y": 960,
+   "anchor": [
+    0,
+    1
+   ],
+   "align": "left",
+   "glow": {
+    "color": "#F2EDE2",
+    "px": 18,
+    "alpha": 0.18
+   },
+   "shadow": {
+    "alpha": 0.55,
+    "blur": 16,
+    "dy": 5
+   },
+   "in": 0.5,
+   "out": 5.0,
+   "dof": false,
+   "order": 20,
+   "reveal": {
+    "mode": "letter_fade",
+    "t0": 0.5,
+    "per": 0.045,
+    "dur": 0.14,
+    "rise": 8
+   }
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "post": {
+  "bloom": 0.18,
+  "vignette": 0.36,
+  "grain": 0.05
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.night_water (python3 -m xedit.library.expand spec showcase.night_water OUT.json); paths relative to this file"
+}

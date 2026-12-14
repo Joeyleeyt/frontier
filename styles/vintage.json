@@ -1,0 +1,280 @@
+{
+  "name": "vintage",
+  "order": 34,
+  "label": "VINTAGE — forgotten American food, counted down",
+  "description": "Nostalgia countdowns about everyday American life from the 1950s to the 1980s — mostly the food: forgotten dinners, desserts, snacks, diner dishes, party food, kitchen tricks and the cookbooks and brands behind them — told by a warm middle-aged American narrator. Each item opens on a bright photograph of the dish torn open from a sheet of old paper, with \"NUMBER 40\" in a purple box top left and the dish's name in a white box bottom right. Then a fast montage: about six in ten shots modern close-up cooking footage of the dish (sizzling, pouring, slicing, the plate), four in ten real archival film of the era (home movies, TV commercials, parties, kitchens, diners). Mid-century lounge jazz under the voice the whole way. No captions, no graphics, no labels.",
+  "tagline": "Forgotten American food, counted down.",
+  "points": [
+    "A torn-paper title card for every item",
+    "Purple NUMBER box, white dish-name box",
+    "Modern close-ups and real archival film",
+    "Fast cuts, no captions or graphics",
+    "Lounge-jazz piano trio under the voice"
+  ],
+  "script_craft": "teaching",
+  "script_parts": true,
+  "cost": "about $0.10–0.40 a minute (voice, a picture per item, footage watching)",
+  "render_x": 3.8,
+  "language": "English",
+  "voice": {
+    "provider": "ai33",
+    "engine": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "chunk_chars": 900,
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian — Deep, Resonant, Comforting",
+    "wavespeed_voice": "Brian",
+    "note": "A warm middle-aged American storyteller, close to Vintage Lifestyle USA's narrator. Change it in the app's Voice step, not here.",
+    "gender": "male"
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "depth",
+      "objects",
+      "motion",
+      "vox",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound",
+      "avatar"
+    ],
+    "on": [
+      "youtube",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "pacing": {
+    "graphic_every_min": 99,
+    "graphic_ratio": 0.0,
+    "graphic_dur_s": 6.4,
+    "graphic_max_s": 9.0,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 140,
+    "cut_s": 2.5,
+    "hook_s": 60,
+    "scene_share_hook": 0.1,
+    "scene_share_body": 0.1,
+    "scene_share_local": true,
+    "hook_notes": "The hook is a fast montage of real footage only, cut every 2 to 3 seconds: modern close-ups of the foods the title promises (bubbling, sizzling, pouring, a fork lifting a bite) alternating with real archival film of the era (a 1960s party, a 1970s kitchen, a family at the table, an old TV commercial). No text labels, no graphics, no maps, no photos, no objects, no collage — footage only.",
+    "body_notes": "Each item opens on its own numbered card (the engine places it; never add one yourself). Inside an item: real footage only — modern close-up cooking footage of that dish (the pan, the oven, the slicing, the finished plate) for about six shots in ten, real archival film of the era (home movies, commercials, parties, kitchens, diners, grocery stores) for the rest. No text labels, no graphics, no maps, no photos, no objects, no collage, no headlines — never."
+  },
+  "stock_queries": [],
+  "look": {
+    "graphics": "documentary",
+    "director": true,
+    "title_font": "'EB Garamond', Georgia, serif",
+    "title_weight": "500",
+    "accent": [
+      "#7B2FD0",
+      "#FFFFFF",
+      "#F2C14E",
+      "#E4572E",
+      "#2E86AB"
+    ],
+    "warn": "#E4572E",
+    "good": "#F2C14E",
+    "skins": [
+      "noir"
+    ],
+    "caption_accent": "&HD02F7B&",
+    "captions": {
+      "off": true,
+      "font": "Roboto Condensed",
+      "size": 46,
+      "upper": false,
+      "karaoke": false,
+      "outline": 0.5,
+      "shadow": 0.6,
+      "line_chars": 48
+    },
+    "labels": {
+      "mode": "popup",
+      "per_min": 0.05,
+      "only": [
+        "phrase",
+        "date",
+        "place",
+        "number"
+      ],
+      "font": "EB Garamond",
+      "size": 54,
+      "bold": true,
+      "box": "#B9853A",
+      "box_text": "#FFF8EA",
+      "box_h": 92,
+      "pad_x": 34,
+      "pos": "bc",
+      "y": 972,
+      "enter": "cut",
+      "kinds": {
+        "date": {
+          "font": "EB Garamond",
+          "size": 44,
+          "bold": false,
+          "upper": false,
+          "box": "#16110C",
+          "box_text": "#F3E7CF",
+          "box_h": 70,
+          "pad_x": 26,
+          "left": 96,
+          "y": 958,
+          "enter": "cut",
+          "sub": "inline"
+        },
+        "place": {
+          "font": "EB Garamond",
+          "size": 44,
+          "bold": false,
+          "upper": false,
+          "box": "#16110C",
+          "box_text": "#F3E7CF",
+          "box_h": 70,
+          "pad_x": 26,
+          "left": 96,
+          "y": 958,
+          "enter": "cut",
+          "sub": "inline"
+        },
+        "number": {
+          "font": "EB Garamond",
+          "size": 74,
+          "bold": true,
+          "box": "#B9853A",
+          "box_text": "#FFF8EA",
+          "box_h": 104,
+          "pad_x": 40,
+          "pos": "c",
+          "y": 540,
+          "enter": "cut",
+          "sub": "below",
+          "sub_font": "EB Garamond",
+          "sub_size": 32,
+          "sub_text": "#CFC9BD"
+        }
+      }
+    },
+    "docgfx": {
+      "chart_dark": true,
+      "serif": "'EB Garamond'",
+      "skip": [
+        "pivot",
+        "question",
+        "dateline",
+        "social"
+      ],
+      "chart_skin": "ledger"
+    },
+    "footage_grade": "eq=contrast=1.05:saturation=1.12:gamma=1.0,colorbalance=rm=.03:gm=.01:bm=-.03",
+    "dust": false,
+    "vignette": false,
+    "leak": false,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "frame": "",
+      "frame_all": false,
+      "chapter_cards": true,
+      "title_card": false,
+      "year_cards": false,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 0,
+      "tv_every": 0,
+      "strobe_guard": true,
+      "pop_every": 0,
+      "pop_max": 0,
+      "ground": "",
+      "frame_every": 0,
+      "chapter_layout": "boxes",
+      "chapter_count": "down",
+      "chapter_word": "Number",
+      "chapter_box": "#7B2FD0",
+      "chapter_dish_prompt": "A bright, professional, full-colour photograph of {item}, one item of the list \"{list}\". If the item is a dish or a food, a close, appetising food photograph from a 45-degree angle on a period American table setting. Otherwise show the object or the setup itself as the item describes it, clearly and close, filling most of the frame, in a real American home. Warm natural light, sharp focus, rich true colours. No people, no hands, no text, no labels, no logos, no watermark.",
+      "chapter_items": "number"
+    },
+    "maps": {
+      "skin": "engraved_atlas",
+      "every_s": 900,
+      "gap_s": 5,
+      "zoom": false,
+      "fx": false
+    },
+    "headlines": {
+      "marker": "#F2A08C",
+      "real_only": true,
+      "every_s": 900,
+      "gap_s": 4
+    },
+    "photofx": {
+      "table": false,
+      "strip": false,
+      "every_s": 600,
+      "gap_s": 3,
+      "keyline": "",
+      "draw_objects": true,
+      "matchcut": false,
+      "textcut": false,
+      "spare_stills": false,
+      "table_look": ""
+    },
+    "sound": {
+      "sfx_db": -20,
+      "music_rel_db": -14,
+      "duck_db": -8,
+      "credit": "\"{title}\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+      "note": "Music: five Kevin MacLeod lounge-jazz tracks (CC BY 4.0) in assets/music/vintage/ on the server — Lobby Time, George Street Shuffle, Bossa Antigua, Smooth Lovin, Easy Lemon; one per video, credited in the description.",
+      "track": [
+        "Lobby Time",
+        "George Street Shuffle",
+        "Bossa Antigua",
+        "Smooth Lovin",
+        "Easy Lemon"
+      ]
+    },
+    "youtube": {
+      "hook_s": 60,
+      "hook_window_s": 20,
+      "window_s": 30,
+      "candidates": 3,
+      "repeat": false,
+      "watcher": "gemini",
+      "sources": [
+        "youtube",
+        "archive"
+      ],
+      "fill_any": true,
+      "photo_again_within": 25
+    },
+    "gapfill": {
+      "photos": true,
+      "photos_max": 30,
+      "photos_per_subject": 3,
+      "time_s": 600,
+      "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11."
+    },
+    "footage_taste": "about six shots in ten: modern high-definition close-up footage of the exact thing the narration names — for a dish, cooking close-ups (bubbling, sizzling, pouring, slicing, a fork lifting a bite, the finished plate); for an object, a tool or a household setup, close-ups of it being made or used in a real home — bright and clear; about four in ten: real archival film of American life in the 1950s-1980s — home movies, TV commercials, newsreels and industrial films of homes, kitchens, families, storms and power cuts, grocery stores, parties, diners. Never a presenter or host talking to camera, never a channel's logo, watermark or text on screen, never AI-made 'vintage' footage, never feature films or TV dramas.",
+    "options_note": "VINTAGE: real footage only (modern food close-ups and archival film), a torn-paper card with the item's number and name opens every item, lounge jazz, no captions. The title's number sets how many items.",
+    "still_suffix": " A bright, appetising, professional food photograph: warm natural light, sharp focus, rich true colours, a period American table setting. No text, no watermark, no logo, no people, no illustration."
+  },
+  "prompts": {
+    "outline": "You are the head writer of a warm, nostalgic American channel about everyday life in the 1950s, 60s, 70s and 80s — mostly the food: forgotten dinners, desserts, snacks, party food, diner dishes, kitchen tricks, and the cookbooks, brands and habits behind them. Every episode is a countdown list.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nHow many items: the number in the title (\"40 Forgotten Fondue Recipes\" = 40). Without a number in the title: one item for about every 100 seconds of the length.\n\nPlan the episode in plain prose, labelled BEAT 1, BEAT 2 and so on.\n- BEAT 1 is the hook (about 40-60 seconds before the first item): paint the era the title lives in — a concrete scene of the time (a Saturday-night party, a kitchen on a weeknight, a diner counter), what was on the table and why it mattered, then why these things vanished, and a promise of what the list brings back. A typical scene is framed as one (\"Picture a living room in 1974...\"); never invent a named real person or a quote.\n- Then one beat per item, in countdown order: the first item is the highest number, the last is number one. Save the best-loved or most surprising item for number one, a strong one in the middle.\n- For every item plan: its NAME (2-7 words, what people really called it); when and where it was popular and why (a brand, a cookbook, a TV ad, a new appliance, money being tight, a party fashion); what it is and how it was made in plain words with real numbers (oven temperature, minutes, cans and cups); one honest, vivid detail — how it tasted, what it cost then, who brought it, what happened at the table; why it faded away; and, where it fits, a line on making it today.\n- Everything true: real history, real brands and their real years, prices of the time rounded and said with \"about\", cooking that actually works. Where an origin is uncertain, say so.\n- The last beat closes after number one: why these foods still matter, a warm memory, then one line asking viewers to subscribe.\nFor each beat note what is on screen: the dish being made, the finished plate, the era's kitchens, parties, diners and ads.",
+    "script": "Write the complete narration for this nostalgia countdown from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nFORMAT — this matters to the edit\n- Before each item write one line holding only two hash signs and the item's name, e.g. \"## Cocktail Franks in the Fondue Pot\". Nothing else on that line: no number, no colon. The engine numbers it and draws its card.\n- The item's paragraph then OPENS by saying its number and name, as its own short sentences: \"Number forty. Cocktail franks in the fondue pot.\" Count down: the first item is the highest number, the last is \"Number one.\" Write the number in words.\n- The hook comes first, before the first \"##\" line. The closing words and the subscribe line come after the last item's paragraphs.\n- Everything else is plain spoken narration in paragraphs: no other headings, no lists, no stage directions, no speaker labels.\n\nHOW IT SOUNDS\n- A warm, friendly, middle-aged American storyteller — conversational, a little wry, fond of the era and of the people who cooked like this. Mostly short sentences, the occasional long one; a steady unhurried pace.\n- Each item, after its number and name: a sentence or two of when and why everyone made it, then what it is and how it was made with real numbers (\"three hundred and fifty degrees for about twenty-five minutes\"), then the detail that makes it memorable, then why it disappeared.\n- Real facts only. No invented people, quotes or statistics; a typical scene is introduced as one (\"Picture...\"). Prices of the time are rounded and said with \"about\".\n- Every sentence carries something the edit can show: a dish, an ingredient, a pan, a plate, a kitchen, a party, a diner, an ad.\n- Write numbers, prices and temperatures the way a narrator reads them aloud (\"about thirty-nine cents\", \"three hundred and fifty degrees\"), never digits or symbols.\n- Never say \"in this video\". End warmly, then one short line asking viewers to subscribe."
+  },
+  "thumbnail": {
+    "brief": "A bright, close, appetising photograph of one or two dishes from the list filling most of the frame, vivid warm colour, a retro table setting. Two to four words of headline in heavy white sans-serif capitals with a dark outline, upper left, one word on a purple box. No arrows, no circles, no shocked faces, no modern packaging.",
+    "accent": "#7B2FD0"
+  },
+  "chapters": {
+    "pause_s": 1.0
+  }
+}

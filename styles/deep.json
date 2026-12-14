@@ -1,0 +1,206 @@
+{
+  "name": "deep",
+  "order": 14,
+  "label": "DEEP — military & tech mysteries",
+  "description": "Submarines, spy missions, lost aircraft, rockets and the machines behind them, told in teal and orange: real archive footage in a dark monitor with a timecode, stencilled datelines over the picture, an abstract route chart of the journey, a cutaway of the vessel with the crew as glowing figures and the ones the story follows in red, a sonar screen of contacts, a classified readout of the facts, the wall map of a headquarters the camera pushes into, two-tone maps with a white route, and pictures drawn as matte 3D renders where no footage exists. No captions.",
+  "tagline": "Teal and orange: stencil dates, sonar, cutaways, the map room.",
+  "points": [
+    "Footage in a dark monitor",
+    "Stencilled datelines",
+    "Cutaways with glowing crew",
+    "Sonar, readouts, the map room",
+    "Two-tone maps, white routes",
+    "Matte 3D renders, no captions"
+  ],
+  "script_craft": "story",
+  "cost": "about $0.03 a minute with the Gemini free tier (voice + cutouts); about $0.30 a minute when footage is watched on paid credits",
+  "render_x": 4.0,
+  "language": "English",
+  "voice": {
+    "provider": "algrow",
+    "engine": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "chunk_chars": 900,
+    "voice_id": "vLZJLcQMJCqxjrHGEVDO",
+    "voice_name": "Connery — Deep & Immersive Documentary",
+    "wavespeed_voice": "Brian",
+    "gender": "male"
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "depth",
+      "motion",
+      "maps",
+      "spotlight",
+      "objects",
+      "headlines",
+      "sound"
+    ],
+    "on": [
+      "youtube",
+      "depth",
+      "motion",
+      "maps",
+      "spotlight",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "look": {
+    "graphics": "kit",
+    "kit": "deep",
+    "director": true,
+    "title_font": "'Saira Stencil One', 'Barlow Condensed', Impact, sans-serif",
+    "title_weight": "400",
+    "brand": {
+      "family": "intel",
+      "display": "Saira Stencil One",
+      "display_file": "SairaStencilOne.ttf",
+      "text": "Barlow Condensed SemiBold",
+      "text_file": "BarlowCondensed-SemiBold.ttf",
+      "typed": "Courier Prime",
+      "ground": "#0B1418",
+      "ink": "#D7E9EC",
+      "accent": "#E8532A",
+      "accent2": "#4FE3FF",
+      "glow": "#9FD8DF",
+      "tag": "box",
+      "texture": {
+        "grain": 0.04,
+        "vignette": 0.3,
+        "bloom": 0.14
+      },
+      "by": "style"
+    },
+    "accent": [
+      "#E8532A",
+      "#D7E9EC",
+      "#4FE3FF",
+      "#9FD8DF",
+      "#FF3B30"
+    ],
+    "warn": "#FF3B30",
+    "good": "#4FE3FF",
+    "skins": [
+      "noir"
+    ],
+    "caption_accent": "&H2A53E8&",
+    "captions": {
+      "font": "Barlow Condensed SemiBold",
+      "size": 48,
+      "upper": true,
+      "karaoke": false,
+      "outline": 0.5,
+      "shadow": 0.6,
+      "line_chars": 46,
+      "margin_v": 70
+    },
+    "still_suffix": " Rendered as a matte 3D animation still: clean physically based materials, soft volumetric light, a teal-and-charcoal palette with one orange accent, deep shadows, a slight depth of field, cinematic 16:9 framing, no text, no watermark, no logo, no lens flare.",
+    "footage_grade": "colorbalance=rs=-0.12:gs=0.0:bs=0.10:rm=-0.06:bm=0.06,eq=saturation=0.78:contrast=1.12:brightness=-0.03",
+    "dust": false,
+    "vignette": true,
+    "leak": false,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "frame": "monitor",
+      "frame_every": 2,
+      "monitor_label": "ARCHIVE",
+      "chapter_cards": false,
+      "title_card": false,
+      "year_cards": false,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 0,
+      "tv_every": 0,
+      "pop_every": 0
+    },
+    "maps": {
+      "skin": "twotone",
+      "every_s": 40,
+      "gap_s": 4
+    },
+    "photofx": {
+      "every_s": 30,
+      "gap_s": 3,
+      "keyline": ""
+    },
+    "sound": {
+      "sfx_db": -16,
+      "music_rel_db": -6,
+      "duck_db": -7,
+      "track": "orchestral/document orchestral.mp3"
+    },
+    "youtube": {
+      "hook_s": 60,
+      "hook_window_s": 24,
+      "window_s": 24,
+      "candidates": 4,
+      "repeat": false,
+      "watcher": "gemini"
+    },
+    "options_note": "DEEP: real archive footage in a dark monitor, stencil datelines, sonar, cutaways, readouts, the map room, two-tone maps, and matte 3D renders drawn where no footage exists. No captions by default.",
+    "reference": "styles/deep.jpg",
+    "labels": {
+      "pos": "tl",
+      "font": "Saira Stencil One",
+      "sub_font": "Barlow Condensed SemiBold",
+      "size": 56,
+      "sub_size": 30,
+      "colour": "#9FD8DF",
+      "rule": "#E8532A",
+      "enter": "blur",
+      "upper": true,
+      "spacing": 3
+    },
+    "v6": {
+      "xedit": {
+        "family": "intel",
+        "mix": [
+          "gallery",
+          "dossier",
+          "showcase"
+        ],
+        "look": "dark-archival",
+        "look2": "diorama",
+        "share": 0.2,
+        "intro": "dossier",
+        "pace": false,
+        "by": "identity"
+      },
+      "selfreview": false
+    }
+  },
+  "pacing": {
+    "graphic_every_min": 0.6,
+    "graphic_ratio": 0.3,
+    "graphic_dur_s": 6.0,
+    "graphic_max_s": 8.0,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 124,
+    "cut_s": 4.2,
+    "hook_s": 60,
+    "scene_share_hook": 0.66,
+    "scene_share_body": 0.5,
+    "hook_notes": "This is a military or technical mystery: the first minute opens on a stencil (the date or the place of the cold open), a map (two-tone) on the first place, a cutaway of the vessel, aircraft, rocket or station the story is about the first time it is named, a readout of the mission's facts within the first 40 seconds, a spotlight on the first public person named, and text labels for depths, distances, speeds and dates.",
+    "body_notes": "After the hook: archive footage in the monitor carries it; a route when a journey or a distance is described; a sonar when contacts, detection or pursuit are described; a cutaway when the story goes inside a machine; a readout for any list of specifications or facts; a maproom when a plan, an operation or a headquarters is described; a stencil on every new date; a map when the story moves; a spotlight on each new public person. One graphic every 20 to 30 seconds, never the same twice in a row."
+  },
+  "stock_queries": [],
+  "prompts": {
+    "outline": "You are the head writer of a channel about military and technological mysteries — submarines that vanished, spy operations under the sea, aircraft that never landed, rockets, radar, cables, codes — told like a classified file read aloud.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nPlan the episode in plain prose, as numbered beats of about one minute each, in causal or chronological order.\n- Everything is real: real vessels with their names and numbers, real operations, real dates, real depths, distances, speeds and crews, real officers and engineers. Use only facts you are certain of; round what is disputed or classified and say \"around\" or \"reportedly\".\n- Beat 1 is a cold open on the most dramatic real moment — the last message, the contact on the sonar, the dive, the launch — with the date, the place and one number, then the question the story turns on.\n- Every beat names what can be drawn or shown: the machine (so a cutaway can be built), the route (so a chart can be drawn), the contacts, the headquarters, the specifications, the places on a map, the archive footage that exists.\n- Explain how the technology worked, plainly, at the moment the story needs it — one mechanism per beat at most.\n- Every few beats a turn: what they expected, what actually happened. Keep one revelation for the last third.\n- The last beat lands what was found, what is still unknown, or what the mission changed, and returns to the image of the cold open.\nFor each beat, write the facts it states and the things on screen that carry them.",
+    "script": "Write the complete narration for this file from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nHOW IT SOUNDS\n- A deep, unhurried narrator with the authority of someone who has read the declassified pages. Short sentences. Present tense for the operation, past tense for background. Fragments at the turns: \"Four hundred feet. Then silence.\"\n- The first words are the cold open: a date, a place and a number, in the middle of the most dramatic moment.\n- Every sentence carries something the file can show: a vessel, a place, a date, a depth, a distance, a name, a mechanism.\n- Say numbers and dates the way they are read aloud (\"October nineteen seventy-one\", \"twelve hundred kilometres\", \"three hundred and sixty feet\"), never digits or symbols.\n- Explain the technology in one clear sentence when the story needs it, never as a lecture.\n- Real facts only. No invented dialogue, no invented figures; classified details are said as \"reportedly\" or \"around\".\n- Plain spoken text only: no headings, no stage directions, no speaker labels, no lists.\n- A question the viewer wants answered every minute or so, answered soon after.\n- Never say \"in this video\". End on what was found or what remains unknown, back at the image of the cold open; then one short line asking viewers to subscribe for the next file."
+  },
+  "thumbnail": {
+    "brief": "A matte 3D-render-style scene in deep teal: the vessel, aircraft or machine of the story half in shadow, one orange accent (a light, a marking, a map), volumetric light. Two to four words of headline in a condensed stencil face, pale cyan, top-left, one word in orange. No faces, no arrows, no emoji.",
+    "accent": "#E8532A",
+    "note": "Send Claude five thumbnails from military-history channels you wish were yours and ask it to rewrite this brief."
+  }
+}

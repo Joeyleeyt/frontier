@@ -1,0 +1,111 @@
+{
+ "name": "ember",
+ "label": "EMBER — candle-lit painted history you can walk through",
+ "family": "ember",
+ "ref": "r08 (createwadnan 2048268679310377316)",
+ "study": "~/frontier_refs/xedit/study/r08/STUDY.md §9 (style bible) + skills.json",
+ "pack": "xedit/js/skills_ember.js",
+ "sample": "~/frontier_refs/xedit/replicas/r08_ember/final.mp4 ('The Atomic Spies', 28 s)",
+ "idea": "History as a candle-lit painting you can walk through. Each beat = one painterly set moved by a real 2.5D camera that never stops, one glowing caption that lives INSIDE the set, and ink that judges the characters: red floods the guilty, black swallows the scene before a death, the death word is orange.",
+ "look": {
+  "graphics": "xedit",
+  "xedit": {
+   "family": "ember",
+   "global": [{"skill": "amber_candle_grade", "t": 0, "bloom": 0.24, "vignette": 0.62, "grain": 22, "chroma_px": 2.6}],
+   "scene_keys": {"packs": ["ember"], "shutter": 3, "dof": {"strength": 0}, "background": "#0D0C0C",
+                  "post": {"bloom_gain": 0.62, "bloom_contrast": 2.6},
+                  "fonts": {"InterVar": "assets/kits/fonts/InterVar.ttf (embed as a data URI, or add it to xedit/kit.json — CORE_REQUESTS.md)"}},
+   "notes": "Every plate/cut-out layer is baked with the amber preset (PRESET.ember / ember_night / ember_dusk); the global node adds bloom, a strong vignette, the edge chroma fringe and shadow-only grain (pack post pass). Shots are world-space; the pack's camera model (EM) owns the camera — do not add raw camera keys next to EMBER nodes."
+  }
+ },
+ "palette": {
+  "shadow": "#170C08", "umber": "#321B12", "bronze": "#6B4230", "sand": "#B28F71", "flame": "#E7C280", "flame_core": "#F7E4C4",
+  "caption": "#E2E4E2", "blood_ink": "#C00010", "blood_deep": "#7A0008", "ink_black": "#0D0C0C", "ember_orange": "#D47E31",
+  "rust_sky": "#9C5435", "rust_sky_light": "#BF8B5B", "night_steel": "#1F2A30",
+  "rules": [
+   "amber/umber monochrome-ish grade on everything (no teal): crushed blacks (never pure #000 except ink), soft warm highlights",
+   "colour carries morality: red ink = guilt/betrayal/enemies (colour blend, luminance kept), black ink = darkness/death, orange = the verdict/death/ending word",
+   "night plates keep a night-steel sky against warm practical lights (torches, street lamps, headlights)"
+  ]
+ },
+ "fonts": {
+  "caption": {"family": "Inter (InterVar.ttf)", "weights": {"caption": 500, "payoff": 700, "card": 600, "verdict": 400},
+              "use": "every caption: grey-white #E2E4E2, outer glow white @35-45 % r 12-18 px, grain on top, Title Case, tracking −1 %"},
+  "sizes_cap_height_of_H": {"scene_label": "5-7 %", "kicker": "5-6 %", "payoff": "7-8.5 %", "portrait_card": "9-10 %", "verdict": "13 %"},
+  "rules": ["one family only", "max 4 words a line, max 3 lines (+ a small kicker)", "kicker + payoff pairs ('Secrets Leaking' / 'To Moscow')",
+            "never a box, never a stroke", "every on-screen word comes from the narration or the facts file",
+            "the pack keeps every caption inside 3.5-96.5 % of the frame (shift, then shrink)"]
+ },
+ "texture_stack": {
+  "order": ["plates + cut-outs baked with PRESET.ember", "red ink (colour blend + 25 % multiply #7A0008)", "flame/lamp glows (additive leaks with a slow flicker)",
+            "dust motes in light shafts (optional)", "core bloom 0.24 (gain 0.62, contrast 2.6)", "vignette 0.62 (corners ≈ −55 %)",
+            "edge chroma 2.6 px at the corners (R out / B in, outside a central ellipse)", "shadow-only grain (screen, 0-22 levels, new every frame)"],
+  "cutout_treatment": "real B&W photos: amber gradient map #170C08 / #6B4230 / #F7E4C4 (88 %), warm rim light on the side of the set's light, 1 px feathered alpha, drop shadow onto the set + a warm light wrap (glow 'screen'); seated busts sink into the dark under the lamp (replicas/r08_ember/tools/prep_ember.py: person, seat_fade)",
+  "documents": "real scans laid INTO the painted table by perspective (AI sheet removed with a nano-banana edit, the plate's own light falloff kept, a contact shadow) — prep_ember.py doc_into_table / add_print",
+  "atmosphere": "haze, god rays, smoke are prompted INTO the plates; no added particles except optional dust motes"
+ },
+ "motion": {
+  "clock": "smooth 30 fps (kits sub-frames + the core's adaptive motion blur); no stepping",
+  "camera": "every shot moves: openings = crane pull-back (1.9-2.1x → 1, fast start, long ease-out tail, nearer layers rise faster); place changes = pans ~0.8 W through a foreground occluder (ease-in to the peak, exponential tail 2-3 s); holds = a decaying 1.5-3 %/s push about the subject; action = cut on the music drop + 1.25x punch-in (+8 % push) and punch-out",
+  "parallax": "3 depths per set: plate z 1 · people z 0.94-0.95 · table strip z 0.9 (in front of the people) · occluders z 0.6-0.7",
+  "text": "words build 0.17-0.37 s apart (or on the VO word clock): opacity 0→1, blur 8→0, from (+1 % W, +3 % H), 0.25 s outCubic; text never moves by itself after landing — it rides with the plate; exits = reverse blur-out, last word first",
+  "eases": "ease-in into pans, ease-out everywhere else; no bounce, no overshoot"
+ },
+ "transitions": {
+  "ember_occluder_pan": "column / steel pillar / a person's back (who stays as the over-the-shoulder foreground) — the next world is revealed exactly behind the occluder (wipe edge = the occluder's screen path); dir 'down' tilts past the table strip into a top-down table",
+  "ink_bleed_matte_transition": "in: black hairy ink with a white rim bursts and the next image appears inside it (scale 1.25→1, blur 10→0, a title field stays black); out: ink regrows over everything; tear: holes rip open left→right onto the ending, hard cut to the clean frame at 85 %",
+  "cut_on_drop": "the only hard cut: on the music drop, the new shot settles with +3 % in 0.5 s",
+  "punch_in_cut": "1.25x on a beat, +8 % push, punch-out on a later beat",
+  "extensions_not_built_yet": ["smoke_matte (white smoke wipe for peace)", "candle_blowout (flame out → next scene from a new candle)", "burn_reveal (paper-burn edge)", "doorway_push (dolly through a dark doorway)"]
+ },
+ "archetypes": {
+  "table_of_minds": {"use": "two people face to face, a lamp/candles between; title behind their heads", "skills": ["ember_scene", "crane_pullback_reveal", "text_behind_subject"]},
+  "conspiracy_circle": {"use": "the guilty around a table under one lamp; red ink floods them", "skills": ["ember_occluder_pan", "ink_spread_tint", "ember_caption"]},
+  "the_chase": {"use": "action at night, cut on the drop, punch in/out", "skills": ["cut_on_drop", "punch_in_cut", "ember_caption"]},
+  "the_audience": {"use": "over-the-shoulder foreground figure facing a judge/ruler in a light shaft", "skills": ["ember_occluder_pan (person)", "ember_caption"]},
+  "portrait_card": {"use": "the hero/victim reveal: portrait right 60 %, 3-line title on black ink", "skills": ["portrait_ink_title_card"]},
+  "verdict_tableau": {"use": "the ending: ink tears open onto a symmetric place under a rust sky, one orange word", "skills": ["ink_bleed_matte_transition (out + tear)", "ember_caption (orange)"]}
+ },
+ "footage_rules": [
+  "archival cut-outs in painted sets: real B&W photos, matted, amber gradient map, warm rim light + contact/drop shadow, set prompted with the matching light direction",
+  "footage through ink: the black ink matte opens onto archival footage (toned amber, 24 fps, slight gate weave) — the 'memory' layer; words build on the black part",
+  "projection: archival film projected on a painted wall/curtain inside a dark room (beam with dust, keystone)",
+  "documents as props: real scans laid on the painted table by perspective, candle-lit; red ink stains the key line",
+  "portrait cards: real B&W portraits only (never an AI face for a named person)",
+  "maps: a parchment map plate; red ink spreads over territory; the camera cranes over it",
+  "never full-saturation modern colour footage; always toned into the palette and framed by ink, a projector, a window or a painted set"
+ ],
+ "assets": {
+  "people": "real photographs only (PD / CC with credit; Commons via tools/commons.py) → WaveSpeed cut-out → prep_ember.py person() (toning + rim) — never an AI likeness of a named person; no real photo = an anonymous painted silhouette, the caption names the role only",
+  "plates_prompt": "Painterly cinematic matte painting in the look of a dark historical drama film still, visible oil-paint brush texture, warm amber and umber palette, lamplight, deep brown shadows, crushed blacks, soft atmospheric haze, volumetric god rays, subtle film grain. Absolutely no text, no letters, no numbers, no signs, no logos, no watermark. (+ straight-on eye level, the empty space where the cut-outs will stand)",
+  "occluders": "props on a plain white background → cut-out (a steel/stone column, an anonymous man's back in period clothes)",
+  "cost_sample": "11 plates/props + 1 edit × $0.03 (kie nano-banana-2-1) + 6 cut-outs × $0.004"
+ },
+ "audio": {
+  "voice": "-14 LUFS integrated (OpenRouter ElevenLabs v4, calm-dark, ≈ 2.4 w/s)",
+  "music": "cinematic underscore -22 LUFS: a boom at the picture start, a quiet tension section, ONE percussive drop on the story's turn (cut_on_drop), thinning under the portrait card, a real ending (Epidemic edit) — sample: 'The Right Stuff' (original from 0.2 s, its 15.9 s drop on 'In 1950', the edit's last hit on 'executed')",
+  "kit": {"boom": "boom_tail_1", "shimmer (per caption word)": "shimmer_2 (peak 0.22 s)", "whoosh (pans, peak on the pan's peak speed)": "whoosh_deep_1",
+          "whoosh_deep (tilts, ink bursts)": "whoosh_deep_2", "impact (drop)": "impact_1 + sub_drop_1", "punch": "impact_2", "riser (into each ink)": "reverse_2 (ends on the ink)", "ink_swell": "reverse_2 (low)"},
+  "mixer": "~/frontier_refs/xedit/replicas/r08_ember/tools/mix_audio.py (cues = xcomp render's <out>.sfx.json)"
+ },
+ "skill_palette": [
+  {"skill": "amber_candle_grade", "use_when": "Always (global, t 0): the EMBER finish."},
+  {"skill": "ember_scene", "use_when": "Every beat: a painted set in depth (plate · people · table strip · lamp glows), framing + moves + a decaying push."},
+  {"skill": "crane_pullback_reveal", "use_when": "Opening a story or chapter: tight on the wall/a detail, crane down + pull back to the people."},
+  {"skill": "text_behind_subject", "use_when": "Scene titles over people in front of a plain background: the title hangs between the wall and their heads."},
+  {"skill": "ember_caption", "use_when": "Every beat label (2-4 words a line, kicker + payoff), on the VO word clock; orange (key_words / color) for the verdict word."},
+  {"skill": "ember_occluder_pan", "use_when": "Moving to the next place/group in the same story world (column, a person's back that stays as OTS, or dir 'down' past the table onto a document)."},
+  {"skill": "ink_spread_tint", "use_when": "Marking the guilty, a betrayal, the key line of a document or the victim's photo in red."},
+  {"skill": "cut_on_drop", "use_when": "The story turns from plotting to action (arrest, flight, attack): the one hard cut, on the music drop."},
+  {"skill": "punch_in_cut", "use_when": "Intensify an action beat on the same still (in on a beat, out on the next)."},
+  {"skill": "ink_bleed_matte_transition", "use_when": "Into and out of a solemn portrait / a death beat (in, out, tear-open onto the ending)."},
+  {"skill": "portrait_ink_title_card", "use_when": "The hero/victim reveal: 'The man who …', 'Julius & Ethel Rosenberg'."},
+  {"skill": "ember_date_card", "use_when": "A year that matters: it glows big on the wall behind a candle flame."},
+  {"skill": "ember_person_intro", "use_when": "First appearance of a person: a real cut-out in a backlit painted doorway, kicker + name."},
+  {"skill": "ember_number_card", "use_when": "A single number that carries the beat (orange when it counts deaths)."},
+  {"skill": "ember_quote_card", "use_when": "A documented quote with its speaker; the key word orange; attribution line."},
+  {"skill": "ember_three_suspects", "use_when": "Three people of one plot: busts in candle-lit wall niches, the camera trucks past the pillars."},
+  {"skill": "ember_chapter_break", "use_when": "Chapter titles: black ink fills the frame, the title builds in white, the ink tears open onto the next chapter."}
+ ],
+ "timing_template_20s": "3.6 / 3.9 / 2.0 / 3.6 / 3.5 / 3.0 s beats; drop cut at ~38 % (the sample follows its VO: drop on the turn 'In 1950' at 56 %)"
+}

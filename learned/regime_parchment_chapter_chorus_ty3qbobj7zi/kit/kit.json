@@ -1,0 +1,212 @@
+{
+ "name": "gen_armada_ktera_rozho_04dd",
+ "js": "kit.js",
+ "label": "PARCHMENT CHAPTER CHORUS (learned)",
+ "fonts": [
+  [
+   "Hero Sans",
+   "ArchivoBlack.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "Label Condensed",
+   "BarlowCondensed-SemiBold.ttf",
+   "600",
+   "normal"
+  ],
+  [
+   "Docket Mono",
+   "CourierPrime-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "Docket Mono Regular",
+   "CourierPrime.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "Document Serif",
+   "EB-Garamond-Italic.ttf",
+   "400",
+   "italic"
+  ]
+ ],
+ "palette": {
+  "ground": "#0B0B0B",
+  "ink": "#F5F0E6",
+  "accent": "#C8A24A",
+  "accent2": "#8C2F2A",
+  "muted": "#D9C8A9"
+ },
+ "types": {
+  "parchment_mat": 6.0,
+  "chapter_black": 5.0,
+  "leader_triptyc": 5.0,
+  "sat_dive": 8.0,
+  "archive_gate": 11.0,
+  "typed_docket": 6.0,
+  "border_trace": 9.0,
+  "paper_stack": 6.6,
+  "title": 5.5
+ },
+ "min_s": {
+  "parchment_mat": 3.5,
+  "chapter_black": 3.0,
+  "leader_triptyc": 3.2,
+  "sat_dive": 5.0,
+  "archive_gate": 6.0,
+  "typed_docket": 3.8,
+  "border_trace": 5.5,
+  "paper_stack": 4.0,
+  "title": 3.5
+ },
+ "photo_types": [
+  "parchment_mat",
+  "leader_triptyc",
+  "paper_stack"
+ ],
+ "frame_types": [
+  "archive_gate"
+ ],
+ "grounds": {
+  "parchment_mat": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "chapter_black": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "leader_triptyc": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "sat_dive": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "archive_gate": [
+   18.0,
+   0.15,
+   0.75
+  ],
+  "typed_docket": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "border_trace": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "paper_stack": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "title": [
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "sounds": {
+  "chapter_black": [
+   [
+    0.4,
+    "sub_drop",
+    -14.0
+   ]
+  ],
+  "leader_triptyc": [
+   [
+    0.0,
+    "whoosh",
+    -10.0
+   ],
+   [
+    0.5,
+    "hit",
+    -14.0
+   ],
+   [
+    1.0,
+    "whoosh",
+    -12.0
+   ]
+  ],
+  "sat_dive": [
+   [
+    0.0,
+    "whoosh",
+    -9.0
+   ],
+   [
+    4.0,
+    "hit",
+    -13.0
+   ]
+  ],
+  "border_trace": [
+   [
+    2.5,
+    "whoosh",
+    -11.0
+   ],
+   [
+    5.5,
+    "hit",
+    -15.0
+   ]
+  ],
+  "typed_docket": [
+   [
+    0.3,
+    "typekey",
+    -16.0
+   ],
+   [
+    0.8,
+    "typekey",
+    -16.0
+   ],
+   [
+    1.3,
+    "typekey",
+    -16.0
+   ],
+   [
+    2.0,
+    "stamp",
+    -12.0
+   ]
+  ],
+  "paper_stack": [
+   [
+    0.0,
+    "paper",
+    -14.0
+   ],
+   [
+    0.3,
+    "paper",
+    -14.0
+   ],
+   [
+    1.5,
+    "paper",
+    -16.0
+   ]
+  ]
+ },
+ "prompt": "- graphic — a PARCHMENT CHAPTER CHORUS (learned) scene: real colourised photographs and newsreels presented as objects inside parchment mattes or full-screen archive gates, with slow zooms doing all movement; minimal bold sans chapter cards on black at boundaries; designed devices every 25-40 s. One of:\n  {\"tool\": \"graphic\", \"cue\": 12, \"words\": \"Kim Čong-un převzal moc\", \"type\": \"parchment_mat\", \"subject\": \"Kim Jong-un\", \"query\": \"Kim Jong-un 2011 portrait\", \"label\": \"Kim Čong-un, 2011\"}\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"rok 2011\", \"type\": \"chapter_black\", \"statement\": \"nástupnictví\", \"year\": \"2011\"}\n  {\"tool\": \"graphic\", \"cue\": 8, \"words\": \"tři klíčové postavy\", \"type\": \"leader_triptyc\", \"subjects\": [\"Kim Jong-un\", \"Kim Yo-jong\", \"Choe Ryong-hae\"], \"queries\": [\"Kim Jong-un portrait\", \"Kim Yo-jong portrait\", \"Choe Ryong-hae portrait\"], \"names\": [\"Kim Čong-un\", \"Kim Jo-čong\", \"Čche Rjong-hä\"]}\n  {\"tool\": \"graphic\", \"cue\": 5, \"words\": \"Pchjongjang\", \"type\": \"sat_dive\", \"place\": \"Pchjongjang\", \"lat\": 39.0392, \"lon\": 125.7625}\n  {\"tool\": \"graphic\", \"cue\": 18, \"words\": \"archivní záběry z roku 1994\", \"type\": \"archive_gate\", \"date\": \"1994\"}\n  {\"tool\": \"graphic\", \"cue\": 22, \"words\": \"1,2 milionu vojáků\", \"type\": \"typed_docket\", \"number\": \"1 200 000\", \"context\": \"aktivních vojáků\", \"stamp\": \"PŘÍSNĚ TAJNÉ\"}\n  {\"tool\": \"graphic\", \"cue\": 14, \"words\": \"demilitarizovaná zóna\", \"type\": \"border_trace\", \"border\": \"38. rovnoběžka\", \"start\": \"Žlté moře\", \"end\": \"Japonské moře\"}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"příměří z roku 1953\", \"type\": \"paper_stack\", \"subject\": \"Korean Armistice Agreement document\", \"query\": \"1953 Korean Armistice document photo\", \"heading\": \"Korejská dohoda o příměří\"}\n  {\"tool\": \"graphic\", \"cue\": 0, \"words\": \"Armáda, která rozhodne, kdo bude vládnout po Kim Čong-unovi\", \"type\": \"title\", \"line1\": \"Armáda, která rozhodne,\", \"line2\": \"kdo bude vládnout\", \"line3\": \"po Kim Čong-unovi\"}\n\nPlacement: Use \"title\" for the film opening (cue 0). Use \"chapter_black\" at major chapter turns (every 3-5 minutes). Use \"parchment_mat\" for any named person or historical moment. Use \"leader_triptyc\" when narration names three key figures. Use \"sat_dive\" when a place is named. Use \"archive_gate\" for real newsreel footage. Use \"typed_docket\" when a number or statistic is the focus. Use \"border_trace\" for borders, frontiers, or the DMZ. Use \"paper_stack\" for treaties or documents. Never the same type twice in a row except \"parchment_mat\" (the workhorse). Two to four archive or photo shots between devices.",
+ "learned": true
+}

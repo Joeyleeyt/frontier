@@ -1,0 +1,3183 @@
+[
+ {
+  "id": "casefile.folder_title",
+  "family": "casefile",
+  "title": "Case folder: a manila folder rises onto grey cloth, its print is the case title",
+  "use_when": "The series / episode opener of an investigation or declassified-files story: a manila case folder with loose sheets peeking out rises tilted from the bottom left of a grey cloth and settles; its print names the case (VOL-1 / SECRET CASE / Dallas, 1963).",
+  "slots": {
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the case title printed big on the folder ('SECRET CASE', 'THE DEFECTOR')"
+   },
+   "kicker": {
+    "type": "text",
+    "required": false,
+    "max_chars": 10,
+    "doc": "optional: the small line above it ('VOL-1', 'CASE 03')"
+   },
+   "place_year": {
+    "type": "text",
+    "required": false,
+    "max_chars": 18,
+    "doc": "optional: the place and year under it ('Dallas, 1963')"
+   },
+   "folder_front": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_front_blank.png",
+    "doc": "the blank manila folder front",
+    "crop": "none"
+   },
+   "folder_back": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_back.png",
+    "doc": "the folder back with loose-leaf sheets",
+    "crop": "none"
+   },
+   "cloth": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/casefile/kit/cloth.jpg",
+    "doc": "grey crumpled cloth"
+   }
+  },
+  "dur": [
+   1.8,
+   3.2
+  ],
+  "dur_default": 2.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.035,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [],
+      "vignette": 0.28,
+      "vig_r": 0.62,
+      "vig_soft": 0.5
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "case_folder_title",
+     "id": "folder",
+     "t": "=(0)+(0.17)",
+     "params": {
+      "front": "{slot:folder_front}",
+      "back": "{slot:folder_back}",
+      "rect": [
+       0.24,
+       0.17,
+       0.74,
+       0.87
+      ],
+      "rise": 0.95,
+      "ease": "outQuad",
+      "out": "=t0+(0)+(dur)",
+      "tilt_from": 4,
+      "from": [
+       -0.26,
+       0.92
+      ]
+     }
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_kicker",
+     "t": "=(0)+(0.17)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:kicker.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(76, 980/max(4, len_kicker)*1.5)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": -91.8,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0.17)",
+          -499.2
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0.17)",
+          993.6
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0.17)",
+          4
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0.17)",
+     "when": "kicker"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_title",
+     "t": "=(0)+(0.17)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:title.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(132, 980/max(6, len_title)*1.55)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 32.9,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0.17)",
+          -499.2
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0.17)",
+          993.6
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0.17)",
+          4
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0.17)",
+     "when": "title"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_place",
+     "t": "=(0)+(0.17)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:place_year}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(58, 980/max(8, len_place_year)*1.7)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 127.4,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0.17)",
+          -499.2
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0.17)",
+          993.6
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0.17)",
+          4
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0.17)",
+     "when": "place_year"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_folder",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": 1.1,
+        "x": 6,
+        "y": -4,
+        "zoom": 1.005,
+        "ease": "linear"
+       },
+       {
+        "t": "=max(1.2, (dur))",
+        "x": 0,
+        "y": -12,
+        "zoom": 1.045,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "cloth",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:cloth}",
+     "fit": "cover",
+     "x": 0,
+     "y": -216.0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "ic": {
+    "decode": {
+     "$cat": []
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.1)",
+    "sound": "paper_whoosh",
+    "db": -14
+   }
+  ],
+  "example": {
+   "title": "SECRET CASE",
+   "kicker": "VOL-1",
+   "place_year": "Dallas, 1963"
+  },
+  "preview_t": [
+   0.4,
+   1.2,
+   2.3
+  ],
+  "notes": "r10 0-1.85 s: case_folder_title (front + back pivot together on the front's centre, 4° → 0°, outQuad 0.95 s, stepped at 15 poses/s); the print is typed by the template in the brand display face, multiplied dark brown on the manila (r10 baked it in Grenze). Study r10 §6.1: open on an object that names the series — the folder IS the title card.",
+  "fonts": [],
+  "packs": [
+   "intel_c"
+  ],
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "brand": [
+   "display_font"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "ad458fe3b0bf"
+ },
+ {
+  "id": "casefile.photo_pull",
+  "family": "casefile",
+  "title": "Photo pull: the evidence photo is pulled up out of the folder under a strip of tape",
+  "use_when": "The first piece of evidence / the place the case is about: the case folder lies on the cloth, the real photo (pink-maroon duotone) is pulled straight up out of its pocket with a strip of tape on top while the camera pushes in and tilts up after it.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "variants": {
+     "duo": {
+      "stops": [
+       [
+        0,
+        "{brand:accent|darken:0.82}"
+       ],
+       [
+        0.24,
+        "{brand:accent|darken:0.55|mix:#4A3236:0.5}"
+       ],
+       [
+        0.5,
+        "{brand:accent|lighten:0.45|mix:#9A8A8E:0.45}"
+       ],
+       [
+        0.75,
+        "{brand:accent|lighten:0.68|mix:#D8C8CC:0.4}"
+       ],
+       [
+        1,
+        "{brand:accent|lighten:0.85|mix:#F4ECEE:0.4}"
+       ]
+      ],
+      "amount": 1.0
+     }
+    },
+    "doc": "the evidence photo: the real place / object / document of the case (shown as a pink-maroon duotone)"
+   },
+   "heading": {
+    "type": "text",
+    "required": false,
+    "max_chars": 34,
+    "doc": "optional: the heading typed on the photo's top right ('TEXAS SCHOOL BOOK DEPOSITORY')"
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the case title printed big on the folder ('SECRET CASE', 'THE DEFECTOR')"
+   },
+   "kicker": {
+    "type": "text",
+    "required": false,
+    "max_chars": 10,
+    "doc": "optional: the small line above it ('VOL-1', 'CASE 03')"
+   },
+   "place_year": {
+    "type": "text",
+    "required": false,
+    "max_chars": 18,
+    "doc": "optional: the place and year under it ('Dallas, 1963')"
+   },
+   "folder_front": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_front_blank.png",
+    "doc": "the blank manila folder front",
+    "crop": "none"
+   },
+   "folder_back": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_back.png",
+    "doc": "the folder back with loose-leaf sheets",
+    "crop": "none"
+   },
+   "cloth": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/casefile/kit/cloth.jpg",
+    "doc": "grey crumpled cloth"
+   },
+   "tape": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/tape.png",
+    "doc": "a pink tape strip",
+    "crop": "none"
+   }
+  },
+  "dur": [
+   1.8,
+   3.4
+  ],
+  "dur_default": 2.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.035,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [],
+      "vignette": 0.28,
+      "vig_r": 0.62,
+      "vig_soft": 0.5
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "case_folder_title",
+     "id": "folder",
+     "t": "=(0)+(0.0)",
+     "params": {
+      "front": "{slot:folder_front}",
+      "back": "{slot:folder_back}",
+      "rect": [
+       0.24,
+       0.17,
+       0.74,
+       0.87
+      ],
+      "rise": 0.02,
+      "ease": "outQuad",
+      "out": "=t0+(0)+(dur)",
+      "tilt_from": 0,
+      "from": [
+       0.0,
+       0.0
+      ],
+      "sink": {
+       "t0": "=t0+(0)+(0.3)",
+       "dur": 0.6,
+       "dv": 0.08,
+       "ease": "smooth"
+      }
+     }
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_kicker",
+     "t": "=(0)+(0.0)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:kicker.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(76, 980/max(4, len_kicker)*1.5)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": -91.8,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0.0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0.0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0.0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0.0)+0.02)",
+          0,
+          "outQuad"
+         ],
+         [
+          "=t0+(0)+(0.3)",
+          0
+         ],
+         [
+          "=t0+(0)+(0.3+0.6)",
+          86.4,
+          "smooth"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0.0)",
+          0
+         ],
+         [
+          "=t0+(0)+((0.0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0.0)",
+     "when": "kicker"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_title",
+     "t": "=(0)+(0.0)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:title.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(132, 980/max(6, len_title)*1.55)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 32.9,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0.0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0.0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0.0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0.0)+0.02)",
+          0,
+          "outQuad"
+         ],
+         [
+          "=t0+(0)+(0.3)",
+          0
+         ],
+         [
+          "=t0+(0)+(0.3+0.6)",
+          86.4,
+          "smooth"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0.0)",
+          0
+         ],
+         [
+          "=t0+(0)+((0.0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0.0)",
+     "when": "title"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_place",
+     "t": "=(0)+(0.0)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:place_year}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(58, 980/max(8, len_place_year)*1.7)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 127.4,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0.0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0.0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0.0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0.0)+0.02)",
+          0,
+          "outQuad"
+         ],
+         [
+          "=t0+(0)+(0.3)",
+          0
+         ],
+         [
+          "=t0+(0)+(0.3+0.6)",
+          86.4,
+          "smooth"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0.0)",
+          0
+         ],
+         [
+          "=t0+(0)+((0.0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0.0)",
+     "when": "place_year"
+    },
+    {
+     "skill": "photo_pull_from_folder",
+     "id": "photo",
+     "t": "=(0)+(0.3)",
+     "params": {
+      "photo": "{slot:photo.duo}",
+      "rect": [
+       0.255,
+       -0.265,
+       0.724,
+       0.255
+      ],
+      "from_dv": 0.435,
+      "tape": "{slot:tape}",
+      "tape_at": [
+       0.5,
+       0.1
+      ],
+      "tape_w": 0.17,
+      "tape_rot": 70,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 0.6
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "head",
+     "t": "=(0)+(1.0)",
+     "params": {
+      "lines": [
+       "{slot:heading.upper}"
+      ],
+      "align": "right",
+      "at": [
+       0.70289,
+       -0.2364
+      ],
+      "font": "{brand:text_font}",
+      "size": 29,
+      "cps": 18,
+      "color": "{brand:ink}",
+      "shadow": {
+       "color": "rgba(0,0,0,0.62)",
+       "blur": 2,
+       "dx": 2,
+       "dy": 2
+      },
+      "out": "=t0+(0)+(dur)"
+     },
+     "when": "heading"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_pull",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": -12,
+        "zoom": 1.045,
+        "ease": "hold"
+       },
+       {
+        "t": 0.9,
+        "x": -20.16,
+        "y": -420,
+        "zoom": 1.3,
+        "ease": "smoother"
+       },
+       {
+        "t": "=max(1.0, (dur))",
+        "x": -20.16,
+        "y": -480,
+        "zoom": 1.45,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "cloth",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:cloth}",
+     "fit": "cover",
+     "x": 0,
+     "y": -216.0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "ic": {
+    "decode": {
+     "$cat": []
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.3)",
+    "sound": "paper_whoosh",
+    "db": -14
+   }
+  ],
+  "example": {
+   "photo": "assets/casefile/depository_1963.jpg",
+   "heading": "TEXAS SCHOOL BOOK DEPOSITORY",
+   "title": "SECRET CASE",
+   "kicker": "VOL-1",
+   "place_year": "Dallas, 1963"
+  },
+  "preview_t": [
+   0.35,
+   0.8,
+   2.2
+  ],
+  "notes": "r10 1.85-2.45 s: photo_pull_from_folder (between the folder's back and front, so the front hides its lower part; outCubic 0.6 s; tape ~20° off vertical), the folder sinks 8 %, the camera pushes 1.045 → 1.30 (smoother) and tilts up. Study r10 §6.2: pull the evidence out of the object and keep the object in frame as the anchor.",
+  "fonts": [],
+  "packs": [
+   "intel_c"
+  ],
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "a2cbda977660"
+ },
+ {
+  "id": "casefile.paint_mark",
+  "family": "casefile",
+  "title": "Paint mark: red paint bleeds down the evidence photo from the spot, a red dot seals it",
+  "use_when": "Marking where it happened before any explanation (the window, the room, the spot): red paint bleeds down the real photo from that spot and runs past its edge onto the folder, a dark-red dot seals the spot, the heading and the address type in.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "variants": {
+     "duo": {
+      "stops": [
+       [
+        0,
+        "{brand:accent|darken:0.82}"
+       ],
+       [
+        0.24,
+        "{brand:accent|darken:0.55|mix:#4A3236:0.5}"
+       ],
+       [
+        0.5,
+        "{brand:accent|lighten:0.45|mix:#9A8A8E:0.45}"
+       ],
+       [
+        0.75,
+        "{brand:accent|lighten:0.68|mix:#D8C8CC:0.4}"
+       ],
+       [
+        1,
+        "{brand:accent|lighten:0.85|mix:#F4ECEE:0.4}"
+       ]
+      ],
+      "amount": 1.0
+     }
+    },
+    "doc": "the evidence photo: the real place / object / document of the case (shown as a pink-maroon duotone)"
+   },
+   "heading": {
+    "type": "text",
+    "required": false,
+    "max_chars": 34,
+    "doc": "optional: the heading typed on the photo's top right"
+   },
+   "lines": {
+    "type": "text_lines",
+    "required": false,
+    "min": 1,
+    "max": 2,
+    "max_chars": 30,
+    "doc": "optional: 1-2 typed address / fact lines on the photo's left ('located at 411 Elm Street', 'Dallas, Texas')",
+    "split": "none"
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the case title printed big on the folder ('SECRET CASE', 'THE DEFECTOR')"
+   },
+   "kicker": {
+    "type": "text",
+    "required": false,
+    "max_chars": 10,
+    "doc": "optional: the small line above it ('VOL-1', 'CASE 03')"
+   },
+   "place_year": {
+    "type": "text",
+    "required": false,
+    "max_chars": 18,
+    "doc": "optional: the place and year under it ('Dallas, 1963')"
+   },
+   "folder_front": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_front_blank.png",
+    "doc": "the blank manila folder front",
+    "crop": "none"
+   },
+   "folder_back": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_back.png",
+    "doc": "the folder back with loose-leaf sheets",
+    "crop": "none"
+   },
+   "cloth": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/casefile/kit/cloth.jpg",
+    "doc": "grey crumpled cloth"
+   },
+   "tape": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/tape.png",
+    "doc": "a pink tape strip",
+    "crop": "none"
+   },
+   "paint_map": {
+    "type": "photo",
+    "kit": true,
+    "default": "assets/casefile/kit/paint_map.png",
+    "doc": "the red paint's time map (R = when, G = density)"
+   }
+  },
+  "options": {
+   "u": {
+    "type": "number",
+    "min": 0.1,
+    "max": 0.9,
+    "default": 0.4262,
+    "doc": "the spot on the photo: x (0-1)"
+   },
+   "v": {
+    "type": "number",
+    "min": 0.15,
+    "max": 0.85,
+    "default": 0.64,
+    "doc": "the spot on the photo: y (0-1)"
+   }
+  },
+  "dur": [
+   2.2,
+   4.0
+  ],
+  "dur_default": 2.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.035,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [],
+      "vignette": 0.28,
+      "vig_r": 0.62,
+      "vig_soft": 0.5
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "case_folder_title",
+     "id": "folder",
+     "t": "=(0)+(0)",
+     "params": {
+      "front": "{slot:folder_front}",
+      "back": "{slot:folder_back}",
+      "rect": [
+       0.24,
+       0.17,
+       0.74,
+       0.87
+      ],
+      "rise": 0.02,
+      "ease": "outQuad",
+      "out": "=t0+(0)+(dur)",
+      "tilt_from": 0,
+      "from": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_kicker",
+     "t": "=(0)+(0)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:kicker.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(76, 980/max(4, len_kicker)*1.5)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": -91.8,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0)",
+          0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0)",
+     "when": "kicker"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_title",
+     "t": "=(0)+(0)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:title.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(132, 980/max(6, len_title)*1.55)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 32.9,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0)",
+          0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0)",
+     "when": "title"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_place",
+     "t": "=(0)+(0)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:place_year}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(58, 980/max(8, len_place_year)*1.7)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 127.4,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0)",
+          0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0)",
+     "when": "place_year"
+    },
+    {
+     "skill": "photo_pull_from_folder",
+     "id": "photo_r",
+     "t": "=(0)+(0)",
+     "params": {
+      "photo": "{slot:photo.duo}",
+      "rect": [
+       0.255,
+       -0.265,
+       0.724,
+       0.255
+      ],
+      "from_dv": 0.0,
+      "tape": "{slot:tape}",
+      "tape_at": [
+       0.5,
+       0.1
+      ],
+      "tape_w": 0.17,
+      "tape_rot": 70,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 0.01
+    },
+    {
+     "skill": "paint_bleed",
+     "id": "paint",
+     "t": "=(0)+(0.1)",
+     "params": {
+      "map": "{slot:paint_map}",
+      "rect": [
+       "=0.255+(opt_u-0.4262)*0.469",
+       "=-0.265+(opt_v-0.64)*0.52",
+       "=0.724+(opt_u-0.4262)*0.469",
+       "=0.489+(opt_v-0.64)*0.52"
+      ],
+      "color": "{brand:accent}",
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 1.12
+    },
+    {
+     "skill": "red_dot_stamp",
+     "id": "dot",
+     "t": "=(0)+(0.55)",
+     "params": {
+      "at": [
+       "=0.255+opt_u*0.469",
+       "=-0.265+opt_v*0.52"
+      ],
+      "r": 0.05,
+      "color": "{brand:accent|darken:0.5}",
+      "alpha": 0.86,
+      "blend": "source-over",
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "head",
+     "t": "=(0)+(0.5)",
+     "params": {
+      "lines": [
+       "{slot:heading.upper}"
+      ],
+      "align": "right",
+      "at": [
+       0.70289,
+       -0.2364
+      ],
+      "font": "{brand:text_font}",
+      "size": 29,
+      "cps": 18,
+      "color": "{brand:ink}",
+      "shadow": {
+       "color": "rgba(0,0,0,0.62)",
+       "blur": 2,
+       "dx": 2,
+       "dy": 2
+      },
+      "out": "=t0+(0)+(dur)"
+     },
+     "when": "heading"
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "addr",
+     "t": "=(0)+(0.82)",
+     "params": {
+      "lines": "{slot:lines}",
+      "align": "left",
+      "at": [
+       0.27142,
+       -0.1142
+      ],
+      "font": "{brand:text_font}",
+      "size": 22,
+      "cps": 25,
+      "color": "{brand:ink}",
+      "shadow": {
+       "color": "rgba(0,0,0,0.62)",
+       "blur": 2,
+       "dx": 2,
+       "dy": 2
+      },
+      "out": "=t0+(0)+(dur)"
+     },
+     "when": "lines"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_paint",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -20.16,
+        "y": -480,
+        "zoom": 1.45,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur",
+        "x": -20.16,
+        "y": -525,
+        "zoom": 1.58,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "cloth",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:cloth}",
+     "fit": "cover",
+     "x": 0,
+     "y": -216.0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "ic": {
+    "decode": {
+     "$cat": [
+      "{slot:paint_map}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.1)",
+    "sound": "marker",
+    "db": -14
+   },
+   {
+    "t": "=(0)+(0.55)",
+    "sound": "stamp",
+    "db": -12
+   }
+  ],
+  "example": {
+   "photo": "assets/casefile/depository_1963.jpg",
+   "heading": "TEXAS SCHOOL BOOK DEPOSITORY",
+   "lines": [
+    "located at 411 Elm Street",
+    "Dallas, Texas"
+   ],
+   "title": "SECRET CASE",
+   "kicker": "VOL-1",
+   "place_year": "Dallas, 1963"
+  },
+  "example_options": {
+   "u": 0.4262,
+   "v": 0.64
+  },
+  "preview_t": [
+   0.3,
+   0.9,
+   2.6
+  ],
+  "notes": "r10 2.45-4.0 s: paint_bleed (a baked time map — drips 0-22 %, blooms, the dry-brush swatch, past the bottom edge 70-100 % — multiplied so the photo shows through, 1.12 s), red_dot_stamp ON the spot (pop with 6 % overshoot), typed_fact_lines (one typewriter face). Study r10 §6.3: mark the evidence with the hot colour BEFORE any text explains it.",
+  "fonts": [],
+  "packs": [
+   "intel_c"
+  ],
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "06baa7d7d351"
+ },
+ {
+  "id": "casefile.fact_block",
+  "family": "casefile",
+  "title": "Fact block: a punch-in pans over a typed fact block on the evidence photo, whips up",
+  "use_when": "Three to five typed facts on the evidence (dates, numbers, findings): a hard cut punches into the real duotone photo and pans right onto a centred fact block typing in one typewriter face, then the camera accelerates up into a smeared whip.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "variants": {
+     "duo": {
+      "stops": [
+       [
+        0,
+        "{brand:accent|darken:0.82}"
+       ],
+       [
+        0.24,
+        "{brand:accent|darken:0.55|mix:#4A3236:0.5}"
+       ],
+       [
+        0.5,
+        "{brand:accent|lighten:0.45|mix:#9A8A8E:0.45}"
+       ],
+       [
+        0.75,
+        "{brand:accent|lighten:0.68|mix:#D8C8CC:0.4}"
+       ],
+       [
+        1,
+        "{brand:accent|lighten:0.85|mix:#F4ECEE:0.4}"
+       ]
+      ],
+      "amount": 1.0
+     }
+    },
+    "doc": "the evidence photo: the real place / object / document of the case (shown as a pink-maroon duotone)"
+   },
+   "facts": {
+    "type": "text_lines",
+    "required": true,
+    "min": 3,
+    "max": 5,
+    "max_chars": 38,
+    "doc": "3-5 short documented fact lines (≤ 38 characters each)",
+    "split": "none"
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the case title printed big on the folder ('SECRET CASE', 'THE DEFECTOR')"
+   },
+   "kicker": {
+    "type": "text",
+    "required": false,
+    "max_chars": 10,
+    "doc": "optional: the small line above it ('VOL-1', 'CASE 03')"
+   },
+   "place_year": {
+    "type": "text",
+    "required": false,
+    "max_chars": 18,
+    "doc": "optional: the place and year under it ('Dallas, 1963')"
+   },
+   "folder_front": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_front_blank.png",
+    "doc": "the blank manila folder front",
+    "crop": "none"
+   },
+   "folder_back": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_back.png",
+    "doc": "the folder back with loose-leaf sheets",
+    "crop": "none"
+   },
+   "cloth": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/casefile/kit/cloth.jpg",
+    "doc": "grey crumpled cloth"
+   },
+   "tape": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/tape.png",
+    "doc": "a pink tape strip",
+    "crop": "none"
+   }
+  },
+  "dur": [
+   2.2,
+   3.6
+  ],
+  "dur_default": 2.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.035,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+(0)"
+      ],
+      "vignette": 0.28,
+      "vig_r": 0.62,
+      "vig_soft": 0.5
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "case_folder_title",
+     "id": "folder",
+     "t": "=(0)+(0)",
+     "params": {
+      "front": "{slot:folder_front}",
+      "back": "{slot:folder_back}",
+      "rect": [
+       0.24,
+       0.17,
+       0.74,
+       0.87
+      ],
+      "rise": 0.02,
+      "ease": "outQuad",
+      "out": "=t0+(0)+(dur)",
+      "tilt_from": 0,
+      "from": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_kicker",
+     "t": "=(0)+(0)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:kicker.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(76, 980/max(4, len_kicker)*1.5)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": -91.8,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0)",
+          0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0)",
+     "when": "kicker"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_title",
+     "t": "=(0)+(0)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:title.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(132, 980/max(6, len_title)*1.55)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 32.9,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0)",
+          0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0)",
+     "when": "title"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_place",
+     "t": "=(0)+(0)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:place_year}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(58, 980/max(8, len_place_year)*1.7)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 127.4,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0)",
+          0.0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0)",
+          0
+         ],
+         [
+          "=t0+(0)+((0)+0.02)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+(0)+(dur)",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur)-(0)",
+     "when": "place_year"
+    },
+    {
+     "skill": "photo_pull_from_folder",
+     "id": "photo_r",
+     "t": "=(0)+(0)",
+     "params": {
+      "photo": "{slot:photo.duo}",
+      "rect": [
+       0.255,
+       -0.265,
+       0.724,
+       0.255
+      ],
+      "from_dv": 0.0,
+      "tape": "{slot:tape}",
+      "tape_at": [
+       0.5,
+       0.1
+      ],
+      "tape_w": 0.17,
+      "tape_rot": 70,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 0.01
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "facts",
+     "t": "=(0)+(0.17)",
+     "params": {
+      "lines": "{slot:facts}",
+      "align": "center",
+      "at": [
+       0.61379,
+       0.0964
+      ],
+      "font": "{brand:text_font}",
+      "size": 15,
+      "cps": 85,
+      "gap": 0.02,
+      "color": "{brand:ink|darken:0.05}",
+      "shadow": {
+       "color": "rgba(0,0,0,0.62)",
+       "blur": 2,
+       "dx": 2,
+       "dy": 2
+      },
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_facts",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -92.2,
+        "y": -478.01,
+        "zoom": 2.45,
+        "ease": "hold"
+       },
+       {
+        "t": "=(dur)-0.27*0.45",
+        "x": 33.87,
+        "y": -461.16,
+        "zoom": 2.7,
+        "ease": "outQuad"
+       },
+       {
+        "t": "=(dur)-0.27",
+        "x": 87.9,
+        "y": -455.54,
+        "zoom": 2.8,
+        "ease": "outQuad"
+       },
+       {
+        "t": "=(dur)-0.01",
+        "x": 87.9,
+        "y": -685.5,
+        "zoom": 2.92,
+        "ease": "inCubic"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "whip_blur_exit",
+     "id": "whip",
+     "t": "=(0)+((dur)-0.27)",
+     "params": {
+      "n": 8,
+      "span": 0.03,
+      "dir": [
+       0,
+       1
+      ],
+      "smear_px": 18,
+      "smear_from": 0.2
+     },
+     "dur": 0.27
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "cloth",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:cloth}",
+     "fit": "cover",
+     "x": 0,
+     "y": -216.0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "ic": {
+    "decode": {
+     "$cat": []
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.17)",
+    "sound": "typewriter",
+    "db": -16
+   }
+  ],
+  "example": {
+   "photo": "assets/casefile/depository_1963.jpg",
+   "facts": [
+    "Seven floors, at 411 Elm Street.",
+    "On November 22, 1963, official",
+    "investigations concluded, shots came",
+    "from its sixth-floor corner window.",
+    "Since 1989, it has been a museum."
+   ],
+   "title": "SECRET CASE"
+  },
+  "preview_t": [
+   0.3,
+   1.4,
+   2.5
+  ],
+  "notes": "r10 4.0-6.53 s: punch_in to ×2.45 (the reel shows ~85 % of the photo, its bottom edge + sheets), a decaying pan to ×2.8, the facts at 85 cps centred so the block keeps its shape, the exit: an accelerating move up (y −230, ×1.04) + whip_blur_exit (sub-pose blur, vertical smear 18 px). Study r10 §6.4-6.5: facts are typed, never animated; hard cut every 2-2.5 s, always into motion.",
+  "fonts": [],
+  "packs": [
+   "intel_c"
+  ],
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "759f2532fe7f"
+ },
+ {
+  "id": "casefile.desktop_caption",
+  "family": "casefile",
+  "title": "Desktop windows: the real picture in a media player on an old desktop, a red caption types",
+  "use_when": "Naming the event over its real picture (November 22, 1963 — Assassination of President Kennedy): the picture plays in a media-player window on an early-2000s desktop, the camera punches in and travels into it and a red caption types over it.",
+  "slots": {
+   "picture": {
+    "type": "photo",
+    "required": true,
+    "doc": "the real picture / footage still of the event (inside the player window)"
+   },
+   "caption": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 3,
+    "max_chars": 22,
+    "doc": "the red caption, 1-3 short lines ('November 22, 1963', 'Assassination Of', 'President Kennedy')",
+    "split": "none"
+   },
+   "desk_back": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/casefile/kit/desk_back.jpg",
+    "doc": "an early-2000s desktop wallpaper"
+   },
+   "desk_player": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/desk_player.png",
+    "doc": "a media-player window (generic chrome)",
+    "crop": "none"
+   },
+   "desk_form1": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/desk_form1.png",
+    "doc": "a dialog window in front",
+    "crop": "none"
+   }
+  },
+  "dur": [
+   2.4,
+   4.2
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.035,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+(0)",
+       "=t0+(0)+(min(1.07, (dur)*0.35))"
+      ],
+      "vignette": 0.28,
+      "vig_r": 0.62,
+      "vig_soft": 0.5
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "desktop_windows_media",
+     "id": "desk",
+     "t": "=(0)+(0)",
+     "params": {
+      "plate": "{slot:desk_back}",
+      "player": "{slot:desk_player}",
+      "picture": "{slot:picture}",
+      "front": [
+       {
+        "img": "{slot:desk_form1}",
+        "rect": [
+         0.01,
+         0.06,
+         0.3728,
+         0.4989
+        ]
+       }
+      ],
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "whip_blur_exit",
+     "id": "deskin",
+     "t": "=(0)+(0)",
+     "params": {
+      "n": 6,
+      "span": 0.04
+     },
+     "dur": 0.133
+    },
+    {
+     "skill": "whip_blur_exit",
+     "id": "travel",
+     "t": "=(0)+(min(1.07, (dur)*0.35))",
+     "params": {
+      "n": 8,
+      "span": 0.05
+     },
+     "dur": 0.333
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "caption",
+     "t": "=(0)+(min(1.07, (dur)*0.35)+0.47)",
+     "params": {
+      "lines": "{slot:caption}",
+      "align": "center",
+      "at": [
+       0.4775,
+       0.408
+      ],
+      "font": "{brand:text_font}",
+      "weight": 700,
+      "size": 34,
+      "lh": 1.12,
+      "cps": 80,
+      "gap": 0.0,
+      "color": "{brand:accent}",
+      "glow": {
+       "color": "{brand:accent|alpha:0.55}",
+       "px": 3
+      },
+      "shadow": {
+       "color": "rgba(0,0,0,0.75)",
+       "blur": 3,
+       "dx": 2,
+       "dy": 2
+      },
+      "order": 13,
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_desk",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -40,
+        "y": 30,
+        "zoom": 1.3,
+        "ease": "hold"
+       },
+       {
+        "t": 0.13,
+        "x": -14.7,
+        "y": 11.0,
+        "zoom": 1.11,
+        "ease": "linear"
+       },
+       {
+        "t": 0.45,
+        "x": 0.5,
+        "y": 2.0,
+        "zoom": 1.02,
+        "ease": "outQuad"
+       },
+       {
+        "t": "=min(1.07, (dur)*0.35)-0.01",
+        "x": 8,
+        "y": 4,
+        "zoom": 1.025,
+        "ease": "linear"
+       },
+       {
+        "t": "=min(1.07, (dur)*0.35)",
+        "x": -384.0,
+        "y": -216.0,
+        "zoom": 1.6,
+        "ease": "hold"
+       },
+       {
+        "t": "=min(1.07, (dur)*0.35)+0.9",
+        "x": -43.2,
+        "y": -59.4,
+        "zoom": 1.78,
+        "ease": "outCubic"
+       },
+       {
+        "t": "=max((min(1.07, (dur)*0.35))+1.0, (dur))",
+        "x": -37.2,
+        "y": -59.4,
+        "zoom": 1.86,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": []
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "ic": {
+    "decode": {
+     "$cat": []
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0)",
+    "sound": "whoosh_deep",
+    "db": -14
+   },
+   {
+    "t": "=(0)+(min(1.07, (dur)*0.35))",
+    "sound": "tick",
+    "db": -16
+   },
+   {
+    "t": "=(0)+(min(1.07, (dur)*0.35)+0.47)",
+    "sound": "typewriter",
+    "db": -14
+   }
+  ],
+  "example": {
+   "picture": "assets/casefile/lbj_oath_1963.jpg",
+   "caption": [
+    "November 22, 1963",
+    "Assassination Of",
+    "President Kennedy"
+   ]
+  },
+  "preview_t": [
+   0.3,
+   1.4,
+   3.2
+  ],
+  "notes": "r10 6.53-10 s: desktop_windows_media (generic chrome, no logos; 'Form1' in front hides the caption's first letters like the reel), arrival at 1.3× already moving, a punch-in to ×1.6 on the upper left, the travel into the player (×1.78), typed_fact_lines in the text face bold red with a glow. Study r10 §6.6-6.7: footage arrives inside period frames; the final red caption names the event while the camera pushes.",
+  "fonts": [],
+  "packs": [
+   "intel_c"
+  ],
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "brand": [
+   "text_font",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "76e9ee7197e8"
+ },
+ {
+  "id": "casefile.x_case_open",
+  "family": "casefile",
+  "title": "r10 case opening: folder title → evidence pulled → paint + dot + typed → punch into the facts, whip",
+  "use_when": "The cold open of an investigation in one document world (6-8 s): the case folder rises as the title, the real evidence photo is pulled out of it, red paint and a dot mark the spot, facts type, a punch-in pans over the fact block and whips up.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "variants": {
+     "duo": {
+      "stops": [
+       [
+        0,
+        "{brand:accent|darken:0.82}"
+       ],
+       [
+        0.24,
+        "{brand:accent|darken:0.55|mix:#4A3236:0.5}"
+       ],
+       [
+        0.5,
+        "{brand:accent|lighten:0.45|mix:#9A8A8E:0.45}"
+       ],
+       [
+        0.75,
+        "{brand:accent|lighten:0.68|mix:#D8C8CC:0.4}"
+       ],
+       [
+        1,
+        "{brand:accent|lighten:0.85|mix:#F4ECEE:0.4}"
+       ]
+      ],
+      "amount": 1.0
+     }
+    },
+    "doc": "the evidence photo: the real place / object / document of the case (shown as a pink-maroon duotone)"
+   },
+   "heading": {
+    "type": "text",
+    "required": false,
+    "max_chars": 34,
+    "doc": "optional: the heading typed on the photo"
+   },
+   "lines": {
+    "type": "text_lines",
+    "required": false,
+    "min": 1,
+    "max": 2,
+    "max_chars": 30,
+    "doc": "optional: 1-2 typed address lines",
+    "split": "none"
+   },
+   "facts": {
+    "type": "text_lines",
+    "required": true,
+    "min": 3,
+    "max": 5,
+    "max_chars": 38,
+    "doc": "3-5 short documented fact lines",
+    "split": "none"
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the case title printed big on the folder ('SECRET CASE', 'THE DEFECTOR')"
+   },
+   "kicker": {
+    "type": "text",
+    "required": false,
+    "max_chars": 10,
+    "doc": "optional: the small line above it ('VOL-1', 'CASE 03')"
+   },
+   "place_year": {
+    "type": "text",
+    "required": false,
+    "max_chars": 18,
+    "doc": "optional: the place and year under it ('Dallas, 1963')"
+   },
+   "folder_front": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_front_blank.png",
+    "doc": "the blank manila folder front",
+    "crop": "none"
+   },
+   "folder_back": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/folder_back.png",
+    "doc": "the folder back with loose-leaf sheets",
+    "crop": "none"
+   },
+   "cloth": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/casefile/kit/cloth.jpg",
+    "doc": "grey crumpled cloth"
+   },
+   "tape": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/casefile/kit/tape.png",
+    "doc": "a pink tape strip",
+    "crop": "none"
+   },
+   "paint_map": {
+    "type": "photo",
+    "kit": true,
+    "default": "assets/casefile/kit/paint_map.png",
+    "doc": "the red paint's time map (R = when, G = density)"
+   }
+  },
+  "options": {
+   "u": {
+    "type": "number",
+    "min": 0.1,
+    "max": 0.9,
+    "default": 0.4262,
+    "doc": "the spot on the photo: x"
+   },
+   "v": {
+    "type": "number",
+    "min": 0.15,
+    "max": 0.85,
+    "default": 0.64,
+    "doc": "the spot on the photo: y"
+   }
+  },
+  "dur": [
+   6.0,
+   8.0
+  ],
+  "dur_default": 6.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.035,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(dur*0.62)+(0)"
+      ],
+      "vignette": 0.28,
+      "vig_r": 0.62,
+      "vig_soft": 0.5
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "case_folder_title",
+     "id": "folder",
+     "t": "=(0)+(0.17)",
+     "params": {
+      "front": "{slot:folder_front}",
+      "back": "{slot:folder_back}",
+      "rect": [
+       0.24,
+       0.17,
+       0.74,
+       0.87
+      ],
+      "rise": 0.95,
+      "ease": "outQuad",
+      "out": "=t0+dur",
+      "tilt_from": 4,
+      "from": [
+       -0.26,
+       0.92
+      ],
+      "sink": {
+       "t0": "=t0+(0)+(dur*0.27+0.3)",
+       "dur": 0.6,
+       "dv": 0.08,
+       "ease": "smooth"
+      }
+     }
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_kicker",
+     "t": "=(0)+(0.17)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:kicker.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(76, 980/max(4, len_kicker)*1.5)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": -91.8,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0.17)",
+          -499.2
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0.17)",
+          993.6
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ],
+         [
+          "=t0+(0)+(dur*0.27+0.3)",
+          0
+         ],
+         [
+          "=t0+(0)+(dur*0.27+0.3+0.6)",
+          86.4,
+          "smooth"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0.17)",
+          4
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+dur",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur*0.27)-(0.17)",
+     "when": "kicker"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_title",
+     "t": "=(0)+(0.17)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:title.upper}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(132, 980/max(6, len_title)*1.55)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 32.9,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0.17)",
+          -499.2
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0.17)",
+          993.6
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ],
+         [
+          "=t0+(0)+(dur*0.27+0.3)",
+          0
+         ],
+         [
+          "=t0+(0)+(dur*0.27+0.3+0.6)",
+          86.4,
+          "smooth"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0.17)",
+          4
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+dur",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur*0.27)-(0.17)",
+     "when": "title"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "print_place",
+     "t": "=(0)+(0.17)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:place_year}",
+       "font": "{brand:display_font}",
+       "weight": 700,
+       "size": "=min(58, 980/max(8, len_place_year)*1.7)",
+       "color": "#2E1715",
+       "op": 0.92,
+       "blend": "multiply",
+       "x": -19.2,
+       "y": 127.4,
+       "z": 1,
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "align": "center",
+       "order": 4.5,
+       "keys": {
+        "dx": [
+         [
+          "=t0+(0)+(0.17)",
+          -499.2
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ],
+        "dy": [
+         [
+          "=t0+(0)+(0.17)",
+          993.6
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ],
+         [
+          "=t0+(0)+(dur*0.27+0.3)",
+          0
+         ],
+         [
+          "=t0+(0)+(dur*0.27+0.3+0.6)",
+          86.4,
+          "smooth"
+         ]
+        ],
+        "rot": [
+         [
+          "=t0+(0)+(0.17)",
+          4
+         ],
+         [
+          "=t0+(0)+((0.17)+0.95)",
+          0,
+          "outQuad"
+         ]
+        ]
+       },
+       "out": "=t0+dur",
+       "tags": [
+        "text",
+        "print"
+       ]
+      }
+     },
+     "dur": "=(dur*0.27)-(0.17)",
+     "when": "place_year"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_folder",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": 1.1,
+        "x": 6,
+        "y": -4,
+        "zoom": 1.005,
+        "ease": "linear"
+       },
+       {
+        "t": "=max(1.2, (dur*0.27))",
+        "x": 0,
+        "y": -12,
+        "zoom": 1.045,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=dur*0.27"
+    },
+    {
+     "skill": "photo_pull_from_folder",
+     "id": "photo",
+     "t": "=(dur*0.27)+(0.3)",
+     "params": {
+      "photo": "{slot:photo.duo}",
+      "rect": [
+       0.255,
+       -0.265,
+       0.724,
+       0.255
+      ],
+      "from_dv": 0.435,
+      "tape": "{slot:tape}",
+      "tape_at": [
+       0.5,
+       0.1
+      ],
+      "tape_w": 0.17,
+      "tape_rot": 70,
+      "out": "=t0+dur"
+     },
+     "dur": 0.6
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_pull",
+     "t": "=(dur*0.27)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": -12,
+        "zoom": 1.045,
+        "ease": "hold"
+       },
+       {
+        "t": 0.9,
+        "x": -20.16,
+        "y": -420,
+        "zoom": 1.3,
+        "ease": "smoother"
+       },
+       {
+        "t": "=max(1.0, (dur*0.13))",
+        "x": -20.16,
+        "y": -480,
+        "zoom": 1.45,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=dur*0.13"
+    },
+    {
+     "skill": "paint_bleed",
+     "id": "paint",
+     "t": "=(dur*0.40)+(0.1)",
+     "params": {
+      "map": "{slot:paint_map}",
+      "rect": [
+       "=0.255+(opt_u-0.4262)*0.469",
+       "=-0.265+(opt_v-0.64)*0.52",
+       "=0.724+(opt_u-0.4262)*0.469",
+       "=0.489+(opt_v-0.64)*0.52"
+      ],
+      "color": "{brand:accent}",
+      "out": "=t0+dur"
+     },
+     "dur": 1.12
+    },
+    {
+     "skill": "red_dot_stamp",
+     "id": "dot",
+     "t": "=(dur*0.40)+(0.55)",
+     "params": {
+      "at": [
+       "=0.255+opt_u*0.469",
+       "=-0.265+opt_v*0.52"
+      ],
+      "r": 0.05,
+      "color": "{brand:accent|darken:0.5}",
+      "alpha": 0.86,
+      "blend": "source-over",
+      "out": "=t0+dur"
+     }
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "head",
+     "t": "=(dur*0.40)+(0.5)",
+     "params": {
+      "lines": [
+       "{slot:heading.upper}"
+      ],
+      "align": "right",
+      "at": [
+       0.70289,
+       -0.2364
+      ],
+      "font": "{brand:text_font}",
+      "size": 29,
+      "cps": 18,
+      "color": "{brand:ink}",
+      "shadow": {
+       "color": "rgba(0,0,0,0.62)",
+       "blur": 2,
+       "dx": 2,
+       "dy": 2
+      },
+      "out": "=t0+(dur*0.40)+(dur*0.22)"
+     },
+     "when": "heading"
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "addr",
+     "t": "=(dur*0.40)+(0.82)",
+     "params": {
+      "lines": "{slot:lines}",
+      "align": "left",
+      "at": [
+       0.27142,
+       -0.1142
+      ],
+      "font": "{brand:text_font}",
+      "size": 22,
+      "cps": 25,
+      "color": "{brand:ink}",
+      "shadow": {
+       "color": "rgba(0,0,0,0.62)",
+       "blur": 2,
+       "dx": 2,
+       "dy": 2
+      },
+      "out": "=t0+(dur*0.40)+(dur*0.22)"
+     },
+     "when": "lines"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_paint",
+     "t": "=(dur*0.40)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -20.16,
+        "y": -480,
+        "zoom": 1.45,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur*0.22",
+        "x": -20.16,
+        "y": -525,
+        "zoom": 1.58,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=dur*0.22"
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "facts",
+     "t": "=(dur*0.62)+(0.17)",
+     "params": {
+      "lines": "{slot:facts}",
+      "align": "center",
+      "at": [
+       0.61379,
+       0.0964
+      ],
+      "font": "{brand:text_font}",
+      "size": 15,
+      "cps": 85,
+      "gap": 0.02,
+      "color": "{brand:ink|darken:0.05}",
+      "shadow": {
+       "color": "rgba(0,0,0,0.62)",
+       "blur": 2,
+       "dx": 2,
+       "dy": 2
+      },
+      "out": "=t0+(dur*0.62)+(dur*0.38)"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_facts",
+     "t": "=(dur*0.62)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -92.2,
+        "y": -478.01,
+        "zoom": 2.45,
+        "ease": "hold"
+       },
+       {
+        "t": "=(dur*0.38)-0.27*0.45",
+        "x": 33.87,
+        "y": -461.16,
+        "zoom": 2.7,
+        "ease": "outQuad"
+       },
+       {
+        "t": "=(dur*0.38)-0.27",
+        "x": 87.9,
+        "y": -455.54,
+        "zoom": 2.8,
+        "ease": "outQuad"
+       },
+       {
+        "t": "=(dur*0.38)-0.01",
+        "x": 87.9,
+        "y": -685.5,
+        "zoom": 2.92,
+        "ease": "inCubic"
+       }
+      ]
+     },
+     "dur": "=dur*0.38"
+    },
+    {
+     "skill": "whip_blur_exit",
+     "id": "whip",
+     "t": "=(dur*0.62)+((dur*0.38)-0.27)",
+     "params": {
+      "n": 8,
+      "span": 0.03,
+      "dir": [
+       0,
+       1
+      ],
+      "smear_px": 18,
+      "smear_from": 0.2
+     },
+     "dur": 0.27
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "cloth",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+dur",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:cloth}",
+     "fit": "cover",
+     "x": 0,
+     "y": -216.0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "ic": {
+    "decode": {
+     "$cat": [
+      "{slot:paint_map}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.1)",
+    "sound": "paper_whoosh",
+    "db": -14
+   },
+   {
+    "t": "=(dur*0.27)+(0.3)",
+    "sound": "paper_whoosh",
+    "db": -14
+   },
+   {
+    "t": "=(dur*0.40)+(0.1)",
+    "sound": "marker",
+    "db": -14
+   },
+   {
+    "t": "=(dur*0.40)+(0.55)",
+    "sound": "stamp",
+    "db": -12
+   },
+   {
+    "t": "=(dur*0.62)+(0.17)",
+    "sound": "typewriter",
+    "db": -16
+   }
+  ],
+  "example": {
+   "photo": "assets/casefile/depository_1963.jpg",
+   "heading": "TEXAS SCHOOL BOOK DEPOSITORY",
+   "lines": [
+    "located at 411 Elm Street",
+    "Dallas, Texas"
+   ],
+   "facts": [
+    "Seven floors, at 411 Elm Street.",
+    "On November 22, 1963, official",
+    "investigations concluded, shots came",
+    "from its sixth-floor corner window."
+   ],
+   "title": "SECRET CASE",
+   "kicker": "VOL-1",
+   "place_year": "Dallas, 1963"
+  },
+  "example_options": {
+   "u": 0.4262,
+   "v": 0.64
+  },
+  "preview_t": [
+   1.0,
+   2.2,
+   3.4,
+   5.6
+  ],
+  "notes": "replicas/r10_depository 0-6.53 s 1:1: one world (folder → pull → paint → punch), one wad clock with the punch-in as its cut.",
+  "fonts": [],
+  "packs": [
+   "intel_c"
+  ],
+  "looks": [
+   "dark-archival",
+   "paper-collage"
+  ],
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "64a89ba640a7"
+ }
+]

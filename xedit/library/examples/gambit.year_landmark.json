@@ -1,0 +1,105 @@
+{
+ "_template": "gambit.year_landmark",
+ "_slots": {
+  "year": "1962",
+  "location": "Washington D.C.",
+  "landmark": "assets/gambit/props/wh_base__gambit.png",
+  "top": "assets/gambit/props/wh_flag__gambit.png"
+ },
+ "_options": {
+  "base_w": 0.86,
+  "base_top": 0.565,
+  "top_x": 0.3743,
+  "top_y": -0.3469
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.4,
+ "duration": 4.4,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "landmark": {
+   "src": "../assets/gambit/props/wh_base__gambit.png",
+   "max": 1400
+  },
+  "top": {
+   "src": "../assets/gambit/props/wh_flag__gambit.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "year_landmark_card",
+   "t": 0.0,
+   "dur": 4.4,
+   "wrap": "year_landmark_card",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "year": "1962",
+   "location": "WASHINGTON D.C.",
+   "base": "landmark",
+   "top": "top",
+   "top_off": [
+    0.3743,
+    -0.3469
+   ],
+   "base_w": 0.86,
+   "base_top": 0.565
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.year_landmark (python3 -m xedit.library.expand spec gambit.year_landmark OUT.json); paths relative to this file"
+}

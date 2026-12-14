@@ -1,0 +1,111 @@
+{
+ "_template": "cobra.coin_money",
+ "_slots": {
+  "photo": "assets/cards/seraph.jpg",
+  "object": "assets/props/briefcase.png",
+  "ring": "A FORTUNE IN ONE BRIEFCASE"
+ },
+ "_options": {
+  "glyph": "$"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "photo": {
+   "src": "../assets/cards/seraph.jpg",
+   "max": 1800
+  },
+  "object": {
+   "src": "../build/crops/872b69a0cbcf3d36.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "iris_photo_reveal",
+   "id": "photo",
+   "t": 0.05,
+   "src": "photo",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "iris": [
+    0.5,
+    0.5
+   ],
+   "margin": 1.06,
+   "until": 3.6
+  },
+  {
+   "skill": "neon_coin_rise",
+   "id": "coin",
+   "t": 1.0,
+   "back": "object",
+   "ring": "A FORTUNE IN ONE BRIEFCASE · ",
+   "glyph": "$",
+   "until": 3.6,
+   "z": 0.99
+  },
+  {
+   "skill": "bokeh_coins",
+   "id": "bcoins",
+   "t": 1.05,
+   "until": 3.6
+  },
+  {
+   "skill": "grade_swing",
+   "id": "g_green",
+   "t": 1.05,
+   "target": "photo",
+   "to": "green",
+   "dur": 0.3
+  },
+  {
+   "skill": "cobra_push",
+   "id": "push",
+   "t": 2.2,
+   "dur": 0.6,
+   "zoom": 1.06
+  }
+ ],
+ "post": {
+  "vignette": 0.66,
+  "bloom": 0.1
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "cobra2"
+ ],
+ "_about": "example spec of library template cobra.coin_money (python3 -m xedit.library.expand spec cobra.coin_money OUT.json); paths relative to this file"
+}

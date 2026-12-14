@@ -1,0 +1,71 @@
+{
+ "id": "war_animated_atlas_engine_z_hnmcayu2a",
+ "status": "auto",
+ "kind": "reflearn",
+ "version": "1.1-reflearn",
+ "genre": "war",
+ "niche_tags": [
+  "throne",
+  "succession",
+  "royal portrait",
+  "treasury",
+  "siege",
+  "fortress",
+  "dynasty",
+  "border",
+  "treaty",
+  "crown",
+  "empire",
+  "war of succession"
+ ],
+ "fits": [
+  "war",
+  "history_old",
+  "geopolitics"
+ ],
+ "avoid": [
+  "tech",
+  "gaming",
+  "internet",
+  "sports",
+  "true_crime"
+ ],
+ "tones": [
+  "tragedy",
+  "serious"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "Animated Atlas Engine",
+ "reference": "Why did the Spanish Empire collapse? (Z_hNMcayu2A)",
+ "video": "Z_hNMcayu2A",
+ "views": 1930581,
+ "ratio": 12.96,
+ "channel_hidden": true,
+ "channel_key": "fff61922282d",
+ "briefs": [],
+ "first_title": "The War That Cost Spain Its Empire",
+ "titles": [
+  "the-war-that-cost-spain-its-empire"
+ ],
+ "written": "2026-10-14 15:58",
+ "valid": {
+  "browser": false,
+  "kept": [
+   "title",
+   "living_map",
+   "ruler_plaque",
+   "war_glyph",
+   "decree_bubble",
+   "cold_open_wide",
+   "dynastic_claim",
+   "thumbnail_wall"
+  ],
+  "critique": null
+ },
+ "minutes": 25.7,
+ "usd": 0.006
+}

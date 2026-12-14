@@ -1,0 +1,132 @@
+{
+ "_template": "intel.kicker_title",
+ "_slots": {
+  "place": "assets/intel/places/pyongyang_square.jpg",
+  "kicker": "The Bombing Of",
+  "title": "Flight 858"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.9,
+ "duration": 2.9,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/intel/places/pyongyang_square.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.7,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 2.9
+  },
+  {
+   "skill": "kicker_type",
+   "id": "kicker",
+   "t": 0.2,
+   "text": "The Bombing Of",
+   "font": "Courier Prime",
+   "size": 73,
+   "color": "#D64C62",
+   "y": -108,
+   "reset_camera": false,
+   "end": 2.9
+  },
+  {
+   "skill": "flicker_letter_title",
+   "id": "title",
+   "t": 0.95,
+   "text": "FLIGHT 858",
+   "font": "Anton",
+   "size": 165,
+   "y": 36,
+   "c0": "#C8102E",
+   "c1": "#D64C62",
+   "window": 0.9,
+   "end": 2.9
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 2.9,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 2.9,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2300,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 2,
+   "op": 1,
+   "grade": {
+    "b": 0.42,
+    "c": 1.05,
+    "s": 0.5
+   },
+   "tags": [
+    "plate"
+   ],
+   "keep": true
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.kicker_title (python3 -m xedit.library.expand spec intel.kicker_title OUT.json); paths relative to this file"
+}

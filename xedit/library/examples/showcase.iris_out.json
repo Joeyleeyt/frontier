@@ -1,0 +1,112 @@
+{
+ "_template": "showcase.iris_out",
+ "_slots": {
+  "place": "assets/places/mist_park.jpg",
+  "person": "assets/people/oswald_minsk.png",
+  "title": "Before Dallas"
+ },
+ "_options": {
+  "grade": "warm_film"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.8,
+ "duration": 3.8,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/mist_park.jpg",
+   "max": 2400
+  },
+  "person": {
+   "src": "../assets/people/oswald_minsk.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.8,
+   "plate": "place",
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.3,
+   "grade": "warm_film",
+   "occluder": null,
+   "particles": "dust",
+   "n": 18,
+   "push": 0.04,
+   "drift": -8,
+   "fade_in": 0.25,
+   "plate_dof": 0.9
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "title",
+   "t": 0.3,
+   "dur": 2.8,
+   "text": "Before Dallas",
+   "font": "EB Garamond",
+   "color": "#E9E1CF",
+   "size": 138.46153846153845,
+   "pos": [
+    0.7,
+    0.5
+   ],
+   "word_gap": 0.4,
+   "exit": 0.3
+  },
+  {
+   "skill": "sc_iris",
+   "id": "iris",
+   "t": 2.0,
+   "dur": 1.8,
+   "r1": 0,
+   "feather": 0.42,
+   "ease": "inOutSine"
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.iris_out (python3 -m xedit.library.expand spec showcase.iris_out OUT.json); paths relative to this file"
+}

@@ -1,0 +1,15 @@
+{
+ "name": "intros6",
+ "js": "intros.js",
+ "label": "engine v6 intro presets",
+ "palette": {"accent": "#E0442B", "ink": "#F2EFE8"},
+ "types": {"rollcall": 4.0, "strips": 3.0, "kinetic": 2.0, "still": 3.0, "signpost": 2.0, "route_badge": 4.0, "dossier": 20.0, "dossier6": 20.0},
+ "fonts": [["Inter", "Inter-Bold.ttf", "700", "normal"], ["Inter SemiBold", "Inter-SemiBold.ttf", "600", "normal"],
+           ["Montserrat", "Montserrat-ExtraBold.ttf", "800", "normal"], ["Montserrat Book", "Montserrat-Book.ttf", "400", "normal"],
+           ["Montserrat Light", "Montserrat-Light.ttf", "300", "normal"], ["Archivo Black", "ArchivoBlack.ttf", "900", "normal"],
+           ["Barlow Condensed", "BarlowCondensed-Bold.ttf", "700", "normal"], ["Oswald", "Oswald-Bold.ttf", "700", "normal"],
+           ["Gelasio Italic", "Gelasio-SemiBoldItalic.ttf", "400", "normal"], ["Lora Italic", "Lora-Italic.ttf", "400", "normal"],
+           ["EB Garamond Italic", "EB-Garamond-Italic.ttf", "400", "normal"], ["Courier Prime", "CourierPrime.ttf", "400", "normal"],
+           ["Space Mono", "SpaceMono-Bold.ttf", "400", "normal"], ["Anton", "Anton-Regular.ttf", "400", "normal"],
+           ["Inter Display", "InterDisplay-Bold.ttf", "700", "normal"]]
+}

@@ -1,0 +1,266 @@
+{
+ "name": "gen_how_leicester_city_b203",
+ "js": "kit.js",
+ "label": "LETTERBOX CAPTION SLAM (learned)",
+ "fonts": [
+  [
+   "LCS Hero",
+   "Anton-Regular.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "LCS Label",
+   "BarlowCondensed-SemiBold.ttf",
+   "600",
+   "normal"
+  ],
+  [
+   "LCS Label",
+   "BarlowCondensed-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "LCS Mono",
+   "CourierPrime.ttf",
+   "400",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#0B0B0D",
+  "ink": "#FFFFFF",
+  "accent": "#FFEA00",
+  "accent2": "#E50914",
+  "muted": "#8A8F98",
+  "black": "#000000"
+ },
+ "types": {
+  "title": 3.6,
+  "stat_ribbon": 3.0,
+  "age_pair": 4.0,
+  "club_band": 3.0,
+  "ledger_stamp": 3.0,
+  "quote_word_fil": 4.0,
+  "pulse_ring": 2.5,
+  "huddle_card": 3.5,
+  "letterbox_slam": 3.4
+ },
+ "min_s": {
+  "title": 2.2,
+  "stat_ribbon": 1.8,
+  "age_pair": 2.6,
+  "club_band": 2.0,
+  "ledger_stamp": 1.8,
+  "quote_word_fil": 2.4,
+  "pulse_ring": 2.0,
+  "huddle_card": 2.2,
+  "letterbox_slam": 1.6
+ },
+ "photo_types": [
+  "age_pair",
+  "club_band",
+  "huddle_card",
+  "ledger_stamp"
+ ],
+ "frame_types": [
+  "letterbox_slam",
+  "pulse_ring",
+  "quote_word_fil"
+ ],
+ "grounds": {
+  "title": [
+   24.0,
+   0.3,
+   0.6
+  ],
+  "stat_ribbon": [
+   18.0,
+   0.42,
+   0.85
+  ],
+  "age_pair": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "club_band": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "ledger_stamp": [
+   8.0,
+   0.62,
+   0.85
+  ],
+  "quote_word_fil": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "pulse_ring": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "huddle_card": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "letterbox_slam": [
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "sounds": {
+  "title": [
+   [
+    0.0,
+    "flash",
+    -10.0
+   ],
+   [
+    0.0,
+    "sub_drop",
+    -6.0
+   ],
+   [
+    0.14,
+    "hit",
+    -11.0
+   ]
+  ],
+  "stat_ribbon": [
+   [
+    0.0,
+    "sub_drop",
+    -5.0
+   ],
+   [
+    0.0,
+    "hit",
+    -10.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -15.0
+   ]
+  ],
+  "age_pair": [
+   [
+    0.0,
+    "whoosh",
+    -12.0
+   ],
+   [
+    0.3,
+    "whoosh",
+    -14.0
+   ],
+   [
+    0.5,
+    "click",
+    -8.0
+   ],
+   [
+    0.62,
+    "click",
+    -9.0
+   ]
+  ],
+  "club_band": [
+   [
+    0.0,
+    "whoosh",
+    -12.0
+   ],
+   [
+    0.25,
+    "stamp",
+    -12.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -15.0
+   ]
+  ],
+  "ledger_stamp": [
+   [
+    0.0,
+    "stamp",
+    -9.0
+   ],
+   [
+    0.0,
+    "film_burn",
+    -20.0
+   ],
+   [
+    0.25,
+    "teletype",
+    -20.0
+   ]
+  ],
+  "quote_word_fil": [
+   [
+    0.0,
+    "click",
+    -18.0
+   ]
+  ],
+  "pulse_ring": [
+   [
+    0.0,
+    "whip",
+    -15.0
+   ],
+   [
+    0.35,
+    "click",
+    -9.0
+   ],
+   [
+    0.45,
+    "ping",
+    -20.0
+   ]
+  ],
+  "huddle_card": [
+   [
+    0.0,
+    "crowd",
+    -20.0
+   ],
+   [
+    0.4,
+    "whoosh",
+    -14.0
+   ]
+  ],
+  "letterbox_slam": [
+   [
+    0.0,
+    "sub_drop",
+    -5.0
+   ],
+   [
+    0.0,
+    "stamp",
+    -9.0
+   ],
+   [
+    0.9,
+    "glitch",
+    -20.0
+   ]
+  ]
+ },
+ "prompt": "- graphic — a LETTERBOX CAPTION SLAM (learned) scene: real stadium footage and real photos carry the film while heavy condensed uppercase labels slam onto hard black bars, yellow slabs and ribbons with a mechanical snap — big yellow numbers for stats, a red ring for one exact subject — and leave by a cut or a short wipe.\nOne of:\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"how Leicester City won the Premier League\", \"type\": \"title\", \"lines\": [\"Leicester City\", \"5000-1\"], \"slab\": \"2015-16 · Leicester\"}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"the bookmakers priced them at five thousand to one\", \"type\": \"stat_ribbon\", \"value\": \"5000-1\", \"label\": \"title odds, August 2015\"}\n  {\"tool\": \"graphic\", \"cue\": 5, \"words\": \"at twenty-four he was still at Fleetwood Town\", \"type\": \"age_pair\", \"subject\": \"Jamie Vardy\", \"query\": \"Jamie Vardy Fleetwood Town 2011\", \"left_age\": \"24\", \"left_name\": \"Fleetwood Town\", \"right_age\": \"29\", \"right_name\": \"Leicester City\", \"credit\": \"Archive photo, 2011\"}\n  {\"tool\": \"graphic\", \"cue\": 7, \"words\": \"playing non-league football for Stocksbridge Park Steels\", \"type\": \"club_band\", \"subject\": \"Jamie Vardy\", \"query\": \"Jamie Vardy Stocksbridge Park Steels\", \"club\": \"Stocksbridge Park Steels\", \"tag\": \"Tier 8\", \"place\": \"Sheffield, 2010\", \"credit\": \"Archive photo\"}\n  {\"tool\": \"graphic\", \"cue\": 12, \"words\": \"in July 2015 Leicester appointed Claudio Ranieri\", \"type\": \"ledger_stamp\", \"year\": \"2015\", \"date\": \"13 July\", \"place\": \"Leicester, England\", \"subject\": \"Claudio Ranieri\", \"query\": \"Claudio Ranieri unveiled Leicester City manager July 2015\", \"credit\": \"Archive photo, July 2015\"}\n  {\"tool\": \"graphic\", \"cue\": 18, \"words\": \"dilly ding, dilly dong\", \"type\": \"quote_word_fil\", \"quote\": \"Dilly ding, dilly dong\", \"speaker\": \"Claudio Ranieri\", \"credit\": \"Press conference, 2015\"}\n  {\"tool\": \"graphic\", \"cue\": 22, \"words\": \"Vardy scored in eleven games in a row\", \"type\": \"pulse_ring\", \"x\": 0.58, \"y\": 0.42, \"credit\": \"Leicester v Manchester United, 28 Nov 2015\"}\n  {\"tool\": \"graphic\", \"cue\": 30, \"words\": \"Schmeichel, Morgan, Kanté, Mahrez and Vardy\", \"type\": \"huddle_card\", \"subject\": \"Leicester City\", \"query\": \"Leicester City players celebrate Premier League title May 2016\", \"label\": \"Leicester City 2015-16\", \"accent\": \"2015-16\", \"sub\": \"Schmeichel · Morgan · Kanté · Mahrez · Vardy\", \"credit\": \"King Power Stadium, May 2016\"}\n  {\"tool\": \"graphic\", \"cue\": 38, \"words\": \"Leicester City were champions of England\", \"type\": \"letterbox_slam\", \"line1\": \"Premier League\", \"line2\": \"Champions\", \"kicker\": \"7 May 2016\", \"credit\": \"King Power Stadium\"}\nOpen the film with title (the film title in 2-3 short lines, slab = era · place), then stat_ribbon on the 5000-1 odds and age_pair inside the first 20 seconds; open every chapter with title (lines = the chapter name, slab = chapter number · place).\nage_pair: one person at two ages or eras (left = the subject's photo, right = the footage at that moment); club_band: a club, league or non-league origin; ledger_stamp: each time the timeline jumps to a new year or date; huddle_card: the squad or any group of people; letterbox_slam: a title, award or record — at most 3 in the film, the last one for the title win.\nstat_ribbon: one number that carries the story, one number per scene; pulse_ring only on footage where the exact subject's position is known — x and y are its position as fractions of the frame (0-1) — and it carries no text.\nquote_word_fil only for a line the person really said, verbatim, with the speaker; never invent a quote.\nAbout one graphic every 2-3 shots; never the same type twice in a row; every on-screen text names facts only (names, places, dates, numbers), 1-6 words, written in the narration's language.",
+ "learned": true
+}

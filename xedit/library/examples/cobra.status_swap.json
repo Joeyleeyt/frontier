@@ -1,0 +1,139 @@
+{
+ "_template": "cobra.status_swap",
+ "_slots": {
+  "person_a": "assets/people/oswald_mug.png",
+  "person_b": "assets/people/oswald_usmc.png",
+  "place_a": "assets/places/red_corridor.jpg",
+  "place_b": "assets/places/parade_ground.jpg",
+  "label_a": "After the arrest",
+  "label_b": "Before it all"
+ },
+ "_options": {
+  "grade_a": "red_alert",
+  "grade_b": "dusk_gold",
+  "particles": "none"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.8,
+ "duration": 3.8,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person_a": {
+   "src": "../assets/people/oswald_mug.png",
+   "max": 1800,
+   "person": true
+  },
+  "person_b": {
+   "src": "../assets/people/oswald_usmc.png",
+   "max": 1800,
+   "person": true
+  },
+  "place_a": {
+   "src": "../assets/places/red_corridor.jpg",
+   "max": 2400
+  },
+  "place_b": {
+   "src": "../assets/places/parade_ground.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 1.9,
+   "plate": "place_a",
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person_a",
+   "subject_x": 0.68,
+   "grade": "red_alert",
+   "occluder": null,
+   "particles": null,
+   "push": 0.03,
+   "drift": 0,
+   "fade_in": 0.2,
+   "plate_dof": 1.0
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "ta",
+   "t": 0.25,
+   "dur": 1.55,
+   "text": "After the arrest",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 84.375,
+   "pos": [
+    0.3,
+    0.5
+   ],
+   "exit": 0.15,
+   "z": 1.0
+  },
+  {
+   "skill": "swap_wipe",
+   "id": "swap",
+   "t": 1.9,
+   "subject_b": "person_b",
+   "plate_b": "place_b",
+   "grade_b": "dusk_gold",
+   "align": "none"
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "tb",
+   "t": 2.3,
+   "dur": 1.45,
+   "text": "Before it all",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 103.84615384615384,
+   "pos": [
+    0.3,
+    0.5
+   ],
+   "exit": 0.2,
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.status_swap (python3 -m xedit.library.expand spec cobra.status_swap OUT.json); paths relative to this file"
+}

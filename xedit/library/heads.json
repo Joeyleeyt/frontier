@@ -1,0 +1,618 @@
+[
+ {
+  "id": "heads.verdict_triptych",
+  "family": "heads",
+  "title": "Verdict triptych: evidence board → giant-word poster → dossier (createwadnan r03, 1:1)",
+  "use_when": "Cold open / chapter opener on ONE public figure with a documented verdict: context board (prints, place, pins, strings, optional erased person) → the verdict word huge behind his portrait → his typed file. Narration lines on the 2 cuts.",
+  "slots": {
+   "board_a": {
+    "type": "photo",
+    "required": true,
+    "doc": "tall hero print, left (the people / the system: prisoners, a crowd, a street)"
+   },
+   "board_b": {
+    "type": "photo",
+    "required": true,
+    "doc": "landscape print, top right — the vanish (optional) happens here"
+   },
+   "board_c": {
+    "type": "photo",
+    "required": true,
+    "doc": "small print, bottom centre: the place it happened (a memorial, a building)"
+   },
+   "board_b_gone": {
+    "type": "photo",
+    "doc": "OPTIONAL: board_b with one person retouched out, SAME framing (the real retouched print aligned onto the original; an AI removal only for a documented erasure). Given → a red marker loop circles the face, then he dissolves and the loop stays around nothing."
+   },
+   "place_word": {
+    "type": "text",
+    "required": true,
+    "max_chars": 12,
+    "doc": "the place in lowercase, written on the torn strip in red signature script ('moscow')"
+   },
+   "note_lines": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 4,
+    "max_chars": 18,
+    "doc": "red handwriting on the sticky note: 3-4 short factual lines"
+   },
+   "board_text_a": {
+    "type": "text",
+    "doc": "faint grey typewriter paragraph, top right of the board (facts, 200-280 chars)"
+   },
+   "board_text_b": {
+    "type": "text",
+    "doc": "faint grey typewriter paragraph, bottom left (facts, 200-280 chars)"
+   },
+   "verdict_lines": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 2,
+    "max_chars": 4,
+    "doc": "the documented verdict word split in two lines of 3-4 capitals (TER/ROR, TRAI/TOR, MUR/DER)"
+   },
+   "name": {
+    "type": "text",
+    "required": true,
+    "max_chars": 13,
+    "doc": "the surname on the diagonal ribbons ('STALIN'); the template repeats it so one whole surname shows in each corner"
+   },
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "doc": "the subject's portrait: the real photograph, or its symbolic-head edit from xedit/heads.py (horns, crown, strings) — only for a public figure with a documented verdict"
+   },
+   "corner_a": {
+    "type": "photo",
+    "required": true,
+    "doc": "print in the top-left corner (tinted blue, defocused; it is also the photo that sweeps across the lens)"
+   },
+   "corner_b": {
+    "type": "photo",
+    "required": true,
+    "doc": "print in the bottom-right corner (tinted green, defocused)"
+   },
+   "bio": {
+    "type": "text",
+    "required": true,
+    "max_chars": 230,
+    "doc": "the dossier's red typed bio, ~170 characters (it types to the end of the shot, a cut mid-sentence is fine)"
+   },
+   "fields": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 2,
+    "split": "lines",
+    "doc": "'Born: <date>, in <place>.' and 'Family: …' (black, typed fast)"
+   },
+   "slate": {
+    "type": "place_photo",
+    "doc": "OPTIONAL dark slate / chalkboard plate (no people, no text)"
+   },
+   "folder_texture": {
+    "type": "photo",
+    "doc": "OPTIONAL manila paper texture"
+   }
+  },
+  "options": {
+   "cut1": {
+    "type": "number",
+    "min": 0.3,
+    "max": 0.42,
+    "default": 0.3485,
+    "doc": "board → poster cut as a fraction of the duration (put it on the verdict word of the narration)"
+   },
+   "cut2": {
+    "type": "number",
+    "min": 0.58,
+    "max": 0.72,
+    "default": 0.6667,
+    "doc": "poster → dossier cut as a fraction of the duration"
+   },
+   "face_u": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.705,
+    "doc": "the erased face in board_b's print (0 = left)"
+   },
+   "face_v": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.665,
+    "doc": "the erased face in board_b's print (0 = top)"
+   }
+  },
+  "dur": [
+   7.6,
+   10.5
+  ],
+  "dur_default": 8.8,
+  "brand": [
+   "accent2"
+  ],
+  "fonts": [
+   "Babylonica"
+  ],
+  "expand": {
+   "skills": [
+    {
+     "skill": "createwadnan_finish",
+     "id": "finish",
+     "t": 0,
+     "params": {
+      "fps": 15,
+      "scan": 0.06,
+      "scan_period": 6,
+      "chroma_px": 3.5,
+      "vignette": 0.5,
+      "vignette_start": 0.42,
+      "soft_px": 3,
+      "until": "=t0+dur"
+     }
+    },
+    {
+     "skill": "evidence_collage_board",
+     "id": "board",
+     "t": 0,
+     "params": {
+      "end": "=t0+opt_cut1*dur",
+      "photos": [
+       "{slot:board_a}",
+       "{slot:board_b}",
+       "{slot:board_c}"
+      ],
+      "texture": "{slot:slate}",
+      "layout": [
+       {
+        "u": 0.39,
+        "v": 0.5,
+        "w": 0.33,
+        "h": 0.7,
+        "rot": -2,
+        "focus": [
+         0.62,
+         0.5
+        ]
+       },
+       {
+        "u": 0.68,
+        "v": 0.43,
+        "w": 0.36,
+        "h": 0.575,
+        "rot": 5,
+        "focus": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "u": 0.5,
+        "v": 0.65,
+        "w": 0.23,
+        "h": 0.42,
+        "rot": -3,
+        "focus": [
+         0.5,
+         0.55
+        ]
+       }
+      ],
+      "gradeCss": "saturate(0.42) sepia(0.15) contrast(1.05)",
+      "handwriting": "Babylonica",
+      "hand_color": "{brand:accent2|lighten:0.12}",
+      "blocks": {
+       "$cat": [
+        {
+         "$if": "board_text_a",
+         "then": [
+          {
+           "text": "{slot:board_text_a}",
+           "u": 0.66,
+           "v": 0.115,
+           "w": 0.27,
+           "size": 21,
+           "rot": 0
+          }
+         ],
+         "else": []
+        },
+        {
+         "$if": "board_text_b",
+         "then": [
+          {
+           "text": "{slot:board_text_b}",
+           "u": 0.13,
+           "v": 0.67,
+           "w": 0.25,
+           "size": 21,
+           "rot": 0
+          }
+         ],
+         "else": []
+        }
+       ]
+      },
+      "note": {
+       "u": 0.205,
+       "v": 0.275,
+       "w": 0.2,
+       "h": 0.37,
+       "rot": -2,
+       "lines": "{slot:note_lines}"
+      },
+      "strip": {
+       "u": 0.73,
+       "v": 0.67,
+       "w": 0.29,
+       "h": 0.17,
+       "rot": -6,
+       "word": "{slot:place_word.lower}"
+      },
+      "script_t": 0.0667,
+      "script_dur": 0.8,
+      "note_t": 0.3333,
+      "pins_t": 0.8,
+      "links": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "skill": "photo_vanish",
+     "id": "vanish",
+     "when": "board_b_gone",
+     "t": "=opt_cut1*dur*0.6087",
+     "params": {
+      "target": "{id:board}_ph1",
+      "src": "{slot:board_b_gone}",
+      "dur": "=opt_cut1*dur*0.2174",
+      "end": "=t0+opt_cut1*dur",
+      "circle": {
+       "u": "=opt_face_u",
+       "v": "=opt_face_v",
+       "rx": 0.088,
+       "ry": 0.15
+      },
+      "circle_t": "=t0+opt_cut1*dur*0.4348",
+      "circle_draw": 0.3333,
+      "color": "{brand:accent2|lighten:0.15}"
+     }
+    },
+    {
+     "skill": "speed_ramp_camera",
+     "id": "camA",
+     "t": 0,
+     "dur": "=opt_cut1*dur-0.002",
+     "params": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1.0,
+      "entry": {
+       "dist": 0
+      },
+      "drift": [
+       -8,
+       0
+      ],
+      "zoom_ramp": {
+       "to": 1.38,
+       "entry_tau": 0.22,
+       "entry": 0.3,
+       "creep": 0.3,
+       "exit": 0.4,
+       "exit_ramp": 0.6,
+       "power": 3
+      },
+      "whip": true
+     }
+    },
+    {
+     "skill": "giant_word_poster",
+     "id": "poster",
+     "t": "=opt_cut1*dur",
+     "params": {
+      "end": "=t0+opt_cut2*dur",
+      "lines": "{slot:verdict_lines}",
+      "name": "{slot:name.upper}     {slot:name.upper}",
+      "portrait": "{slot:portrait}",
+      "portrait_focus": [
+       0.5,
+       0.3
+      ],
+      "corners": [
+       "{slot:corner_a}",
+       "{slot:corner_b}"
+      ],
+      "polaroid_w": 0.275,
+      "polaroid_h": 0.6,
+      "polaroid_rot": 4,
+      "ribbon_h": 0.13,
+      "xscale": "=1.52 if maxlen_verdict_lines<=3 else 1.18",
+      "tracking": "=4 if maxlen_verdict_lines<=3 else -10",
+      "cap_h": 0.455,
+      "glow_alpha": 0.85,
+      "word_color": "{brand:accent2|lighten:0.08}",
+      "glow": "{brand:accent2}"
+     }
+    },
+    {
+     "skill": "ember_particles",
+     "id": "embers2",
+     "t": "=opt_cut1*dur",
+     "params": {
+      "until": "=t0+opt_cut2*dur",
+      "n": 22,
+      "n_soft": 6,
+      "order": 51
+     }
+    },
+    {
+     "skill": "speed_ramp_camera",
+     "id": "camP1",
+     "t": "=opt_cut1*dur",
+     "dur": 0.7313,
+     "params": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1.1,
+      "entry": {
+       "dist": 0
+      },
+      "drift": [
+       0,
+       0
+      ],
+      "zoom_ramp": {
+       "to": 1.0,
+       "entry_tau": 0.3,
+       "entry": 1.0,
+       "creep": 0.0,
+       "exit": 0.0,
+       "exit_ramp": 0.1
+      },
+      "zoom_whip": false,
+      "whips": [
+       {
+        "t0": 0,
+        "t1": 0.6,
+        "kind": "zoom",
+        "gain": 1.5
+       }
+      ]
+     }
+    },
+    {
+     "skill": "ix_punch_in_cut",
+     "id": "camP2",
+     "t": "=opt_cut1*dur+0.7333",
+     "dur": "=opt_cut2*dur-opt_cut1*dur-0.7353",
+     "params": {
+      "x": -518,
+      "y": 0,
+      "zoom": 2.0,
+      "entry": {
+       "dist": 0
+      },
+      "drift": [
+       0,
+       0
+      ],
+      "zoom_ramp": {
+       "to": 1.85,
+       "entry_tau": 0.9,
+       "entry": 1.0,
+       "creep": 0,
+       "exit": 0,
+       "exit_ramp": 0.1
+      },
+      "zoom_whip": false,
+      "pans": [
+       {
+        "t0": 0.0,
+        "dur": 0.5,
+        "dx": 480,
+        "dy": 0,
+        "ease": "smooth"
+       },
+       {
+        "t0": 0.5,
+        "dur": 1.45,
+        "dx": 96,
+        "dy": 0,
+        "ease": "outQuad"
+       }
+      ],
+      "whips": [
+       {
+        "t0": 0.0,
+        "t1": 0.55
+       }
+      ],
+      "exit": {
+       "dir": [
+        0,
+        1
+       ],
+       "dist": 24,
+       "ramp": 0.2,
+       "power": 2
+      },
+      "whip_gain": 1.0
+     }
+    },
+    {
+     "skill": "ix_occluder_pan",
+     "id": "occ",
+     "t": "=opt_cut1*dur+0.8",
+     "dur": 0.4667,
+     "params": {
+      "src": "{slot:corner_a}",
+      "w": 2000,
+      "h": 1650,
+      "from": [
+       1500,
+       -820
+      ],
+      "to": [
+       -1450,
+       840
+      ]
+     }
+    },
+    {
+     "skill": "manila_folder_dossier",
+     "id": "folder",
+     "t": "=opt_cut2*dur",
+     "params": {
+      "slate": "{slot:slate}",
+      "texture": "{slot:folder_texture}",
+      "photo": "{slot:portrait}",
+      "photo_focus": [
+       0.5,
+       0.3
+      ],
+      "bio": "{slot:bio}",
+      "bio_cps": 60,
+      "bio_t": 0.0667,
+      "fields": "{slot:fields}",
+      "fields_t": [
+       0.4667,
+       0.7333
+      ],
+      "fields_cps": 160,
+      "field_cols": 46,
+      "bio_color": "{brand:accent2|lighten:0.05}"
+     }
+    },
+    {
+     "skill": "speed_ramp_camera",
+     "id": "camF1",
+     "t": "=opt_cut2*dur",
+     "dur": "=(dur-opt_cut2*dur)*0.5-0.002",
+     "params": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1.05,
+      "entry": {
+       "dist": 0
+      },
+      "drift": [
+       0,
+       0
+      ],
+      "zoom_ramp": {
+       "to": 1.0,
+       "entry_tau": 0.16,
+       "entry": 1.0,
+       "creep": 0,
+       "exit": 0,
+       "exit_ramp": 0.1
+      },
+      "zoom_whip": false,
+      "whips": [
+       {
+        "t0": 0,
+        "t1": 0.45,
+        "kind": "zoom",
+        "gain": 0.6
+       }
+      ]
+     }
+    },
+    {
+     "skill": "ix_punch_in_cut",
+     "id": "camF2",
+     "t": "=opt_cut2*dur+(dur-opt_cut2*dur)*0.5",
+     "dur": "=(dur-opt_cut2*dur)*0.5",
+     "params": {
+      "x": -10,
+      "y": -215,
+      "zoom": 1.6,
+      "entry": {
+       "dir": [
+        -1,
+        0
+       ],
+       "dist": 140,
+       "tau": 0.3,
+       "fast": 0,
+       "tau_fast": 0.06
+      },
+      "drift": [
+       -6,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "background": "#000",
+   "post": {
+    "vignette": 0,
+    "grain": 0,
+    "bloom": 0
+   }
+  },
+  "sfx": [
+   {
+    "t": "=opt_cut1*dur+0.7333",
+    "sound": "shutter",
+    "db": -14
+   }
+  ],
+  "example": {
+   "board_a": "assets/heads/board_prisoners.jpg",
+   "board_b": "assets/heads/board_canal.jpg",
+   "board_c": "assets/heads/board_butovo.jpg",
+   "board_b_gone": "assets/heads/board_canal_gone.jpg",
+   "place_word": "moscow",
+   "note_lines": [
+    "the Great Terror",
+    "1937–38:",
+    "681,692 shot",
+    "(NKVD records)"
+   ],
+   "board_text_a": "The Great Purge, or Great Terror, was a campaign of political repression in the Soviet Union. NKVD Order No. 00447 of 30 July 1937 set quotas of arrests and executions for every region. In 1937 and 1938, by the NKVD's own records, 681,692 people were shot.",
+   "board_text_b": "Nikolai Yezhov, head of the NKVD from 1936 to 1938, compiled the lists of names. Stalin's initials appear on 357 of them. Yezhov was arrested in April 1939, shot on 4 February 1940 and retouched out of an official photograph.",
+   "verdict_lines": [
+    "TER",
+    "ROR"
+   ],
+   "name": "Stalin",
+   "portrait": "assets/heads/portrait_stalin_horns.jpg",
+   "corner_a": "assets/heads/corner_gelya.jpg",
+   "corner_b": "assets/heads/corner_office.jpg",
+   "bio": "Joseph Vissarionovich Stalin (born Ioseb Jughashvili; December 18, 1878) was a Soviet revolutionary and politician who led the Soviet Union from 1924 until his death in 1953, ruling",
+   "fields": [
+    "Born: December 18, 1878, in Gori, now Georgia.",
+    "Family: Son of Besarion Jughashvili, a shoemaker; father of Yakov Dzhugashvili, who died in a German camp in 1943."
+   ],
+   "slate": "assets/heads/slate.jpg",
+   "folder_texture": "assets/heads/folder_tex.jpg"
+  },
+  "preview_t": [
+   2.45,
+   3.4,
+   4.95,
+   8.6
+  ],
+  "notes": "1:1 of createwadnan 2035946279646470179 (study: ~/frontier_refs/xedit/study/r03/STUDY.md, replica + how-to: ~/frontier_refs/xedit/replicas/r03_heads/HOW_IT_WAS_MADE.md). Poses on twos (15/s at 30 fps). Shots end 2 ms before the next hold-cut (intel_a shotCamera bug: a previous shot's last key at exactly the cut time wins the next shot's first pose — and the WHOLE shot's zoom when the next shot has no zoom_ramp). The ribbon name is repeated with spaces ('STALIN     STALIN') so one whole surname shows in each corner. Sound in the replica: Epidemic 'Carnivores Align' with its drop (37.2 s) on cut 1."
+ }
+]

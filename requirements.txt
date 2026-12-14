@@ -1,0 +1,24 @@
+# Frontier — install with:  pip install -r requirements.txt
+# Then once more:           playwright install chromium
+
+requests>=2.31
+python-dotenv>=1.0
+flask>=3.0
+playwright>=1.40          # renders the motion graphics in headless Chromium
+faster-whisper>=1.0       # subtitles, and transcribing a voiceover you bring
+av<17                     # faster-whisper 1.2.1 opens audio with metadata_errors=, which PyAV 17+ no longer accepts
+Pillow>=10.0              # thumbnail composition, text measurement
+numpy>=1.24               # sound design, cut detection in footage, depth pop, collage scenes
+opencv-python-headless>=4.8   # VEIL's keeper (loops chained and moved) and the presenter camera moves; pure-ffmpeg fallback without it
+# YouTube footage. yt-dlp needs Python 3.10+; on an older Python install it on its own instead:
+#   Mac: brew install yt-dlp     Windows: winget install yt-dlp.yt-dlp
+yt-dlp[default]>=2026.11.23; python_version >= "3.10"   # [default] brings yt-dlp-ejs: without it YouTube's JS challenge goes unsolved and most videos are "not available"
+pypdf>=4.0              # offer.py: reads back the page each lesson starts on ("page 259 of my book")
+# Imported by the engine but missing until 6.0.1 (10-17: the Style Copier failed on every buyer's app with
+# "No module named 'scipy'"; tests/test_requirements_cover_imports.py now checks every shipped import):
+scipy>=1.11             # Style Copier measurements, the FAST style's sound, the WHO IS intro's music cuts
+fonttools>=4.40         # font names and glyph checks: channels, styles, brand kits, LUMEN
+soundfile>=0.12         # voice and music WAVs for the WHO IS intro
+psutil>=5.9             # free memory on Windows before heavy steps (optional: guessed without it)
+pillow-heif>=0.13       # iPhone HEIC photos in shorts (optional: skipped without it)
+PySocks>=1.7            # SOCKS proxies for YouTube footage (optional: HTTP proxies only without it)

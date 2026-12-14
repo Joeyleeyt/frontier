@@ -1,0 +1,524 @@
+{
+ "_template": "pages.portrait_reveal",
+ "_slots": {
+  "page": "assets/pages/ww2_prologue.jpg",
+  "portrait": "assets/pages/fdr_portrait.jpg"
+ },
+ "_options": {
+  "keep": "annotation",
+  "look": "pg_white"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "page": {
+   "src": "../assets/pages/ww2_prologue.jpg",
+   "max": 4600
+  },
+  "portrait": {
+   "src": "../assets/pages/fdr_portrait.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "pg_look",
+   "id": "pg_look_0",
+   "t": 0.0,
+   "preset": "pg_teal",
+   "dur": 0.05,
+   "vignette": 0.62,
+   "scan": {
+    "period": 14,
+    "amp": 0.026
+   }
+  },
+  {
+   "skill": "pg_look",
+   "id": "pg_look_1",
+   "t": 0.816,
+   "preset": "pg_white",
+   "dur": 0.6,
+   "vignette": 0.95,
+   "scan": {
+    "period": 14,
+    "amp": 0.026
+   }
+  },
+  {
+   "skill": "pg_ground",
+   "id": "pg_ground_2",
+   "t": 0.0,
+   "dur": 3.4
+  },
+  {
+   "skill": "screen_plane_3d",
+   "id": "plane",
+   "t": 0.0,
+   "dur": 3.4,
+   "surface": "plane",
+   "page": "page",
+   "persp": 1700,
+   "cam": [
+    [
+     0.0,
+     {
+      "at": "avatar",
+      "fit_h": 0.53,
+      "fdy": 0.06,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0
+     }
+    ]
+   ],
+   "dof": {
+    "px": [
+     [
+      0.0,
+      0
+     ],
+     [
+      2.04,
+      0
+     ],
+     [
+      2.8899999999999997,
+      6
+     ]
+    ],
+    "band": 0.34,
+    "ramp": 0.3,
+    "far": 1,
+    "near": 0.75
+   },
+   "focus": "avatar",
+   "drift": {
+    "zoom": 0.008
+   },
+   "shutter": 0.024
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_4",
+   "t": 0.0,
+   "dur": 0.45,
+   "surface": "plane",
+   "ease": "outCubic",
+   "at": "avatar",
+   "fdx": 0.0,
+   "fdy": 0.0,
+   "fit_h": 0.53
+  },
+  {
+   "skill": "ui_isolate_reveal",
+   "id": "ui_isolate_reveal_5",
+   "t": 0.612,
+   "dur": 1.53,
+   "surface": "plane",
+   "page": "page",
+   "avatar": "portrait",
+   "box": "avatar",
+   "keep": true,
+   "to": {
+    "at": "avatar",
+    "fit_h": 0.2,
+    "fdx": -0.27,
+    "fdy": 0.02
+   },
+   "glow": {
+    "color": "#F4EEDC",
+    "px": 40,
+    "alpha": 0.42
+   }
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_6",
+   "t": 2.04,
+   "dur": 1.088,
+   "surface": "plane",
+   "ease": "inOutSine",
+   "dx": 40,
+   "rx": 7.0,
+   "ry": -9.0,
+   "rz": -1.5
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "pages"
+ ],
+ "pages": {
+  "page": {
+   "img": "page",
+   "w": 3200,
+   "h": 4300,
+   "theme": "light",
+   "boxes": {
+    "figure": [
+     2076.0,
+     2473.7,
+     876.0,
+     1158.1
+    ],
+    "photo": [
+     2076.0,
+     1020.2,
+     876.0,
+     700.8
+    ],
+    "title": [
+     698.0,
+     612.0,
+     2270.0,
+     66.0
+    ],
+    "hl": [
+     711.6,
+     1928.5,
+     955.3,
+     40.0
+    ],
+    "hl2": [
+     2076.0,
+     3669.5,
+     776.9,
+     67.7
+    ],
+    "avatar": [
+     280,
+     1798,
+     300,
+     300
+    ],
+    "origin": [
+     711.6,
+     1928.5,
+     955.3,
+     40.0
+    ]
+   },
+   "words": {
+    "hl": [
+     [
+      711.6,
+      1928.5,
+      42.9,
+      40.0,
+      "I'm"
+     ],
+     [
+      760.9,
+      1928.5,
+      74.6,
+      40.0,
+      "going"
+     ],
+     [
+      841.8,
+      1928.5,
+      86.6,
+      40.0,
+      "before"
+     ],
+     [
+      934.8,
+      1928.5,
+      122.8,
+      40.0,
+      "Congress"
+     ],
+     [
+      1064.0,
+      1928.5,
+      140.3,
+      40.0,
+      "tomorrow,"
+     ],
+     [
+      1210.7,
+      1928.5,
+      51.4,
+      40.0,
+      "and"
+     ],
+     [
+      1268.5,
+      1928.5,
+      33.2,
+      40.0,
+      "I'd"
+     ],
+     [
+      1308.1,
+      1928.5,
+      47.2,
+      40.0,
+      "like"
+     ],
+     [
+      1361.7,
+      1928.5,
+      27.8,
+      40.0,
+      "to"
+     ],
+     [
+      1395.8,
+      1928.5,
+      92.0,
+      40.0,
+      "dictate"
+     ],
+     [
+      1494.2,
+      1928.5,
+      41.5,
+      40.0,
+      "my"
+     ],
+     [
+      1542.0,
+      1928.5,
+      124.9,
+      40.0,
+      "message."
+     ]
+    ],
+    "hl2": [
+     [
+      2634.2,
+      3669.5,
+      29.2,
+      36.0,
+      "he"
+     ],
+     [
+      2669.1,
+      3669.5,
+      100.9,
+      36.0,
+      "changed"
+     ],
+     [
+      2775.8,
+      3669.5,
+      77.2,
+      36.0,
+      "\"world"
+     ],
+     [
+      2076.0,
+      3701.2,
+      90.1,
+      36.0,
+      "history\""
+     ],
+     [
+      2171.8,
+      3701.2,
+      24.1,
+      36.0,
+      "to"
+     ],
+     [
+      2201.6,
+      3701.2,
+      99.8,
+      36.0,
+      "\"infamy\""
+     ]
+    ],
+    "quote": [
+     [
+      698.0,
+      2459.7,
+      38.8,
+      40.0,
+      "On"
+     ],
+     [
+      743.1,
+      2459.7,
+      63.3,
+      40.0,
+      "draft"
+     ],
+     [
+      812.8,
+      2459.7,
+      45.7,
+      40.0,
+      "No."
+     ],
+     [
+      864.9,
+      2459.7,
+      23.9,
+      40.0,
+      "1,"
+     ],
+     [
+      895.1,
+      2459.7,
+      131.7,
+      40.0,
+      "Roosevelt"
+     ],
+     [
+      1033.2,
+      2459.7,
+      115.0,
+      40.0,
+      "changed"
+     ],
+     [
+      1154.6,
+      2459.7,
+      29.8,
+      40.0,
+      "\"a"
+     ],
+     [
+      1190.7,
+      2459.7,
+      59.7,
+      40.0,
+      "date"
+     ],
+     [
+      1256.8,
+      2459.7,
+      80.3,
+      40.0,
+      "which"
+     ],
+     [
+      1343.5,
+      2459.7,
+      47.2,
+      40.0,
+      "will"
+     ],
+     [
+      1397.0,
+      2459.7,
+      46.8,
+      40.0,
+      "live"
+     ],
+     [
+      1450.2,
+      2459.7,
+      25.4,
+      40.0,
+      "in"
+     ],
+     [
+      1481.9,
+      2459.7,
+      77.2,
+      40.0,
+      "world"
+     ],
+     [
+      1565.5,
+      2459.7,
+      106.3,
+      40.0,
+      "history\""
+     ],
+     [
+      1678.2,
+      2459.7,
+      27.7,
+      40.0,
+      "to"
+     ],
+     [
+      1712.3,
+      2459.7,
+      29.8,
+      40.0,
+      "\"a"
+     ],
+     [
+      1748.4,
+      2459.7,
+      59.7,
+      40.0,
+      "date"
+     ],
+     [
+      1814.5,
+      2459.7,
+      80.3,
+      40.0,
+      "which"
+     ],
+     [
+      1901.2,
+      2459.7,
+      47.2,
+      40.0,
+      "will"
+     ],
+     [
+      1954.8,
+      2459.7,
+      46.8,
+      40.0,
+      "live"
+     ],
+     [
+      2007.9,
+      2459.7,
+      25.4,
+      40.0,
+      "in"
+     ],
+     [
+      698.0,
+      2505.4,
+      109.1,
+      40.0,
+      "infamy,\""
+     ]
+    ]
+   },
+   "chars": {},
+   "lines": {}
+  }
+ },
+ "_about": "example spec of library template pages.portrait_reveal (expand + pages_prep.attach); paths relative to this file"
+}

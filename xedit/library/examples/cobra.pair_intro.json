@@ -1,0 +1,117 @@
+{
+ "_template": "cobra.pair_intro",
+ "_slots": {
+  "left": "assets/people/marina_june.png",
+  "right": "assets/people/oswald_minsk.png",
+  "place": "assets/places/mist_park.jpg",
+  "title": "Marina & Lee"
+ },
+ "_options": {
+  "grade": "teal_past",
+  "particles": "leaves"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "left": {
+   "src": "../assets/people/marina_june.png",
+   "max": 1800,
+   "person": true
+  },
+  "right": {
+   "src": "../assets/people/oswald_minsk.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/mist_park.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.4,
+   "plate": "place",
+   "subject": null,
+   "grade": "teal_past",
+   "occluder": null,
+   "particles": "leaves",
+   "n": 18,
+   "push": 0.03,
+   "drift": 0,
+   "fade_in": 0.2,
+   "plate_dof": 0.8
+  },
+  {
+   "skill": "pair_close_pullback",
+   "id": "pair",
+   "t": 0.3,
+   "dur": 1.0,
+   "left": "left",
+   "right": "right",
+   "gap": 0.23,
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.01,
+   "from_z": 0.52
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "title",
+   "t": 1.5,
+   "dur": 1.7,
+   "text": "Marina & Lee",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 130,
+   "pos": [
+    0.5,
+    0.12
+   ],
+   "exit": 0.2,
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.pair_intro (python3 -m xedit.library.expand spec cobra.pair_intro OUT.json); paths relative to this file"
+}

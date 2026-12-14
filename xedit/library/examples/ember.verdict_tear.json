@@ -1,0 +1,156 @@
+{
+ "_template": "ember.verdict_tear",
+ "_slots": {
+  "place_a": "assets/places/courtroom.jpg",
+  "place_b": "assets/places/prison.jpg",
+  "verdict": "Executed"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.4,
+ "duration": 4.4,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place_a": {
+   "src": "../assets/places/courtroom.jpg",
+   "max": 2400
+  },
+  "place_b": {
+   "src": "../assets/places/prison.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene_a",
+   "t": 0.0,
+   "dur": 1.5,
+   "plate": "place_a",
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "dust": 10
+  },
+  {
+   "skill": "ink_bleed_matte_transition",
+   "id": "ink_out",
+   "t": 1.0,
+   "dur": 0.55,
+   "mode": "out",
+   "origin": [
+    0.95,
+    0.06
+   ]
+  },
+  {
+   "skill": "ink_bleed_matte_transition",
+   "id": "ink_tear",
+   "t": 1.75,
+   "mode": "tear",
+   "tear_dur": 0.55,
+   "clean_at": 0.85,
+   "next": {
+    "id": "scene_b",
+    "plate": "place_b",
+    "grade": "ember_dusk",
+    "frame": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "dur": 2.6500000000000004,
+    "push": 0.034,
+    "push_tau": 1.6,
+    "pivot": [
+     0.5,
+     0.42
+    ],
+    "lights": [
+     {
+      "u": 0.62,
+      "v": 0.18,
+      "r": 0.2,
+      "alpha": 0.14,
+      "color": "#FFB060",
+      "flicker": 0.04
+     }
+    ]
+   }
+  },
+  {
+   "skill": "ember_caption",
+   "id": "word",
+   "t": 1.9,
+   "text": "Executed",
+   "cap": 0.13,
+   "weight": 400,
+   "color": "#D47E31",
+   "glow": 0.5,
+   "glow_px": 20,
+   "at": [
+    0.5,
+    0.115
+   ],
+   "align": "center",
+   "ref_t": 2.2,
+   "sfx_db": -16
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.verdict_tear (python3 -m xedit.library.expand spec ember.verdict_tear OUT.json); paths relative to this file"
+}

@@ -1,0 +1,221 @@
+{
+ "name": "ageless",
+ "order": 200,
+ "label": "AGELESS — typewriter dossier montage",
+ "description": "A voice-led listicle biography: literal stock, AI and raw archive cut every ~3.7 s, broken up by red-and-black typewriter template cards (chapter titles, quote cards, typed keyword lines, graph-paper collages, year rulers, versus chips) Signature graphics: typewriter chapter card, serif quote with cut-out, typed line with red script box, graph-paper photo pair, scrolling year ruler, versus chips with dashed link, wave-line pillarbox ground, literal picture per noun. Footage: archive, stock, photos, screen — native grade kept per source (no LUT, no upscale); B&W archive for the past; glossy AI food stills; non-16:9 on the wave-line ground or a blur-fill band. Grade: no global grade: every source keeps its native colour, grain and resolution; B&W archive for the past; footage under typed text dimmed to ~45 %. No captions.",
+ "tagline": "A voice-led listicle biography: literal stock, AI and raw archive cut every ~3.7 s",
+ "points": [
+  "Typewriter chapter card — vertical gradient to; outline-only grey ghost",
+  "Serif quote with cut-out — black; lora cap left at x 115, max width",
+  "Typed line with red script box — shot dimmed to with a fine white grid at in the",
+  "Graph-paper photo pair — cream paper, grid of lines",
+  "Picture: about 82% footage"
+ ],
+ "script_craft": "story",
+ "cost": "about $0.19 a minute (the voice, footage watching); the copied graphics are drawn on your computer",
+ "render_x": 3.0,
+ "language": "English",
+ "voice": {
+  "provider": "ai33",
+  "engine": "elevenlabs",
+  "model": "eleven_multilingual_v2",
+  "chunk_chars": 900,
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "voice_name": "Roger - Laid-Back, Casual, Resonant",
+  "wavespeed_voice": "Roger",
+  "gender": "male",
+  "note": "Picked from the voice library for the reference narrator's character (conversational, dry and slightly sceptical explainer with wry asides, continuous from frame 1). The reference's own voice is never copied — pick any voice in the Voice step.",
+  "speed": 1.294,
+  "target_wpm": 180,
+  "measured_wpm": 139.1
+ },
+ "features": {
+  "offered": [
+   "ai_images",
+   "motion",
+   "sound",
+   "stock",
+   "youtube"
+  ],
+  "on": [
+   "motion",
+   "sound",
+   "youtube",
+   "stock"
+  ],
+  "prefer": "youtube"
+ },
+ "look": {
+  "title_font": "'Courier Prime', sans-serif",
+  "title_weight": "900",
+  "accent": [
+   "#E02124",
+   "#BF0026",
+   "#C02030",
+   "#EDEBE9",
+   "#E8B23A"
+  ],
+  "warn": "#E02124",
+  "good": "#F0F0F0",
+  "skins": [
+   "paper"
+  ],
+  "caption_accent": "&H2421E0&",
+  "captions": {
+   "off": true,
+   "font": "Inter SemiBold",
+   "size": 46,
+   "upper": false,
+   "karaoke": false,
+   "outline": 0.5,
+   "shadow": 0.5,
+   "line_chars": 44
+  },
+  "footage_grade": "",
+  "dust": false,
+  "vignette": false,
+  "leak": true,
+  "encode": {
+   "preset": "medium",
+   "tune": "film",
+   "crf": 19
+  },
+  "cinema": {
+   "chapter_cards": true,
+   "title_card": false,
+   "year_cards": false,
+   "labels": false,
+   "dust_on_archive": false,
+   "framed_every": 0,
+   "tv_every": 0,
+   "pop_every": 9999,
+   "chapter_items": "number",
+   "chapter_kicker": "number_words",
+   "chapter_word": "Number"
+  },
+  "sound": {
+   "sfx_db": -12,
+   "music_rel_db": -5.3,
+   "duck_db": -4.0,
+   "moods": true,
+   "epidemic": {
+    "music": {
+     "hopeful": "soft warm mid-tempo bed",
+     "curious": "unobtrusive, steady under the voice"
+    },
+    "sfx_flavor": "typewriter_ticks; soft_whoosh; digital_glitch; soft_pop; ratchet_tick",
+    "avoid": [
+     "vocals",
+     "christmas"
+    ]
+   }
+  },
+  "graphics": "kit",
+  "kit": "copy_ageless",
+  "director": true,
+  "footage_taste": "archive; stock; photos; screen; native grade kept per source (no LUT, no upscale); B&W archive for the past; glossy AI food stills; non-16:9 on the wave-line ground or a blur-fill band; dimmed to ~45 % only under keyword captions. Never another channel's graphics, logos, watermarks or burned-in captions. Avoid: no channel mark; no subtitles of the narration; no global colour grade, LUT, added grain or vignette on footage; no camera roll, shake or whip pans; no bounce or overshoot except the red number-tile pop; no cropping non-16:9 sources to fill: use the wave-line ground or a blur-fill band",
+  "youtube": {
+   "hook_s": 65,
+   "hook_window_s": 16,
+   "window_s": 30,
+   "candidates": 3,
+   "repeat": false,
+   "skip_words": [
+    "reaction",
+    "reacts",
+    "react to",
+    "commentary",
+    "gameplay",
+    "fan edit",
+    "fanmade",
+    "fan made",
+    "edit audio",
+    "tiktok",
+    "deepfake",
+    "parody",
+    "lookalike",
+    "look alike",
+    "impersonator",
+    "impression",
+    "cosplay",
+    "karaoke",
+    "cover by",
+    "slideshow",
+    "tribute video",
+    "AI generated",
+    "AI voice",
+    "speed paint",
+    "drawing",
+    "cartoon"
+   ],
+   "judge_rule": "REAL FOOTAGE OF THE REAL PEOPLE ONLY. Good: the named star and the people the narration names in real material — scenes from their films and TV shows, talk-show and news interviews, red carpets, award shows, press conferences, news reports, concerts, home video, paparazzi video. Everything else is \"replace\": another YouTuber's face-cam, reaction or commentary video, a slideshow of photos with music, a fan edit with effects or big text over it, an AI-made or deepfake clip, a lookalike, impersonator or cosplay, a parody or sketch about the star, a cartoon or drawing, a video game. A shot of a DIFFERENT person than the sentence names is \"replace\" — a star's sentence never shows someone else; but a sentence about a show, a film, a band or an event may show its cast, its scenes and its audience, and a sentence about the star's career may show any real scene of the star's work. Huge burned-in subtitles or another channel's title cards across the picture are \"replace\"; a small news-channel logo in a corner is fine. A shot that prominently shows famous people the narration does not name (other stars posing on a red carpet, another show's cast, a host) is \"replace\" too: for an event, a place or a year, show the event itself — its stage, its logo, its crowd — or the people the story is about at it.",
+   "fit": "pillar"
+  },
+  "options_note": "Copied style (footage kit): A voice-led listicle biography: literal stock, AI and raw archive cut every ~3.7 s, broken up by red-and-black typewriter template cards (chapter titles, quote cards, typed keyword lines. Made by the style copier from your reference — refine it with Claude Code.",
+  "soundbites": {
+   "montage": false,
+   "quotes": 1,
+   "max_s": 6.0,
+   "soundups": 0,
+   "intro_min_s": 5.0
+  },
+  "gapfill": {
+   "photos": true,
+   "photos_max": 30,
+   "photos_per_subject": 3,
+   "time_s": 600,
+   "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11. AGELESS 2026-12-14: no locator maps in the gaps (a guessed 'Bedford' landed in England).",
+   "maps": false
+  },
+  "real_stills": {
+   "rule": "Real photographs of exactly what the sentence names: portraits, press and event photos of the real person it names, and real photos of the food, place or object it names (a bowl of blueberries, her farm, a hive). Never a drawing, fan art, a collage, a meme, a photo with a watermark or big text over it, or a different person.",
+   "between_film": false
+  }
+ },
+ "pacing": {
+  "wpm": 180,
+  "cut_s": 3.8,
+  "punch": false,
+  "white_fade": 0.0,
+  "cold_open_s": 0,
+  "graphic_dur_s": 6.0,
+  "graphic_max_s": 14.0,
+  "graphic_every_min": 1.85,
+  "graphic_ratio": 0.18,
+  "scene_share_hook": 0.35,
+  "scene_share_body": 0.25,
+  "hook_s": 66,
+  "body_notes": "Transitions: hard cut — default, ~82 % of transitions, on clause boundaries within 0.5 s before the illustrated; dip fade (0.4 s) — into and out of chapter, quote and toggle cards; glitch dissolve (0.5 s) — entering a template card or the cut-out hero (second half); light leak dissolve (0.5 s) — first transition of the video, a time hop, entering a template insert; old film burn (0.4 s) — rare, out of a science figure; quick flick cut — rhythm gags: 1-3 inserts of 0.3-0.7 s; zoom through (1 s) — once, out of the hook carousel into item 1. Camera: fully still 50 % of the time; stills get a linear push of 1.5-3 %/s (0.3-0.5 %/s on 10-14 s holds), ~30 % locked; pan <= 20 px/s; roll 0 (measured median 0.02 deg/s, swings come from source footage); built cards dead still after their build; moves: still push (4 s) — every still photo; graphic entry pullback (0.8 s) — first frame of a built graphic scene: 125-140 % to 100 %; chapter scale breath (1.5 s) — chapter card: -5 % then +13-15 % after the letters land; carousel truck (6 s) — once, list preview in the hook: truck along tiles #5 to #1 with motion; motion blur on fast moves. Copied style — when each device appears (measured on the reference): chapter_title: each numbered list item; quote_card: 'he told <outlet>' + direct quote; keyword_caption: the hook quote or a thesis/punch line, <= 8 words; paper_grid_collage: two-person comparison or good-vs-bad contrast; timeline_bar: a spoken year or origin date; label_chip_split: A vs B, before vs after, and the closing beat; wave_line_ground: any non-16:9 source; stock_montage_literal: every concrete noun or example; archive_native: biography lines, 'he said', stage; red_number_tiles: list of 2-3 habits, closing recap; bullet_list: a sentence listing 3 items; numbered_tile_carousel: once in the hook; cutout_hero_on_wave: a summary line about the person; blur_fill_band: wide or odd-cropped clips; science_figure_insert: 'studies show', a compound name; glitch_dissolve: entering template cards in the second half. CHANNEL MUST-HAVES: a quote_card on every quote of the person's own words; red_number_tiles exactly once, in the last 90 seconds, as the recap; never two template cards within 8 s; never plan chapter_title (the engine places the item cards).",
+  "hook_notes": "The reference's hook: Open on the subject's quoted answer typed on screen, state age and feat, list the expensive things he does NOT do, reveal the plain twist, preview the N items on a 3D tile row. Transitions: hard cut — default, ~82 % of transitions, on clause boundaries within 0.5 s before the illustrated; dip fade (0.4 s) — into and out of chapter, quote and toggle cards; glitch dissolve (0.5 s) — entering a template card or the cut-out hero (second half); light leak dissolve (0.5 s) — first transition of the video, a time hop, entering a template insert; old film burn (0.4 s) — rare, out of a science figure; quick flick cut — rhythm gags: 1-3 inserts of 0.3-0.7 s; zoom through (1 s) — once, out of the hook carousel into item 1. CHANNEL MUST-HAVES: numbered_tile_carousel once in the hook on the sentence that previews the list; a keyword_caption on the opening quote; a quote_card on every quote of the person's own words."
+ },
+ "stock_queries": [],
+ "prompts": {
+  "outline": "You are the head writer of a YouTube channel: A voice-led listicle biography: literal stock, AI and raw archive cut every ~3.7 s, broken up by red-and-black typewriter template cards (chapter titles, quote cards, typed keyword lines, graph-paper collages, year rulers, versus chips), with every odd-shaped clip set on a static black wave-line gro.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nThe narration runs at about 180 words a minute: give each beat its word budget from its share of LENGTH, and keep the whole plan inside LENGTH.\n\nPlan the video in plain prose as numbered beats (BEAT 1, BEAT 2, ...), each with the facts it states and what is on screen. The picture is real footage and motion graphics: every beat names a person, place, date, object or number that footage or a graphic can show.\n\nTHE SHAPE OF THIS CHANNEL'S VIDEOS (copy the structure, never the reference's words or topic):\nhook 0-5 % (own one-line answer, age contrast, dismiss fancy fixes, twist, list preview, second-person corroboration), numbered items 5-35 % (one chapter card each, ~100 s each; short self-promo after item 2), 'real foundation' non-obvious habits with dates 35-87 %, recap tiles + anti-hype moral + cost/simplicity close 87-100 %\n\nTHE HOOK:\nOpen on the subject's quoted answer typed on screen, state age and feat, list the expensive things he does NOT do, reveal the plain twist, preview the N items on a 3D tile row.\n\nCHAPTERS:\nheading '## <Item> — <3-6 word tagline>' (e.g. '## Eggs — Fresh From Her Own Hens'), narration opening aloud on 'Number one.' / 'Number two.' ... -> what the person does + quote card -> why it works (compound + journal figure or bullets) -> what it replaces (contrast card) -> practical takeaway line\n\nTHE ENDING:\nRecap the 2-3 core habits on red number tiles, contrast hype vs habit with versus chips, close on a plain moral about consistency and low cost, no end card.\n\nEverything is real: real people, places, dates and numbers you are certain of; disputed figures are rounded and said with \"around\". Never invent a quote.\nNo sponsor read, no ad and no plug for a podcast, newsletter, Patreon, merch or another channel — those belonged to the reference channel (a product of the creator's own, when a video has one, comes with its own instructions).\n\nNUMBERED ITEMS (the channel's chapter cards depend on this):\n- Each list item is its own chapter: a heading line '## <Item> — <tagline of 3-6 words>' (e.g. '## Eggs — Fresh From Her Own Hens'), and the item's narration starts with the words 'Number one.' ('Number two.', ...) — said aloud, in list order, counting up.\n- The hook comes before the first heading, with no heading of its own. Later chapters that are not list items never start with 'Number'.\n- Quote the person's own documented words often, each time naming where they said it ('she told People in 2019').",
+  "script": "Write the complete narration for this video from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nLENGTH: [INSERT TARGET LENGTH].\n\nHOW IT SOUNDS\n- About 180 words a minute when read aloud: write to that rhythm.\n- Sentence rules measured on the reference: median ~17 words (p90 30), ~180 wpm, almost no pauses; name a concrete, showable noun in every sentence; cite the outlet before each quote ('he told X'); punch fragments after long sentences ('It's cheap. It's boring.'); hedge health claims ('nobody's claiming...but the research lines up')\n- The opening follows the hook shape: Open on the subject's quoted answer typed on screen, state age and feat, list the expensive things he does NOT do, reveal the plain twist, preview the N items on a 3D tile row.\n- The ending: Recap the 2-3 core habits on red number tiles, contrast hype vs habit with versus chips, close on a plain moral about consistency and low cost, no end card.\n- Every sentence carries something concrete the picture can show: a name, a place, a date, a number, an object.\n- Real facts only. No invented quotes or figures.\n- Plain spoken text only: no stage directions, no speaker labels, no lists. Chapter lines start with \"## \" on their own line.\n- Write dates and numbers the way a narrator reads them aloud.\n- Never say \"in this video\"; never copy the reference video's wording, jokes or catchphrases.\n- No sponsor read, no ad and no plug for a podcast, newsletter, Patreon, merch or another channel — those belonged to the reference channel (a product of the creator's own, when a video has one, comes with its own instructions).\n\nNUMBERED ITEMS (the channel's chapter cards depend on this):\n- Each list item is its own chapter: a heading line '## <Item> — <tagline of 3-6 words>' (e.g. '## Eggs — Fresh From Her Own Hens'), and the item's narration starts with the words 'Number one.' ('Number two.', ...) — said aloud, in list order, counting up.\n- The hook comes before the first heading, with no heading of its own. Later chapters that are not list items never start with 'Number'.\n- Quote the person's own documented words often, each time naming where they said it ('she told People in 2019')."
+ },
+ "thumbnail": {
+  "brief": "In the copied look: A voice-led listicle biography: literal stock, AI and raw archive cut every ~3.7 s, broken up by red-and-black typewriter template cards (chapter titles. Palette #E02124, #BF0026, #C02030; two to four words of headline in the channel's title face; one clear subject; no logos, no channel names.",
+  "accent": "#E02124",
+  "note": "Send Claude five thumbnails you like and ask it to rewrite this brief."
+ },
+ "tab": "production",
+ "draft": false,
+ "copied": {
+  "source": "youtube",
+  "url": "https://www.youtube.com/watch?v=sr-teLabCEg",
+  "title": "Ringo Starr (86) 5 Foods He Eats Daily to Keep His Energy & Never Get Old",
+  "created": 1797256861.8,
+  "depth": "standard",
+  "job": "1214-133523-50e749",
+  "shape": "footage_kit",
+  "engine": "kit",
+  "kit": "copy_ageless",
+  "fidelity": 3.0,
+  "fidelity_devices": 5.95,
+  "fidelity_note": "the finished sample beside the reference",
+  "remote": false,
+  "state": "ready",
+  "published": 1797257424.2,
+  "fidelity_sample": 3.0
+ }
+}

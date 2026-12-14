@@ -1,0 +1,123 @@
+{
+ "_template": "ember.portrait_title",
+ "_slots": {
+  "place": "assets/places/courtroom.jpg",
+  "photo": "assets/cards/rosenbergs.jpg",
+  "title_lines": [
+   "Julius &",
+   "Ethel",
+   "Rosenberg"
+  ],
+  "kicker": "June 1953"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.4,
+ "duration": 4.4,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/courtroom.jpg",
+   "max": 2400
+  },
+  "photo": {
+   "src": "../assets/cards/rosenbergs.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "set",
+   "t": 0.0,
+   "dur": 4.4,
+   "plate": "place",
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02
+  },
+  {
+   "skill": "lib_ink_card",
+   "id": "card",
+   "t": 1.0,
+   "dur": 3.4,
+   "base": "portrait_ink_title_card",
+   "keep": "set",
+   "ink_op": 0.5,
+   "photo": "photo",
+   "photo_x": 0.7,
+   "photo_h": 1.13,
+   "origin": [
+    0.66,
+    0.63
+   ],
+   "gate": [
+    0.37,
+    0.47
+   ],
+   "kicker": "June 1953",
+   "lines": [
+    "Julius &",
+    "Ethel",
+    "Rosenberg"
+   ],
+   "cap": 0.0911111111111111,
+   "title_x": 0.085,
+   "title_y": 0.34,
+   "gap": 0.6
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "lib"
+ ],
+ "_about": "example spec of library template ember.portrait_title (python3 -m xedit.library.expand spec ember.portrait_title OUT.json); paths relative to this file"
+}

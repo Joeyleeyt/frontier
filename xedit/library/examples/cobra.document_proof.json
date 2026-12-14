@@ -1,0 +1,126 @@
+{
+ "_template": "cobra.document_proof",
+ "_slots": {
+  "document": "assets/docs/usmc_record.jpg",
+  "place": "assets/places/parade_ground.jpg",
+  "person": "assets/people/oswald_usmc.png",
+  "date": "1956"
+ },
+ "_options": {
+  "side": "left",
+  "grade": "warm_film",
+  "particles": "dust"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "document": {
+   "src": "../assets/docs/usmc_record.jpg",
+   "max": 1400
+  },
+  "place": {
+   "src": "../assets/places/parade_ground.jpg",
+   "max": 2400
+  },
+  "person": {
+   "src": "../assets/people/oswald_usmc.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.2,
+   "plate": "place",
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.27,
+   "grade": "warm_film",
+   "occluder": null,
+   "particles": "dust",
+   "n": 14,
+   "push": 0.04,
+   "drift": 8,
+   "fade_in": 0.25,
+   "plate_dof": 1.0
+  },
+  {
+   "skill": "floating_doc_card",
+   "id": "doc",
+   "t": 0.3,
+   "dur": 2.9,
+   "doc": "document",
+   "w_frac": 0.291691125,
+   "tilt_deg": -3,
+   "fade_in": 0.35,
+   "fade_out": 0.4,
+   "pos": [
+    0.67,
+    0.45
+   ]
+  },
+  {
+   "skill": "type_date",
+   "id": "date",
+   "t": 1.0,
+   "text": "1956",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 96,
+   "pos": [
+    0.67,
+    0.95
+   ],
+   "anchor": [
+    0.5,
+    1
+   ],
+   "align": "center",
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.document_proof (python3 -m xedit.library.expand spec cobra.document_proof OUT.json); paths relative to this file"
+}

@@ -1,0 +1,380 @@
+{
+ "_template": "blueprint.hero_to_map",
+ "_slots": {
+  "title": [
+   "CHERNOBYL"
+  ],
+  "place": {
+   "name": "Chernobyl NPP",
+   "lat": 51.3892,
+   "lon": 30.0994
+  },
+  "tag": "UKRAINE"
+ },
+ "_options": {
+  "hero": "plant"
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 6.0,
+ "duration": 6.0,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {
+  "m_ua_wide_relief": {
+   "src": "../assets/blueprint/maps/m_ua_wide_relief.png",
+   "max": 2400
+  },
+  "m_ua_wide_land": {
+   "src": "../assets/blueprint/maps/m_ua_wide_land.png",
+   "max": 2400
+  },
+  "m_ua_wide_bord": {
+   "src": "../assets/blueprint/maps/m_ua_wide_bord.png",
+   "max": 2400
+  },
+  "m_ua_wide_hi_ukr": {
+   "src": "../assets/blueprint/maps/m_ua_wide_hi_ukr.png",
+   "max": 2400
+  },
+  "m_ua_mid_relief": {
+   "src": "../assets/blueprint/maps/m_ua_mid_relief.png",
+   "max": 2400
+  },
+  "m_ua_mid_land": {
+   "src": "../assets/blueprint/maps/m_ua_mid_land.png",
+   "max": 2400
+  },
+  "m_ua_mid_bord": {
+   "src": "../assets/blueprint/maps/m_ua_mid_bord.png",
+   "max": 2400
+  },
+  "m_ua_mid_hi_ukr": {
+   "src": "../assets/blueprint/maps/m_ua_mid_hi_ukr.png",
+   "max": 2400
+  },
+  "m_ua_mid_hi_zone": {
+   "src": "../assets/blueprint/maps/m_ua_mid_hi_zone.png",
+   "max": 2400
+  },
+  "m_ua_zone_relief": {
+   "src": "../assets/blueprint/maps/m_ua_zone_relief.png",
+   "max": 2400
+  },
+  "m_ua_zone_land": {
+   "src": "../assets/blueprint/maps/m_ua_zone_land.png",
+   "max": 2400
+  },
+  "m_ua_zone_bord": {
+   "src": "../assets/blueprint/maps/m_ua_zone_bord.png",
+   "max": 2400
+  },
+  "m_ua_zone_hi_zone": {
+   "src": "../assets/blueprint/maps/m_ua_zone_hi_zone.png",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 6.0,
+   "panels": [
+    "BP",
+    "MAP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    5.7,
+    0.3
+   ]
+  },
+  {
+   "skill": "blueprint_ground",
+   "id": "ground_bp",
+   "t": 0.0,
+   "dur": 6.0,
+   "panel": "BP",
+   "cell": 60
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "panel": "BP",
+   "kind": "bp",
+   "keys": [
+    {
+     "t": 0,
+     "x": 480,
+     "y": 270,
+     "z": 1.0
+    },
+    {
+     "t": 2.52,
+     "x": 484,
+     "y": 268,
+     "z": 1.04,
+     "ease": "linear"
+    },
+    {
+     "t": 2.64,
+     "z": 1.04,
+     "pin": {
+      "screen": [
+       480,
+       340
+      ],
+      "world": [
+       480,
+       340
+      ]
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 4.32,
+     "z": 0.5,
+     "pin": {
+      "screen": [
+       480,
+       340
+      ],
+      "world": [
+       480,
+       340
+      ]
+     },
+     "ease": "smoother"
+    }
+   ]
+  },
+  {
+   "skill": "bp_hero",
+   "id": "hero",
+   "t": 0.1,
+   "dur": 5.9,
+   "panel": "BP",
+   "kind": "plant",
+   "x": 480,
+   "by": 478,
+   "size": 300,
+   "rise_dur": 0.8,
+   "shines": [
+    1.2
+   ]
+  },
+  {
+   "skill": "bp_title",
+   "id": "title",
+   "t": 0.3,
+   "dur": 4.02,
+   "panel": "BP",
+   "lines": [
+    "CHERNOBYL"
+   ],
+   "x": 480,
+   "y": 250,
+   "size": 170,
+   "max_w": 760,
+   "shines": [
+    1.0
+   ]
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam_map",
+   "t": 0.0,
+   "panel": "MAP",
+   "kind": "map",
+   "keys": [
+    {
+     "t": 0,
+     "lon": 30.0994,
+     "lat": 51.3892,
+     "z": 9.0
+    },
+    {
+     "t": 2.64,
+     "z": 9.0,
+     "pin": {
+      "screen": [
+       480,
+       340
+      ],
+      "geo": [
+       30.0994,
+       51.3892
+      ]
+     },
+     "ease": "linear"
+    },
+    {
+     "t": 4.32,
+     "z": 7.4,
+     "pin": {
+      "screen": [
+       480,
+       340
+      ],
+      "geo": [
+       30.0994,
+       51.3892
+      ]
+     },
+     "ease": "smoother"
+    },
+    {
+     "t": 5.5200000000000005,
+     "lon": 31.2,
+     "lat": 48.4,
+     "z": 5.85,
+     "ease": "smoother"
+    }
+   ]
+  },
+  {
+   "skill": "bp_reveal",
+   "id": "iris",
+   "t": 0.0,
+   "panel": "MAP",
+   "before": "none",
+   "frame": {
+    "w": 5
+   },
+   "keys": [
+    {
+     "t": 2.64,
+     "shape": "circle",
+     "cx": 480,
+     "cy": 340,
+     "r": 0
+    },
+    {
+     "t": 3.12,
+     "shape": "circle",
+     "cx": 480,
+     "cy": 340,
+     "r": 235,
+     "ease": "outCubic"
+    },
+    {
+     "t": 3.7199999999999998,
+     "shape": "circle",
+     "cx": 480,
+     "cy": 340,
+     "r": 1300,
+     "ease": "inOutCubic"
+    },
+    {
+     "t": 3.7800000000000002,
+     "shape": "full"
+    }
+   ]
+  },
+  {
+   "skill": "bp_map",
+   "id": "map",
+   "t": 0.0,
+   "dur": 6.0,
+   "panel": "MAP",
+   "kit": "ukr",
+   "look": "grey",
+   "levels": [
+    "ua_wide|ukr",
+    "ua_mid|ukr",
+    "ua_zone|ukr"
+   ],
+   "hi": [
+    [
+     0,
+     0
+    ],
+    [
+     3.7199999999999998,
+     0
+    ],
+    [
+     4.800000000000001,
+     1
+    ]
+   ],
+   "tag_size": 22,
+   "outline": [
+    {
+     "t": 3.5999999999999996,
+     "dur": 1.2,
+     "key": "ukr",
+     "idx": 0
+    }
+   ],
+   "tags": [
+    {
+     "text": "UKRAINE",
+     "lon": 31.4,
+     "lat": 49.0,
+     "t": 4.68,
+     "t1": 6.0
+    },
+    {
+     "text": "CHERNOBYL NPP",
+     "lon": 30.0994,
+     "lat": 51.3892,
+     "t": 5.4,
+     "below": true,
+     "ptr": 0.2
+    }
+   ]
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.hero_to_map (python3 -m xedit.library.expand spec blueprint.hero_to_map OUT.json); paths relative to this file"
+}

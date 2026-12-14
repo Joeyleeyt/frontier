@@ -1,0 +1,177 @@
+{
+ "name": "gen_the_war_that_cost_51b7",
+ "js": "kit.js",
+ "label": "ANIMATED ATLAS ENGINE (learned)",
+ "fonts": [
+  [
+   "Atlas Hero",
+   "Cinzel.ttf",
+   "400 900",
+   "normal"
+  ],
+  [
+   "Atlas Label",
+   "Oswald-Bold.ttf",
+   "600",
+   "normal"
+  ],
+  [
+   "Atlas Mono",
+   "CourierPrime.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "Atlas Mono Bold",
+   "CourierPrime-Bold.ttf",
+   "700",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#05080C",
+  "ink": "#C1BEB1",
+  "accent": "#BB8634",
+  "accent2": "#1A568C",
+  "muted": "#505049",
+  "castile": "#BB8634",
+  "austria": "#6F1F2B",
+  "sea": "#1A568C"
+ },
+ "types": {
+  "title": 5.5,
+  "living_map": 12.0,
+  "ruler_plaque": 6.0,
+  "war_glyph": 3.0,
+  "decree_bubble": 3.5,
+  "cold_open_wide": 12.0,
+  "dynastic_claim": 10.0,
+  "thumbnail_wall": 8.0
+ },
+ "min_s": {
+  "title": 3.0,
+  "living_map": 6.0,
+  "ruler_plaque": 3.5,
+  "war_glyph": 1.8,
+  "decree_bubble": 2.0,
+  "cold_open_wide": 6.0,
+  "dynastic_claim": 5.0,
+  "thumbnail_wall": 4.0
+ },
+ "photo_types": [
+  "ruler_plaque",
+  "dynastic_claim"
+ ],
+ "frame_types": [
+  "cold_open_wide",
+  "thumbnail_wall"
+ ],
+ "grounds": {
+  "title": [
+   20.0,
+   0.3,
+   0.7
+  ],
+  "living_map": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "ruler_plaque": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "war_glyph": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "decree_bubble": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "cold_open_wide": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "dynastic_claim": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "thumbnail_wall": [
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "sounds": {
+  "title": [
+   [
+    0.0,
+    "braam",
+    -12.0
+   ],
+   [
+    0.8,
+    "whoosh",
+    -10.0
+   ]
+  ],
+  "living_map": [
+   [
+    0.0,
+    "whoosh",
+    -14.0
+   ],
+   [
+    2.0,
+    "whoosh",
+    -16.0
+   ]
+  ],
+  "ruler_plaque": [
+   [
+    0.0,
+    "whoosh",
+    -12.0
+   ],
+   [
+    0.6,
+    "pop",
+    -14.0
+   ]
+  ],
+  "war_glyph": [
+   [
+    0.0,
+    "hit",
+    -10.0
+   ]
+  ],
+  "decree_bubble": [
+   [
+    0.0,
+    "pop",
+    -12.0
+   ]
+  ],
+  "dynastic_claim": [
+   [
+    0.0,
+    "whoosh",
+    -12.0
+   ],
+   [
+    1.5,
+    "pop",
+    -14.0
+   ]
+  ]
+ },
+ "prompt": "- graphic — a ANIMATED ATLAS ENGINE (learned) scene: a slow, sustained animated-map mode where a stylised political map holds for 40-80 seconds while borders bleed color, portrait plaques of rulers rise over territories, tiny speech-bubble callouts drop in, and sprite icons mark battles. One of:\n  {\"tool\": \"graphic\", \"cue\": 12, \"words\": \"the throne of Spain\", \"type\": \"title\", \"line1\": \"The War That Cost Spain\", \"line2\": \"Its Empire\", \"era\": \"1700-1714\"}\n  {\"tool\": \"graphic\", \"cue\": 45, \"words\": \"borders shifted constantly\", \"type\": \"living_map\", \"region\": \"Spain\", \"territories\": [\"Castile\", \"Aragon\", \"Austria\"], \"colors\": [\"#BB8634\", \"#6F1F2B\"]}\n  {\"tool\": \"graphic\", \"cue\": 78, \"words\": \"Philip of Anjou\", \"type\": \"ruler_plaque\", \"subject\": \"Philip V of Spain\", \"query\": \"Philip V Spain portrait painting\", \"name\": \"Philip of Anjou\", \"title\": \"King of Spain\", \"location\": \"Madrid\"}\n  {\"tool\": \"graphic\", \"cue\": 102, \"words\": \"the battle raged\", \"type\": \"war_glyph\", \"location\": \"Gibraltar\", \"kind\": \"battle\"}\n  {\"tool\": \"graphic\", \"cue\": 134, \"words\": \"I claim my right\", \"type\": \"decree_bubble\", \"line\": \"The throne is mine by blood\", \"speaker\": \"Philip\"}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"Madrid in the year 1700\", \"type\": \"cold_open_wide\", \"place\": \"Madrid, Spain\", \"date\": \"1700\"}\n  {\"tool\": \"graphic\", \"cue\": 156, \"words\": \"both claimed the throne\", \"type\": \"dynastic_claim\", \"claimants\": [{\"subject\": \"Philip V of Spain\", \"query\": \"Philip V Spain portrait\", \"name\": \"Philip of Anjou\", \"relation\": \"grandson\"}, {\"subject\": \"Charles VI Holy Roman Emperor\", \"query\": \"Charles VI Habsburg portrait\", \"name\": \"Archduke Charles\", \"relation\": \"nephew\"}], \"deceased\": \"Charles II of Spain\"}\n  {\"tool\": \"graphic\", \"cue\": 8, \"words\": \"from battles to alliances\", \"type\": \"thumbnail_wall\"}\n\nPlace living_map as the main continuous device through the body (40-80s holds), marking territorial shifts. ruler_plaque introduces each key figure as they're named, rising from their capital on the map. war_glyph and decree_bubble punctuate specific moments on the same map. cold_open_wide opens the film with 2-3 long establishing shots. dynastic_claim explains succession early. thumbnail_wall (if used) is a brief rapid montage in the hook. Never the same type twice in a row except living_map can chain. Title goes at the very start after cold opens.",
+ "learned": true
+}

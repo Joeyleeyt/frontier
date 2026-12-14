@@ -1,0 +1,136 @@
+{
+ "_template": "cobra.yt_pair",
+ "_slots": {
+  "thumbnail_a": "assets/cards/seraph.jpg",
+  "title_a": "What Made the Seraph So Secret?",
+  "views_a": "1.1M views",
+  "thumbnail_b": "assets/cards/moscow_gum.jpg",
+  "title_b": "How Spies Really Crossed the Border?",
+  "views_b": "181K views",
+  "channel": "Naval History"
+ },
+ "_options": {
+  "marker_to_word": 3.0
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 5.2,
+ "duration": 5.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "thumbnail_a": {
+   "src": "../assets/cards/seraph.jpg",
+   "max": 1800
+  },
+  "thumbnail_b": {
+   "src": "../assets/cards/moscow_gum.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "icon_wall_backdrop",
+   "id": "wall",
+   "t": 0.0,
+   "out": 5.2,
+   "board": [
+    "#9E9476",
+    "#6D6651",
+    "#312D24"
+   ],
+   "box": [
+    -2160,
+    -1560,
+    3320,
+    2880
+   ]
+  },
+  {
+   "skill": "lib_yt_card",
+   "id": "card_a",
+   "t": 0.0,
+   "src": "thumbnail_a",
+   "title": "What Made the Seraph So Secret?",
+   "views": "1.1M views",
+   "meta": "Naval History",
+   "x": -30,
+   "y": -122,
+   "w": 996,
+   "out": 5.2,
+   "chip": "#BD3C3C"
+  },
+  {
+   "skill": "carousel_pan",
+   "id": "pan",
+   "t": 0.0
+  },
+  {
+   "skill": "lib_yt_card",
+   "id": "card_b",
+   "t": 2.7,
+   "src": "thumbnail_b",
+   "title": "How Spies Really Crossed the Border?",
+   "views": "181K views",
+   "meta": "Naval History",
+   "x": -1061,
+   "y": -108,
+   "w": 964,
+   "whip": false,
+   "out": 5.2,
+   "chip": "#BD3C3C",
+   "rise": {
+    "t0": 0.0,
+    "ref_t": 0.43,
+    "v0": 382,
+    "tau": 0.5,
+    "until": 3.0
+   }
+  },
+  {
+   "skill": "title_marker_box",
+   "id": "marker",
+   "t": 4.0,
+   "target": "card_b",
+   "from_word": 0,
+   "to_word": 3,
+   "color": "#B11A1A"
+  }
+ ],
+ "post": {
+  "vignette": 0.8,
+  "bloom": 0.1
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "cobra2",
+  "lib"
+ ],
+ "_about": "example spec of library template cobra.yt_pair (python3 -m xedit.library.expand spec cobra.yt_pair OUT.json); paths relative to this file"
+}

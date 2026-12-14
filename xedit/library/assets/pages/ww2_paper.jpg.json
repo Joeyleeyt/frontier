@@ -1,0 +1,44 @@
+{
+ "url": "https://commons.wikimedia.org/wiki/File:Honolulu_Star-Bulletin_December_7th_1941.jpg",
+ "theme": "light",
+ "scale": 1,
+ "boxes": {
+  "headline": [
+   120,
+   318,
+   1040,
+   346
+  ],
+  "headline2": [
+   56,
+   700,
+   1774,
+   268
+  ],
+  "headline3": [
+   216,
+   980,
+   1864,
+   240
+  ],
+  "masthead": [
+   75,
+   121,
+   2014,
+   171
+  ],
+  "date": [
+   1180,
+   330,
+   370,
+   22
+  ]
+ },
+ "words": {},
+ "chars": {},
+ "note": "Commons photo (public domain) of the Honolulu Star-Bulletin 1st EXTRA, 7 Dec 1941, at the Castle Air Museum; perspective-rectified to the paper's corners, cropped inside the paper edge",
+ "size": [
+  2200,
+  1226
+ ]
+}

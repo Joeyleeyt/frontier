@@ -1,0 +1,112 @@
+{
+ "_template": "cobra.face_scan",
+ "_slots": {
+  "person": "assets/people/oswald_mug.png",
+  "place": "assets/places/red_corridor.jpg",
+  "label": "Before Dallas"
+ },
+ "_options": {
+  "side": "right",
+  "grade": "red_alert",
+  "particles": "none"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.8,
+ "duration": 2.8,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/oswald_mug.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/red_corridor.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 2.8,
+   "plate": "place",
+   "grade": "red_alert",
+   "occluder": null,
+   "particles": null,
+   "n": 16,
+   "push": 0.035,
+   "drift": 0,
+   "fade_in": 0.25,
+   "plate_dof": 1.07,
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.69
+  },
+  {
+   "skill": "face_scan_dots",
+   "id": "scan",
+   "t": 0.5,
+   "dur": 0.6,
+   "color": "#F3E3B5",
+   "life": 0.55
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "label",
+   "t": 0.75,
+   "dur": 1.85,
+   "text": "Before Dallas",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 161.53846153846155,
+   "pos": [
+    0.31,
+    0.5
+   ],
+   "word_gap": 0.4,
+   "exit": 0.25,
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.face_scan (python3 -m xedit.library.expand spec cobra.face_scan OUT.json); paths relative to this file"
+}

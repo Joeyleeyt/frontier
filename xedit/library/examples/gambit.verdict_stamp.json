@@ -1,0 +1,232 @@
+{
+ "_template": "gambit.verdict_stamp",
+ "_slots": {
+  "person": "assets/gambit/people/khr_bust.png",
+  "stamp": "Removed",
+  "tag": "Politburo, 1964"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 1.73,
+   "sound": "stamp",
+   "db": -8
+  },
+  {
+   "t": 1.73,
+   "sound": "sub_boom",
+   "db": -14
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "person": {
+   "src": "../build/gambit/4ed10d8f548bb97a__gambit.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fx_cut",
+   "t": 0.0,
+   "dur": 0.1,
+   "kind": "cut"
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "shake",
+   "t": 1.75,
+   "dur": 0.14,
+   "kind": "shake",
+   "amp": 11
+  },
+  {
+   "skill": "lib_gb_layers",
+   "id": "raw",
+   "t": 0.0,
+   "layers": [
+    {
+     "id": "paper",
+     "kind": "procedural",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 0,
+     "dof": false,
+     "gen": "gb_paper",
+     "w": 1920,
+     "h": 1080,
+     "fit": "cover",
+     "x": 0,
+     "y": 0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ],
+     "seed": "paper"
+    },
+    {
+     "id": "stamp",
+     "kind": "procedural",
+     "z": 1,
+     "in": 1.6,
+     "out": 3.1980000000000004,
+     "order": 40,
+     "dof": false,
+     "gen": "gb_stamp",
+     "text": "REMOVED",
+     "color": "#B00020",
+     "w": 1100,
+     "h": 280,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "x": 0.0,
+     "y": 129.6,
+     "rot": -9,
+     "shadow": {
+      "blur": 0,
+      "dx": 6,
+      "dy": 7,
+      "alpha": 0.7
+     },
+     "keys": {
+      "scale": [
+       [
+        1.6,
+        2.4
+       ],
+       [
+        1.7333,
+        1,
+        "outQuart"
+       ]
+      ],
+      "op": [
+       [
+        1.6,
+        0.3
+       ],
+       [
+        1.6667,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "win",
+   "t": 0.1,
+   "dur": 3.1,
+   "wrap": "rise_in_window",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "subject": "person",
+   "at": 0.1
+  },
+  {
+   "skill": "lib_gb",
+   "id": "tag",
+   "t": 2.2,
+   "dur": 1.0,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "POLITBURO, 1964",
+   "u": 0.055,
+   "v": 0.93,
+   "cap_h": 0.036,
+   "font": "Courier Prime",
+   "box": true,
+   "box_keep": true,
+   "space": "world"
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0.0,
+   "y": 0.0,
+   "sx": 0.0,
+   "sy": 0.0,
+   "zoom": 1.0,
+   "d": 0,
+   "rot": 0,
+   "ease": "hold"
+  },
+  {
+   "t": 0.0001,
+   "dur": 3.1996,
+   "zmul": 1.048,
+   "ease": "linear"
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.verdict_stamp (python3 -m xedit.library.expand spec gambit.verdict_stamp OUT.json); paths relative to this file"
+}

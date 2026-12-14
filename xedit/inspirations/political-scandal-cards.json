@@ -1,0 +1,114 @@
+{
+ "id": "political-scandal-cards",
+ "title": "South African state-capture investigation (JB / Ndebela channel)",
+ "source": "Robin's screen recordings 2026-10-21 22.07.06 + 22.07.38",
+ "given": "Robin 2026-10-21 (saved as the style EXPOSÉ)",
+ "vibes": [
+  "scandal",
+  "corruption",
+  "bribe",
+  "state capture",
+  "minister",
+  "president",
+  "government",
+  "politician",
+  "parliament",
+  "fired",
+  "dismissed",
+  "resign",
+  "oligarch",
+  "family",
+  "power",
+  "billion",
+  "investigation",
+  "exposed",
+  "skandál",
+  "korupce",
+  "úplat",
+  "ministr",
+  "prezident",
+  "vláda",
+  "politik",
+  "afér",
+  "kauza",
+  "odvolán",
+  "afera",
+  "korupcja",
+  "minister",
+  "prezydent",
+  "rząd",
+  "skandal",
+  "korruption",
+  "regierung"
+ ],
+ "look": {
+  "group": "dark-archival",
+  "group2": "diorama",
+  "palette": [
+   "#141414",
+   "#EDE3C9",
+   "#D0202A"
+  ],
+  "framing": "real photos and footage as cards with soft shadows on a dark charcoal, slightly textured ground; the camera never stops drifting between them",
+  "type": "names in bold white sans with a thin red underline and a small role line above; a big cream serif title glowing over a black-and-white group photo",
+  "grade": "rich colour on the cards, b/w for the past, light grain"
+ },
+ "pacing": {
+  "cuts_per_min": 8.4,
+  "median_shot_s": 1.5,
+  "continuous_moves": true,
+  "host": true
+ },
+ "devices": {
+  "person_intro": [
+   "intel.curl_print",
+   "dossier.polaroid_labels",
+   "roster.hero_name"
+  ],
+  "place": [
+   "intel.place_pin",
+   "intel.dateline",
+   "cobra.place_card"
+  ],
+  "number": [
+   "intel.number_badge"
+  ],
+  "document": [
+   "dossier.front_page",
+   "intel.stamp_file"
+  ],
+  "quote": [
+   "intel.quote_page"
+  ],
+  "list": [
+   "dossier.polaroid_labels",
+   "intel.polaroid_desk"
+  ],
+  "cause_effect": [
+   "intel.network_arrows",
+   "intel.red_strings",
+   "intel.evidence_board"
+  ],
+  "turn": [
+   "intel.unmask",
+   "dossier.tear_to_face"
+  ],
+  "aftermath": [
+   "heads.print_vanish",
+   "roster.red_drips"
+  ],
+  "mystery": [
+   "dossier.question_box"
+  ],
+  "versus": [
+   "roster.versus_split"
+  ],
+  "chapter": [
+   "intel.kicker_title"
+  ]
+ },
+ "notes": "Power and money as a wall of real photo cards on dark charcoal: each person enters as a card with the name and role (red underline), the camera drifts from card to card; the people who were fired or pushed out get a red brush X over their card; a place gets a pin with its name over the footage; the big claim is one cream serif line over a black-and-white group photo (\"THE MOST POWERFUL PEOPLE IN …\"). Two portraits side by side for who works with whom.",
+ "extras": [
+  "intel.red_x_card"
+ ]
+}

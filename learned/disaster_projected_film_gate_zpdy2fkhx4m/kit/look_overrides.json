@@ -1,0 +1,18 @@
+{
+ "assets": [
+  {
+   "id": "lightleak",
+   "when": "chapter_turn"
+  },
+  {
+   "id": "overlay_dust",
+   "when": "archive_shots"
+  },
+  {
+   "id": "overlay_dust",
+   "when": "whole_film"
+  }
+ ],
+ "kit_palette": false,
+ "kit_fonts": false
+}

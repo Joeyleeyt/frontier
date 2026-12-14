@@ -1,0 +1,76 @@
+{
+ "id": "money_gulf_atlas",
+ "status": "ok",
+ "kind": "reflearn-seed",
+ "version": "1.0-reflearn",
+ "niche_tags": [
+  "money",
+  "dynasty",
+  "city",
+  "desert",
+  "oil",
+  "gulf",
+  "emirate",
+  "skyline",
+  "megaproject",
+  "dubai",
+  "trade",
+  "rulers"
+ ],
+ "fits": [
+  "business",
+  "geopolitics",
+  "history_modern",
+  "biography"
+ ],
+ "avoid": [
+  "tragedy",
+  "war",
+  "espionage",
+  "true_crime",
+  "tech"
+ ],
+ "tones": [
+  "curious",
+  "serious",
+  "upbeat"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false,
+  "geo": {
+   "name": "the Gulf (lon 32-68, lat 12-36: its relief, outlines and streets are baked in)",
+   "any": [
+    "dubai",
+    "abu dhabi",
+    "uae",
+    "emirates",
+    "qatar",
+    "doha",
+    "kuwait",
+    "bahrain",
+    "oman",
+    "saudi",
+    "riyadh",
+    "gulf",
+    "iran",
+    "iraq"
+   ]
+  }
+ },
+ "threed_preset": "",
+ "style_name": "Gulf Money Atlas",
+ "reference": "FINAiUS — Al Maktoums, Trillionaire Family That Built Dubai (SnoGHGFTnzo)",
+ "video": "SnoGHGFTnzo",
+ "views": 1200000,
+ "ratio": 2.0,
+ "first_title": "How Dubai Built a City Out of the Desert",
+ "titles": [
+  "how-dubai-built-a-city-out-of-the-desert"
+ ],
+ "written": "2026-10-04",
+ "learned_by": "hand run wf_ba84536f-74a (autostyle2/build/v21/dubai)",
+ "note": "",
+ "genre": "business",
+ "channel_key": "ffaa87f7a01e"
+}

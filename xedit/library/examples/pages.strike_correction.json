@@ -1,0 +1,317 @@
+{
+ "_template": "pages.strike_correction",
+ "_slots": {
+  "page": "assets/pages/ww2_draft.jpg"
+ },
+ "_options": {
+  "look": "pg_white"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.6,
+ "duration": 4.6,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "page": {
+   "src": "../assets/pages/ww2_draft.jpg",
+   "max": 4600
+  }
+ },
+ "timeline": [
+  {
+   "skill": "pg_look",
+   "id": "pg_look_0",
+   "t": 0.0,
+   "preset": "pg_white",
+   "dur": 0.05,
+   "vignette": 0.95,
+   "scan": {
+    "period": 14,
+    "amp": 0.026
+   }
+  },
+  {
+   "skill": "pg_ground",
+   "id": "pg_ground_1",
+   "t": 0.0,
+   "dur": 4.6
+  },
+  {
+   "skill": "screen_plane_3d",
+   "id": "plane",
+   "t": 0.0,
+   "dur": 4.6,
+   "surface": "plane",
+   "page": "page",
+   "persp": 1700,
+   "cam": [
+    [
+     0.0,
+     {
+      "at": "hl",
+      "fdx": 0.0,
+      "fdy": 0.16,
+      "fit": 0.72,
+      "rx": 8,
+      "ry": -10,
+      "rz": -1.8
+     }
+    ]
+   ],
+   "dof": {
+    "px": 6,
+    "band": 0.34,
+    "ramp": 0.32,
+    "far": 1,
+    "near": 0.72
+   },
+   "focus": [
+    [
+     0.0,
+     "hl"
+    ],
+    [
+     2.53,
+     "strike"
+    ],
+    [
+     3.2199999999999998,
+     "circle"
+    ]
+   ],
+   "drift": {
+    "zoom": 0.008
+   },
+   "shutter": 0.024
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_3",
+   "t": 0.0,
+   "dur": 0.6,
+   "surface": "plane",
+   "ease": "outCubic",
+   "at": "hl",
+   "fdx": 0.0,
+   "fdy": 0.04,
+   "fit": 0.72
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_4",
+   "t": 0.644,
+   "dur": 2.3,
+   "surface": "plane",
+   "ease": "linear",
+   "dx": 60,
+   "zmul": 1.03
+  },
+  {
+   "skill": "highlighter_swipe",
+   "id": "highlighter_swipe_5",
+   "t": 0.46,
+   "dur": 1.932,
+   "surface": "plane",
+   "page": "page",
+   "words": "hl",
+   "times": [],
+   "color": "#F5E914",
+   "edge": "clean",
+   "mode": "multiply",
+   "lead": 0.08,
+   "pad_y": 0.12,
+   "alpha": 0.9
+  },
+  {
+   "skill": "red_x_strike",
+   "id": "red_x_strike_6",
+   "t": 2.668,
+   "surface": "plane",
+   "page": "page",
+   "box": "strike",
+   "mode": "x",
+   "frames": 7,
+   "gap": 1.1,
+   "color": "#D0101E",
+   "pad_y": 0.55
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_7",
+   "t": 3.128,
+   "dur": 0.644,
+   "surface": "plane",
+   "ease": "inOutSine",
+   "at": "circle",
+   "zmul": 1.22
+  },
+  {
+   "skill": "marker_circle",
+   "id": "marker_circle_8",
+   "t": 3.496,
+   "dur": 0.42,
+   "surface": "plane",
+   "page": "page",
+   "box": "circle",
+   "color": "#D0101E",
+   "pad_x": 0.1,
+   "pad_y": 0.22
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "pages"
+ ],
+ "pages": {
+  "page": {
+   "img": "page",
+   "w": 2400,
+   "h": 3152,
+   "theme": "light",
+   "boxes": {
+    "hl": [
+     1102,
+     444,
+     1005,
+     49
+    ],
+    "strike": [
+     1749,
+     444,
+     358,
+     49
+    ],
+    "circle": [
+     1771,
+     345,
+     274,
+     99
+    ],
+    "hl2": [
+     253,
+     142,
+     273,
+     43
+    ],
+    "headline": [
+     253,
+     142,
+     273,
+     43
+    ]
+   },
+   "words": {
+    "hl": [
+     [
+      1102,
+      444,
+      23,
+      49,
+      "a"
+     ],
+     [
+      1152,
+      444,
+      96,
+      49,
+      "date"
+     ],
+     [
+      1275,
+      444,
+      122,
+      49,
+      "which"
+     ],
+     [
+      1424,
+      444,
+      98,
+      49,
+      "will"
+     ],
+     [
+      1552,
+      444,
+      97,
+      49,
+      "live"
+     ],
+     [
+      1677,
+      444,
+      48,
+      49,
+      "in"
+     ],
+     [
+      1752,
+      444,
+      124,
+      49,
+      "world"
+     ],
+     [
+      1900,
+      444,
+      171,
+      49,
+      "history"
+     ]
+    ],
+    "hl2": [
+     [
+      253,
+      142,
+      123,
+      43,
+      "DRAFT"
+     ],
+     [
+      403,
+      142,
+      68,
+      43,
+      "No."
+     ],
+     [
+      504,
+      142,
+      22,
+      43,
+      "1"
+     ]
+    ]
+   },
+   "chars": {},
+   "lines": {}
+  }
+ },
+ "_about": "example spec of library template pages.strike_correction (expand + pages_prep.attach); paths relative to this file"
+}

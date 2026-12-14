@@ -1,0 +1,198 @@
+/* ════════════════════════════════════════════════════════════════════════════════════════════════
+   FRONTIER STUDIO · stylecopy.css — "Copy a style": the tile and job tiles in the style wall, the modal,
+   the job sheet and the "Copied style" block of a style's detail sheet. Only base.css tokens; the shared
+   components (.media-card, .progress, .status, .seg, .callout, .tref-drop, .sd-facts) are only tuned here.
+   ════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* ── the "Copy a style" tile ───────────────────────────────────────────────────────────────────── */
+.sc-new .sc-new-media{
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255,138,31,.20), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, rgba(46,86,180,.22), transparent 70%),
+    var(--bg-2);
+}
+.sc-new .sc-new-media::before{ box-shadow:inset 0 0 0 1.5px var(--accent-line); }
+.sc-new:hover .sc-new-media::before,.sc-new:focus-visible .sc-new-media::before{ box-shadow:inset 0 0 0 1.5px var(--accent); }
+.sc-new-art{
+  position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 25%);
+}
+.sc-new-plus{
+  width:52px; height:52px; display:grid; place-items:center; border-radius:var(--r-full);
+  background:var(--accent-grad); color:var(--accent-ink); box-shadow:var(--accent-glow);
+  transition:transform var(--dur-2) var(--ease-out);
+}
+.sc-new:hover .sc-new-plus{ transform:scale(1.06) rotate(90deg); }
+.sc-new-kinds{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:0 12px; }
+.sc-new-kinds i{
+  display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px; border-radius:var(--r-full); font-style:normal;
+  background:rgba(10,10,12,.55); color:var(--text-2); box-shadow:inset 0 0 0 1px var(--line-2); font-size:11px; font-weight:500;
+}
+.sc-new-badge{ background:var(--accent-soft); color:var(--accent); }
+.sc-new .st-name{ color:var(--accent); }
+.sc-new:hover .st-name{ color:var(--accent-hover); }
+
+/* ── a job tile ────────────────────────────────────────────────────────────────────────────────── */
+.sc-job .sc-job-media{ background:var(--bg-3); }
+.sc-job-ph{ align-items:center; justify-content:center; color:rgba(255,255,255,.55); --h:220; }
+.sc-job[data-state=running] .sc-job-media > img,.sc-job[data-state=queued] .sc-job-media > img{ filter:saturate(.7) brightness(.8); }
+.sc-job .st-flags .status{ background:rgba(10,10,12,.72); height:22px; padding:0 8px; }
+.sc-job .st-flags .status.run{ color:var(--run); } .sc-job .st-flags .status.ok{ color:var(--ok); }
+.sc-job .st-flags .status.warn{ color:var(--warn); } .sc-job .st-flags .status.err{ color:var(--err); }
+.sc-job .st-flags .status.queued{ color:var(--text-2); }
+.sc-job .st-tags{ bottom:16px; }
+.sc-job-bar{ position:absolute; left:0; right:0; bottom:0; z-index:4; }
+.sc-job-bar .progress{ height:4px; border-radius:0; background:rgba(0,0,0,.45); }
+.sc-job[data-state=stopped] .sc-job-bar .progress > i::before{ background:var(--warn); }
+.sc-job[data-state=stopped] .sc-job-bar .progress > i::after,
+.sc-job[data-state=error] .sc-job-bar .progress > i::after{ animation:none; }
+.sc-line{ min-height:20px; }
+.sc-job[data-state=error] .sc-line{ color:var(--err); }
+.sc-job-acts{ display:flex; gap:6px; margin-top:8px; }
+.sc-job-acts .btn{ gap:4px; }
+
+/* the "Copied" badge on a copied style's card */
+.st-flags .sc-badge{ background:rgba(10,10,12,.72); color:var(--text-1); }
+.st-flags .sc-badge.draft{ color:var(--warn); }
+
+/* ── the modal ─────────────────────────────────────────────────────────────────────────────────── */
+.sc-seg{ align-self:flex-start; }
+.sc-panel{ display:flex; flex-direction:column; gap:8px; }
+.sc-panel[hidden]{ display:none; }
+.sc-url{ position:relative; display:flex; align-items:center; }
+.sc-url .input{ flex:1; min-width:0; height:44px; padding-right:180px; }
+.sc-kind{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 9px; border-radius:var(--r-full);
+  font-size:12px; font-weight:500; white-space:nowrap; pointer-events:none;
+}
+.sc-kind:empty{ display:none; }
+.sc-kind.ok{ background:var(--ok-soft); color:var(--ok); box-shadow:inset 0 0 0 1px rgba(61,214,140,.25); }
+.sc-kind.bad{ background:var(--bg-4); color:var(--text-3); }
+.sc-drop{ padding:22px 18px; }
+.sc-drop[hidden],.sc-file[hidden],.sc-up[hidden]{ display:none; }
+.sc-file{ display:flex; flex-direction:column; gap:10px; padding:12px 14px; border-radius:var(--r-md); background:var(--bg-2); border:1px solid var(--line-2); }
+.sc-file-row{ display:flex; align-items:center; gap:12px; min-width:0; }
+.sc-file-main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.sc-file-main b{ font-weight:500; color:var(--text-1); }
+.sc-file-main small{ font-size:12px; color:var(--text-3); }
+.sc-up{ display:flex; flex-direction:column; gap:6px; }
+.sc-up-t{ font-size:12px; color:var(--text-2); font-variant-numeric:tabular-nums; }
+
+.sc-depths{ margin:0; padding:0; border:0; min-width:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.sc-depths > legend{ padding:0; margin-bottom:8px; grid-column:1 / -1; }
+.sc-depth{
+  position:relative; display:flex; flex-direction:column; gap:6px; padding:12px 12px 12px 14px; cursor:pointer;
+  border-radius:var(--r-md); background:var(--bg-2); border:1px solid var(--line-2);
+  transition:border-color var(--dur-1) var(--ease-std),background-color var(--dur-1) var(--ease-std);
+}
+.sc-depth:hover{ border-color:var(--line-3); }
+.sc-depth > input{ position:absolute; opacity:0; pointer-events:none; }
+.sc-depth:has(input:checked){ border-color:var(--accent); background:var(--accent-soft); }
+.sc-depth:has(input:focus-visible){ box-shadow:var(--ring); }
+.sc-depth-top{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.sc-depth-top b{ font-size:14px; line-height:20px; font-weight:600; color:var(--text-1); }
+.sc-est{ display:inline-flex; align-items:center; gap:5px; font-size:12.5px; line-height:18px; font-weight:500; color:var(--text-2); font-variant-numeric:tabular-nums; }
+.sc-est > svg{ color:var(--text-3); }
+.sc-depth:has(input:checked) .sc-est,.sc-depth:has(input:checked) .sc-est > svg{ color:var(--accent); }
+.sc-depth-line{ font-size:12.5px; line-height:18px; color:var(--text-3); }
+.sc-depth:has(input:checked) .sc-depth-line{ color:var(--text-2); }
+.sc-disk:empty,.sc-status:empty{ display:none; }
+.sc-consent{
+  display:flex; align-items:center; gap:10px; padding:12px 14px; cursor:pointer;
+  border-radius:var(--r-md); border:1px solid var(--line-2); background:var(--bg-2); color:var(--text-1); font-size:14px; line-height:20px;
+}
+.sc-consent:has(input:checked){ border-color:var(--accent-line); }
+.sc-consent > input{ width:18px; height:18px; flex:none; margin:0; }
+@media (max-width:759.98px){
+  .sc-depths{ grid-template-columns:minmax(0,1fr); }
+  .sc-url .input{ flex:none; padding-right:12px; }
+  .sc-url{ flex-direction:column; align-items:stretch; gap:6px; }
+  .sc-kind{ position:static; transform:none; align-self:flex-start; }
+}
+
+/* ── the job sheet ─────────────────────────────────────────────────────────────────────────────── */
+.sc-sheet{ display:flex; flex-direction:column; gap:22px; }
+.sc-sec:empty{ display:none; }
+.sc-sec[data-s=hero]{ display:flex; flex-direction:column; gap:12px; }
+.sc-hero{ display:flex; flex-direction:column; gap:10px; padding:14px; border-radius:var(--r-md); background:var(--bg-2); border:1px solid var(--line-1); }
+.sc-hero-top{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.sc-hero-t{ font-size:12.5px; color:var(--text-3); }
+.sc-hero-line{ font-size:13px; line-height:20px; color:var(--text-2); min-height:20px; }
+.sc-hero-line:empty{ display:none; }
+.sc-steps{ list-style:none; display:flex; flex-direction:column; gap:2px; }
+.sc-steps li{ display:flex; align-items:center; gap:10px; padding:6px 8px; border-radius:var(--r-sm); font-size:13px; line-height:20px; color:var(--text-3); }
+.sc-st-ic{ width:22px; height:22px; flex:none; display:grid; place-items:center; border-radius:var(--r-full); background:var(--bg-3); color:var(--text-3); }
+.sc-st-l{ flex:1; min-width:0; }
+.sc-st-t{ font-size:12px; color:var(--text-3); font-variant-numeric:tabular-nums; }
+.sc-steps li.done{ color:var(--text-2); } .sc-steps li.done .sc-st-ic{ background:var(--ok-soft); color:var(--ok); }
+.sc-steps li.run{ color:var(--text-1); background:var(--run-soft); } .sc-steps li.run .sc-st-ic{ background:var(--run); color:var(--bg-0); }
+.sc-steps li.run .sc-st-ic svg{ animation:spin 2.4s linear infinite; }
+.sc-steps li.err{ color:var(--err); } .sc-steps li.err .sc-st-ic{ background:var(--err-soft); color:var(--err); }
+.sc-steps li.stop{ color:var(--warn); } .sc-steps li.stop .sc-st-ic{ background:var(--warn-soft); color:var(--warn); }
+.sc-h-n{ margin-left:6px; font:500 11px/1 var(--font-mono); color:var(--text-3); }
+.sc-pics{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.sc-pics.wide{ grid-template-columns:minmax(0,1fr); }
+.sc-pic{ position:relative; display:block; overflow:hidden; border-radius:var(--r-sm); background:var(--bg-3); aspect-ratio:16/9; box-shadow:inset 0 0 0 1px var(--line-2); }
+.sc-pics.wide .sc-pic{ aspect-ratio:auto; }
+.sc-pic img{ width:100%; height:100%; object-fit:cover; transition:transform 400ms var(--ease-out); }
+.sc-pics.wide .sc-pic img{ height:auto; object-fit:contain; }
+.sc-pic:hover img{ transform:scale(1.03); }
+.sc-pic:focus-visible{ box-shadow:var(--ring); }
+.sc-fid{ display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+.sc-fid-n{ font-size:22px; line-height:28px; font-weight:600; color:var(--text-1); }
+.sc-fid-of{ font-size:12.5px; color:var(--text-3); white-space:nowrap; }
+.sc-fid-bar{ flex:1; max-width:220px; height:6px; border-radius:var(--r-full); background:rgba(255,255,255,.06); overflow:hidden; }
+.sc-fid-bar > i{ display:block; height:100%; border-radius:inherit; background:var(--accent-grad); }
+.sc-fid.sm{ margin:0; gap:6px; } .sc-fid.sm .sc-fid-n{ font-size:15px; line-height:20px; } .sc-fid.sm .sc-fid-bar{ max-width:90px; height:4px; }
+.sc-scores{ list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 16px; margin-top:12px; }
+.sc-scores li{ display:flex; justify-content:space-between; gap:8px; font-size:12.5px; line-height:20px; color:var(--text-2); border-bottom:1px solid var(--line-1); }
+.sc-scores b{ color:var(--text-1); font-weight:500; }
+.sc-src{ display:inline-flex; align-items:center; gap:4px; overflow-wrap:anywhere; }
+.sc-logbox{ border-radius:var(--r-md); border:1px solid var(--line-1); background:var(--bg-1); }
+.sc-logbox > summary{ cursor:pointer; padding:10px 12px; font-size:13px; font-weight:500; color:var(--text-2); }
+.sc-logbox > summary:hover{ color:var(--text-1); }
+.sc-log{ margin:0; padding:0 12px 12px; max-height:260px; overflow:auto; font-size:11.5px; line-height:18px; color:var(--text-3); white-space:pre-wrap; overflow-wrap:anywhere; }
+.sc-img-modal .modal-body{ padding:0 12px 12px; }
+.sc-big{ width:100%; height:auto; border-radius:var(--r-sm); }
+
+/* ── a copied style's detail sheet ─────────────────────────────────────────────────────────────── */
+.sc-copied .callout{ margin-bottom:10px; }
+.sc-copied-acts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+@media (prefers-reduced-motion:reduce){
+  .sc-new:hover .sc-new-plus{ transform:none; }
+  .sc-steps li.run .sc-st-ic svg{ animation:none; }
+}
+
+/* ── fix-ui 10-13: stopping, time left, looser copies, the picker's folded line, the critic, help ────────────── */
+.sc-job[data-state=stopping] .sc-job-bar .progress > i::before{ background:var(--warn); }
+.sc-job[data-state=stopping] .sc-job-bar .progress > i::after{ animation:none; }
+.sc-job[data-state=stopping] .sc-job-media > img{ filter:saturate(.5) brightness(.7); }
+.sc-left{ font-size:12px; line-height:18px; color:var(--text-3); }
+.sc-left:empty{ display:none; }
+.st-tags .sc-tag-warn{ color:var(--warn); }
+/* the composer's style picker: copies in progress fold into one line above the cards */
+.sc-jobsline{
+  grid-column:1 / -1; display:flex; align-items:center; gap:10px; min-width:0; min-height:40px; padding:6px 8px 6px 12px;
+  border-radius:var(--r-md); border:1px solid var(--line-1); background:var(--bg-2); font-size:13px; color:var(--text-2);
+}
+.sc-jobsline .status{ flex:none; }
+.sc-jl-t{ flex:1; min-width:0; }
+.sc-jobsline .btn{ flex:none; gap:4px; }
+/* the modal: Start explains itself; the consent box shows where to tick */
+.btn.primary.sc-not-ready{ opacity:.72; }
+.sc-consent.need{ border-color:var(--err); box-shadow:0 0 0 3px var(--err-soft); animation:sc-nudge .32s var(--ease-out) 1; }
+@keyframes sc-nudge{ 0%,100%{ transform:none; } 30%{ transform:translateX(-4px); } 60%{ transform:translateX(3px); } }
+/* the job sheet */
+.callout-body .sc-help{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.sc-help .btn{ gap:4px; max-width:100%; }
+.sc-help .mono{ font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sc-folder{ display:inline-flex; align-items:center; gap:6px; max-width:100%; text-align:left; }
+.sc-folder .mono{ font-size:12px; overflow-wrap:anywhere; }
+.sc-sample{ display:block; width:100%; aspect-ratio:16 / 9; border-radius:var(--r-md); background:#000; }
+.sc-h4{ margin:14px 0 6px; font-size:12.5px; font-weight:500; color:var(--text-2); }
+.sc-scores b.low{ color:var(--warn); }
+.sc-probs{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:13px; line-height:19px; color:var(--text-2); }
+.sc-rounds{ margin:-4px 0 10px; }
+.sc-ran{ color:var(--warn); }
+@media (prefers-reduced-motion:reduce){ .sc-consent.need{ animation:none; } }

@@ -1,0 +1,406 @@
+#!/usr/bin/env bash
+# frontier — Frontier on this Linux server, day to day. linux/install.sh puts a root-owned copy of this file at
+# /usr/local/bin/frontier (a copy, not a link: the frontier user can write the Frontier folder, root runs this).
+#
+#   sudo frontier status              running? the page's address, the queue, disk, Claude
+#   sudo frontier logs [worker]       the live log (Ctrl+C leaves it)
+#   sudo frontier restart [--force]   start Frontier again — refuses while a video renders or waits, unless --force
+#   sudo frontier stop | start
+#   sudo frontier doctor [--quick]    can this server make videos? CPU, memory, disk, YouTube, Chromium, Claude
+#   sudo frontier test-render         a 10-second video through Frontier's own code, no paid service
+#   sudo frontier claude-token        paste the token `claude setup-token` printed on your own computer
+#   sudo frontier claude-login        or sign Claude Code in here (open a link on your computer, paste a code back)
+#   sudo frontier tunnel              the command that opens Frontier's page on your own computer
+#   sudo frontier cleanup [--apply] [--days N]   working files of finished videos (only a list without --apply)
+#   sudo frontier lanes 1|2           one or two videos at once (two need 28 GB of memory)
+#   sudo frontier update FILE.zip     a new Frontier ZIP over this one; your own changes stay (README-LINUX.md)
+#   sudo frontier shell               a shell as the frontier user in the Frontier folder (run `claude` there)
+#   sudo frontier harden-ssh          switch SSH password logins off (only when an SSH key is set up)
+#   frontier version
+set -Eeuo pipefail
+
+CONF=/etc/frontier/frontier.conf
+[ -r "$CONF" ] || { echo "Frontier is not installed on this server (no $CONF): run  sudo bash Frontier/linux/install.sh"; exit 1; }
+# shellcheck source=/dev/null
+. "$CONF"
+CLAUDE_ENV=$FRONTIER_CONF_DIR/claude.env
+PY=$FRONTIER_VENV/bin/python
+
+ok()   { printf '  ok  %s\n' "$*"; }
+warn() { printf '  !!  %s\n' "$*"; }
+die()  { printf '\n%s\n' "$*" >&2; exit 1; }
+need_root() { [ "$(id -u)" = 0 ] || die "Run it with sudo:  sudo frontier ${CMD:-}"; }
+
+# a command as the frontier user with a clean environment; as_user_claude adds the Claude token (from its 0600
+# file, read by the user's own shell — the token never appears on a command line)
+as_user() {
+    runuser -u "$FRONTIER_USER" -- env -i HOME="$FRONTIER_HOME" USER="$FRONTIER_USER" LOGNAME="$FRONTIER_USER" \
+        LANG=C.UTF-8 SHELL=/bin/bash TERM="${TERM:-xterm-256color}" \
+        PATH="$FRONTIER_VENV/bin:$FRONTIER_HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" "$@"
+}
+as_user_claude() {
+    as_user bash -c 'cd "$1" && set -a && { [ ! -s "$2" ] || . "$2"; } && set +a && shift 2 && exec "$@"' \
+        _ "$FRONTIER_DIR" "$CLAUDE_ENV" "$@"
+}
+has_systemd() { [ -d /run/systemd/system ]; }
+# memory in GB: a container's own limit when it has one (its /proc/meminfo shows the host's)
+mem_gb() {
+    local m cg
+    m=$(awk '/^MemTotal:/ {printf "%d", $2 / 1048576 + 0.5}' /proc/meminfo)
+    if [ -r /sys/fs/cgroup/memory.max ] && [ "$(cat /sys/fs/cgroup/memory.max)" != max ]; then
+        cg=$(( $(cat /sys/fs/cgroup/memory.max) / 1073741824 ))
+        [ "$cg" -lt "$m" ] && m=$cg
+    fi
+    echo "$m"
+}
+worker_on() { has_systemd && systemctl is-enabled -q frontier-worker.service 2>/dev/null; }
+
+# 0 when a video renders or waits in a queue on any lane (the queue lives in memory: a restart would lose it)
+busy() {
+    local p out
+    for p in "$FRONTIER_PORT" "$FRONTIER_WORKER_PORT"; do
+        out=$(curl -fsS --max-time 5 "http://127.0.0.1:$p/api/queue" 2>/dev/null) || continue
+        if printf '%s' "$out" | python3 -c 'import json, sys
+d = json.load(sys.stdin)
+sys.exit(0 if d.get("busy") or any(j.get("state") in ("running", "queued") for j in d.get("jobs", [])) else 1)'
+        then return 0; fi
+    done
+    return 1
+}
+
+server_ip() {
+    local ip
+    ip=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i = 1; i < NF; i++) if ($i == "src") {print $(i + 1); exit}}')
+    [ -n "$ip" ] || ip=$(hostname -I 2>/dev/null | awk '{print $1}')
+    echo "${ip:-YOUR-SERVER-ADDRESS}"
+}
+
+write_units() {
+    need_root
+    local common
+    common="User=$FRONTIER_USER
+Group=$FRONTIER_USER
+WorkingDirectory=$FRONTIER_DIR
+Environment=HOME=$FRONTIER_HOME
+Environment=PATH=$FRONTIER_VENV/bin:$FRONTIER_HOME/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=LANG=C.UTF-8
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-$CLAUDE_ENV
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full"
+    app_unit() {    # name, port, description, extra lines
+        cat > "/etc/systemd/system/$1.service" <<EOF
+# written by \`frontier _write-units\` (linux/frontier) — run  sudo bash $FRONTIER_DIR/linux/install.sh  to rewrite it
+[Unit]
+Description=$3
+After=network-online.target
+Wants=network-online.target
+# keep trying for as long as it takes (a network that is down at boot comes back)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+$common
+Environment=FRONTIER_PORT=$2
+Environment=FRONTIER_NO_BROWSER=1
+$4
+ExecStart=$PY -u app.py
+Restart=always
+RestartSec=15
+TimeoutStopSec=30
+KillMode=control-group
+# when memory runs out, the kernel picks a render over the SSH server you need to reach the machine
+OOMScoreAdjust=300
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    }
+    app_unit frontier "$FRONTIER_PORT" "Frontier: the page and the video queue (127.0.0.1:$FRONTIER_PORT)" ""
+    # the second lane: a second Frontier with a queue of its own (as on the Mac mini); the daily workflows and the
+    # upload desk's clock run only in the first, so nothing fires twice
+    app_unit frontier-worker "$FRONTIER_WORKER_PORT" "Frontier: second lane (127.0.0.1:$FRONTIER_WORKER_PORT)" \
+"Environment=WORKFLOWS_CLOCK=0
+Environment=UPDESK_WORKER=0"
+    cat > /etc/systemd/system/frontier-cleanup.service <<EOF
+[Unit]
+Description=Frontier: delete the working files of finished videos (linux/cleanup.py)
+
+[Service]
+Type=oneshot
+$common
+ExecStart=$PY -u linux/cleanup.py --apply
+Nice=15
+IOSchedulingClass=idle
+EOF
+    cat > /etc/systemd/system/frontier-cleanup.timer <<EOF
+[Unit]
+Description=Frontier: nightly clean-up of finished videos' working files
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+    cat > /etc/systemd/system/frontier-diskwatch.service <<EOF
+[Unit]
+Description=Frontier: disk alarm (linux/diskwatch.py)
+
+[Service]
+Type=oneshot
+$common
+ExecStart=$PY -u linux/diskwatch.py
+Nice=10
+EOF
+    cat > /etc/systemd/system/frontier-diskwatch.timer <<EOF
+[Unit]
+Description=Frontier: disk alarm every 10 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target
+EOF
+    if command -v systemd-analyze >/dev/null 2>&1; then
+        systemd-analyze verify /etc/systemd/system/frontier*.service /etc/systemd/system/frontier*.timer >/dev/null 2>&1 \
+            || warn "systemd-analyze found something to say about the units: systemd-analyze verify /etc/systemd/system/frontier*"
+    fi
+    if has_systemd; then systemctl daemon-reload; fi
+}
+
+services() { echo frontier.service; if worker_on; then echo frontier-worker.service; fi; }
+svc() {                                                     # svc restart / svc start: Frontier's services, each quoted
+    local u units=()
+    while IFS= read -r u; do units+=("$u"); done < <(services)
+    systemctl "$1" "${units[@]}"
+}
+
+cmd_status() {
+    local st q
+    echo "Frontier on $(hostname) — $(cat "$FRONTIER_DIR/.frontier/version" 2>/dev/null || echo "version unknown")"
+    if has_systemd; then
+        for u in frontier frontier-worker; do
+            [ "$u" = frontier-worker ] && ! worker_on && continue
+            st=$(systemctl is-active "$u.service" 2>/dev/null || true)
+            printf '  %-17s %s\n' "$u" "$st"
+        done
+    fi
+    for p in "$FRONTIER_PORT" "$FRONTIER_WORKER_PORT"; do
+        [ "$p" = "$FRONTIER_WORKER_PORT" ] && ! worker_on && continue
+        q=$(curl -fsS --max-time 5 "http://127.0.0.1:$p/api/queue" 2>/dev/null || true)
+        if [ -z "$q" ]; then printf '  %-17s %s\n' "page :$p" "not answering"; continue; fi
+        printf '%s' "$q" | python3 -c 'import json, sys
+d = json.load(sys.stdin)
+run = [j for j in d.get("jobs", []) if j.get("state") == "running"]
+wait = [j for j in d.get("jobs", []) if j.get("state") == "queued"]
+txt = "empty" if not (run or wait) else f"{len(run)} rendering, {len(wait)} waiting"
+if run:
+    txt += " — " + str(run[0].get("title", ""))[:60]
+label = "queue :" + sys.argv[1]
+print(f"  {label:<17} {txt}")' "$p"
+    done
+    df -Ph "$FRONTIER_DIR" | awk 'NR == 2 {printf "  %-17s %s free of %s (%s used)\n", "disk", $4, $2, $5}'
+    printf '  %-17s %s GB\n' memory "$(mem_gb)"
+    as_user "$PY" "$FRONTIER_DIR/linux/claudetoken.py" status | sed 's/^/  /'
+    echo "  open the page:    sudo frontier tunnel"
+}
+
+cmd_restart() {
+    need_root
+    if [ "${1:-}" != --force ] && busy; then
+        die "A video is rendering or waiting in the queue, and a restart would stop it (the queue is not kept).
+Wait until it is done, or:  sudo frontier restart --force"
+    fi
+    has_systemd || die "No systemd on this machine: stop app.py and start it again yourself."
+    svc restart
+    for _ in $(seq 1 45); do
+        curl -fsS -o /dev/null --max-time 3 "http://127.0.0.1:$FRONTIER_PORT/" 2>/dev/null && { ok "Frontier is running again"; return 0; }
+        sleep 2
+    done
+    warn "Frontier has not answered yet — look at  sudo frontier logs"
+}
+
+cmd_claude_token() {
+    need_root
+    cat <<'EOF'
+Connect Claude with a one-year token from your subscription (Pro, Max, Team or Enterprise).
+
+  1. On YOUR OWN computer, where Claude Code is installed, run:     claude setup-token
+  2. Your browser opens: approve. The terminal then prints a long token that starts with sk-ant-
+  3. Copy all of it and paste it below. It stays hidden while you paste.
+
+EOF
+    local tok
+    read -rsp "Token: " tok
+    echo
+    tok=$(printf '%s' "$tok" | tr -d '[:space:]')
+    case "$tok" in
+        sk-ant-*) ;;
+        "") die "Nothing was pasted — nothing changed." ;;
+        *) die "That is not a Claude token (they start with sk-ant-) — nothing changed." ;;
+    esac
+    printf '%s' "$tok" | as_user "$PY" "$FRONTIER_DIR/linux/claudetoken.py" save --kind setup-token
+    tok=""
+    echo "Testing it with one tiny request (up to a minute)…"
+    if as_user_claude "$PY" "$FRONTIER_DIR/linux/claudetoken.py" test; then
+        ok "Claude answers through the token"
+    else
+        warn "the token is saved, but the test request failed (above) — run  sudo frontier doctor  to look closer"
+    fi
+    as_user "$PY" "$FRONTIER_DIR/linux/claudetoken.py" status
+    if busy; then
+        warn "a video is rendering: Frontier picks the token up at its next restart (sudo frontier restart when it is done)"
+    elif has_systemd; then
+        svc restart && ok "Frontier restarted with the token"
+    fi
+}
+
+cmd_claude_login() {
+    need_root
+    cat <<'EOF'
+Signing Claude Code in on this server. Claude prints a long link:
+  1. Copy the link (select it with the mouse) and open it in the browser on your own computer.
+  2. Sign in with the Claude account that has your subscription and approve.
+  3. The page shows a code: copy it, paste it here at "Paste code here", press Enter.
+
+(For a server running unattended, `sudo frontier claude-token` is the steadier choice: that token lasts a year,
+ a login like this one renews itself and can expire if a renewal fails.)
+
+EOF
+    as_user bash -c 'cd "$1" && exec claude auth login' _ "$FRONTIER_DIR" || true
+    as_user "$PY" "$FRONTIER_DIR/linux/claudetoken.py" mark-login || true
+    as_user_claude "$PY" "$FRONTIER_DIR/linux/claudetoken.py" status
+}
+
+cmd_tunnel() {
+    local ip user lanes
+    ip=$(server_ip)
+    user=${SUDO_USER:-$(whoami)}
+    [ "$user" = "$FRONTIER_USER" ] && user=root
+    lanes=""
+    worker_on && lanes=" -L $FRONTIER_WORKER_PORT:127.0.0.1:$FRONTIER_WORKER_PORT"
+    cat <<EOF
+Frontier's page listens only inside this server. To open it on your own computer:
+
+  1. On YOUR computer (Mac: Terminal · Windows: PowerShell) run this and leave the window open:
+
+       ssh -N -L $FRONTIER_PORT:127.0.0.1:$FRONTIER_PORT$lanes $user@$ip
+
+     It seems to do nothing — that is right. (First time: type yes when it asks about the fingerprint.)
+  2. Open  http://127.0.0.1:$FRONTIER_PORT  in your browser.
+EOF
+    worker_on && echo "     The second lane is  http://127.0.0.1:$FRONTIER_WORKER_PORT"
+    cat <<EOF
+
+  Frontier also runs on your own computer? Use another number on the left:
+       ssh -N -L 7861:127.0.0.1:$FRONTIER_PORT $user@$ip     and open  http://127.0.0.1:7861
+  ($ip is the address this server sees for itself; if the ssh command cannot connect, use the address your
+   provider shows for the server.)
+EOF
+}
+
+cmd_lanes() {
+    need_root
+    has_systemd || die "No systemd on this machine."
+    case "${1:-}" in
+        1) systemctl disable -q --now frontier-worker.service 2>/dev/null || true
+           ok "one video at a time (127.0.0.1:$FRONTIER_PORT)" ;;
+        2) local mem
+           mem=$(mem_gb)
+           [ "$mem" -ge 28 ] || [ "${2:-}" = --force ] || die "Two videos at once need 28 GB of memory; this server has $mem GB. (--force to try anyway)"
+           systemctl enable -q --now frontier-worker.service
+           ok "two lanes: the second has its own page and queue at 127.0.0.1:$FRONTIER_WORKER_PORT (sudo frontier tunnel)" ;;
+        *) die "usage: sudo frontier lanes 1|2" ;;
+    esac
+}
+
+cmd_update() {
+    need_root
+    local zip=${1:-} a lanes
+    [ -n "$zip" ] && [ -f "$zip" ] || die "usage: sudo frontier update Frontier-6.1-FULL.zip   (README-LINUX.md → Updating)"
+    if [[ " $* " != *" --force "* ]] && busy; then
+        die "A video is rendering or waiting in the queue — update when it is empty (or add --force)."
+    fi
+    # a copy the frontier user can read (a ZIP in /root is not), on the same disk; and the new version's installer in a
+    # folder only root can write (mktemp: 0700) — root never runs an installer the frontier user could have changed
+    install -o "$FRONTIER_USER" -g "$FRONTIER_USER" -m 600 "$zip" "$FRONTIER_HOME/.frontier/update.zip"
+    UPD_TMP=$(mktemp -d)
+    trap 'rm -rf "$FRONTIER_HOME/.frontier/update.zip" "$UPD_TMP"' EXIT
+    unzip -q -o "$zip" 'Frontier/linux/*' 'Frontier/farm/__init__.py' 'Frontier/farm/ffmpeg_static.py' 'Frontier/app.py' \
+        'Frontier/make_video.py' 'Frontier/requirements.txt' -d "$UPD_TMP" \
+        || die "That ZIP holds no Linux installer (Frontier/linux/) — is it a Frontier ZIP from 6.1 on?"
+    as_user "$PY" "$FRONTIER_DIR/linux/update_zip.py" "$FRONTIER_HOME/.frontier/update.zip" --check
+    if [[ " $* " != *" --yes "* ]]; then
+        read -rp "Update now? Frontier stops for a few minutes. [Y/n] " a
+        [[ -z "$a" || "$a" =~ ^[yY] ]] || { echo "Nothing changed."; return 0; }
+    fi
+    if has_systemd; then systemctl stop frontier.service frontier-worker.service 2>/dev/null || true; fi
+    as_user "$PY" "$FRONTIER_DIR/linux/update_zip.py" "$FRONTIER_HOME/.frontier/update.zip"
+    # the new version's installer: packages it needs, the units, this command itself, and the restart
+    lanes=1
+    if worker_on; then lanes=2; fi
+    bash "$UPD_TMP/Frontier/linux/install.sh" --update --lanes "$lanes" --port "$FRONTIER_PORT"
+}
+
+cmd_harden_ssh() {
+    need_root
+    local keys=0 f a
+    for f in /root/.ssh/authorized_keys /home/*/.ssh/authorized_keys; do
+        [ -s "$f" ] && grep -qE '^[^#]*(ssh-(ed25519|rsa|dss)|ecdsa-sha2|sk-(ssh|ecdsa))' "$f" && keys=1
+    done
+    [ "$keys" = 1 ] || die "No SSH key is set up on this server, so password logins stay on (README-LINUX.md → SSH keys)."
+    if [ "${1:-}" != --yes ]; then
+        read -rp "Switch SSH password logins off? From then on only your SSH key lets you in. [y/N] " a
+        [[ "$a" =~ ^[yY] ]] || { echo "Nothing changed."; return 0; }
+    fi
+    # sshd keeps the FIRST value it reads and reads sshd_config.d/ in name order: 10- wins over a provider's
+    # 50-cloud-init.conf, which often says PasswordAuthentication yes
+    cat > /etc/ssh/sshd_config.d/10-frontier.conf <<'EOF'
+# written by `frontier harden-ssh`: SSH keys only. Delete this file and run  systemctl reload ssh  to allow passwords again.
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin prohibit-password
+EOF
+    if ! sshd -t 2>/dev/null; then
+        rm -f /etc/ssh/sshd_config.d/10-frontier.conf
+        die "sshd did not accept the change — nothing changed."
+    fi
+    systemctl reload ssh 2>/dev/null || systemctl reload sshd
+    ok "SSH password logins are off. Before you close this window, open a NEW terminal and check you can still log in."
+}
+
+CMD=${1:-help}
+[ $# -gt 0 ] && shift
+case "$CMD" in
+    status) cmd_status ;;
+    logs) has_systemd || die "No systemd on this machine."
+          u=frontier; [ "${1:-}" = worker ] && u=frontier-worker
+          exec journalctl -u "$u" -f -n 200 --output cat ;;
+    restart) cmd_restart "$@" ;;
+    start) need_root; svc start; ok "started" ;;
+    stop) need_root
+          if [ "${1:-}" != --force ] && busy; then die "A video is rendering or waiting — stopping would lose it. (--force to stop anyway)"; fi
+          systemctl stop frontier.service frontier-worker.service 2>/dev/null || true; ok "stopped" ;;
+    doctor) need_root; as_user_claude "$PY" "$FRONTIER_DIR/doctor.py" "$@" ;;
+    test-render) need_root; as_user "$PY" "$FRONTIER_DIR/linux/test_render.py" "$@" ;;
+    claude-token) cmd_claude_token ;;
+    claude-login) cmd_claude_login ;;
+    tunnel) cmd_tunnel ;;
+    cleanup) need_root; as_user "$PY" "$FRONTIER_DIR/linux/cleanup.py" "$@" ;;
+    lanes) cmd_lanes "$@" ;;
+    update) cmd_update "$@" ;;
+    shell) need_root; exec runuser -l "$FRONTIER_USER" ;;
+    harden-ssh) cmd_harden_ssh "$@" ;;
+    version) echo "Frontier $(cat "$FRONTIER_DIR/.frontier/version" 2>/dev/null || echo "?") in $FRONTIER_DIR" ;;
+    _write-units) write_units ;;
+    _busy) busy ;;
+    help|-h|--help) awk 'NR >= 5 && /^#/ {sub(/^# ?/, ""); print; next} NR >= 5 {exit}' "$0" ;;
+    *) die "unknown command '$CMD' — sudo frontier help" ;;
+esac

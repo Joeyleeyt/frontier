@@ -1,0 +1,70 @@
+{
+ "fx": {
+  "frame": "full",
+  "grade": "teal_steel",
+  "push": "alternate",
+  "treatments": [
+   {
+    "id": "freeze_punch",
+    "rule": "person_named",
+    "max": 3,
+    "min_gap_s": 40.0
+   },
+   {
+    "id": "punch_detail",
+    "rule": "number",
+    "max": 2,
+    "min_gap_s": 60.0
+   }
+  ],
+  "transitions": [
+   {
+    "id": "dip_black",
+    "at": "chapter",
+    "max": 4
+   },
+   {
+    "id": "glitch_slice",
+    "at": "hook_end",
+    "max": 1
+   },
+   {
+    "id": "flash_white",
+    "at": "reveal",
+    "max": 2,
+    "min_gap_s": 60.0
+   }
+  ],
+  "finish": {
+   "vignette": "soft"
+  }
+ },
+ "textfx": {
+  "hero": "highlighter",
+  "label": "focus_pull",
+  "placement": "right_panel",
+  "case": "title",
+  "glow": {
+   "family": "bloom",
+   "strength": 0.55
+  }
+ },
+ "captions": {
+  "mode": "off"
+ },
+ "cinema": {
+  "chapter_cards": false,
+  "year_cards": false,
+  "title_card": false,
+  "dark": true
+ },
+ "photofx": {
+  "spot_ground": "fade",
+  "spot_cam": "push",
+  "entrance": "float",
+  "label": "leader_callout",
+  "textcut_style": {
+   "id": "glow_line"
+  }
+ }
+}

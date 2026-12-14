@@ -1,0 +1,139 @@
+{
+ "_template": "showcase.object_glint",
+ "_slots": {
+  "place": "assets/places/desk_wood.jpg",
+  "object": "assets/props/briefcase.png",
+  "tag": "THE BRIEFCASE"
+ },
+ "_options": {
+  "grade": "dusk_gold",
+  "glint_u": 0.56,
+  "glint_v": 0.6
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/desk_wood.jpg",
+   "max": 2400
+  },
+  "object": {
+   "src": "../build/crops/872b69a0cbcf3d36.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.2,
+   "plate": "place",
+   "subject": null,
+   "grade": "dusk_gold",
+   "occluder": null,
+   "particles": "dust",
+   "n": 22,
+   "push": 0.035,
+   "drift": 8,
+   "fade_in": 0.2,
+   "plate_dof": 0.6
+  },
+  {
+   "skill": "rise_in_subject",
+   "id": "obj",
+   "t": 0.25,
+   "dur": 0.7,
+   "subject": "object",
+   "x": 0.5,
+   "by": "height",
+   "h_frac": 0.62,
+   "bottom": 0.92,
+   "from": 0.7,
+   "dim_others": 0.95,
+   "replace": false
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "tag",
+   "t": 1.0,
+   "text": "THE BRIEFCASE",
+   "pos": [
+    0.06,
+    0.86
+   ],
+   "size": 36,
+   "box": 0.6,
+   "until": 3.2
+  },
+  {
+   "skill": "sc_glint",
+   "id": "g1",
+   "t": 1.5,
+   "dur": 0.7,
+   "pos": [
+    0.56,
+    0.6
+   ],
+   "z": 0.9,
+   "w": 460,
+   "h": 44,
+   "order": 0.47
+  },
+  {
+   "skill": "sc_glint",
+   "id": "g2",
+   "t": 2.3,
+   "dur": 0.6,
+   "pos": [
+    0.4600000000000001,
+    0.48
+   ],
+   "z": 0.9,
+   "w": 380,
+   "h": 36,
+   "order": 0.47
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.object_glint (python3 -m xedit.library.expand spec showcase.object_glint OUT.json); paths relative to this file"
+}

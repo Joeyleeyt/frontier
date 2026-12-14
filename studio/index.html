@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0B0D">
+  <title>Frontier</title>
+  <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%205%20L23.5%2016%20L4%2027%22%20fill%3D%22none%22%20stroke%3D%22%23FFB224%22%20stroke-width%3D%226.5%22%2F%3E%3C%2Fsvg%3E">
+  <!-- sidebar state before first paint (no flash): fs.sb = '1' collapsed at ≥1100 px; 760–1099 px is always the rail -->
+  <script>
+    (function () {
+      try {
+        var w = window.innerWidth, c = localStorage.getItem('fs.sb') === '1', d = document.documentElement;
+        if ((w >= 1100 && c) || (w >= 760 && w < 1100)) d.classList.add('rail');
+      } catch (e) { /* storage blocked */ }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/studio/css/base.css">
+  <link rel="stylesheet" href="/studio/css/home.css">
+  <link rel="stylesheet" href="/studio/css/ideation.css">
+  <link rel="stylesheet" href="/studio/css/workflows.css">
+  <link rel="stylesheet" href="/studio/css/styles.css">
+  <link rel="stylesheet" href="/studio/css/stylecopy.css">
+  <link rel="stylesheet" href="/studio/css/voices.css">
+  <link rel="stylesheet" href="/studio/css/avatars.css">
+  <link rel="stylesheet" href="/studio/css/channels.css">
+  <link rel="stylesheet" href="/studio/css/translate.css">
+  <link rel="stylesheet" href="/studio/css/desk.css">
+  <link rel="stylesheet" href="/studio/css/shorts.css">
+  <link rel="stylesheet" href="/studio/css/brands.css">
+  <link rel="stylesheet" href="/studio/css/models.css">
+  <link rel="stylesheet" href="/studio/css/projects.css">
+  <link rel="stylesheet" href="/studio/css/progress.css">
+  <link rel="stylesheet" href="/studio/css/cloud.css">
+  <link rel="stylesheet" href="/studio/css/products.css">
+  <link rel="stylesheet" href="/studio/css/spending.css">
+  <link rel="stylesheet" href="/studio/css/learn.css">
+  <link rel="stylesheet" href="/studio/css/v6.css">
+  <link rel="stylesheet" href="/studio/css/makestyle.css">
+  <link rel="stylesheet" href="/studio/css/refs.css">
+  <link rel="stylesheet" href="/studio/css/logointro.css">
+  <link rel="modulepreload" href="/studio/js/core.js">
+  <link rel="modulepreload" href="/studio/js/data.js">
+  <link rel="modulepreload" href="/studio/js/shell.js">
+  <script type="module" src="/studio/js/main.js"></script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><i class="blob-tint"></i></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app" id="app">
+    <header class="topbar" id="topbar"></header>
+    <aside class="sidebar" id="sidebar" aria-label="Frontier"></aside>
+    <div class="drawer-scrim" id="drawerScrim" aria-hidden="true"></div>
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <div id="overlays"></div>
+  <section class="toasts" id="toasts" aria-label="Notifications"></section>
+  <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div style="padding:40px;font:15px/1.5 system-ui;color:#EDEDF0">
+      Frontier Studio needs JavaScript.
+    </div>
+  </noscript>
+</body>
+</html>

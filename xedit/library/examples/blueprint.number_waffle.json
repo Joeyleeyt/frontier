@@ -1,0 +1,165 @@
+{
+ "_template": "blueprint.number_waffle",
+ "_slots": {
+  "number": {
+   "value": 49000,
+   "unit": "EVACUATED"
+  },
+  "legend": "1 SQUARE = 1,000 PEOPLE"
+ },
+ "_options": {
+  "cols": 7.0,
+  "rows": 7.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.4,
+ "duration": 4.4,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {},
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 4.4,
+   "panels": [
+    "BP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    4.1000000000000005,
+    0.3
+   ]
+  },
+  {
+   "skill": "blueprint_ground",
+   "id": "ground_bp",
+   "t": 0.0,
+   "dur": 4.4,
+   "panel": "BP",
+   "cell": 60
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "panel": "BP",
+   "kind": "bp",
+   "keys": [
+    {
+     "t": 0,
+     "x": 480,
+     "y": 270,
+     "z": 1.0
+    },
+    {
+     "t": 4.4,
+     "x": 480,
+     "y": 270,
+     "z": 1.03,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "skill": "waffle_fill",
+   "id": "waffle",
+   "t": 0.2,
+   "dur": 4.1,
+   "panel": "BP",
+   "cols": 7.0,
+   "rows": 7.0,
+   "cell": 34,
+   "gap": 8,
+   "x": 614.0,
+   "y": 157.0,
+   "fill_t0": 0.35,
+   "fill_dur": 1.288,
+   "appear_t0": 0.0
+  },
+  {
+   "skill": "count_up_number",
+   "id": "num",
+   "t": 0.35,
+   "dur": 3.9,
+   "panel": "BP",
+   "to": 49000.0,
+   "x": 46,
+   "y": 292,
+   "size": 124,
+   "align": "left",
+   "enter": "left",
+   "suffix": "",
+   "prefix": "",
+   "caption": "EVACUATED",
+   "count_delay": 0.02,
+   "count_dur": 1.288,
+   "group": true,
+   "dec": 0,
+   "cap_gap": 0.5,
+   "cap_size": 0.24
+  },
+  {
+   "skill": "bp_typed",
+   "id": "legend",
+   "t": 1.938,
+   "dur": 2.262,
+   "panel": "BP",
+   "text": "1 SQUARE = 1,000 PEOPLE",
+   "x": 614.0,
+   "y": 481.0,
+   "size": 17
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.number_waffle (python3 -m xedit.library.expand spec blueprint.number_waffle OUT.json); paths relative to this file"
+}

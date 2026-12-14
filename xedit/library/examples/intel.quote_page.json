@@ -1,0 +1,306 @@
+{
+ "_template": "intel.quote_page",
+ "_slots": {
+  "lines": [
+   "To betray,",
+   "you must first",
+   "belong."
+  ],
+  "by": "- Kim Philby",
+  "place": "assets/places/mist_park.jpg"
+ },
+ "_options": {
+  "hl": 3.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 5.6,
+ "duration": 5.6,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/places/mist_park.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 3.5,
+   "vignette": 0.55,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 5.6
+  },
+  {
+   "skill": "casefile_typewriter_title",
+   "id": "ln_0",
+   "t": 0.4,
+   "text": "To betray,",
+   "x": -700,
+   "y": -188.0,
+   "cols": 16,
+   "size": 84,
+   "pitch": 1.2,
+   "font": "Courier Prime",
+   "weight": 700,
+   "color": "#E9E9E6",
+   "glow": 0,
+   "cps": 30,
+   "click_every": 2,
+   "order": 30,
+   "end": 5.6
+  },
+  {
+   "skill": "casefile_typewriter_title",
+   "id": "ln_1",
+   "t": 1.25,
+   "text": "you must first",
+   "x": -700,
+   "y": -76.0,
+   "cols": 16,
+   "size": 84,
+   "pitch": 1.2,
+   "font": "Courier Prime",
+   "weight": 700,
+   "color": "#E9E9E6",
+   "glow": 0,
+   "cps": 30,
+   "click_every": 2,
+   "order": 30,
+   "end": 5.6
+  },
+  {
+   "skill": "casefile_typewriter_title",
+   "id": "ln_2",
+   "t": 2.1,
+   "text": "belong.",
+   "x": -700,
+   "y": 36.0,
+   "cols": 16,
+   "size": 84,
+   "pitch": 1.2,
+   "font": "Courier Prime",
+   "weight": 700,
+   "color": "#E9E9E6",
+   "glow": 0,
+   "cps": 30,
+   "click_every": 2,
+   "order": 30,
+   "end": 5.6
+  },
+  {
+   "skill": "handwrite_on",
+   "id": "by",
+   "t": 3.65,
+   "dur": 0.7,
+   "text": "- Kim Philby",
+   "x": -700,
+   "y": 258.0,
+   "font": "Caveat",
+   "size": 120,
+   "color": "#D64C62",
+   "rot": -2,
+   "pen": false,
+   "glow": 0,
+   "order": 40,
+   "end": 5.6
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 5.6,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.0,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    0,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.07,
+    "entry_tau": 0.25,
+    "entry": 0.1,
+    "creep": 0.9,
+    "exit": 0.0,
+    "exit_ramp": 0.1
+   }
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 5.6,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 5.6,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2300,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 3,
+   "op": 1,
+   "grade": {
+    "b": 0.5,
+    "c": 1.05,
+    "s": 0.6
+   },
+   "tags": [
+    "plate"
+   ]
+  },
+  {
+   "id": "qm",
+   "kind": "text",
+   "z": 1,
+   "in": 0.15,
+   "out": 5.6,
+   "order": 31,
+   "dof": false,
+   "text": "“",
+   "font": "Anton",
+   "weight": 400,
+   "size": 520,
+   "color": "#C8102E",
+   "align": "left",
+   "anchor": [
+    0,
+    0.5
+   ],
+   "x": -770,
+   "y": -112.0,
+   "tags": [
+    "text",
+    "title"
+   ],
+   "keys": {
+    "op": [
+     [
+      0.15,
+      0
+     ],
+     [
+      0.2167,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hb2",
+   "kind": "rect",
+   "z": 1,
+   "in": 3.15,
+   "out": 5.6,
+   "order": 32,
+   "dof": false,
+   "w": 402.8,
+   "h": 104,
+   "x": -523.6,
+   "y": 86.0,
+   "fill": "#E7E324",
+   "radius": 3,
+   "tags": [
+    "fx"
+   ],
+   "mask": {
+    "type": "wipe",
+    "dir": "right",
+    "t0": 3.15,
+    "dur": 0.3,
+    "ease": "outCubic",
+    "hard": true
+   }
+  },
+  {
+   "id": "ht2",
+   "kind": "text",
+   "z": 1,
+   "in": 3.15,
+   "out": 5.6,
+   "order": 33,
+   "dof": false,
+   "text": "belong.",
+   "font": "Courier Prime",
+   "weight": 700,
+   "size": 84,
+   "color": "#101010",
+   "align": "left",
+   "anchor": [
+    0,
+    0
+   ],
+   "x": -700,
+   "y": 36.0,
+   "tags": [
+    "text"
+   ],
+   "mask": {
+    "type": "wipe",
+    "dir": "right",
+    "t0": 3.15,
+    "dur": 0.3,
+    "ease": "outCubic",
+    "hard": true
+   }
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "lib",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.quote_page (python3 -m xedit.library.expand spec intel.quote_page OUT.json); paths relative to this file"
+}

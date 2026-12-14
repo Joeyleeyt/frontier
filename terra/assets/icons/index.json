@@ -1,0 +1,3627 @@
+{
+ "airplane": {
+  "file": "cut/airplane.png",
+  "sticker": "airplane.png",
+  "outline": "airplane_outline.png",
+  "raw": "raw/airplane.png",
+  "desc": "A white passenger airliner airplane in flight",
+  "prompt": "A white passenger airliner airplane in flight. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "airplane",
+   "flight",
+   "plane",
+   "tourism",
+   "travel"
+  ],
+  "aspect": 1.584,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 25.4,
+  "outline_frac": 0.05,
+  "pad_px": 114,
+  "face_box": [
+   114,
+   114,
+   754,
+   518
+  ],
+  "size": [
+   868,
+   632
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:07"
+ },
+ "anchor": {
+  "file": "cut/anchor.png",
+  "sticker": "anchor.png",
+  "outline": "anchor_outline.png",
+  "raw": "raw/anchor.png",
+  "desc": "A heavy dark iron ship anchor with a short length of chain looped through its top ring, solid iron with no gaps",
+  "prompt": "A heavy dark iron ship anchor with a short length of chain looped through its top ring, solid iron with no gaps. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "anchor",
+   "harbour",
+   "navy",
+   "port",
+   "sea",
+   "ship"
+  ],
+  "aspect": 0.834,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.2,
+  "outline_frac": 0.05,
+  "pad_px": 131,
+  "face_box": [
+   131,
+   131,
+   665,
+   771
+  ],
+  "size": [
+   796,
+   902
+  ],
+  "cost": 0.048,
+  "cropped": false,
+  "made": "2026-10-10 19:39"
+ },
+ "anvil_hammer": {
+  "file": "cut/anvil_hammer.png",
+  "sticker": "anvil_hammer.png",
+  "outline": "anvil_hammer_outline.png",
+  "raw": "raw/anvil_hammer.png",
+  "desc": "A dark iron blacksmith anvil with a hammer resting on top of it",
+  "prompt": "A dark iron blacksmith anvil with a hammer resting on top of it. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "anvil",
+   "blacksmith",
+   "craft",
+   "forge",
+   "hammer",
+   "industry"
+  ],
+  "aspect": 1.113,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.3,
+  "outline_frac": 0.05,
+  "pad_px": 136,
+  "face_box": [
+   136,
+   136,
+   776,
+   711
+  ],
+  "size": [
+   912,
+   847
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:48"
+ },
+ "aztec_pyramid": {
+  "file": "cut/aztec_pyramid.png",
+  "sticker": "aztec_pyramid.png",
+  "outline": "aztec_pyramid_outline.png",
+  "raw": "raw/aztec_pyramid.png",
+  "desc": "A stone Aztec-style stepped pyramid temple with a small shrine on top and a central staircase",
+  "prompt": "A stone Aztec-style stepped pyramid temple with a small shrine on top and a central staircase. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "ancient",
+   "aztec",
+   "maya",
+   "mexico",
+   "pyramid",
+   "temple"
+  ],
+  "aspect": 1.049,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.2,
+  "outline_frac": 0.05,
+  "pad_px": 140,
+  "face_box": [
+   140,
+   140,
+   780,
+   750
+  ],
+  "size": [
+   920,
+   890
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:27"
+ },
+ "ballot_box": {
+  "file": "cut/ballot_box.png",
+  "sticker": "ballot_box.png",
+  "outline": "ballot_box_outline.png",
+  "raw": "raw/ballot_box.png",
+  "desc": "A wooden ballot box with a white paper vote being dropped into its slot",
+  "prompt": "A wooden ballot box with a white paper vote being dropped into its slot. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "ballot",
+   "democracy",
+   "election",
+   "vote",
+   "voting"
+  ],
+  "aspect": 0.797,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.6,
+  "outline_frac": 0.05,
+  "pad_px": 128,
+  "face_box": [
+   128,
+   128,
+   638,
+   768
+  ],
+  "size": [
+   766,
+   896
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:11"
+ },
+ "banknotes": {
+  "file": "cut/banknotes.png",
+  "sticker": "banknotes.png",
+  "outline": "banknotes_outline.png",
+  "raw": "raw/banknotes.png",
+  "desc": "A neat stack of green paper banknotes (paper money bills) with a paper band around the middle, no readable text",
+  "prompt": "A neat stack of green paper banknotes (paper money bills) with a paper band around the middle, no readable text. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "banknotes",
+   "bills",
+   "cash",
+   "dollars",
+   "money",
+   "paper money"
+  ],
+  "aspect": 1.317,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 27.9,
+  "outline_frac": 0.05,
+  "pad_px": 125,
+  "face_box": [
+   125,
+   125,
+   765,
+   611
+  ],
+  "size": [
+   890,
+   736
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:32"
+ },
+ "books_stack": {
+  "file": "cut/books_stack.png",
+  "sticker": "books_stack.png",
+  "outline": "books_stack_outline.png",
+  "raw": "raw/books_stack.png",
+  "desc": "A stack of old leather-bound books in different colours",
+  "prompt": "A stack of old leather-bound books in different colours. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "books",
+   "education",
+   "knowledge",
+   "literacy",
+   "study"
+  ],
+  "aspect": 0.842,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.4,
+  "outline_frac": 0.05,
+  "pad_px": 132,
+  "face_box": [
+   132,
+   132,
+   671,
+   772
+  ],
+  "size": [
+   803,
+   904
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:32"
+ },
+ "boxing_glove": {
+  "file": "cut/boxing_glove.png",
+  "sticker": "boxing_glove.png",
+  "outline": "boxing_glove_outline.png",
+  "raw": "raw/boxing_glove.png",
+  "desc": "A single glossy bright red cartoon boxing glove in three-quarter view as a closed punching fist: one round, puffy, smooth shiny red leather mitt with the thumb stitched flat along its side (not raised, not pointing up), and a short padded plain red cuff. No white bands, no stripes, no laces showing, no logo",
+  "prompt": "A single glossy bright red cartoon boxing glove in three-quarter view as a closed punching fist: one round, puffy, smooth shiny red leather mitt with the thumb stitched flat along its side (not raised, not pointing up), and a short padded plain red cuff. No white bands, no stripes, no laces showing, no logo. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "boxing",
+   "conflict",
+   "fight",
+   "glove",
+   "rivalry",
+   "versus"
+  ],
+  "aspect": 0.778,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.2,
+  "outline_frac": 0.05,
+  "pad_px": 127,
+  "face_box": [
+   127,
+   127,
+   625,
+   767
+  ],
+  "size": [
+   752,
+   894
+  ],
+  "cost": 0.072,
+  "cropped": false,
+  "made": "2026-10-10 20:01",
+  "redo": "icons-redo 2026-10-10: attempt 1, old raw -> dev/icons/rejected/boxing_glove_v2.png"
+ },
+ "bread_loaf": {
+  "file": "cut/bread_loaf.png",
+  "sticker": "bread_loaf.png",
+  "outline": "bread_loaf_outline.png",
+  "raw": "raw/bread_loaf.png",
+  "desc": "A crusty golden-brown loaf of bread",
+  "prompt": "A crusty golden-brown loaf of bread. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "bakery",
+   "bread",
+   "food",
+   "hunger",
+   "price"
+  ],
+  "aspect": 1.314,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 27.9,
+  "outline_frac": 0.05,
+  "pad_px": 125,
+  "face_box": [
+   125,
+   125,
+   765,
+   612
+  ],
+  "size": [
+   890,
+   737
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:22"
+ },
+ "brick_house": {
+  "file": "cut/brick_house.png",
+  "sticker": "brick_house.png",
+  "outline": "brick_house_outline.png",
+  "raw": "raw/brick_house.png",
+  "desc": "A small red brick house with a tiled roof, a chimney and a wooden door",
+  "prompt": "A small red brick house with a tiled roof, a chimney and a wooden door. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "family",
+   "home",
+   "house",
+   "property",
+   "town"
+  ],
+  "aspect": 0.87,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.9,
+  "outline_frac": 0.05,
+  "pad_px": 134,
+  "face_box": [
+   134,
+   134,
+   691,
+   774
+  ],
+  "size": [
+   825,
+   908
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:03"
+ },
+ "calendar_page": {
+  "file": "cut/calendar_page.png",
+  "sticker": "calendar_page.png",
+  "outline": "calendar_page_outline.png",
+  "raw": "raw/calendar_page.png",
+  "desc": "A blank tear-off calendar page: cream paper with a red header bar and two silver binder rings, no numbers",
+  "prompt": "A blank tear-off calendar page: cream paper with a red header bar and two silver binder rings, no numbers. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "calendar",
+   "date",
+   "day",
+   "time",
+   "year"
+  ],
+  "aspect": 0.784,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.3,
+  "outline_frac": 0.05,
+  "pad_px": 127,
+  "face_box": [
+   127,
+   127,
+   629,
+   767
+  ],
+  "size": [
+   756,
+   894
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:32"
+ },
+ "campfire": {
+  "file": "cut/campfire.png",
+  "sticker": "campfire.png",
+  "outline": "campfire_outline.png",
+  "raw": "raw/campfire.png",
+  "desc": "A campfire with bright orange flames on crossed logs ringed with stones",
+  "prompt": "A campfire with bright orange flames on crossed logs ringed with stones. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "burn",
+   "campfire",
+   "fire",
+   "flame",
+   "heat"
+  ],
+  "aspect": 0.836,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.3,
+  "outline_frac": 0.05,
+  "pad_px": 131,
+  "face_box": [
+   131,
+   131,
+   666,
+   771
+  ],
+  "size": [
+   797,
+   902
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:15"
+ },
+ "cannon": {
+  "file": "cut/cannon.png",
+  "sticker": "cannon.png",
+  "outline": "cannon_outline.png",
+  "raw": "raw/cannon.png",
+  "desc": "An old bronze cannon on a wooden carriage with two big wooden wheels",
+  "prompt": "An old bronze cannon on a wooden carriage with two big wooden wheels. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "artillery",
+   "battle",
+   "cannon",
+   "colonial",
+   "military",
+   "war"
+  ],
+  "aspect": 1.288,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.2,
+  "outline_frac": 0.05,
+  "pad_px": 127,
+  "face_box": [
+   127,
+   127,
+   767,
+   624
+  ],
+  "size": [
+   894,
+   751
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:59"
+ },
+ "castle": {
+  "file": "cut/castle.png",
+  "sticker": "castle.png",
+  "outline": "castle_outline.png",
+  "raw": "raw/castle.png",
+  "desc": "A medieval stone castle with towers, battlements and red pointed roofs",
+  "prompt": "A medieval stone castle with towers, battlements and red pointed roofs. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "castle",
+   "europe",
+   "fortress",
+   "kingdom",
+   "medieval",
+   "nobility"
+  ],
+  "aspect": 0.766,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.0,
+  "outline_frac": 0.05,
+  "pad_px": 126,
+  "face_box": [
+   126,
+   126,
+   616,
+   766
+  ],
+  "size": [
+   742,
+   892
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:27"
+ },
+ "char_glove_front": {
+  "file": "cut/char_glove_front.png",
+  "sticker": "char_glove_front.png",
+  "outline": "char_glove_front_outline.png",
+  "raw": "raw/char_glove_front.png",
+  "desc": "A single glossy bright red cartoon boxing glove seen straight from the front like a raised closed fist, standing upright with the cuff at the bottom, the thumb tucked against the left side of the fist, a short plain red cuff with no stripes and no white parts, smooth shiny red leather with soft highlights",
+  "prompt": "A single glossy bright red cartoon boxing glove seen straight from the front like a raised closed fist, standing upright with the cuff at the bottom, the thumb tucked against the left side of the fist, a short plain red cuff with no stripes and no white parts, smooth shiny red leather with soft highlights. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "boxing",
+   "character",
+   "glove"
+  ],
+  "aspect": 0.706,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 26.9,
+  "outline_frac": 0.05,
+  "pad_px": 121,
+  "face_box": [
+   121,
+   121,
+   573,
+   761
+  ],
+  "size": [
+   694,
+   882
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:59"
+ },
+ "check_mark": {
+  "file": "cut/check_mark.png",
+  "sticker": "check_mark.png",
+  "outline": "check_mark_outline.png",
+  "raw": "raw/check_mark.png",
+  "desc": "A glossy green 3D check mark (tick) symbol",
+  "prompt": "A glossy green 3D check mark (tick) symbol. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "approved",
+   "check",
+   "correct",
+   "done",
+   "success",
+   "yes"
+  ],
+  "aspect": 1.1,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.5,
+  "outline_frac": 0.05,
+  "pad_px": 137,
+  "face_box": [
+   137,
+   137,
+   777,
+   719
+  ],
+  "size": [
+   914,
+   856
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:18"
+ },
+ "chicken": {
+  "file": "cut/chicken.png",
+  "sticker": "chicken.png",
+  "outline": "chicken_outline.png",
+  "raw": "raw/chicken.png",
+  "desc": "a plump white hen with a red comb, standing side-on, cheerful",
+  "prompt": "a plump white hen with a red comb, standing side-on, cheerful. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "chicken"
+  ],
+  "aspect": 0.703,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 26.8,
+  "outline_frac": 0.05,
+  "pad_px": 121,
+  "face_box": [
+   121,
+   121,
+   571,
+   761
+  ],
+  "size": [
+   692,
+   882
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 06:56"
+ },
+ "church": {
+  "file": "cut/church.png",
+  "sticker": "church.png",
+  "outline": "church_outline.png",
+  "raw": "raw/church.png",
+  "desc": "A white stone church with a bell tower and a red roof",
+  "prompt": "A white stone church with a bell tower and a red roof. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "catholic",
+   "church",
+   "faith",
+   "mission",
+   "religion",
+   "town"
+  ],
+  "aspect": 0.641,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 25.6,
+  "outline_frac": 0.05,
+  "pad_px": 115,
+  "face_box": [
+   115,
+   115,
+   525,
+   755
+  ],
+  "size": [
+   640,
+   870
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:28"
+ },
+ "coal_mine_cart": {
+  "file": "cut/coal_mine_cart.png",
+  "sticker": "coal_mine_cart.png",
+  "outline": "coal_mine_cart_outline.png",
+  "raw": "raw/coal_mine_cart.png",
+  "desc": "An old iron mine cart on a short piece of rail track, full of black coal lumps",
+  "prompt": "An old iron mine cart on a short piece of rail track, full of black coal lumps. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "cart",
+   "coal",
+   "industry",
+   "mine",
+   "mining"
+  ],
+  "aspect": 0.881,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.0,
+  "outline_frac": 0.05,
+  "pad_px": 135,
+  "face_box": [
+   135,
+   135,
+   699,
+   775
+  ],
+  "size": [
+   834,
+   910
+  ],
+  "cost": 0.0,
+  "cropped": false,
+  "made": "2026-10-10 18:32"
+ },
+ "coal_pile": {
+  "file": "cut/coal_pile.png",
+  "sticker": "coal_pile.png",
+  "outline": "coal_pile_outline.png",
+  "raw": "raw/coal_pile.png",
+  "desc": "A pile of shiny black coal lumps",
+  "prompt": "A pile of shiny black coal lumps. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "coal",
+   "energy",
+   "fuel",
+   "mining",
+   "resource"
+  ],
+  "aspect": 1.205,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.1,
+  "outline_frac": 0.05,
+  "pad_px": 131,
+  "face_box": [
+   131,
+   131,
+   771,
+   662
+  ],
+  "size": [
+   902,
+   793
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:49"
+ },
+ "coal_power_plant": {
+  "file": "cut/coal_power_plant.png",
+  "sticker": "coal_power_plant.png",
+  "outline": "coal_power_plant_outline.png",
+  "raw": "raw/coal_power_plant.png",
+  "desc": "a coal power plant with two tall brick smokestacks puffing grey smoke and a boxy turbine hall",
+  "prompt": "a coal power plant with two tall brick smokestacks puffing grey smoke and a boxy turbine hall. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "coal",
+   "plant",
+   "power"
+  ],
+  "aspect": 0.873,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.9,
+  "outline_frac": 0.05,
+  "pad_px": 134,
+  "face_box": [
+   134,
+   134,
+   693,
+   774
+  ],
+  "size": [
+   827,
+   908
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 21:44"
+ },
+ "container_ship": {
+  "file": "cut/container_ship.png",
+  "sticker": "container_ship.png",
+  "outline": "container_ship_outline.png",
+  "raw": "raw/container_ship.png",
+  "desc": "A modern container cargo ship loaded with stacked colourful shipping containers",
+  "prompt": "A modern container cargo ship loaded with stacked colourful shipping containers. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "container",
+   "export",
+   "import",
+   "modern",
+   "ship",
+   "shipping",
+   "trade"
+  ],
+  "aspect": 1.139,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.0,
+  "outline_frac": 0.05,
+  "pad_px": 134,
+  "face_box": [
+   134,
+   134,
+   774,
+   696
+  ],
+  "size": [
+   908,
+   830
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:40"
+ },
+ "cotton_plant": {
+  "file": "cut/cotton_plant.png",
+  "sticker": "cotton_plant.png",
+  "outline": "cotton_plant_outline.png",
+  "raw": "raw/cotton_plant.png",
+  "desc": "A short dark-brown woody cotton branch holding three big fluffy white open cotton bolls, each cupped in dried brown pointed bracts. The bolls are round, dense and smooth-edged with no wispy loose fibres. No green leaves",
+  "prompt": "A short dark-brown woody cotton branch holding three big fluffy white open cotton bolls, each cupped in dried brown pointed bracts. The bolls are round, dense and smooth-edged with no wispy loose fibres. No green leaves. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "agriculture",
+   "cotton",
+   "crop",
+   "plantation",
+   "textile"
+  ],
+  "aspect": 0.684,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 26.5,
+  "outline_frac": 0.05,
+  "pad_px": 119,
+  "face_box": [
+   119,
+   119,
+   557,
+   759
+  ],
+  "size": [
+   676,
+   878
+  ],
+  "cost": 0.048,
+  "cropped": false,
+  "made": "2026-10-10 20:06",
+  "redo": "icons-redo 2026-10-10: attempt 1, old raw -> dev/icons/rejected/cotton_plant_v1.png"
+ },
+ "covered_wagon": {
+  "file": "cut/covered_wagon.png",
+  "sticker": "covered_wagon.png",
+  "outline": "covered_wagon_outline.png",
+  "raw": "raw/covered_wagon.png",
+  "desc": "A covered pioneer wagon with a white canvas top pulled by two brown oxen",
+  "prompt": "A covered pioneer wagon with a white canvas top pulled by two brown oxen. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "frontier",
+   "migration",
+   "oxen",
+   "pioneers",
+   "settlers",
+   "wagon"
+  ],
+  "aspect": 1.005,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.9,
+  "outline_frac": 0.05,
+  "pad_px": 143,
+  "face_box": [
+   143,
+   143,
+   783,
+   780
+  ],
+  "size": [
+   926,
+   923
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:06"
+ },
+ "cow": {
+  "file": "cut/cow.png",
+  "sticker": "cow.png",
+  "outline": "cow_outline.png",
+  "raw": "raw/cow.png",
+  "desc": "a brown and white beef cow standing side-on with small horns",
+  "prompt": "a brown and white beef cow standing side-on with small horns. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "cow"
+  ],
+  "aspect": 1.111,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.4,
+  "outline_frac": 0.05,
+  "pad_px": 136,
+  "face_box": [
+   136,
+   136,
+   776,
+   712
+  ],
+  "size": [
+   912,
+   848
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 08:00"
+ },
+ "exclamation_mark": {
+  "file": "cut/exclamation_mark.png",
+  "sticker": "exclamation_mark.png",
+  "outline": "exclamation_mark_outline.png",
+  "raw": "raw/exclamation_mark.png",
+  "desc": "A glossy yellow 3D exclamation mark symbol",
+  "prompt": "A glossy yellow 3D exclamation mark symbol. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "alert",
+   "exclamation",
+   "important",
+   "surprise",
+   "warning"
+  ],
+  "aspect": 0.356,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 19.1,
+  "outline_frac": 0.05,
+  "pad_px": 87,
+  "face_box": [
+   87,
+   87,
+   315,
+   727
+  ],
+  "size": [
+   402,
+   814
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:17"
+ },
+ "explosion": {
+  "file": "cut/explosion.png",
+  "sticker": "explosion.png",
+  "outline": "explosion_outline.png",
+  "raw": "raw/explosion.png",
+  "desc": "A cartoon explosion burst: a spiky orange and yellow fireball with puffs of smoke",
+  "prompt": "A cartoon explosion burst: a spiky orange and yellow fireball with puffs of smoke. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "blast",
+   "boom",
+   "crash",
+   "explosion",
+   "war"
+  ],
+  "aspect": 1.019,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.7,
+  "outline_frac": 0.05,
+  "pad_px": 142,
+  "face_box": [
+   142,
+   142,
+   782,
+   770
+  ],
+  "size": [
+   924,
+   912
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:17"
+ },
+ "factory": {
+  "file": "cut/factory.png",
+  "sticker": "factory.png",
+  "outline": "factory_outline.png",
+  "raw": "raw/factory.png",
+  "desc": "A red brick factory with tall brick smokestacks puffing grey smoke",
+  "prompt": "A red brick factory with tall brick smokestacks puffing grey smoke. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "factory",
+   "industrial",
+   "industry",
+   "jobs",
+   "manufacturing"
+  ],
+  "aspect": 0.762,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 27.9,
+  "outline_frac": 0.05,
+  "pad_px": 125,
+  "face_box": [
+   125,
+   125,
+   613,
+   765
+  ],
+  "size": [
+   738,
+   890
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:49"
+ },
+ "farmer": {
+  "file": "cut/farmer.png",
+  "sticker": "farmer.png",
+  "outline": "farmer_outline.png",
+  "raw": "raw/farmer.png",
+  "desc": "A cute cartoon farmer man (chibi game character) in blue overalls and a straw hat holding a pitchfork, full body",
+  "prompt": "A cute cartoon farmer man (chibi game character) in blue overalls and a straw hat holding a pitchfork, full body. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "agriculture",
+   "farmer",
+   "peasant",
+   "people",
+   "person",
+   "worker"
+  ],
+  "aspect": 0.656,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 25.9,
+  "outline_frac": 0.05,
+  "pad_px": 117,
+  "face_box": [
+   117,
+   117,
+   537,
+   757
+  ],
+  "size": [
+   654,
+   874
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:33"
+ },
+ "fighter_jet": {
+  "file": "cut/fighter_jet.png",
+  "sticker": "fighter_jet.png",
+  "outline": "fighter_jet_outline.png",
+  "raw": "raw/fighter_jet.png",
+  "desc": "A generic modern jet fighter aircraft of an invented, fictional design that copies no real aircraft model, in flight, three-quarter view from slightly above, plain medium-grey paint with no national insignia, no roundels, no stars, no flags, no numbers and no markings of any kind: a slim pointed nose, rounded air intakes under the cockpit, swept wings with rounded tips, twin outward-angled tail fins, a gold-tinted bubble cockpit canopy and a dark exhaust nozzle",
+  "prompt": "A generic modern jet fighter aircraft of an invented, fictional design that copies no real aircraft model, in flight, three-quarter view from slightly above, plain medium-grey paint with no national insignia, no roundels, no stars, no flags, no numbers and no markings of any kind: a slim pointed nose, rounded air intakes under the cockpit, swept wings with rounded tips, twin outward-angled tail fins, a gold-tinted bubble cockpit canopy and a dark exhaust nozzle. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "air force",
+   "jet",
+   "military",
+   "plane",
+   "war"
+  ],
+  "aspect": 1.322,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 27.8,
+  "outline_frac": 0.05,
+  "pad_px": 125,
+  "face_box": [
+   125,
+   125,
+   765,
+   609
+  ],
+  "size": [
+   890,
+   734
+  ],
+  "cost": 0.072,
+  "cropped": false,
+  "made": "2026-10-10 20:05",
+  "redo": "icons-redo 2026-10-10: attempt 2, old raw -> dev/icons/rejected/fighter_jet_v1.png"
+ },
+ "fish": {
+  "file": "cut/fish.png",
+  "sticker": "fish.png",
+  "outline": "fish_outline.png",
+  "raw": "raw/fish.png",
+  "desc": "A silver-blue fish (like a cod)",
+  "prompt": "A silver-blue fish (like a cod). A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "fish",
+   "fishing",
+   "food",
+   "ocean",
+   "sea"
+  ],
+  "aspect": 1.298,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.1,
+  "outline_frac": 0.05,
+  "pad_px": 126,
+  "face_box": [
+   126,
+   126,
+   766,
+   619
+  ],
+  "size": [
+   892,
+   745
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:22"
+ },
+ "fishing_boat": {
+  "file": "cut/fishing_boat.png",
+  "sticker": "fishing_boat.png",
+  "outline": "fishing_boat_outline.png",
+  "raw": "raw/fishing_boat.png",
+  "desc": "a small wooden fishing boat with a mast and a hanging fishing net, side view",
+  "prompt": "a small wooden fishing boat with a mast and a hanging fishing net, side view. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "boat",
+   "fishing"
+  ],
+  "aspect": 0.884,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.1,
+  "outline_frac": 0.05,
+  "pad_px": 135,
+  "face_box": [
+   135,
+   135,
+   701,
+   775
+  ],
+  "size": [
+   836,
+   910
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 06:56"
+ },
+ "galleon": {
+  "file": "cut/galleon.png",
+  "sticker": "galleon.png",
+  "outline": "galleon_outline.png",
+  "raw": "raw/galleon.png",
+  "desc": "A Spanish galleon sailing ship with full white sails and a dark wooden hull",
+  "prompt": "A Spanish galleon sailing ship with full white sails and a dark wooden hull. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "colonial",
+   "galleon",
+   "navy",
+   "sailing",
+   "ship",
+   "spain",
+   "trade"
+  ],
+  "aspect": 0.872,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.9,
+  "outline_frac": 0.05,
+  "pad_px": 134,
+  "face_box": [
+   134,
+   134,
+   692,
+   774
+  ],
+  "size": [
+   826,
+   908
+  ],
+  "cost": 0.0,
+  "cropped": false,
+  "made": "2026-10-10 18:32"
+ },
+ "gas_flame": {
+  "file": "cut/gas_flame.png",
+  "sticker": "gas_flame.png",
+  "outline": "gas_flame_outline.png",
+  "raw": "raw/gas_flame.png",
+  "desc": "a single bright blue natural-gas flame with an orange core rising from a small round burner",
+  "prompt": "a single bright blue natural-gas flame with an orange core rising from a small round burner. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "flame",
+   "gas"
+  ],
+  "aspect": 0.509,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 22.8,
+  "outline_frac": 0.05,
+  "pad_px": 103,
+  "face_box": [
+   103,
+   103,
+   429,
+   743
+  ],
+  "size": [
+   532,
+   846
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 07:59"
+ },
+ "gavel": {
+  "file": "cut/gavel.png",
+  "sticker": "gavel.png",
+  "outline": "gavel_outline.png",
+  "raw": "raw/gavel.png",
+  "desc": "A polished wooden judge gavel with its round sound block",
+  "prompt": "A polished wooden judge gavel with its round sound block. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "court",
+   "gavel",
+   "judge",
+   "justice",
+   "law",
+   "ruling"
+  ],
+  "aspect": 1.236,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.8,
+  "outline_frac": 0.05,
+  "pad_px": 129,
+  "face_box": [
+   129,
+   129,
+   769,
+   647
+  ],
+  "size": [
+   898,
+   776
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:10"
+ },
+ "globe": {
+  "file": "cut/globe.png",
+  "sticker": "globe.png",
+  "outline": "globe_outline.png",
+  "raw": "raw/globe.png",
+  "desc": "A world globe on a brass stand with blue oceans and green and tan continents",
+  "prompt": "A world globe on a brass stand with blue oceans and green and tan continents. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "earth",
+   "geography",
+   "global",
+   "globe",
+   "world"
+  ],
+  "aspect": 0.591,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 24.6,
+  "outline_frac": 0.05,
+  "pad_px": 111,
+  "face_box": [
+   111,
+   111,
+   489,
+   751
+  ],
+  "size": [
+   600,
+   862
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:31"
+ },
+ "gold_bars": {
+  "file": "cut/gold_bars.png",
+  "sticker": "gold_bars.png",
+  "outline": "gold_bars_outline.png",
+  "raw": "raw/gold_bars.png",
+  "desc": "A stack of three shiny gold bars (ingots), two at the bottom and one on top",
+  "prompt": "A stack of three shiny gold bars (ingots), two at the bottom and one on top. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "bars",
+   "bullion",
+   "gold",
+   "ingot",
+   "reserves",
+   "wealth"
+  ],
+  "aspect": 1.233,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.8,
+  "outline_frac": 0.05,
+  "pad_px": 129,
+  "face_box": [
+   129,
+   129,
+   769,
+   648
+  ],
+  "size": [
+   898,
+   777
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:38"
+ },
+ "gold_coin": {
+  "file": "cut/gold_coin.png",
+  "sticker": "gold_coin.png",
+  "outline": "gold_coin_outline.png",
+  "raw": "raw/gold_coin.png",
+  "desc": "A single shiny thick gold coin standing at a three-quarter angle, smooth blank face with a raised rim, no letters, no symbols",
+  "prompt": "A single shiny thick gold coin standing at a three-quarter angle, smooth blank face with a raised rim, no letters, no symbols. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "coin",
+   "currency",
+   "gold",
+   "money"
+  ],
+  "aspect": 0.795,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.5,
+  "outline_frac": 0.05,
+  "pad_px": 128,
+  "face_box": [
+   128,
+   128,
+   637,
+   768
+  ],
+  "size": [
+   765,
+   896
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:37"
+ },
+ "gold_coin_stack": {
+  "file": "cut/gold_coin_stack.png",
+  "sticker": "gold_coin_stack.png",
+  "outline": "gold_coin_stack_outline.png",
+  "raw": "raw/gold_coin_stack.png",
+  "desc": "A tall neat stack of shiny gold coins with ridged edges",
+  "prompt": "A tall neat stack of shiny gold coins with ridged edges. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "coins",
+   "gold",
+   "money",
+   "savings",
+   "stack",
+   "wealth"
+  ],
+  "aspect": 0.566,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 24.1,
+  "outline_frac": 0.05,
+  "pad_px": 108,
+  "face_box": [
+   108,
+   108,
+   470,
+   748
+  ],
+  "size": [
+   578,
+   856
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:37"
+ },
+ "gold_medal": {
+  "file": "cut/gold_medal.png",
+  "sticker": "gold_medal.png",
+  "outline": "gold_medal_outline.png",
+  "raw": "raw/gold_medal.png",
+  "desc": "A shiny gold medal hanging from a red ribbon",
+  "prompt": "A shiny gold medal hanging from a red ribbon. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "award",
+   "champion",
+   "first",
+   "medal",
+   "winner"
+  ],
+  "aspect": 0.572,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 24.2,
+  "outline_frac": 0.05,
+  "pad_px": 109,
+  "face_box": [
+   109,
+   109,
+   475,
+   749
+  ],
+  "size": [
+   584,
+   858
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:09"
+ },
+ "golden_padlock": {
+  "file": "cut/golden_padlock.png",
+  "sticker": "golden_padlock.png",
+  "outline": "golden_padlock_outline.png",
+  "raw": "raw/golden_padlock.png",
+  "desc": "A closed shiny golden padlock with a keyhole",
+  "prompt": "A closed shiny golden padlock with a keyhole. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "closed",
+   "lock",
+   "locked",
+   "monopoly",
+   "padlock",
+   "security"
+  ],
+  "aspect": 0.684,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 26.5,
+  "outline_frac": 0.05,
+  "pad_px": 119,
+  "face_box": [
+   119,
+   119,
+   557,
+   759
+  ],
+  "size": [
+   676,
+   878
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:46"
+ },
+ "grain_sack": {
+  "file": "cut/grain_sack.png",
+  "sticker": "grain_sack.png",
+  "outline": "grain_sack_outline.png",
+  "raw": "raw/grain_sack.png",
+  "desc": "A full burlap sack of grain tied at the top with a few grains spilling at its foot",
+  "prompt": "A full burlap sack of grain tied at the top with a few grains spilling at its foot. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "food",
+   "goods",
+   "grain",
+   "harvest",
+   "sack",
+   "trade"
+  ],
+  "aspect": 0.742,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 27.6,
+  "outline_frac": 0.05,
+  "pad_px": 124,
+  "face_box": [
+   124,
+   124,
+   599,
+   764
+  ],
+  "size": [
+   723,
+   888
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:58"
+ },
+ "hand_pencil": {
+  "file": "cut/hand_pencil.png",
+  "sticker": "hand_pencil.png",
+  "outline": "hand_pencil_outline.png",
+  "raw": "raw/hand_pencil.png",
+  "desc": "a cartoon hand in a white cuff holding a yellow pencil, pointing down to write, pencil tip at the lower left",
+  "prompt": "a cartoon hand in a white cuff holding a yellow pencil, pointing down to write, pencil tip at the lower left. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "hand",
+   "pencil"
+  ],
+  "aspect": 0.944,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.1,
+  "outline_frac": 0.05,
+  "pad_px": 139,
+  "face_box": [
+   139,
+   139,
+   743,
+   779
+  ],
+  "size": [
+   882,
+   918
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 20:04"
+ },
+ "handshake": {
+  "file": "cut/handshake.png",
+  "sticker": "handshake.png",
+  "outline": "handshake_outline.png",
+  "raw": "raw/handshake.png",
+  "desc": "A handshake: two hands clasped together, cartoon style with shirt cuffs",
+  "prompt": "A handshake: two hands clasped together, cartoon style with shirt cuffs. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "agreement",
+   "alliance",
+   "deal",
+   "handshake",
+   "trade",
+   "treaty"
+  ],
+  "aspect": 1.73,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 24.3,
+  "outline_frac": 0.05,
+  "pad_px": 110,
+  "face_box": [
+   110,
+   110,
+   750,
+   480
+  ],
+  "size": [
+   860,
+   590
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:10"
+ },
+ "hospital": {
+  "file": "cut/hospital.png",
+  "sticker": "hospital.png",
+  "outline": "hospital_outline.png",
+  "raw": "raw/hospital.png",
+  "desc": "a small white hospital building with a big red cross on its front and blue windows",
+  "prompt": "a small white hospital building with a big red cross on its front and blue windows. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "hospital"
+  ],
+  "aspect": 1.003,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.9,
+  "outline_frac": 0.05,
+  "pad_px": 143,
+  "face_box": [
+   143,
+   143,
+   783,
+   781
+  ],
+  "size": [
+   926,
+   924
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 08:00"
+ },
+ "hourglass": {
+  "file": "cut/hourglass.png",
+  "sticker": "hourglass.png",
+  "outline": "hourglass_outline.png",
+  "raw": "raw/hourglass.png",
+  "desc": "An hourglass with a carved wooden frame and glass bulbs, golden sand flowing to the bottom",
+  "prompt": "An hourglass with a carved wooden frame and glass bulbs, golden sand flowing to the bottom. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "history",
+   "hourglass",
+   "time",
+   "waiting",
+   "years"
+  ],
+  "aspect": 0.537,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 23.5,
+  "outline_frac": 0.05,
+  "pad_px": 106,
+  "face_box": [
+   106,
+   106,
+   450,
+   746
+  ],
+  "size": [
+   556,
+   852
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:45"
+ },
+ "hydro_dam": {
+  "file": "cut/hydro_dam.png",
+  "sticker": "hydro_dam.png",
+  "outline": "hydro_dam_outline.png",
+  "raw": "raw/hydro_dam.png",
+  "desc": "A concrete hydroelectric dam with white water rushing out of its spillways, a small chunk of river",
+  "prompt": "A concrete hydroelectric dam with white water rushing out of its spillways, a small chunk of river. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "dam",
+   "electricity",
+   "energy",
+   "hydro",
+   "power",
+   "water"
+  ],
+  "aspect": 1.298,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.1,
+  "outline_frac": 0.05,
+  "pad_px": 126,
+  "face_box": [
+   126,
+   126,
+   766,
+   619
+  ],
+  "size": [
+   892,
+   745
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:50"
+ },
+ "iron_ingots": {
+  "file": "cut/iron_ingots.png",
+  "sticker": "iron_ingots.png",
+  "outline": "iron_ingots_outline.png",
+  "raw": "raw/iron_ingots.png",
+  "desc": "a neat stack of dark grey iron ingots with a faint metallic sheen, stacked in a criss-cross pyramid",
+  "prompt": "a neat stack of dark grey iron ingots with a faint metallic sheen, stacked in a criss-cross pyramid. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "ingot",
+   "iron",
+   "metal",
+   "steel"
+  ],
+  "aspect": 1.238,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.8,
+  "outline_frac": 0.05,
+  "pad_px": 129,
+  "face_box": [
+   129,
+   129,
+   769,
+   646
+  ],
+  "size": [
+   898,
+   775
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 23:13"
+ },
+ "iron_ore_pile": {
+  "file": "cut/iron_ore_pile.png",
+  "sticker": "iron_ore_pile.png",
+  "outline": "iron_ore_pile_outline.png",
+  "raw": "raw/iron_ore_pile.png",
+  "desc": "A pile of reddish rusty-brown iron ore rocks",
+  "prompt": "A pile of reddish rusty-brown iron ore rocks. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "iron",
+   "mining",
+   "ore",
+   "resource",
+   "steel"
+  ],
+  "aspect": 1.119,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.3,
+  "outline_frac": 0.05,
+  "pad_px": 136,
+  "face_box": [
+   136,
+   136,
+   776,
+   708
+  ],
+  "size": [
+   912,
+   844
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:49"
+ },
+ "jewel_ring": {
+  "file": "cut/jewel_ring.png",
+  "sticker": "jewel_ring.png",
+  "outline": "jewel_ring_outline.png",
+  "raw": "raw/jewel_ring.png",
+  "desc": "a gold ring with a large sparkling faceted blue gemstone",
+  "prompt": "a gold ring with a large sparkling faceted blue gemstone. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "jewel",
+   "ring"
+  ],
+  "aspect": 0.834,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.2,
+  "outline_frac": 0.05,
+  "pad_px": 131,
+  "face_box": [
+   131,
+   131,
+   665,
+   771
+  ],
+  "size": [
+   796,
+   902
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 06:55"
+ },
+ "light_bulb": {
+  "file": "cut/light_bulb.png",
+  "sticker": "light_bulb.png",
+  "outline": "light_bulb_outline.png",
+  "raw": "raw/light_bulb.png",
+  "desc": "A glowing incandescent light bulb with a brass screw base",
+  "prompt": "A glowing incandescent light bulb with a brass screw base. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "bulb",
+   "electricity",
+   "idea",
+   "innovation",
+   "invention",
+   "light"
+  ],
+  "aspect": 0.592,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 24.6,
+  "outline_frac": 0.05,
+  "pad_px": 111,
+  "face_box": [
+   111,
+   111,
+   490,
+   751
+  ],
+  "size": [
+   601,
+   862
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:33"
+ },
+ "lightning_bolt": {
+  "file": "cut/lightning_bolt.png",
+  "sticker": "lightning_bolt.png",
+  "outline": "lightning_bolt_outline.png",
+  "raw": "raw/lightning_bolt.png",
+  "desc": "A glossy bright yellow 3D lightning bolt symbol",
+  "prompt": "A glossy bright yellow 3D lightning bolt symbol. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "bolt",
+   "electricity",
+   "energy",
+   "lightning",
+   "power"
+  ],
+  "aspect": 0.655,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 25.9,
+  "outline_frac": 0.05,
+  "pad_px": 116,
+  "face_box": [
+   116,
+   116,
+   535,
+   756
+  ],
+  "size": [
+   651,
+   872
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:51"
+ },
+ "location_pin": {
+  "file": "cut/location_pin.png",
+  "sticker": "location_pin.png",
+  "outline": "location_pin_outline.png",
+  "raw": "raw/location_pin.png",
+  "desc": "A glossy red map location pin marker",
+  "prompt": "A glossy red map location pin marker. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "here",
+   "location",
+   "map",
+   "marker",
+   "pin",
+   "place"
+  ],
+  "aspect": 0.637,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 25.5,
+  "outline_frac": 0.05,
+  "pad_px": 115,
+  "face_box": [
+   115,
+   115,
+   523,
+   755
+  ],
+  "size": [
+   638,
+   870
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:25"
+ },
+ "magnifying_glass": {
+  "file": "cut/magnifying_glass.png",
+  "sticker": "magnifying_glass.png",
+  "outline": "magnifying_glass_outline.png",
+  "raw": "raw/magnifying_glass.png",
+  "desc": "A magnifying glass with a brass rim, clear glass lens and a dark wooden handle",
+  "prompt": "A magnifying glass with a brass rim, clear glass lens and a dark wooden handle. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "investigate",
+   "look",
+   "magnifier",
+   "research",
+   "search"
+  ],
+  "aspect": 1.032,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.5,
+  "outline_frac": 0.05,
+  "pad_px": 141,
+  "face_box": [
+   141,
+   141,
+   781,
+   761
+  ],
+  "size": [
+   922,
+   902
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:46"
+ },
+ "microchip": {
+  "file": "cut/microchip.png",
+  "sticker": "microchip.png",
+  "outline": "microchip_outline.png",
+  "raw": "raw/microchip.png",
+  "desc": "A computer microchip (semiconductor chip) with a dark square package and shiny silver pins",
+  "prompt": "A computer microchip (semiconductor chip) with a dark square package and shiny silver pins. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "chip",
+   "computer",
+   "electronics",
+   "semiconductor",
+   "tech",
+   "technology"
+  ],
+  "aspect": 1.283,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.3,
+  "outline_frac": 0.05,
+  "pad_px": 127,
+  "face_box": [
+   127,
+   127,
+   767,
+   626
+  ],
+  "size": [
+   894,
+   753
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:12"
+ },
+ "money_bag": {
+  "file": "cut/money_bag.png",
+  "sticker": "money_bag.png",
+  "outline": "money_bag_outline.png",
+  "raw": "raw/money_bag.png",
+  "desc": "A bulging brown burlap money bag tied with a rope, with a big dollar sign printed on it",
+  "prompt": "A bulging brown burlap money bag tied with a rope, with a big dollar sign printed on it. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "bag",
+   "cash",
+   "debt",
+   "dollar",
+   "loan",
+   "money",
+   "wealth"
+  ],
+  "aspect": 0.773,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.1,
+  "outline_frac": 0.05,
+  "pad_px": 126,
+  "face_box": [
+   126,
+   126,
+   621,
+   766
+  ],
+  "size": [
+   747,
+   892
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:38"
+ },
+ "navy_patrol_boat": {
+  "file": "cut/navy_patrol_boat.png",
+  "sticker": "navy_patrol_boat.png",
+  "outline": "navy_patrol_boat_outline.png",
+  "raw": "raw/navy_patrol_boat.png",
+  "desc": "a small grey navy patrol boat with a white hull stripe, a little bridge cabin and a tiny Bolivian tricolour pennant on the mast",
+  "prompt": "a small grey navy patrol boat with a white hull stripe, a little bridge cabin and a tiny Bolivian tricolour pennant on the mast. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "boat",
+   "navy",
+   "patrol"
+  ],
+  "aspect": 1.192,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.3,
+  "outline_frac": 0.05,
+  "pad_px": 131,
+  "face_box": [
+   131,
+   131,
+   771,
+   668
+  ],
+  "size": [
+   902,
+   799
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-13 17:10"
+ },
+ "newspaper": {
+  "file": "cut/newspaper.png",
+  "sticker": "newspaper.png",
+  "outline": "newspaper_outline.png",
+  "raw": "raw/newspaper.png",
+  "desc": "A folded daily newspaper lying flat at a three-quarter angle, slightly fanned so its stacked off-white newsprint pages show: a thick solid black bar across the top where the masthead would be, one grey photo rectangle, and neat columns of tiny grey lines that suggest print. Absolutely no readable letters, words, title or numbers anywhere. No strap, no ribbon, no seal",
+  "prompt": "A folded daily newspaper lying flat at a three-quarter angle, slightly fanned so its stacked off-white newsprint pages show: a thick solid black bar across the top where the masthead would be, one grey photo rectangle, and neat columns of tiny grey lines that suggest print. Absolutely no readable letters, words, title or numbers anywhere. No strap, no ribbon, no seal. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "headline",
+   "media",
+   "news",
+   "newspaper",
+   "press"
+  ],
+  "aspect": 1.404,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 27.0,
+  "outline_frac": 0.05,
+  "pad_px": 121,
+  "face_box": [
+   121,
+   121,
+   761,
+   577
+  ],
+  "size": [
+   882,
+   698
+  ],
+  "cost": 0.048,
+  "cropped": false,
+  "made": "2026-10-10 20:02",
+  "redo": "icons-redo 2026-10-10: attempt 1, old raw -> dev/icons/rejected/newspaper_v1.png"
+ },
+ "nuclear_missile": {
+  "file": "cut/nuclear_missile.png",
+  "sticker": "nuclear_missile.png",
+  "outline": "nuclear_missile_outline.png",
+  "raw": "raw/nuclear_missile.png",
+  "desc": "A nuclear missile, white with a red nose cone and fins, a yellow radiation symbol on its side",
+  "prompt": "A nuclear missile, white with a red nose cone and fins, a yellow radiation symbol on its side. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "missile",
+   "nuclear",
+   "rocket",
+   "threat",
+   "war",
+   "weapon"
+  ],
+  "aspect": 1.016,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.7,
+  "outline_frac": 0.05,
+  "pad_px": 142,
+  "face_box": [
+   142,
+   142,
+   782,
+   772
+  ],
+  "size": [
+   924,
+   914
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:01"
+ },
+ "oil_barrel": {
+  "file": "cut/oil_barrel.png",
+  "sticker": "oil_barrel.png",
+  "outline": "oil_barrel_outline.png",
+  "raw": "raw/oil_barrel.png",
+  "desc": "A dark blue steel oil barrel with a small black oil drip on its side",
+  "prompt": "A dark blue steel oil barrel with a small black oil drip on its side. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "barrel",
+   "energy",
+   "export",
+   "oil",
+   "petroleum"
+  ],
+  "aspect": 0.572,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 24.2,
+  "outline_frac": 0.05,
+  "pad_px": 109,
+  "face_box": [
+   109,
+   109,
+   475,
+   749
+  ],
+  "size": [
+   584,
+   858
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:52"
+ },
+ "oil_drop": {
+  "file": "cut/oil_drop.png",
+  "sticker": "oil_drop.png",
+  "outline": "oil_drop_outline.png",
+  "raw": "raw/oil_drop.png",
+  "desc": "a single glossy black oil droplet with a white highlight",
+  "prompt": "a single glossy black oil droplet with a white highlight. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "drop",
+   "oil"
+  ],
+  "aspect": 0.708,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 26.9,
+  "outline_frac": 0.05,
+  "pad_px": 121,
+  "face_box": [
+   121,
+   121,
+   574,
+   761
+  ],
+  "size": [
+   695,
+   882
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 06:56"
+ },
+ "oil_gusher": {
+  "file": "cut/oil_gusher.png",
+  "sticker": "oil_gusher.png",
+  "outline": "oil_gusher_outline.png",
+  "raw": "raw/oil_gusher.png",
+  "desc": "a wooden oil derrick with a tall black oil fountain bursting from its top and splashing down",
+  "prompt": "a wooden oil derrick with a tall black oil fountain bursting from its top and splashing down. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "gusher",
+   "oil"
+  ],
+  "aspect": 0.392,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 20.0,
+  "outline_frac": 0.05,
+  "pad_px": 91,
+  "face_box": [
+   91,
+   91,
+   342,
+   731
+  ],
+  "size": [
+   433,
+   822
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 06:54"
+ },
+ "oil_pump_jack": {
+  "file": "cut/oil_pump_jack.png",
+  "sticker": "oil_pump_jack.png",
+  "outline": "oil_pump_jack_outline.png",
+  "raw": "raw/oil_pump_jack.png",
+  "desc": "An oil pump jack (nodding donkey) on a solid concrete base: a solid dark-steel walking beam, an orange horse-head, a sturdy A-frame of solid steel plates, and a closed boxy blue motor housing with smooth solid panels. No mesh grille, no ladder, no railings, as few see-through gaps as possible",
+  "prompt": "An oil pump jack (nodding donkey) on a solid concrete base: a solid dark-steel walking beam, an orange horse-head, a sturdy A-frame of solid steel plates, and a closed boxy blue motor housing with smooth solid panels. No mesh grille, no ladder, no railings, as few see-through gaps as possible. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "drilling",
+   "energy",
+   "oil",
+   "petroleum",
+   "pump"
+  ],
+  "aspect": 0.984,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.7,
+  "outline_frac": 0.05,
+  "pad_px": 142,
+  "face_box": [
+   142,
+   142,
+   772,
+   782
+  ],
+  "size": [
+   914,
+   924
+  ],
+  "cost": 0.048,
+  "cropped": false,
+  "made": "2026-10-10 20:11",
+  "redo": "icons-redo 2026-10-10: attempt 1, old raw -> dev/icons/rejected/oil_pump_jack_v1.png"
+ },
+ "oil_refinery": {
+  "file": "cut/oil_refinery.png",
+  "sticker": "oil_refinery.png",
+  "outline": "oil_refinery_outline.png",
+  "raw": "raw/oil_refinery.png",
+  "desc": "A compact oil refinery block seen from slightly above: one tall silver distillation column and two shorter silver storage tanks standing close together on a solid concrete pad, joined by thick pipes, with a small orange flame on top of a short flare stack. Solid surfaces only: no open catwalk railings, no ladders, no lattice, no see-through gaps",
+  "prompt": "A compact oil refinery block seen from slightly above: one tall silver distillation column and two shorter silver storage tanks standing close together on a solid concrete pad, joined by thick pipes, with a small orange flame on top of a short flare stack. Solid surfaces only: no open catwalk railings, no ladders, no lattice, no see-through gaps. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "energy",
+   "industry",
+   "oil",
+   "petroleum",
+   "refinery"
+  ],
+  "aspect": 0.68,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 26.4,
+  "outline_frac": 0.05,
+  "pad_px": 119,
+  "face_box": [
+   119,
+   119,
+   554,
+   759
+  ],
+  "size": [
+   673,
+   878
+  ],
+  "cost": 0.048,
+  "cropped": false,
+  "made": "2026-10-10 20:10",
+  "redo": "icons-redo 2026-10-10: attempt 1, old raw -> dev/icons/rejected/oil_refinery_v1.png"
+ },
+ "old_key": {
+  "file": "cut/old_key.png",
+  "sticker": "old_key.png",
+  "outline": "old_key_outline.png",
+  "raw": "raw/old_key.png",
+  "desc": "An ornate old golden skeleton key",
+  "prompt": "An ornate old golden skeleton key. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "access",
+   "key",
+   "property",
+   "solution",
+   "unlock"
+  ],
+  "aspect": 0.948,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.2,
+  "outline_frac": 0.05,
+  "pad_px": 140,
+  "face_box": [
+   140,
+   140,
+   747,
+   780
+  ],
+  "size": [
+   887,
+   920
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:47"
+ },
+ "ore_mountain": {
+  "file": "cut/ore_mountain.png",
+  "sticker": "ore_mountain.png",
+  "outline": "ore_mountain_outline.png",
+  "raw": "raw/ore_mountain.png",
+  "desc": "A broad wide cone-shaped mountain of smooth, softly sculpted dusty maroon-brown rock (reddish brown like #8a5a4a), wider than it is tall with a softly rounded summit, its gentle slopes dotted with about thirty small dark square mine tunnel entrances and a few thin glinting white-silver ore veins, like Cerro Rico of Potosi, a single standalone mountain, smooth painted look",
+  "prompt": "A broad wide cone-shaped mountain of smooth, softly sculpted dusty maroon-brown rock (reddish brown like #8a5a4a), wider than it is tall with a softly rounded summit, its gentle slopes dotted with about thirty small dark square mine tunnel entrances and a few thin glinting white-silver ore veins, like Cerro Rico of Potosi, a single standalone mountain, smooth painted look. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "cerro rico",
+   "mine",
+   "mining",
+   "mountain",
+   "ore",
+   "potosi",
+   "silver"
+  ],
+  "aspect": 1.495,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 26.2,
+  "outline_frac": 0.05,
+  "pad_px": 118,
+  "face_box": [
+   118,
+   118,
+   758,
+   546
+  ],
+  "size": [
+   876,
+   664
+  ],
+  "cost": 0.072,
+  "cropped": false,
+  "made": "2026-10-10 19:40"
+ },
+ "palm_tree": {
+  "file": "cut/palm_tree.png",
+  "sticker": "palm_tree.png",
+  "outline": "palm_tree_outline.png",
+  "raw": "raw/palm_tree.png",
+  "desc": "A palm tree with a curved trunk and green fronds",
+  "prompt": "A palm tree with a curved trunk and green fronds. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "beach",
+   "island",
+   "palm",
+   "tree",
+   "tropical"
+  ],
+  "aspect": 0.775,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.2,
+  "outline_frac": 0.05,
+  "pad_px": 126,
+  "face_box": [
+   126,
+   126,
+   622,
+   766
+  ],
+  "size": [
+   748,
+   892
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:21"
+ },
+ "pickaxe": {
+  "file": "cut/pickaxe.png",
+  "sticker": "pickaxe.png",
+  "outline": "pickaxe_outline.png",
+  "raw": "raw/pickaxe.png",
+  "desc": "A miner's pickaxe with a worn iron head and wooden handle",
+  "prompt": "A miner's pickaxe with a worn iron head and wooden handle. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "dig",
+   "labour",
+   "miner",
+   "mining",
+   "pickaxe"
+  ],
+  "aspect": 0.931,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.9,
+  "outline_frac": 0.05,
+  "pad_px": 138,
+  "face_box": [
+   138,
+   138,
+   734,
+   778
+  ],
+  "size": [
+   872,
+   916
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:48"
+ },
+ "pine_tree": {
+  "file": "cut/pine_tree.png",
+  "sticker": "pine_tree.png",
+  "outline": "pine_tree_outline.png",
+  "raw": "raw/pine_tree.png",
+  "desc": "A green pine tree (conifer)",
+  "prompt": "A green pine tree (conifer). A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "forest",
+   "nature",
+   "north",
+   "pine",
+   "tree",
+   "wood"
+  ],
+  "aspect": 0.609,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 25.0,
+  "outline_frac": 0.05,
+  "pad_px": 112,
+  "face_box": [
+   112,
+   112,
+   502,
+   752
+  ],
+  "size": [
+   614,
+   864
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:19"
+ },
+ "power_pylon": {
+  "file": "cut/power_pylon.png",
+  "sticker": "power_pylon.png",
+  "outline": "power_pylon_outline.png",
+  "raw": "raw/power_pylon.png",
+  "desc": "A steel lattice electric power transmission pylon with hanging insulators and a few cable stubs",
+  "prompt": "A steel lattice electric power transmission pylon with hanging insulators and a few cable stubs. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "electricity",
+   "energy",
+   "grid",
+   "power",
+   "pylon"
+  ],
+  "aspect": 0.528,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 23.3,
+  "outline_frac": 0.05,
+  "pad_px": 105,
+  "face_box": [
+   105,
+   105,
+   443,
+   745
+  ],
+  "size": [
+   548,
+   850
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:51"
+ },
+ "question_mark": {
+  "file": "cut/question_mark.png",
+  "sticker": "question_mark.png",
+  "outline": "question_mark_outline.png",
+  "raw": "raw/question_mark.png",
+  "desc": "A glossy red 3D question mark symbol",
+  "prompt": "A glossy red 3D question mark symbol. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "mystery",
+   "puzzle",
+   "question",
+   "unknown",
+   "why"
+  ],
+  "aspect": 0.639,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 25.6,
+  "outline_frac": 0.05,
+  "pad_px": 115,
+  "face_box": [
+   115,
+   115,
+   524,
+   755
+  ],
+  "size": [
+   639,
+   870
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:36"
+ },
+ "quill_pen": {
+  "file": "cut/quill_pen.png",
+  "sticker": "quill_pen.png",
+  "outline": "quill_pen_outline.png",
+  "raw": "raw/quill_pen.png",
+  "desc": "A white feather quill pen with a dark ink-stained metal nib",
+  "prompt": "A white feather quill pen with a dark ink-stained metal nib. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "law",
+   "pen",
+   "quill",
+   "signature",
+   "treaty",
+   "writing"
+  ],
+  "aspect": 0.931,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.9,
+  "outline_frac": 0.05,
+  "pad_px": 138,
+  "face_box": [
+   138,
+   138,
+   734,
+   778
+  ],
+  "size": [
+   872,
+   916
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:44"
+ },
+ "red_apple": {
+  "file": "cut/red_apple.png",
+  "sticker": "red_apple.png",
+  "outline": "red_apple_outline.png",
+  "raw": "raw/red_apple.png",
+  "desc": "A shiny red apple with a short stem and one leaf",
+  "prompt": "A shiny red apple with a short stem and one leaf. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "apple",
+   "food",
+   "fruit",
+   "goods",
+   "price"
+  ],
+  "aspect": 0.931,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.9,
+  "outline_frac": 0.05,
+  "pad_px": 138,
+  "face_box": [
+   138,
+   138,
+   734,
+   778
+  ],
+  "size": [
+   872,
+   916
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:21"
+ },
+ "red_car": {
+  "file": "cut/red_car.png",
+  "sticker": "red_car.png",
+  "outline": "red_car_outline.png",
+  "raw": "raw/red_car.png",
+  "desc": "A shiny red car (classic sedan)",
+  "prompt": "A shiny red car (classic sedan). A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "automobile",
+   "car",
+   "consumer",
+   "road",
+   "transport"
+  ],
+  "aspect": 1.758,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 24.1,
+  "outline_frac": 0.05,
+  "pad_px": 109,
+  "face_box": [
+   109,
+   109,
+   749,
+   473
+  ],
+  "size": [
+   858,
+   582
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:06"
+ },
+ "red_heart": {
+  "file": "cut/red_heart.png",
+  "sticker": "red_heart.png",
+  "outline": "red_heart_outline.png",
+  "raw": "raw/red_heart.png",
+  "desc": "A glossy red 3D heart",
+  "prompt": "A glossy red 3D heart. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "health",
+   "heart",
+   "life",
+   "like",
+   "love"
+  ],
+  "aspect": 1.06,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.1,
+  "outline_frac": 0.05,
+  "pad_px": 139,
+  "face_box": [
+   139,
+   139,
+   779,
+   743
+  ],
+  "size": [
+   918,
+   882
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:34"
+ },
+ "rice_bowl": {
+  "file": "cut/rice_bowl.png",
+  "sticker": "rice_bowl.png",
+  "outline": "rice_bowl_outline.png",
+  "raw": "raw/rice_bowl.png",
+  "desc": "A blue-and-white porcelain bowl heaped with white rice, a pair of wooden chopsticks resting on it",
+  "prompt": "A blue-and-white porcelain bowl heaped with white rice, a pair of wooden chopsticks resting on it. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "asia",
+   "bowl",
+   "food",
+   "hunger",
+   "meal",
+   "rice"
+  ],
+  "aspect": 1.094,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.6,
+  "outline_frac": 0.05,
+  "pad_px": 137,
+  "face_box": [
+   137,
+   137,
+   777,
+   722
+  ],
+  "size": [
+   914,
+   859
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:54"
+ },
+ "rice_sheaf": {
+  "file": "cut/rice_sheaf.png",
+  "sticker": "rice_sheaf.png",
+  "outline": "rice_sheaf_outline.png",
+  "raw": "raw/rice_sheaf.png",
+  "desc": "A compact bundle of rice plants tied in the middle with a twisted golden straw band: broad green leaves and drooping golden-yellow rice grain panicles packed tightly together into one dense rounded mass, so no background shows between the grains. Thick straw-green stalks are cut flat at the bottom",
+  "prompt": "A compact bundle of rice plants tied in the middle with a twisted golden straw band: broad green leaves and drooping golden-yellow rice grain panicles packed tightly together into one dense rounded mass, so no background shows between the grains. Thick straw-green stalks are cut flat at the bottom. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "agriculture",
+   "asia",
+   "crop",
+   "farming",
+   "food",
+   "rice"
+  ],
+  "aspect": 0.817,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.9,
+  "outline_frac": 0.05,
+  "pad_px": 130,
+  "face_box": [
+   130,
+   130,
+   653,
+   770
+  ],
+  "size": [
+   783,
+   900
+  ],
+  "key_opts": {
+   "unspill_strong": true
+  },
+  "cost": 0.048,
+  "cropped": false,
+  "made": "2026-10-10 20:09",
+  "redo": "icons-redo 2026-10-10: attempt 1, old raw -> dev/icons/rejected/rice_sheaf_v1.png"
+ },
+ "royal_crown": {
+  "file": "cut/royal_crown.png",
+  "sticker": "royal_crown.png",
+  "outline": "royal_crown_outline.png",
+  "raw": "raw/royal_crown.png",
+  "desc": "A golden royal crown studded with red rubies and pearls, red velvet inside",
+  "prompt": "A golden royal crown studded with red rubies and pearls, red velvet inside. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "crown",
+   "empire",
+   "king",
+   "monarchy",
+   "queen",
+   "royal"
+  ],
+  "aspect": 0.852,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.5,
+  "outline_frac": 0.05,
+  "pad_px": 132,
+  "face_box": [
+   132,
+   132,
+   677,
+   772
+  ],
+  "size": [
+   809,
+   904
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:41"
+ },
+ "ruler_pencil": {
+  "file": "cut/ruler_pencil.png",
+  "sticker": "ruler_pencil.png",
+  "outline": "ruler_pencil_outline.png",
+  "raw": "raw/ruler_pencil.png",
+  "desc": "A plain wooden ruler and a yellow hexagonal pencil crossed in an X. The ruler is blank honey-coloured wood with only short engraved tick marks along one edge: absolutely no numbers, digits, letters or logos anywhere. The pencil has a sharpened graphite tip and a pink eraser in a brass band",
+  "prompt": "A plain wooden ruler and a yellow hexagonal pencil crossed in an X. The ruler is blank honey-coloured wood with only short engraved tick marks along one edge: absolutely no numbers, digits, letters or logos anywhere. The pencil has a sharpened graphite tip and a pink eraser in a brass band. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "border",
+   "drawing",
+   "measure",
+   "pencil",
+   "planning",
+   "ruler"
+  ],
+  "aspect": 0.922,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.7,
+  "outline_frac": 0.05,
+  "pad_px": 138,
+  "face_box": [
+   138,
+   138,
+   728,
+   778
+  ],
+  "size": [
+   866,
+   916
+  ],
+  "cost": 0.048,
+  "cropped": false,
+  "made": "2026-10-10 20:00",
+  "redo": "icons-redo 2026-10-10: attempt 1, old raw -> dev/icons/rejected/ruler_pencil_v1.png"
+ },
+ "scales_of_justice": {
+  "file": "cut/scales_of_justice.png",
+  "sticker": "scales_of_justice.png",
+  "outline": "scales_of_justice_outline.png",
+  "raw": "raw/scales_of_justice.png",
+  "desc": "Golden balance scales of justice with two hanging pans",
+  "prompt": "Golden balance scales of justice with two hanging pans. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "balance",
+   "court",
+   "fair",
+   "justice",
+   "law",
+   "scales"
+  ],
+  "aspect": 0.917,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.6,
+  "outline_frac": 0.05,
+  "pad_px": 137,
+  "face_box": [
+   137,
+   137,
+   724,
+   777
+  ],
+  "size": [
+   861,
+   914
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:47"
+ },
+ "school": {
+  "file": "cut/school.png",
+  "sticker": "school.png",
+  "outline": "school_outline.png",
+  "raw": "raw/school.png",
+  "desc": "A small red one-room schoolhouse with a white bell tower holding a brass bell",
+  "prompt": "A small red one-room schoolhouse with a white bell tower holding a brass bell. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "children",
+   "education",
+   "learning",
+   "literacy",
+   "school"
+  ],
+  "aspect": 0.711,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 27.0,
+  "outline_frac": 0.05,
+  "pad_px": 121,
+  "face_box": [
+   121,
+   121,
+   576,
+   761
+  ],
+  "size": [
+   697,
+   882
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:04"
+ },
+ "scissors": {
+  "file": "cut/scissors.png",
+  "sticker": "scissors.png",
+  "outline": "scissors_outline.png",
+  "raw": "raw/scissors.png",
+  "desc": "A pair of open steel scissors with red handles",
+  "prompt": "A pair of open steel scissors with red handles. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "budget",
+   "cut",
+   "cuts",
+   "scissors",
+   "split"
+  ],
+  "aspect": 1.123,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.2,
+  "outline_frac": 0.05,
+  "pad_px": 135,
+  "face_box": [
+   135,
+   135,
+   775,
+   705
+  ],
+  "size": [
+   910,
+   840
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:25"
+ },
+ "scroll_wax_seal": {
+  "file": "cut/scroll_wax_seal.png",
+  "sticker": "scroll_wax_seal.png",
+  "outline": "scroll_wax_seal_outline.png",
+  "raw": "raw/scroll_wax_seal.png",
+  "desc": "A rolled-open aged parchment scroll with faint handwritten lines, a red wax seal and a red ribbon",
+  "prompt": "A rolled-open aged parchment scroll with faint handwritten lines, a red wax seal and a red ribbon. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "charter",
+   "decree",
+   "document",
+   "law",
+   "scroll",
+   "seal",
+   "treaty"
+  ],
+  "aspect": 1.17,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.6,
+  "outline_frac": 0.05,
+  "pad_px": 133,
+  "face_box": [
+   133,
+   133,
+   773,
+   680
+  ],
+  "size": [
+   906,
+   813
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:41"
+ },
+ "sheep": {
+  "file": "cut/sheep.png",
+  "sticker": "sheep.png",
+  "outline": "sheep_outline.png",
+  "raw": "raw/sheep.png",
+  "desc": "a fluffy white woolly sheep with a black face and legs, side-on",
+  "prompt": "a fluffy white woolly sheep with a black face and legs, side-on. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "sheep"
+  ],
+  "aspect": 0.905,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.4,
+  "outline_frac": 0.05,
+  "pad_px": 136,
+  "face_box": [
+   136,
+   136,
+   715,
+   776
+  ],
+  "size": [
+   851,
+   912
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 08:00"
+ },
+ "shipping_container": {
+  "file": "cut/shipping_container.png",
+  "sticker": "shipping_container.png",
+  "outline": "shipping_container_outline.png",
+  "raw": "raw/shipping_container.png",
+  "desc": "A single red corrugated steel shipping container",
+  "prompt": "A single red corrugated steel shipping container. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "container",
+   "export",
+   "import",
+   "logistics",
+   "shipping",
+   "trade"
+  ],
+  "aspect": 1.141,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.0,
+  "outline_frac": 0.05,
+  "pad_px": 134,
+  "face_box": [
+   134,
+   134,
+   774,
+   695
+  ],
+  "size": [
+   908,
+   829
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:13"
+ },
+ "signpost": {
+  "file": "cut/signpost.png",
+  "sticker": "signpost.png",
+  "outline": "signpost_outline.png",
+  "raw": "raw/signpost.png",
+  "desc": "A wooden signpost with one blank rectangular sign board on a post",
+  "prompt": "A wooden signpost with one blank rectangular sign board on a post. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "blank",
+   "direction",
+   "road",
+   "sign",
+   "signpost"
+  ],
+  "aspect": 0.566,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 24.1,
+  "outline_frac": 0.05,
+  "pad_px": 108,
+  "face_box": [
+   108,
+   108,
+   470,
+   748
+  ],
+  "size": [
+   578,
+   856
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:23"
+ },
+ "silver_coin": {
+  "file": "cut/silver_coin.png",
+  "sticker": "silver_coin.png",
+  "outline": "silver_coin_outline.png",
+  "raw": "raw/silver_coin.png",
+  "desc": "A single shiny thick silver coin standing at a three-quarter angle, smooth blank face with a raised rim, no letters, no symbols",
+  "prompt": "A single shiny thick silver coin standing at a three-quarter angle, smooth blank face with a raised rim, no letters, no symbols. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "coin",
+   "currency",
+   "money",
+   "peso",
+   "silver"
+  ],
+  "aspect": 0.777,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.2,
+  "outline_frac": 0.05,
+  "pad_px": 127,
+  "face_box": [
+   127,
+   127,
+   624,
+   767
+  ],
+  "size": [
+   751,
+   894
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:37"
+ },
+ "skull": {
+  "file": "cut/skull.png",
+  "sticker": "skull.png",
+  "outline": "skull_outline.png",
+  "raw": "raw/skull.png",
+  "desc": "A cartoon bone-white human skull",
+  "prompt": "A cartoon bone-white human skull. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "danger",
+   "deadly",
+   "death",
+   "poison",
+   "skull"
+  ],
+  "aspect": 0.836,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.3,
+  "outline_frac": 0.05,
+  "pad_px": 131,
+  "face_box": [
+   131,
+   131,
+   666,
+   771
+  ],
+  "size": [
+   797,
+   902
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:35"
+ },
+ "skyscrapers": {
+  "file": "cut/skyscrapers.png",
+  "sticker": "skyscrapers.png",
+  "outline": "skyscrapers_outline.png",
+  "raw": "raw/skyscrapers.png",
+  "desc": "A cluster of modern glass city skyscrapers of different heights on one small block",
+  "prompt": "A cluster of modern glass city skyscrapers of different heights on one small block. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "business",
+   "city",
+   "modern",
+   "rich",
+   "skyscrapers",
+   "urban"
+  ],
+  "aspect": 0.617,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 25.1,
+  "outline_frac": 0.05,
+  "pad_px": 113,
+  "face_box": [
+   113,
+   113,
+   508,
+   753
+  ],
+  "size": [
+   621,
+   866
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:04"
+ },
+ "smartphone": {
+  "file": "cut/smartphone.png",
+  "sticker": "smartphone.png",
+  "outline": "smartphone_outline.png",
+  "raw": "raw/smartphone.png",
+  "desc": "A modern black smartphone with a glowing blue screen",
+  "prompt": "A modern black smartphone with a glowing blue screen. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "internet",
+   "mobile",
+   "phone",
+   "smartphone",
+   "technology"
+  ],
+  "aspect": 0.902,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.4,
+  "outline_frac": 0.05,
+  "pad_px": 136,
+  "face_box": [
+   136,
+   136,
+   713,
+   776
+  ],
+  "size": [
+   849,
+   912
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:13"
+ },
+ "soldier": {
+  "file": "cut/soldier.png",
+  "sticker": "soldier.png",
+  "outline": "soldier_outline.png",
+  "raw": "raw/soldier.png",
+  "desc": "A cute cartoon soldier (chibi game character) in a dark olive helmet and uniform holding a rifle, full body",
+  "prompt": "A cute cartoon soldier (chibi game character) in a dark olive helmet and uniform holding a rifle, full body. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "army",
+   "military",
+   "person",
+   "soldier",
+   "troops",
+   "war"
+  ],
+  "aspect": 0.6,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 24.8,
+  "outline_frac": 0.05,
+  "pad_px": 112,
+  "face_box": [
+   112,
+   112,
+   496,
+   752
+  ],
+  "size": [
+   608,
+   864
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:58"
+ },
+ "steam_locomotive": {
+  "file": "cut/steam_locomotive.png",
+  "sticker": "steam_locomotive.png",
+  "outline": "steam_locomotive_outline.png",
+  "raw": "raw/steam_locomotive.png",
+  "desc": "A black 19th-century steam locomotive with red spoked wheels, brass domes and gold trim bands, a tall flared black smokestack and a coal tender heaped with coal, three-quarter side view. The driver's cab has solid closed dark side panels with no window openings, and nothing see-through between the boiler, domes and cab",
+  "prompt": "A black 19th-century steam locomotive with red spoked wheels, brass domes and gold trim bands, a tall flared black smokestack and a coal tender heaped with coal, three-quarter side view. The driver's cab has solid closed dark side panels with no window openings, and nothing see-through between the boiler, domes and cab. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "industry",
+   "locomotive",
+   "railroad",
+   "railway",
+   "train",
+   "transport"
+  ],
+  "aspect": 1.58,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 25.5,
+  "outline_frac": 0.05,
+  "pad_px": 115,
+  "face_box": [
+   115,
+   115,
+   755,
+   520
+  ],
+  "size": [
+   870,
+   635
+  ],
+  "cost": 0.048,
+  "cropped": false,
+  "made": "2026-10-10 20:11",
+  "redo": "icons-redo 2026-10-10: attempt 1, old raw -> dev/icons/rejected/steam_locomotive_v1.png"
+ },
+ "steam_ship": {
+  "file": "cut/steam_ship.png",
+  "sticker": "steam_ship.png",
+  "outline": "steam_ship_outline.png",
+  "raw": "raw/steam_ship.png",
+  "desc": "A 19th-century steam cargo ship with a black hull, a tall smokestack puffing a little smoke and two masts",
+  "prompt": "A 19th-century steam cargo ship with a black hull, a tall smokestack puffing a little smoke and two masts. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "cargo",
+   "industrial",
+   "ship",
+   "steam",
+   "steamship",
+   "trade"
+  ],
+  "aspect": 1.029,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.5,
+  "outline_frac": 0.05,
+  "pad_px": 141,
+  "face_box": [
+   141,
+   141,
+   781,
+   763
+  ],
+  "size": [
+   922,
+   904
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:40"
+ },
+ "storm_cloud": {
+  "file": "cut/storm_cloud.png",
+  "sticker": "storm_cloud.png",
+  "outline": "storm_cloud_outline.png",
+  "raw": "raw/storm_cloud.png",
+  "desc": "A dark grey storm cloud with a bright yellow lightning bolt striking out of its bottom",
+  "prompt": "A dark grey storm cloud with a bright yellow lightning bolt striking out of its bottom. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "cloud",
+   "crisis",
+   "danger",
+   "storm",
+   "trouble",
+   "weather"
+  ],
+  "aspect": 0.883,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.1,
+  "outline_frac": 0.05,
+  "pad_px": 135,
+  "face_box": [
+   135,
+   135,
+   700,
+   775
+  ],
+  "size": [
+   835,
+   910
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:14"
+ },
+ "tall_grass": {
+  "file": "cut/tall_grass.png",
+  "sticker": "tall_grass.png",
+  "outline": "tall_grass_outline.png",
+  "raw": "raw/tall_grass.png",
+  "desc": "a thick tuft of tall green-gold prairie grass blades, wider than tall",
+  "prompt": "a thick tuft of tall green-gold prairie grass blades, wider than tall. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "grass",
+   "tall"
+  ],
+  "aspect": 1.303,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 28.0,
+  "outline_frac": 0.05,
+  "pad_px": 126,
+  "face_box": [
+   126,
+   126,
+   766,
+   617
+  ],
+  "size": [
+   892,
+   743
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-12 06:54"
+ },
+ "tank": {
+  "file": "cut/tank.png",
+  "sticker": "tank.png",
+  "outline": "tank_outline.png",
+  "raw": "raw/tank.png",
+  "desc": "A military battle tank in olive drab camouflage",
+  "prompt": "A military battle tank in olive drab camouflage. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright magenta (#FF00FF) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "army",
+   "invasion",
+   "military",
+   "tank",
+   "war"
+  ],
+  "aspect": 1.485,
+  "bg": "magenta",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 26.3,
+  "outline_frac": 0.05,
+  "pad_px": 118,
+  "face_box": [
+   118,
+   118,
+   758,
+   549
+  ],
+  "size": [
+   876,
+   667
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:00"
+ },
+ "thermometer": {
+  "file": "cut/thermometer.png",
+  "sticker": "thermometer.png",
+  "outline": "thermometer_outline.png",
+  "raw": "raw/thermometer.png",
+  "desc": "A red mercury thermometer with a white scale and a round red bulb, standing upright",
+  "prompt": "A red mercury thermometer with a white scale and a round red bulb, standing upright. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "heat",
+   "inflation",
+   "prices",
+   "rise",
+   "temperature",
+   "thermometer"
+  ],
+  "aspect": 0.242,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 15.7,
+  "outline_frac": 0.05,
+  "pad_px": 72,
+  "face_box": [
+   72,
+   72,
+   227,
+   712
+  ],
+  "size": [
+   299,
+   784
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:08"
+ },
+ "treasure_chest": {
+  "file": "cut/treasure_chest.png",
+  "sticker": "treasure_chest.png",
+  "outline": "treasure_chest_outline.png",
+  "raw": "raw/treasure_chest.png",
+  "desc": "A wooden treasure chest with iron and gold bands, lid open, overflowing with gold coins and coloured jewels",
+  "prompt": "A wooden treasure chest with iron and gold bands, lid open, overflowing with gold coins and coloured jewels. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "chest",
+   "gold",
+   "loot",
+   "riches",
+   "treasure",
+   "wealth"
+  ],
+  "aspect": 0.867,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 29.8,
+  "outline_frac": 0.05,
+  "pad_px": 134,
+  "face_box": [
+   134,
+   134,
+   689,
+   774
+  ],
+  "size": [
+   823,
+   908
+  ],
+  "cost": 0.0,
+  "cropped": false,
+  "made": "2026-10-10 18:32"
+ },
+ "trophy": {
+  "file": "cut/trophy.png",
+  "sticker": "trophy.png",
+  "outline": "trophy_outline.png",
+  "raw": "raw/trophy.png",
+  "desc": "A shiny golden trophy cup with two handles on a dark wooden base",
+  "prompt": "A shiny golden trophy cup with two handles on a dark wooden base. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "champion",
+   "success",
+   "trophy",
+   "victory",
+   "winner"
+  ],
+  "aspect": 0.734,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 27.4,
+  "outline_frac": 0.05,
+  "pad_px": 123,
+  "face_box": [
+   123,
+   123,
+   593,
+   763
+  ],
+  "size": [
+   716,
+   886
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:09"
+ },
+ "tumbleweed": {
+  "file": "cut/tumbleweed.png",
+  "sticker": "tumbleweed.png",
+  "outline": "tumbleweed_outline.png",
+  "raw": "raw/tumbleweed.png",
+  "desc": "A dense, tightly packed round tumbleweed ball of dry tan-brown twisted twigs, so compact it looks almost solid with no background showing through it anywhere, with a few short twig ends poking out around its rim",
+  "prompt": "A dense, tightly packed round tumbleweed ball of dry tan-brown twisted twigs, so compact it looks almost solid with no background showing through it anywhere, with a few short twig ends poking out around its rim. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "desert",
+   "empty",
+   "nothing",
+   "silence",
+   "tumbleweed"
+  ],
+  "aspect": 1.024,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.6,
+  "outline_frac": 0.05,
+  "pad_px": 142,
+  "face_box": [
+   142,
+   142,
+   782,
+   767
+  ],
+  "size": [
+   924,
+   909
+  ],
+  "key_opts": {
+   "gap_hue": 45.0
+  },
+  "cost": 0.048,
+  "cropped": false,
+  "made": "2026-10-10 20:06",
+  "redo": "icons-redo 2026-10-10: attempt 1, old raw -> dev/icons/rejected/tumbleweed_v1.png"
+ },
+ "university": {
+  "file": "cut/university.png",
+  "sticker": "university.png",
+  "outline": "university_outline.png",
+  "raw": "raw/university.png",
+  "desc": "A classical university building with white columns, a triangular pediment and wide steps",
+  "prompt": "A classical university building with white columns, a triangular pediment and wide steps. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "college",
+   "education",
+   "knowledge",
+   "school",
+   "university"
+  ],
+  "aspect": 0.905,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 30.4,
+  "outline_frac": 0.05,
+  "pad_px": 136,
+  "face_box": [
+   136,
+   136,
+   715,
+   776
+  ],
+  "size": [
+   851,
+   912
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:04"
+ },
+ "wax_seal": {
+  "file": "cut/wax_seal.png",
+  "sticker": "wax_seal.png",
+  "outline": "wax_seal_outline.png",
+  "raw": "raw/wax_seal.png",
+  "desc": "a round red wax seal with a raised five-pointed star emblem in the middle and a slightly dripped irregular wax edge, seen from slightly above",
+  "prompt": "a round red wax seal with a raised five-pointed star emblem in the middle and a slightly dripped irregular wax edge, seen from slightly above. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "agreement",
+   "seal",
+   "stamp",
+   "treaty"
+  ],
+  "aspect": 1.006,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.9,
+  "outline_frac": 0.05,
+  "pad_px": 143,
+  "face_box": [
+   143,
+   143,
+   783,
+   779
+  ],
+  "size": [
+   926,
+   922
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 20:54"
+ },
+ "wheat_sheaf": {
+  "file": "cut/wheat_sheaf.png",
+  "sticker": "wheat_sheaf.png",
+  "outline": "wheat_sheaf_outline.png",
+  "raw": "raw/wheat_sheaf.png",
+  "desc": "A golden wheat sheaf tied with twine",
+  "prompt": "A golden wheat sheaf tied with twine. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "agriculture",
+   "crop",
+   "farming",
+   "food",
+   "grain",
+   "harvest",
+   "wheat"
+  ],
+  "aspect": 0.705,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 26.9,
+  "outline_frac": 0.05,
+  "pad_px": 121,
+  "face_box": [
+   121,
+   121,
+   572,
+   761
+  ],
+  "size": [
+   693,
+   882
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:55"
+ },
+ "white_cloud": {
+  "file": "cut/white_cloud.png",
+  "sticker": "white_cloud.png",
+  "outline": "white_cloud_outline.png",
+  "raw": "raw/white_cloud.png",
+  "desc": "A white fluffy cartoon cumulus cloud",
+  "prompt": "A white fluffy cartoon cumulus cloud. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "calm",
+   "cloud",
+   "dream",
+   "sky",
+   "weather"
+  ],
+  "aspect": 1.362,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 27.4,
+  "outline_frac": 0.05,
+  "pad_px": 123,
+  "face_box": [
+   123,
+   123,
+   763,
+   593
+  ],
+  "size": [
+   886,
+   716
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 18:35"
+ },
+ "wooden_hut": {
+  "file": "cut/wooden_hut.png",
+  "sticker": "wooden_hut.png",
+  "outline": "wooden_hut_outline.png",
+  "raw": "raw/wooden_hut.png",
+  "desc": "A small rustic wooden hut with a thatched roof",
+  "prompt": "A small rustic wooden hut with a thatched roof. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "home",
+   "house",
+   "hut",
+   "poor",
+   "rural",
+   "village"
+  ],
+  "aspect": 0.994,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.9,
+  "outline_frac": 0.05,
+  "pad_px": 143,
+  "face_box": [
+   143,
+   143,
+   779,
+   783
+  ],
+  "size": [
+   922,
+   926
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:02"
+ },
+ "x_mark": {
+  "file": "cut/x_mark.png",
+  "sticker": "x_mark.png",
+  "outline": "x_mark_outline.png",
+  "raw": "raw/x_mark.png",
+  "desc": "A glossy red 3D X cross mark symbol",
+  "prompt": "A glossy red 3D X cross mark symbol. A single detailed glossy 3D illustrated game-asset icon in the style of premium mobile strategy game item art: hand-painted textures over a 3D render, rich real materials as the object itself would have them (wood grain, polished gold, worn metal, aged parchment where they belong), warm golden key light from the upper left, saturated rich colours, crisp fine details, three-quarter view from slightly above. Only this one object, fully visible and centred with a generous empty margin around it. Isolated on a perfectly flat solid pure bright green (#00FF00) chroma-key background: no shadow on the background, no ground, no scenery, no labels, no captions, no writing, no border, no outline, no frame.",
+  "tags": [
+   "cross",
+   "fail",
+   "no",
+   "rejected",
+   "wrong",
+   "x"
+  ],
+  "aspect": 0.959,
+  "bg": "green",
+  "model": "openai/gpt-image-2.5-flare/text-to-image",
+  "outline_px": 31.3,
+  "outline_frac": 0.05,
+  "pad_px": 140,
+  "face_box": [
+   140,
+   140,
+   754,
+   780
+  ],
+  "size": [
+   894,
+   920
+  ],
+  "cost": 0.024,
+  "cropped": false,
+  "made": "2026-10-10 19:19"
+ }
+}

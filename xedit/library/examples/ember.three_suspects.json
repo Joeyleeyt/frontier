@@ -1,0 +1,251 @@
+{
+ "_template": "ember.three_suspects",
+ "_slots": {
+  "place": "assets/places/niches.jpg",
+  "people": [
+   "assets/people/fuchs.png",
+   "assets/people/greenglass.png",
+   "assets/people/julius.png"
+  ],
+  "names": [
+   "Klaus Fuchs",
+   "David Greenglass",
+   "Julius Rosenberg"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.6,
+ "duration": 4.6,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/niches.jpg",
+   "max": 2400
+  },
+  "people_0": {
+   "src": "../build/tone/fc5fd17729320364.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  },
+  "people_1": {
+   "src": "../build/tone/c888493f6cfcc847.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  },
+  "people_2": {
+   "src": "../build/tone/08ab2e906ae60521.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "three",
+   "t": 0.0,
+   "dur": 4.6,
+   "plate": "place",
+   "frame": [
+    0.47,
+    0.5,
+    1.25
+   ],
+   "push": 0,
+   "moves": [
+    {
+     "t": 0.2,
+     "dur": 4.199999999999999,
+     "to": [
+      0.53,
+      0.5,
+      1.25
+     ],
+     "ease": "smoother"
+    }
+   ],
+   "people": [
+    {
+     "src": "people_0",
+     "x": 0.182,
+     "y": 0.738,
+     "z": 0.96,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "shadow": 0.4,
+     "shadow_dx": 22,
+     "shadow_dy": 6,
+     "shadow_blur": 30,
+     "wrap": 0.2,
+     "h": 0.46
+    },
+    {
+     "src": "people_1",
+     "x": 0.539,
+     "y": 0.738,
+     "z": 0.96,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "shadow": 0.4,
+     "shadow_dx": 22,
+     "shadow_dy": 6,
+     "shadow_blur": 30,
+     "wrap": 0.2,
+     "h": 0.46
+    },
+    {
+     "src": "people_2",
+     "x": 0.896,
+     "y": 0.738,
+     "z": 0.96,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "shadow": 0.4,
+     "shadow_dx": 22,
+     "shadow_dy": 6,
+     "shadow_blur": 30,
+     "wrap": 0.2,
+     "h": 0.46
+    }
+   ],
+   "lights": [
+    {
+     "u": 0.221,
+     "v": 0.66,
+     "r": 0.07,
+     "alpha": 0.4
+    },
+    {
+     "u": 0.5,
+     "v": 0.66,
+     "r": 0.07,
+     "alpha": 0.4
+    },
+    {
+     "u": 0.78,
+     "v": 0.66,
+     "r": 0.07,
+     "alpha": 0.4
+    }
+   ]
+  },
+  {
+   "skill": "ember_caption",
+   "id": "nm_0",
+   "t": 0.3,
+   "text": "Klaus Fuchs",
+   "cap": 0.04,
+   "weight": 600,
+   "at": [
+    0.182,
+    0.8
+   ],
+   "align": "center",
+   "depth": "front",
+   "ref_t": 0.01,
+   "per": 0.18,
+   "sfx_db": -24,
+   "fit": false
+  },
+  {
+   "skill": "ember_caption",
+   "id": "nm_1",
+   "t": 1.5667,
+   "text": "David Greenglass",
+   "cap": 0.04,
+   "weight": 600,
+   "at": [
+    0.539,
+    0.8
+   ],
+   "align": "center",
+   "depth": "front",
+   "ref_t": 0.01,
+   "per": 0.18,
+   "sfx_db": -24,
+   "fit": false
+  },
+  {
+   "skill": "ember_caption",
+   "id": "nm_2",
+   "t": 2.8333,
+   "text": "Julius Rosenberg",
+   "cap": 0.04,
+   "weight": 600,
+   "at": [
+    0.896,
+    0.8
+   ],
+   "align": "center",
+   "depth": "front",
+   "ref_t": 0.01,
+   "per": 0.18,
+   "sfx_db": -24,
+   "fit": false
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.three_suspects (python3 -m xedit.library.expand spec ember.three_suspects OUT.json); paths relative to this file"
+}

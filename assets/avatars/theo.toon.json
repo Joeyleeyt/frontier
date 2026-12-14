@@ -1,0 +1,26 @@
+{
+ "id": "host",
+ "sex": "m",
+ "age": "adult",
+ "build": "average",
+ "skin": "#C19A6B",
+ "hair": {
+  "style": "short",
+  "color": "#3B2A1E"
+ },
+ "facial": {
+  "moustache": "none",
+  "beard": "short",
+  "color": "#3B2A1E"
+ },
+ "eyes": "#4A3222",
+ "outfit": {
+  "kind": "suit",
+  "main": "#36393D",
+  "second": "#F5F5F2",
+  "accent": "#F5F5F2"
+ },
+ "hat": "none",
+ "glasses": true,
+ "footwear": "shoes"
+}

@@ -1,0 +1,144 @@
+{
+ "_template": "showcase.notes_on_photo",
+ "_slots": {
+  "place": "assets/places/depository.jpg",
+  "notes": [
+   "BOOK DEPOSITORY",
+   "SIXTH FLOOR",
+   "22 NOV 1963"
+  ]
+ },
+ "_options": {
+  "grade": "sc_ink"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/depository.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 3.2,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 3.2,
+   "amp": 0.4,
+   "fade": 0.15
+  },
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.2,
+   "plate": "place",
+   "subject": null,
+   "grade": "sc_ink",
+   "occluder": null,
+   "particles": null,
+   "plate_z": 1.6,
+   "plate_dof": 0.5,
+   "push": 0.03,
+   "drift": -6,
+   "fade_in": 0.15
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "note_0",
+   "t": 0.35,
+   "text": "BOOK DEPOSITORY",
+   "pos": [
+    0.28,
+    0.3
+   ],
+   "w": 650,
+   "h": 100,
+   "rot": -4,
+   "seed": 3,
+   "underline": false,
+   "until": 3.2
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "note_1",
+   "t": 1.0167,
+   "text": "SIXTH FLOOR",
+   "pos": [
+    0.68,
+    0.22
+   ],
+   "w": 506,
+   "h": 100,
+   "rot": 5,
+   "seed": 5,
+   "underline": false,
+   "until": 3.2
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "note_2",
+   "t": 1.6833,
+   "text": "22 NOV 1963",
+   "pos": [
+    0.56,
+    0.62
+   ],
+   "w": 506,
+   "h": 100,
+   "rot": -3,
+   "seed": 7,
+   "underline": true,
+   "until": 3.2
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.notes_on_photo (python3 -m xedit.library.expand spec showcase.notes_on_photo OUT.json); paths relative to this file"
+}

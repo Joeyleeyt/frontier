@@ -1,0 +1,63 @@
+# Frontier on Fly.io — one machine: the page, the video queue and the renders (fly/serve.py, Dockerfile.fly).
+#
+#   fly deploy                                    build this folder and start the new version
+#   fly secrets set FRONTIER_PASSWORD=...         the page's password (locked until it is set)
+#   fly secrets set CLAUDE_CODE_OAUTH_TOKEN=...   the Claude account's token (`claude setup-token`)
+#   fly logs                                      what Frontier prints
+#
+# The machine switches itself off when nobody uses the page and nothing renders (FRONTIER_IDLE_STOP_MIN), and the
+# next visit starts it again; Fly's own idle stop is off because it would stop a render nobody is watching.
+
+app = "frontier-studio"
+primary_region = "ams"
+kill_signal = "SIGTERM"
+kill_timeout = "30s"
+
+[build]
+  dockerfile = "Dockerfile.fly"
+
+[env]
+  FRONTIER_IDLE_STOP_MIN = "10"
+  FRONTIER_ARCHIVE = "1"            # finished videos also go to the R2 bucket (FARM_BUCKET_* secrets; archive.py)
+  FRONTIER_ARCHIVE_CLEAN = "1"      # ...and once one is in R2, its YouTube source downloads are deleted (~7 GB a 30-min video)
+  FRONTIER_ARCHIVE_KEEP_DAYS = "3"  # ...and 3 days after its last change the server's own copy goes too (R2 keeps it)
+  # 3 videos at a time (2026-11-22): the rendering one + 2 queued ones started at once (script, voice, footage);
+  # graphics and assembly still take turns (FRONTIER_HEAVY_SLOTS 1) so two Chromiums never crash the 32 GB machine
+  FRONTIER_FAST_PIPELINE_QUEUE = "1"
+  FRONTIER_PIPELINE_SLOTS = "2"
+  FRONTIER_PIPELINE_QUEUE_AT = "start"
+  # YouTube's "Sign in to confirm you're not a bot" (2026-11-22): yt-dlp signs in with a SPARE Google account's cookies
+  # (the file is uploaded to the volume by hand, never in this folder) — also through the YTDLP_PROXIES addresses
+  YTDLP_COOKIES = "/data/home/yt_cookies.txt"
+  YTDLP_PROXY_COOKIES = "1"
+  # the render receipt's "Server (Fly)" row: performance-16x in ams, Fly's price page 2026-11-22 ($0.7334/h in iad x 1.038)
+  FRONTIER_SERVER_USD_HR = "0.761"
+  # ONE shared queue over two machines (peer.py, 2026-11-23): a video that waits 30 s while this machine is full goes to
+  # the helper (fly.helper.toml); FRONTIER_PEER_KEY is a secret on both apps
+  FRONTIER_HELPER_URL = "https://frontier-helper.fly.dev"
+  FRONTIER_HELPER_HOLD_S = "30"
+
+[[mounts]]
+  source = "frontier_data"
+  destination = "/data"
+  initial_size = "100gb"
+
+[http_service]
+  internal_port = 7860
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+[[vm]]
+  size = "performance-16x"          # 16 dedicated cores: clip cutting and assembly scale with cores (2026-11-03)
+  memory = "32gb"
+
+[[restart]]
+  policy = "on-failure"
+  retries = 5

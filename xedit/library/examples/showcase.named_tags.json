@@ -1,0 +1,158 @@
+{
+ "_template": "showcase.named_tags",
+ "_slots": {
+  "place": "assets/places/london_night.jpg",
+  "card": "assets/cards/admiralty.jpg",
+  "card_tag": "THE ADMIRALTY, LONDON",
+  "person": "assets/people/churchill_bust.png",
+  "tag": "WINSTON CHURCHILL",
+  "sub": "PRIME MINISTER"
+ },
+ "_options": {
+  "grade": "sc_night",
+  "particles": "ash"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.0,
+ "duration": 4.0,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/london_night.jpg",
+   "max": 2400
+  },
+  "card": {
+   "src": "../assets/cards/admiralty.jpg",
+   "max": 1800
+  },
+  "person": {
+   "src": "../assets/people/churchill_bust.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 4.0,
+   "plate": "place",
+   "subject": null,
+   "grade": "sc_night",
+   "occluder": null,
+   "particles": "ash",
+   "n": 16,
+   "plate_z": 2.2,
+   "plate_dof": 0.4,
+   "push": 0.035,
+   "drift": -12,
+   "fade_in": 0.2
+  },
+  {
+   "skill": "glow_card_slide",
+   "id": "card",
+   "t": 0.06,
+   "dur": 2.0,
+   "photo": "card",
+   "to": [
+    0.73,
+    0.42
+   ],
+   "w_frac": 0.24705000000000002,
+   "rot_to": -7,
+   "rot_from": -28,
+   "exit_at": 1.2,
+   "exit_dur": 0.45,
+   "z": 0.8,
+   "glow_alpha": 1.1
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "card_tag",
+   "t": 0.62,
+   "text": "THE ADMIRALTY, LONDON",
+   "pos": [
+    0.6,
+    0.78
+   ],
+   "size": 28,
+   "until": 1.75
+  },
+  {
+   "skill": "sc_end",
+   "id": "end_card",
+   "t": 1.95,
+   "dur": 0.45,
+   "ids": [
+    "card"
+   ]
+  },
+  {
+   "skill": "rise_in_subject",
+   "id": "rise",
+   "t": 0.95,
+   "dur": 0.75,
+   "subject": "person",
+   "x": 0.34,
+   "by": "height",
+   "h_frac": 0.68,
+   "bottom": 1.03,
+   "from": 0.8,
+   "dim_others": 0.86,
+   "replace": false
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "name",
+   "t": 2.0,
+   "text": "WINSTON CHURCHILL",
+   "pos": [
+    0.5,
+    0.539448
+   ],
+   "size": 34,
+   "box": 0.6,
+   "sub": "PRIME MINISTER"
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.named_tags (python3 -m xedit.library.expand spec showcase.named_tags OUT.json); paths relative to this file"
+}

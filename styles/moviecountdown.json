@@ -1,0 +1,342 @@
+{
+  "name": "moviecountdown",
+  "order": 37,
+  "label": "MOVIE COUNTDOWN — ranked film lists with real clips",
+  "description": "Long ranked countdowns of films (\"50 Greatest R-Rated Sci-Fi Movies, Ranked\"), told by a deep, calm American critic. Each entry opens on a rank card — the film's own poster or key art in a thick white frame, tilted a little and floating, \"50TH PLACE\" above it, a blue tab with the title and year, over the blurred artwork and an editing-suite timecode ruler — then the film's own clips — never longer than three seconds — and stills of the same film chosen for what the narrator is saying, slowly zooming, mixed in an order the viewer cannot guess (one or two of each at a time), each clip carrying its source channel's name small in the top-left corner. The first time a person is named, a navy name card bottom left (with their photo on the right); now and then a shot framed in white on black contour lines, or a still tilted on a drifting teal grid. Dark atmospheric synth music under everything. No subtitles.",
+  "tagline": "Every entry ranked, every film shown.",
+  "points": [
+    "Poster rank cards: \"50TH PLACE\"",
+    "3-second film clips and matched stills, in a varied order",
+    "Name cards with the actor's photo",
+    "Stills on a teal grid, shots on contour lines",
+    "Deep critic voice, dark synth"
+  ],
+  "script_craft": "story",
+  "script_parts": true,
+  "cost": "about $0.15-0.40 a minute (voice and footage watching)",
+  "render_x": 3.8,
+  "language": "English",
+  "voice": {
+    "provider": "ai33",
+    "engine": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "chunk_chars": 900,
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian — Deep, Resonant",
+    "wavespeed_voice": "Brian",
+    "note": "A deep, resonant, calm American male critic, close to the reference's narrator. Change it in the app's Voice step, not here.",
+    "gender": "male"
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "motion",
+      "sound",
+      "avatar"
+    ],
+    "on": [
+      "youtube",
+      "motion",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "pacing": {
+    "graphic_every_min": 99,
+    "graphic_ratio": 0.0,
+    "graphic_dur_s": 6.4,
+    "graphic_max_s": 9.0,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 150,
+    "cut_s": 2.4,
+    "hook_s": 40,
+    "scene_share_hook": 0.0,
+    "scene_share_body": 0.0,
+    "scene_share_local": true,
+    "hook_notes": "The rank cards are placed by the engine (never add one). The opening is a fast montage of the films on the list, cut every one to three seconds. No scenes of any kind: no graphics, no labels, no maps.",
+    "body_notes": "Each entry opens on its own rank card (the engine places it). Inside an entry: only that film's own footage. No scenes of any kind: no graphics, no labels, no maps, no headlines, no photos.",
+    "same_tool_penalty": 0.6,
+    "short_redraft": false
+  },
+  "look": {
+    "graphics": "documentary",
+    "director": true,
+    "title_font": "'Montserrat', 'Arial Black', sans-serif",
+    "title_weight": "500",
+    "accent": [
+      "#4F6FA8",
+      "#FFFFFF",
+      "#9AA3A8",
+      "#C9262C",
+      "#7E8A8F"
+    ],
+    "warn": "#B5874A",
+    "good": "#1F5E3A",
+    "skins": [
+      "noir"
+    ],
+    "caption_accent": "&HD02F7B&",
+    "captions": {
+      "off": true,
+      "font": "Roboto Condensed",
+      "size": 46,
+      "upper": false,
+      "karaoke": false,
+      "outline": 0.5,
+      "shadow": 0.6,
+      "line_chars": 48
+    },
+    "docgfx": {
+      "serif": "'Playfair Display'",
+      "skip": [
+        "pivot",
+        "question",
+        "dateline",
+        "social",
+        "chart",
+        "timeline",
+        "quote",
+        "card",
+        "step",
+        "number",
+        "price",
+        "place",
+        "pull"
+      ]
+    },
+    "footage_grade": "eq=contrast=1.05:saturation=1.0",
+    "dust": false,
+    "vignette": false,
+    "leak": false,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "frame": "contour",
+      "frame_all": false,
+      "chapter_cards": true,
+      "title_card": false,
+      "year_cards": false,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 0,
+      "tv_every": 0,
+      "strobe_guard": true,
+      "pop_every": 0,
+      "pop_max": 0,
+      "ground": "",
+      "frame_every": 7,
+      "chapter_layout": "poster",
+      "chapter_count": "down",
+      "chapter_word": "Place",
+      "chapter_kicker": "place",
+      "chapter_dish": false,
+      "opener": false,
+      "chapter_items": "place"
+    },
+    "maps": {
+      "skin": "engraved_atlas",
+      "every_s": 900,
+      "gap_s": 5,
+      "zoom": false,
+      "fx": false
+    },
+    "headlines": {
+      "marker": "#F2A08C",
+      "real_only": true,
+      "every_s": 900,
+      "gap_s": 4
+    },
+    "photofx": {
+      "table": false,
+      "strip": false,
+      "every_s": 900,
+      "gap_s": 3,
+      "keyline": "",
+      "draw_objects": false,
+      "matchcut": false,
+      "textcut": false,
+      "spare_stills": false,
+      "table_look": ""
+    },
+    "sound": {
+      "sfx_db": -18,
+      "music_rel_db": -12,
+      "duck_db": -7,
+      "credit": "\"{title}\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+      "note": "Music: five dark synth Kevin MacLeod tracks (CC BY 4.0) in assets/music/moviecountdown/ on the server - Lightless Dawn, Night Vigil, Echoes of Time v2, Hypnothis, Killers; one per video, credited in the description.",
+      "track": [
+        "Lightless Dawn",
+        "Night Vigil",
+        "Echoes of Time v2",
+        "Hypnothis",
+        "Killers"
+      ]
+    },
+    "youtube": {
+      "hook_s": 40,
+      "hook_window_s": 12,
+      "window_s": 20,
+      "repeat": false,
+      "watcher": "gemini",
+      "sources": [
+        "youtube"
+      ],
+      "fill_any": true,
+      "photo_again_within": 25,
+      "official_extra": [
+        "Movieclips",
+        "JoBlo Movie Clips",
+        "JoBlo Movie Trailers",
+        "JoBlo Horror Trailers",
+        "Rotten Tomatoes Trailers",
+        "Rotten Tomatoes Classic Trailers",
+        "FilmIsNow Movie Bloopers & Extras",
+        "Warner Bros. Pictures",
+        "Universal Pictures",
+        "Sony Pictures Entertainment",
+        "Paramount Pictures",
+        "20th Century Studios",
+        "Amazon MGM Studios",
+        "Lionsgate Movies",
+        "A24",
+        "Netflix",
+        "Science Fiction Station",
+        "Underverse Movie Clips"
+      ],
+      "kinds": [
+        "drama",
+        "animation"
+      ],
+      "candidates": 5,
+      "second_search": true,
+      "clip_min_s": 1.4,
+      "source_share": {
+        "every_s": 20,
+        "per_win": 8
+      },
+      "same_limit": 0.9,
+      "adjacent_ok": true,
+      "reuse_before_photos": true,
+      "skip_words": [
+        "reaction",
+        "reacts",
+        "react to",
+        "review",
+        "ranked",
+        "ranking",
+        "top 10",
+        "top 5",
+        "top 20",
+        "explained",
+        "breakdown",
+        "analysis",
+        "video essay",
+        "commentary",
+        "podcast",
+        "fan edit",
+        "fanmade",
+        "fan made",
+        "fan film",
+        "concept trailer",
+        "deepfake",
+        "parody",
+        "cosplay",
+        "tribute",
+        "AI generated",
+        "remake vs",
+        "vs original",
+        "honest trailer",
+        "pitch meeting",
+        "everything wrong",
+        "cinemasins",
+        "lego",
+        "gameplay",
+        "toy"
+      ],
+      "judge_rule": "THE RANKED FILM'S OWN PICTURE ONLY. Good: scenes, trailers and official clips of the exact film the sentence talks about (the entry being ranked — its title and year), and real behind-the-scenes or premiere footage of that film's own director and cast when the sentence is about them. Everything else is \"replace\": a different film (even by the same director, even a sequel or remake), an awards-show ceremony, a news report, another YouTuber's face-cam, review, reaction or video essay, a fan edit, a toy, a video game, big burned-in titles or subtitles across the picture, a studio logo opening (the MGM lion, the Orion, Universal, Paramount or Fox logo), a title card, a rating card (\"this preview has been approved\"), a black or fading frame. A small studio or channel logo in a corner is fine.",
+      "brief": "A ranked countdown of films: every entry is shown with its OWN scenes — the creature, the hero, the world, the famous moments the narration describes — taken from its trailers and official clips. A sentence about the director or the making of the film may show that film's own behind-the-scenes footage. The opening may show any film on the list. Never one film's footage under another film's entry.",
+      "pick_taste": "Prefer the film's most striking cinematic shots: wide establishing shots of its world, the creature or hero in action, close faces of its stars, its famous effects. The moment the sentence describes when the film has it. Never a studio logo, a title card or a rating card."
+    },
+    "gapfill": {
+      "photos": true,
+      "photos_max": 30,
+      "photos_per_subject": 3,
+      "time_s": 600,
+      "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11."
+    },
+    "footage_taste": "the films' OWN footage: official trailers, studio clips, Movieclips and JoBlo scene clips of the exact film the narration is ranking, plus behind-the-scenes and premiere footage of its director and cast. Every search names the film and its year (\"Species 1995 scene\", \"Species 1995 trailer\"). While an entry is on, only that film's footage — never another film, never a review, a reaction, a ranking video, a video essay with a face on camera, a fan edit, a remake or a video game.",
+    "options_note": "MOVIE COUNTDOWN: the films' own clips and trailers carry every entry; a poster rank card opens each one; source credits top left; no subtitles, labels or graphics. Paste a script with one \"## Title (Year)\" line before each entry.",
+    "still_suffix": " A bright, realistic, professional photograph of exactly what the sentence describes, in a real American home, kitchen, diner or street: warm natural light, sharp focus, rich true colours. If the sentence is about a dish, a close appetising food photograph. No text, no watermark, no logo, no illustration.",
+    "zoom": "alternate",
+    "real_stills": {
+      "rule": "Real photographs tied to the film being ranked: frames and set photos of that exact film, and portraits, premiere or press photos of the real person the sentence names (its director, its actors). Never a poster, a DVD or Blu-ray cover, fan art, a toy, a photo with a watermark or big text over it.",
+      "between_film": false
+    },
+    "director_off": [
+      "graphic",
+      "text",
+      "map",
+      "headline",
+      "spotlight",
+      "object",
+      "vox",
+      "strip",
+      "press",
+      "matchcut",
+      "textcut"
+    ],
+    "credits": {
+      "text": "channel",
+      "font": "Montserrat ExtraBold",
+      "size": 22,
+      "opacity": 0.92,
+      "x": 22,
+      "y": 18,
+      "align": 7,
+      "shadow": 1.2,
+      "spacing": 0.4,
+      "min_s": 0.4
+    },
+    "movie_cut": {
+      "clip_s": 3.0,
+      "still_s": 4.5,
+      "stills": 2,
+      "per_film": 14,
+      "min_pool": 8,
+      "match": true,
+      "order": "varied",
+      "note": "order varied (the boss 2026-11-23: 'there should be variance in the footage - still image, so that the viewer doesnt know what it can expect next'); still_s 4.5 + look.zoom_per_s 0.025 (the boss 2026-11-22: 'the image zoom is way too fast ... make it like 4-5 seconds'); match: every still is chosen for the sentence it is shown under; min_pool: frames of the film's own clips top a thin pool up to 8."
+    },
+    "zoom_per_s": 0.025,
+    "movie_fx": {
+      "cards": true,
+      "portraits": true,
+      "card_s": 2.6,
+      "grid_every": 5,
+      "per_entry": 4,
+      "portraits_per_entry": 3,
+      "navy": "#1B4775",
+      "teal": "#2C6862",
+      "sheet": "#4E79B8",
+      "note": "The boss 2026-11-22 (reference otZ06V6NQSU): a name card bottom left the first time an entry names a person (with their photo on the right for a real person), and now and then a still on a drifting teal grid. moviefx.py."
+    }
+  },
+  "prompts": {
+    "outline": "You are the head writer of a film channel that makes long ranked countdowns of movies (\"50 Greatest R-Rated Sci-Fi Movies Ever Made, Ranked\").\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 25 minutes]\n\nPlan the countdown.\n- How many entries: the number the title names. If the title names none, about one entry for every minute of the length (at least five). Entries run from the highest number down to number one; the last few (the top three or five) get about half as much time again as the others.\n- For each entry, write its line as \"Nth place: Title (Year)\" and under it, in note form: the director, the premise in one line, what makes it great (the craft, the performance, the effects, the ideas), one or two real production or reception facts (budget, box office, a famous problem on set, how critics took it then and now, its influence), and why it sits at this rank.\n- Only real films that fit the title exactly (the genre, the rating, the decade, whatever the title says) — check each one. Real directors, years, cast and facts only; never invent a figure or a quote.\n- Before the first entry: a 30-40 second opening that sets out what the list is about, in a few strong lines, ending on \"these are the N greatest ... ever made\" or the title's own words.\n- After number one: two or three closing lines and a question for the comments (\"which film did we rank too high, too low, or forget?\").\nFor each entry also note what the footage should show: its most famous scenes, its creature or hero, its world.",
+    "script": "Write the complete narration for this ranked countdown from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nFORMAT — this matters to the edit\n- Before each entry write one line holding only two hash signs, the film's title and its year in brackets, e.g. \"## Species (1995)\". Nothing else on that line. The engine numbers it and draws its rank card.\n- The entry's paragraph then OPENS by saying its place, its title and its year, as its own short sentences: \"Fiftieth place. Species, nineteen ninety-five.\" Count down: the first entry is the highest place, the last is \"First place.\" Write the place and the year in words.\n- The opening comes first, before the first \"##\" line. The closing lines and the question for the comments come after the last entry.\n- Everything else is plain spoken narration in paragraphs: no other headings, no lists, no stage directions, no speaker labels.\n\nHOW IT SOUNDS\n- A deep, calm, middle-aged American film critic: confident, measured, a little dry, clearly in love with cinema. Never hype words (\"insane\", \"mind-blowing\"), never breathless.\n- Each entry, after its place, title and year: the director by name (\"Roger Donaldson's Species blends alien terror with body horror\"), the premise in two or three sentences, what makes it great with concrete detail (a scene, an effect, a performance, a line), one real production or reception fact, then a closing sentence on why it earns its spot.\n- About one hundred and forty to one hundred and seventy words an entry for most entries, half as much again for the top five.\n- Every sentence carries something the edit can show from the film itself: a character, a creature, a set, a scene, the director at work.\n- Real facts only. Numbers, years and money the way a narrator reads them aloud (\"nineteen eighty-two\", \"about fifteen million dollars\"), never digits or symbols.\n- Never say \"in this video\". End on the closing lines and the question for the comments, then one short line asking viewers to subscribe."
+  },
+  "thumbnail": {
+    "brief": "Split frame. Left 55%: a dramatic, painterly, sepia-and-gold illustration of the most iconic figure of the list (a robot skull with one glowing red eye, a creature, a hero) close and looking past the camera, a retro-futurist city behind. Right 45%: aged cream paper with a torn edge, the headline in huge heavy black condensed serif capitals, stacked three or four lines (\"BEST R-RATED SCI-FI MOVIES\"), a thin dark red rule with a small ornament above and below. No faces of shock, no emoji, no numbers.",
+    "accent": "#8E1B1B"
+  },
+  "chapters": {
+    "pause_s": 1.4
+  }
+}

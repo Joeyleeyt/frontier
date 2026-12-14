@@ -1,0 +1,183 @@
+{
+ "_template": "gambit.ranking",
+ "_slots": {
+  "items": [
+   "assets/gambit/props/u2a_side.png",
+   "assets/gambit/props/r12.png",
+   "assets/gambit/kit/tv.png"
+  ],
+  "labels": [
+   "U-2 SPY PLANE",
+   "R-12 MISSILE",
+   "TV SET"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "items_0": {
+   "src": "../build/gambit/3f6030036d49a57d__gambit.png",
+   "max": 1400
+  },
+  "items_1": {
+   "src": "../build/gambit/f9a2c99f1baa4080__gambit.png",
+   "max": 1400
+  },
+  "items_2": {
+   "src": "../build/gambit/9db1feda1fedf8c0__gambit.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "gb_ranking",
+   "t": 0.0,
+   "dur": 3.4,
+   "wrap": "gb_ranking",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "items": [
+    {
+     "src": "items_0",
+     "h": 0.11853333333333334
+    },
+    {
+     "src": "items_1",
+     "h": 0.06410672435550749
+    },
+    {
+     "src": "items_2",
+     "h": 0.24
+    }
+   ]
+  },
+  {
+   "skill": "lib_gb",
+   "id": "label_0",
+   "t": 1.35,
+   "dur": 2.4,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "U-2 SPY PLANE",
+   "space": "screen",
+   "u": 0.3999,
+   "v": 0.955,
+   "cap_h": 0.032,
+   "font": "Courier Prime",
+   "box": true,
+   "cps": 34
+  },
+  {
+   "skill": "lib_gb",
+   "id": "label_1",
+   "t": 1.0,
+   "dur": 2.4,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "R-12 MISSILE",
+   "space": "screen",
+   "u": 0.1076,
+   "v": 0.955,
+   "cap_h": 0.032,
+   "font": "Courier Prime",
+   "box": true,
+   "cps": 34
+  },
+  {
+   "skill": "lib_gb",
+   "id": "label_2",
+   "t": 0.7,
+   "dur": 2.4,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "TV SET",
+   "space": "screen",
+   "u": 0.7538,
+   "v": 0.955,
+   "cap_h": 0.032,
+   "font": "Courier Prime",
+   "box": true,
+   "cps": 34
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.ranking (python3 -m xedit.library.expand spec gambit.ranking OUT.json); paths relative to this file"
+}

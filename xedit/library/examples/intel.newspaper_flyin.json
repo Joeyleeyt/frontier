@@ -1,0 +1,286 @@
+{
+ "_template": "intel.newspaper_flyin",
+ "_slots": {
+  "page": "assets/docs/aachener_nachrichten_1945.jpg",
+  "place": "assets/places/depository.jpg",
+  "word": "not yet"
+ },
+ "_options": {
+  "hx": 0.46,
+  "hy": 0.24,
+  "hrx": 400.0,
+  "hry": 80.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "page": {
+   "src": "../assets/docs/aachener_nachrichten_1945.jpg",
+   "max": 1400
+  },
+  "place": {
+   "src": "../assets/places/depository.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 5.0,
+   "vignette": 0.55,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 3.6
+  },
+  {
+   "skill": "ix_punch_in_cut",
+   "id": "punch",
+   "t": 0.95,
+   "dur": 2.65,
+   "x": -32.19999999999998,
+   "y": -280.0,
+   "zoom": 1.7,
+   "entry": {
+    "dir": [
+     0,
+     1
+    ],
+    "dist": 200,
+    "tau": 0.3,
+    "fast": 0,
+    "tau_fast": 0.06
+   },
+   "drift": [
+    -8,
+    0
+   ]
+  },
+  {
+   "skill": "marker_circle_face",
+   "id": "loop",
+   "t": 1.35,
+   "x": -32.19999999999998,
+   "y": -260.0,
+   "rx": 400.0,
+   "ry": 80.0,
+   "tilt": -3,
+   "color": "#C8102E",
+   "px": 6,
+   "end": 3.6
+  },
+  {
+   "skill": "handwrite_on",
+   "id": "slash",
+   "t": 1.6,
+   "dur": 0.6,
+   "text": "not yet",
+   "x": -231.7,
+   "y": -184.0,
+   "size": 150,
+   "font": "Caveat",
+   "color": "#820A1E",
+   "rot": -5,
+   "end": 3.6
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.6,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.6,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2600,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 5,
+   "op": 1,
+   "grade": {
+    "b": 0.38,
+    "c": 1.05,
+    "s": 0.5
+   },
+   "tags": [
+    "plate"
+   ]
+  },
+  {
+   "id": "page",
+   "kind": "image",
+   "z": 1,
+   "in": 0.15,
+   "out": 3.6,
+   "order": 10,
+   "dof": false,
+   "src": "page",
+   "h": 1000,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "rot": -2,
+   "tags": [
+    "card"
+   ],
+   "shadow": {
+    "blur": 30,
+    "dx": 8,
+    "dy": 16,
+    "alpha": 0.6
+   },
+   "keys": {
+    "dy": [
+     [
+      0.15,
+      -1150
+     ],
+     [
+      0.7,
+      0,
+      "outCubic"
+     ]
+    ],
+    "scale": [
+     [
+      0.15,
+      1.8
+     ],
+     [
+      0.7,
+      1,
+      "outCubic"
+     ]
+    ],
+    "rot": [
+     [
+      0.15,
+      -24
+     ],
+     [
+      0.7,
+      -2,
+      "outCubic"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "flush",
+   "kind": "rect",
+   "z": 1,
+   "in": 2.45,
+   "out": 3.6,
+   "order": 20,
+   "dof": false,
+   "w": 2600,
+   "h": 1500,
+   "x": 0,
+   "y": 0,
+   "fill": "#C8102E",
+   "blend": "multiply",
+   "tags": [
+    "fx"
+   ],
+   "keys": {
+    "op": [
+     [
+      2.45,
+      0
+     ],
+     [
+      2.95,
+      0.8,
+      "linear"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "brush",
+   "kind": "rect",
+   "z": 1,
+   "in": 2.65,
+   "out": 3.6,
+   "order": 21,
+   "dof": false,
+   "w": 2700,
+   "h": 150,
+   "x": -32.19999999999998,
+   "y": -32.0,
+   "rot": -4,
+   "fill": "#820A1E",
+   "radius": 40,
+   "tags": [
+    "fx"
+   ],
+   "mask": {
+    "type": "wipe",
+    "dir": "right",
+    "t0": 2.65,
+    "dur": 0.45,
+    "ease": "outCubic",
+    "hard": true
+   }
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "lib",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.newspaper_flyin (python3 -m xedit.library.expand spec intel.newspaper_flyin OUT.json); paths relative to this file"
+}

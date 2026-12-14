@@ -1,0 +1,252 @@
+{
+ "_template": "ember.guilty_ink",
+ "_slots": {
+  "place": "assets/places/kitchen_bg.jpg",
+  "foreground": "assets/places/kitchen_fg.png",
+  "people": [
+   "assets/people/fuchs.png",
+   "assets/people/greenglass.png",
+   "assets/people/julius.png"
+  ],
+  "caption": [
+   "A Machinist,",
+   "David Greenglass"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.0,
+ "duration": 4.0,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/kitchen_bg.jpg",
+   "max": 2400
+  },
+  "foreground": {
+   "src": "../assets/places/kitchen_fg.png",
+   "max": 1400
+  },
+  "people_0": {
+   "src": "../build/tone/fc5fd17729320364.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  },
+  "people_1": {
+   "src": "../build/tone/c888493f6cfcc847.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  },
+  "people_2": {
+   "src": "../build/tone/08ab2e906ae60521.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene",
+   "t": 0.0,
+   "dur": 4.0,
+   "plate": "place",
+   "strip": "foreground",
+   "strip_z": 0.9,
+   "frame": [
+    0.5,
+    0.56,
+    1.08
+   ],
+   "push": 0.014,
+   "push_tau": 2.0,
+   "pivot": [
+    0.505,
+    0.5
+   ],
+   "moves": [
+    {
+     "t": 1.2,
+     "dur": 1.8,
+     "to": [
+      0.505,
+      0.5,
+      1.2
+     ],
+     "ease": "smoother"
+    }
+   ],
+   "people": [
+    {
+     "src": "people_0",
+     "x": 0.25,
+     "face_y": 0.5,
+     "face_h": 0.18,
+     "z": 0.95,
+     "shadow": 0.42,
+     "shadow_dx": 30,
+     "shadow_dy": 8,
+     "shadow_blur": 36,
+     "wrap": 0.16
+    },
+    {
+     "src": "people_1",
+     "x": 0.5125,
+     "face_y": 0.5,
+     "face_h": 0.18,
+     "z": 0.95,
+     "shadow": 0.42,
+     "shadow_dx": 30,
+     "shadow_dy": 8,
+     "shadow_blur": 36,
+     "wrap": 0.16
+    },
+    {
+     "src": "people_2",
+     "x": 0.775,
+     "face_y": 0.5,
+     "face_h": 0.18,
+     "z": 0.95,
+     "shadow": 0.42,
+     "shadow_dx": 30,
+     "shadow_dy": 8,
+     "shadow_blur": 36,
+     "wrap": 0.16
+    }
+   ],
+   "lights": [
+    {
+     "u": 0.503,
+     "v": 0.215,
+     "r": 0.15,
+     "alpha": 0.3
+    }
+   ]
+  },
+  {
+   "skill": "ember_caption",
+   "id": "cap",
+   "t": 0.3,
+   "lines": [
+    {
+     "text": "A Machinist,",
+     "cap": 0.05,
+     "weight": 500,
+     "color": "#E2E4E2"
+    },
+    {
+     "text": "David Greenglass",
+     "cap": 0.0625,
+     "weight": 700,
+     "color": "#E2E4E2"
+    }
+   ],
+   "at": [
+    0.5,
+    0.1
+   ],
+   "align": "left",
+   "ref_t": 1.4,
+   "scrim": 0.4
+  },
+  {
+   "skill": "ink_spread_tint",
+   "id": "ink",
+   "t": 0.9,
+   "R": 0.24,
+   "tau": 0.55,
+   "rough": 0.36,
+   "hair": 0.2,
+   "specks": 260,
+   "seeds": [
+    [
+     0.5045,
+     0.6859,
+     0.0
+    ],
+    [
+     0.7453,
+     0.6948,
+     0.32
+    ],
+    [
+     0.277,
+     0.6948,
+     0.5
+    ],
+    [
+     0.5,
+     0.3802,
+     0.7,
+     0.2
+    ]
+   ],
+   "region": [
+    {
+     "type": "rect",
+     "u0": 0.1,
+     "v0": 0.12,
+     "u1": 0.9,
+     "v1": 0.84
+    }
+   ]
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.guilty_ink (python3 -m xedit.library.expand spec ember.guilty_ink OUT.json); paths relative to this file"
+}

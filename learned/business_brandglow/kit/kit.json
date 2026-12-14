@@ -1,0 +1,471 @@
+{
+ "name": "gen_msft",
+ "js": "kit.js",
+ "label": "BRAND GLOW (learned)",
+ "learned_from": "a viral business documentary (MagnatesMedia, 'The INSANE Truth About OpenAI', dsDcQmJHwQc) - technique only",
+ "fonts": [
+  [
+   "MM Sans",
+   "MontserratVar.ttf",
+   "100 900",
+   "normal"
+  ],
+  [
+   "MM UI",
+   "InterVar.ttf",
+   "100 900",
+   "normal"
+  ],
+  [
+   "MM Hand",
+   "Caveat.ttf",
+   "400 700",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "glow": "#3DB4FF",
+  "core": "#EAF6FF",
+  "mint": "#91FFCD",
+  "red": "#E10505",
+  "hi": "#F5FF23",
+  "ground": "#070809",
+  "grid": "#202325",
+  "slate": "#1E2A2C",
+  "desk": "#3E2B22",
+  "card": "#0C1722",
+  "paper": "#F3ECEC"
+ },
+ "types": {
+  "title": 6.0,
+  "chapter": 6.5,
+  "prompt": 7.0,
+  "tracker": 6.0,
+  "date": 5.0,
+  "crowd": 5.5,
+  "brand": 6.0,
+  "print": 7.5,
+  "quote": 6.5,
+  "number": 5.0,
+  "network": 6.0,
+  "swap": 5.0,
+  "hook": 4.5
+ },
+ "min_s": {
+  "title": 4.2,
+  "chapter": 4.4,
+  "prompt": 5.4,
+  "tracker": 3.6,
+  "date": 3.2,
+  "crowd": 3.6,
+  "brand": 4.0,
+  "print": 5.0,
+  "quote": 4.2,
+  "number": 3.4,
+  "network": 4.0,
+  "swap": 3.4,
+  "hook": 2.8
+ },
+ "max_workers": 1,
+ "photo_types": [
+  "tracker",
+  "date",
+  "swap",
+  "quote"
+ ],
+ "frame_types": [
+  "print",
+  "hook"
+ ],
+ "grounds": {
+  "title": [
+   0,
+   1.0,
+   1.0
+  ],
+  "chapter": [
+   0,
+   1.0,
+   1.0
+  ],
+  "prompt": [
+   0,
+   1.0,
+   1.0
+  ],
+  "tracker": [
+   0,
+   1.0,
+   1.0
+  ],
+  "date": [
+   0,
+   1.0,
+   1.0
+  ],
+  "crowd": [
+   0,
+   1.0,
+   1.0
+  ],
+  "brand": [
+   0,
+   1.0,
+   1.0
+  ],
+  "network": [
+   0,
+   1.0,
+   1.0
+  ],
+  "print": [
+   8,
+   0.8,
+   0.8
+  ],
+  "quote": [
+   6,
+   0.5,
+   0.4
+  ],
+  "number": [
+   14,
+   0.45,
+   0.5
+  ],
+  "swap": [
+   0,
+   1.0,
+   1.0
+  ],
+  "hook": [
+   0,
+   1.0,
+   1.0
+  ]
+ },
+ "sounds": {
+  "title": [
+   [
+    0.0,
+    "riser",
+    -16
+   ],
+   [
+    0.3,
+    "hit",
+    -8
+   ],
+   [
+    0.3,
+    "sub_drop",
+    -12
+   ],
+   [
+    2.0,
+    "whoosh",
+    -20
+   ]
+  ],
+  "chapter": [
+   [
+    0.0,
+    "reverse_swell",
+    -14
+   ],
+   [
+    0.2,
+    "hit",
+    -6
+   ],
+   [
+    0.2,
+    "sub_drop",
+    -10
+   ],
+   [
+    1.25,
+    "whoosh",
+    -18
+   ]
+  ],
+  "prompt": [
+   [
+    1.05,
+    "typekey",
+    -16
+   ],
+   [
+    1.3,
+    "typekey",
+    -17
+   ],
+   [
+    1.55,
+    "typekey",
+    -16
+   ],
+   [
+    1.8,
+    "typekey",
+    -17
+   ],
+   [
+    2.05,
+    "typekey",
+    -16
+   ],
+   [
+    2.3,
+    "typekey",
+    -17
+   ],
+   [
+    2.55,
+    "typekey",
+    -16
+   ],
+   [
+    2.8,
+    "typekey",
+    -17
+   ],
+   [
+    3.0,
+    "reverse_swell",
+    -16
+   ],
+   [
+    3.55,
+    "click",
+    -10
+   ],
+   [
+    3.9,
+    "hit",
+    -9
+   ]
+  ],
+  "tracker": [
+   [
+    0.0,
+    "whoosh",
+    -18
+   ],
+   [
+    0.6,
+    "typekey",
+    -18
+   ],
+   [
+    0.85,
+    "typekey",
+    -19
+   ],
+   [
+    0.75,
+    "tap",
+    -14
+   ]
+  ],
+  "date": [
+   [
+    0.05,
+    "hit",
+    -8
+   ],
+   [
+    1.0,
+    "whoosh",
+    -18
+   ],
+   [
+    1.7,
+    "tap",
+    -12
+   ],
+   [
+    1.7,
+    "sub_drop",
+    -16
+   ]
+  ],
+  "crowd": [
+   [
+    0.0,
+    "whoosh",
+    -18
+   ],
+   [
+    0.9,
+    "hit",
+    -10
+   ],
+   [
+    -2.1,
+    "rumble",
+    -16
+   ]
+  ],
+  "brand": [
+   [
+    0.15,
+    "whoosh",
+    -20
+   ],
+   [
+    0.95,
+    "hit",
+    -9
+   ],
+   [
+    1.8,
+    "tap",
+    -14
+   ],
+   [
+    2.3,
+    "tap",
+    -15
+   ],
+   [
+    2.6,
+    "click",
+    -14
+   ]
+  ],
+  "print": [
+   [
+    0.0,
+    "paper",
+    -14
+   ],
+   [
+    -2.6,
+    "whoosh",
+    -14
+   ],
+   [
+    -1.45,
+    "scribble",
+    -16
+   ]
+  ],
+  "quote": [
+   [
+    0.1,
+    "whoosh",
+    -20
+   ],
+   [
+    0.55,
+    "flash",
+    -16
+   ],
+   [
+    1.15,
+    "whoosh",
+    -22
+   ],
+   [
+    1.9,
+    "scribble",
+    -18
+   ]
+  ],
+  "number": [
+   [
+    0.2,
+    "whoosh",
+    -14
+   ],
+   [
+    0.25,
+    "cash",
+    -18
+   ],
+   [
+    2.2,
+    "hit",
+    -12
+   ]
+  ],
+  "network": [
+   [
+    0.1,
+    "pop",
+    -14
+   ],
+   [
+    0.7,
+    "whoosh",
+    -20
+   ],
+   [
+    1.05,
+    "tap",
+    -16
+   ],
+   [
+    1.23,
+    "tap",
+    -17
+   ],
+   [
+    1.41,
+    "tap",
+    -16
+   ],
+   [
+    1.59,
+    "tap",
+    -17
+   ]
+  ],
+  "swap": [
+   [
+    0.15,
+    "hit",
+    -12
+   ],
+   [
+    2.1,
+    "reverse",
+    -14
+   ],
+   [
+    2.25,
+    "hit",
+    -9
+   ]
+  ],
+  "hook": [
+   [
+    0.0,
+    "flash",
+    -10
+   ],
+   [
+    0.32,
+    "tap",
+    -18
+   ],
+   [
+    0.62,
+    "tap",
+    -19
+   ],
+   [
+    0.92,
+    "tap",
+    -18
+   ],
+   [
+    1.22,
+    "tap",
+    -19
+   ]
+  ]
+ },
+ "prompt": "- graphic — a BRAND GLOW scene. This film is cut like a viral business documentary: near-black grounds, ONE glow colour (Azure blue) for Microsoft, black-and-white people, the exact thing the voice names on screen on its word, short keywords (never the sentence retyped), a camera that never stops. Real footage carries the rest; these scenes are what the edit shows on top. One of:\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"...\", \"type\": \"title\", \"text\": \"How Microsoft Swallowed\", \"sub\": \"a $4 billion AI startup\"}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"...\", \"type\": \"chapter\", \"tag\": \"Part 1\", \"text\": \"The Quiet Terms\"}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"...\", \"type\": \"prompt\", \"ask\": \"Who really controls OpenAI?\", \"tag\": \"Part 1\", \"text\": \"The Quiet Terms\"}\n  {\"tool\": \"graphic\", \"cue\": 2, \"words\": \"His name: Satya Nadella\", \"type\": \"tracker\", \"name\": \"Satya Nadella\", \"role\": \"CEO of Microsoft since 2014\", \"key\": \"Microsoft\", \"mark\": \"microsoft\", \"subject\": \"Satya Nadella\", \"query\": \"Satya Nadella portrait\"}\n  {\"tool\": \"graphic\", \"cue\": 4, \"words\": \"July twenty-second, twenty nineteen\", \"type\": \"date\", \"year\": \"2019\", \"day\": \"July 22\", \"word\": \"exclusive\"}\n  {\"tool\": \"graphic\", \"cue\": 6, \"words\": \"the five most powerful systems on Earth\", \"type\": \"crowd\", \"word\": \"TOP 5\", \"icons\": \"gpu\", \"smoke\": false}\n  {\"tool\": \"graphic\", \"cue\": 5, \"words\": \"exclusive cloud provider\", \"type\": \"brand\", \"brand\": \"Microsoft\", \"kicker\": \"AZURE\", \"labels\": [\"exclusive cloud provider\", \"the only place to train\"], \"meter\": {\"value\": 100, \"label\": \"OpenAI's compute\"}}\n  {\"tool\": \"graphic\", \"cue\": 7, \"words\": \"...\", \"type\": \"print\", \"labels\": [{\"text\": \"Satya Nadella\", \"x\": 0.42, \"y\": 0.42}], \"year\": \"2023\"}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"A post from the CEO\", \"type\": \"quote\", \"who\": \"Satya Nadella\", \"handle\": \"@satyanadella\", \"date\": \"Nov 20, 2023\", \"text\": \"Sam Altman and Greg Brockman, together with colleagues, will be joining Microsoft to lead a new advanced AI research team.\", \"key\": \"will be joining Microsoft\", \"subject\": \"Satya Nadella\"}\n  {\"tool\": \"graphic\", \"cue\": 8, \"words\": \"reported at ten billion\", \"type\": \"number\", \"value\": \"$10,000,000,000\", \"label\": \"reported, January 2023\"}\n  {\"tool\": \"graphic\", \"cue\": 10, \"words\": \"the engine inside Microsoft's own products\", \"type\": \"network\", \"center\": \"OpenAI\", \"nodes\": [\"Bing Chat\", \"GitHub Copilot\", \"Microsoft 365 Copilot\", \"Azure\"]}\n  {\"tool\": \"graphic\", \"cue\": 12, \"words\": \"The exclusive Azure arrangement ends\", \"type\": \"swap\", \"from\": \"EXCLUSIVE\", \"to\": \"ENDED\", \"mark\": \"microsoft\"}\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"no seat on the board, no formal control\", \"type\": \"hook\", \"text\": \"No seat. No control.\", \"side\": \"center\"}\n  The film opens on footage; the title card comes after the first contradiction is stated (15-30 s in), never on cue 1. A chapter card (chapter, or prompt for the FIRST chapter only) at each act turn, at most one per 35 s; 2-4 in a 3-minute film. tracker = the first time a person ACTS (Nadella, Altman), with their real photo (subject + query); mark \"microsoft\" only for Microsoft people. date = every time the voice jumps to a new year or day; word = ONE emotional or decisive word from that sentence, red (or \"\"). Give \"subject\" (+ \"query\") when the sentence is about one person: their face slides in beside the year. number = every sum, count or percentage exactly as spoken (\"$1,000,000,000\", \"10,000\", \"27%\", \"$135,000,000,000\"). brand = when a company or product enters the story (Azure, Bing, GitHub Copilot) - kicker = its key word, labels = 1-2 facts from the sentence. crowd = a power or a scale that faces people (the supercomputer, the board firing); smoke only when the line turns dark. quote = a real post or statement the voice reads or names - the text must be the real wording. network = when one thing powers many (OpenAI inside Microsoft's products). swap = a reversal said in one word (exclusive -> ended, no seat -> observer). print = a real photo of a named moment (a stage, a signing) when the footage has one; labels name the people where the arrows point (x, y = fractions of the frame). Keywords are 1-3 words; never retype the narration. hook = ONCE, inside the first 30 s, on the contradiction: 2-6 words the voice says, in caps over the real shot under it. Never the same type twice in a row; one scene every 12-20 s."
+}

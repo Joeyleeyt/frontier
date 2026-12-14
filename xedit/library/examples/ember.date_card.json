@@ -1,0 +1,109 @@
+{
+ "_template": "ember.date_card",
+ "_slots": {
+  "place": "assets/places/candle_desk.jpg",
+  "foreground": "assets/places/candle_desk_fg.png",
+  "date": "1943",
+  "kicker": "Los Alamos"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/candle_desk.jpg",
+   "max": 2400
+  },
+  "foreground": {
+   "src": "../assets/places/candle_desk_fg.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_date_card",
+   "id": "date",
+   "t": 0.0,
+   "dur": 3.6,
+   "plate": "place",
+   "fg": "foreground",
+   "year": "1943",
+   "kicker": "Los Alamos",
+   "at": [
+    0.5,
+    0.27
+   ],
+   "cap": 0.21,
+   "weight": 300,
+   "frame": [
+    0.5,
+    0.48,
+    1.08
+   ],
+   "push": 0.03,
+   "pivot": [
+    0.5,
+    0.52
+   ],
+   "lights": [
+    {
+     "u": 0.5,
+     "v": 0.38,
+     "r": 0.2,
+     "alpha": 0.35
+    }
+   ]
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.date_card (python3 -m xedit.library.expand spec ember.date_card OUT.json); paths relative to this file"
+}

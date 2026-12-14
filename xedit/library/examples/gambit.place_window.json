@@ -1,0 +1,102 @@
+{
+ "_template": "gambit.place_window",
+ "_slots": {
+  "photo": "assets/gambit/places/san_cristobal_recon.jpg",
+  "tags": [
+   "SAN CRISTOBAL",
+   "14 OCT 1962"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.0,
+ "duration": 3.0,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "photo": {
+   "src": "../build/gambit/3744b62b563256fd__gambit.png",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "surveillance_crosshairs",
+   "t": 0.0,
+   "dur": 3.0,
+   "wrap": "surveillance_crosshairs",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "photo": "photo",
+   "targets": [],
+   "plane": "",
+   "tags": [
+    "SAN CRISTOBAL",
+    "14 OCT 1962"
+   ],
+   "tag_at": 0.6,
+   "push": 0.03,
+   "v": 0.47,
+   "w": 0.6797306249999999,
+   "tag_pos": [
+    0.16013468750000004,
+    0.8799999999999999
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.place_window (python3 -m xedit.library.expand spec gambit.place_window OUT.json); paths relative to this file"
+}

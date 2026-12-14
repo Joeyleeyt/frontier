@@ -1,0 +1,3534 @@
+[
+ {
+  "id": "gallery.roofline_number",
+  "family": "gallery",
+  "title": "Number behind the roofline: dolly between near occluders, red hit flash, the number rises behind a landmark",
+  "use_when": "A key number or year tied to a place (6000 years, built in 1967): the landmark rises between two defocused near occluders, the camera dollies between them, a one-frame red flash hits behind it, the number rises from behind its roofline as it is said.",
+  "slots": {
+   "hero": {
+    "type": "cutout_object",
+    "required": true,
+    "doc": "a cut-out of the landmark / building (real photo) whose roofline hides the number — wide and low works best"
+   },
+   "number": {
+    "type": "text",
+    "required": true,
+    "max_chars": 6,
+    "doc": "the number / year as said ('1967', '6000')"
+   },
+   "sky": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "optional: the sky / atmosphere plate behind everything (the library ships a crimson marbled sky)",
+    "default": "assets/gallery/kit/sky.jpg"
+   },
+   "occluder": {
+    "type": "cutout_object",
+    "required": false,
+    "default": "assets/gallery/kit/pine.png",
+    "doc": "optional: a tall object close to the lens that frames the shot left and right (tree trunk, pillar, statue — the library ships a pine trunk)"
+   }
+  },
+  "options": {
+   "flash": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "a one-frame red flash behind the landmark on the beat (r01 §5: the hit)"
+   }
+  },
+  "dur": [
+   2.8,
+   4.4
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "dolly_between_occluders",
+     "id": "dolly",
+     "t": "=(0)+(0)",
+     "params": {
+      "left": "{slot:occluder}",
+      "right": "{slot:occluder}",
+      "lx": -340,
+      "rx": 340,
+      "y": 0,
+      "h": 810,
+      "z": 0.5,
+      "blur": 6,
+      "entry": 0.95,
+      "entry_dy": 420,
+      "cam": [
+       0,
+       0,
+       1.0
+      ],
+      "d": [
+       0,
+       150.0
+      ],
+      "dolly_t": 1.0,
+      "ease": "inOutSine",
+      "order": 6,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 1.4
+    },
+    {
+     "skill": "hit_frame_flash",
+     "id": "flash",
+     "t": "=(0)+(min(2.4, (dur)-1.0))",
+     "params": {
+      "at": [
+       -40,
+       "=600-0.8*min(560, 1150/{slot:hero.aspect})"
+      ],
+      "r": 900,
+      "color": "{brand:accent}",
+      "alpha": 0.95,
+      "z": 1,
+      "order": 1
+     },
+     "when": "=opt_flash=='yes'"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_push",
+     "t": "=(0)+(2.4)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "d": 150.0,
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur)-2.4",
+        "zoom": 1.05,
+        "d": 150.0,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=(dur)-2.4"
+    },
+    {
+     "skill": "rise_behind_roofline",
+     "id": "number",
+     "t": "=(0)+(min(2.5, (dur)-0.9))",
+     "params": {
+      "text": "{slot:number}",
+      "font": "{brand:display_font}",
+      "cap": 230,
+      "at": [
+       -40,
+       "=600-0.78*min(560, 1150/{slot:hero.aspect})"
+      ],
+      "rise": 240,
+      "grad": [
+       "{brand:ink}",
+       "{brand:ink|darken:0.38}"
+      ],
+      "z": 1.0,
+      "order": 2,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 0.8
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "ember_drift",
+     "id": "embers",
+     "t": "=(0)+(0)",
+     "params": {
+      "n": 46,
+      "seed": 7
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "sky",
+     "kind": "image",
+     "z": 2.5,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:sky}",
+     "x": 0,
+     "y": -200,
+     "w": 5400,
+     "h": "=5400/{slot:sky.aspect}",
+     "blur": 2.5,
+     "filter": {
+      "bright": 0.6,
+      "sat": 0.95
+     },
+     "tags": [
+      "plate",
+      "old"
+     ]
+    },
+    {
+     "id": "hero",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 3,
+     "dof": false,
+     "src": "{slot:hero}",
+     "x": -20,
+     "y": "=600-(min(560, 1150/{slot:hero.aspect}))/2",
+     "w": "=((min(560, 1150/{slot:hero.aspect}))*{slot:hero.aspect})",
+     "h": "=min(560, 1150/{slot:hero.aspect})",
+     "filter": {
+      "bright": 0.88
+     },
+     "keys": {
+      "dy": [
+       [
+        "=t0+(0)+(0)",
+        340
+       ],
+       [
+        "=t0+(0)+(0.95)",
+        0,
+        "outCubic"
+       ]
+      ]
+     },
+     "shadow": {
+      "dx": 0,
+      "dy": -6,
+      "blur": 30,
+      "alpha": 0.35
+     },
+     "tags": [
+      "hero",
+      "old"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(min(2.5, (dur)-0.9)+0.8)",
+    "sound": "impact",
+    "db": -14
+   }
+  ],
+  "example": {
+   "hero": "assets/gallery/kit/bunker_hero.png",
+   "number": "1967"
+  },
+  "example_options": {
+   "flash": "yes"
+  },
+  "preview_t": [
+   0.6,
+   2.4,
+   3.3
+  ],
+  "notes": "r01 0-4.9 s: the landmark rises to its base line (outCubic 0.95 s), pine trunks rise in as near occluders (z 0.5, blur 6) and the camera DOLLIES between them (d 0 → 150, 1.0-2.4 s: real parallax, no zoom), hit_frame_flash one frame on the beat, rise_behind_roofline (cap ≈ 21 % H, 2-px bevel, white → grey) on the spoken number, slow push 1.00 → 1.05. Study r01 §6.2: the key number rises from behind the landmark on the spoken number.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [
+   "display_font",
+   "ink",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.004
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "3e0798ef8b07"
+ },
+ {
+  "id": "gallery.occluder_dolly",
+  "family": "gallery",
+  "title": "Occluder dolly: two defocused near objects frame a place, the camera dollies between them",
+  "use_when": "Arriving at a place (a base, a palace, a forest, a city): two big defocused near objects (trunks, pillars, statues) rise in and frame the real photo of the place, the camera dollies forward between them — real parallax, then a slow push.",
+  "slots": {
+   "place": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "a real photograph of the place (landscape)"
+   },
+   "sky": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "optional: the sky / atmosphere plate behind everything (the library ships a crimson marbled sky)",
+    "default": "assets/gallery/kit/sky.jpg"
+   },
+   "occluder": {
+    "type": "cutout_object",
+    "required": false,
+    "default": "assets/gallery/kit/pine.png",
+    "doc": "optional: a tall object close to the lens that frames the shot left and right (tree trunk, pillar, statue — the library ships a pine trunk)"
+   }
+  },
+  "options": {
+   "flash": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "no",
+    "doc": "a one-frame red flash on the beat"
+   },
+   "embers": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "no",
+    "doc": "drifting embers (painted / crimson worlds)"
+   }
+  },
+  "dur": [
+   2.4,
+   4.0
+  ],
+  "dur_default": 3.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "dolly_between_occluders",
+     "id": "dolly",
+     "t": "=(0)+(0)",
+     "params": {
+      "left": "{slot:occluder}",
+      "right": "{slot:occluder}",
+      "lx": -340,
+      "rx": 340,
+      "y": 0,
+      "h": 810,
+      "z": 0.5,
+      "blur": 6,
+      "entry": 0.95,
+      "entry_dy": 420,
+      "cam": [
+       0,
+       0,
+       1.0
+      ],
+      "d": [
+       0,
+       150.0
+      ],
+      "dolly_t": 0.5,
+      "ease": "inOutSine",
+      "order": 6,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 1.6
+    },
+    {
+     "skill": "hit_frame_flash",
+     "id": "flash",
+     "t": "=(0)+(min(2.2, (dur)-0.8))",
+     "params": {
+      "at": [
+       0,
+       -120
+      ],
+      "r": 1100,
+      "color": "{brand:accent}",
+      "alpha": 0.6,
+      "z": 1,
+      "order": 2.5
+     },
+     "when": "=opt_flash=='yes'"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_push",
+     "t": "=(0)+(2.1)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "d": 150.0,
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur)-2.1",
+        "x": 18,
+        "zoom": 1.05,
+        "d": 150.0,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=(dur)-2.1"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "ember_drift",
+     "id": "embers",
+     "t": "=(0)+(0)",
+     "params": {
+      "n": 46,
+      "seed": 7
+     },
+     "dur": "=dur",
+     "when": "=opt_embers=='yes'"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "sky",
+     "kind": "image",
+     "z": 2.5,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:sky}",
+     "x": 0,
+     "y": -200,
+     "w": 5400,
+     "h": "=5400/{slot:sky.aspect}",
+     "blur": 2.5,
+     "filter": {
+      "bright": 0.6,
+      "sat": 0.95
+     },
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "place",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 2,
+     "dof": false,
+     "src": "{slot:place}",
+     "x": 0,
+     "y": 0,
+     "w": "=max(2300, 1300*{slot:place.aspect})",
+     "h": "=((max(2300, 1300*{slot:place.aspect}))/{slot:place.aspect})",
+     "filter": {
+      "bright": 0.85
+     },
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [],
+  "example": {
+   "place": "assets/gallery/bunker_3001.jpg"
+  },
+  "example_options": {
+   "flash": "no",
+   "embers": "no"
+  },
+  "preview_t": [
+   0.4,
+   1.4,
+   2.8
+  ],
+  "notes": "r01 §6.3: foreground objects frame AND transition, always defocused; the dolly is camera d (the near layers grow and leave the frame, the plate barely moves). The sky plate stays behind (z 2.5) for photos with sky gaps.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.03
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "f71087f5db0f"
+ },
+ {
+  "id": "gallery.portal_pullback",
+  "family": "gallery",
+  "title": "Portal pull-back: the old world is seen through a monumental gate as the camera pulls back ×10",
+  "use_when": "Leaving one era or world for the next (from the Stone Age…, behind this door…, decades later): huge blurred pillars close in and become a gate as the camera pulls back ×10; the old world shrinks in the doorway and sinks; the new world stands all round.",
+  "slots": {
+   "old": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the world we leave (a real photo / painted plate of the previous place or time)"
+   },
+   "new": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the new world round the gate (a wide landscape plate: the gate stands in it)"
+   },
+   "sky": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "optional: the sky / atmosphere plate behind everything (the library ships a crimson marbled sky)",
+    "default": "assets/gallery/kit/sky.jpg"
+   },
+   "gate": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gallery/kit/gate_open.png",
+    "doc": "the concrete gate (its doorway is transparent)",
+    "crop": "none"
+   }
+  },
+  "dur": [
+   2.4,
+   3.8
+  ],
+  "dur_default": 2.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "portal_pullback_reveal",
+     "id": "portal",
+     "t": "=(0)+(0.25)",
+     "params": {
+      "gate": "{slot:gate}",
+      "gate_rect": [
+       -84.3,
+       -410.2,
+       4594.8,
+       5465.0
+      ],
+      "door": [
+       0.323,
+       0.271,
+       0.7137,
+       0.8791
+      ],
+      "plate": "{slot:new}",
+      "plate_rect": [
+       0,
+       "=2322.4-0.30*(26000/{slot:new.aspect})",
+       26000,
+       "=(26000/{slot:new.aspect})"
+      ],
+      "center": [
+       0,
+       0
+      ],
+      "zoom": [
+       1.0,
+       0.1
+      ],
+      "d": 150.0,
+      "old": [
+       "old"
+      ],
+      "old_shrink": 2.2,
+      "sink": 900,
+      "sink_t": [
+       0.62,
+       1.1
+      ],
+      "blur": [
+       16,
+       0
+      ],
+      "ease": "outQuad",
+      "order": 30,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 1.1
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_gate",
+     "t": "=(0)+(1.35)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 0.1,
+        "d": 150.0,
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur)-1.35",
+        "zoom": 0.106,
+        "d": 150.0,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=(dur)-1.35"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "ember_drift",
+     "id": "embers",
+     "t": "=(0)+(0)",
+     "params": {
+      "n": 46,
+      "seed": 7
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "old_world",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.5,
+     "dof": false,
+     "src": "{slot:old}",
+     "x": 0,
+     "y": 0,
+     "w": "=max(2300, 1300*{slot:old.aspect})",
+     "h": "=((max(2300, 1300*{slot:old.aspect}))/{slot:old.aspect})",
+     "filter": {
+      "bright": 0.82
+     },
+     "tags": [
+      "plate",
+      "old"
+     ]
+    },
+    {
+     "id": "sky",
+     "kind": "image",
+     "z": 2.5,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:sky}",
+     "x": 0,
+     "y": -200,
+     "w": 5400,
+     "h": "=5400/{slot:sky.aspect}",
+     "blur": 2.5,
+     "filter": {
+      "bright": 0.6,
+      "sat": 0.95
+     },
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "door_sky",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0.2)",
+     "out": "=t0+(0)+(dur)",
+     "order": -1,
+     "dof": false,
+     "src": "{slot:sky}",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 2064.5,
+     "h": 3655.5,
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "r1": {
+    "decode": {
+     "$cat": [
+      "{slot:new}"
+     ]
+    }
+   }
+  },
+  "sfx": [],
+  "example": {
+   "old": "assets/gallery/bunker_3001.jpg",
+   "new": "assets/gallery/kit/forest.jpg"
+  },
+  "preview_t": [
+   0.45,
+   0.9,
+   2.6
+  ],
+  "notes": "r01 5.0-6.1 s: portal_pullback_reveal (2.5D: the gate shrinks ×10 while the old world in the doorway shrinks only ×2.2 about the door, then sinks 900 px; the new plate has a hole at the doorway; pillar blur 16 → 0; outQuad). The door sky is the sky plate at the door. Study r01 §6.1: worlds change only through a portal, tilt, occluder or print.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [],
+  "needs": {
+   "cutout": 0,
+   "plate": 2,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.06
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "9e1be2f8e46b"
+ },
+ {
+  "id": "gallery.stack_tilt",
+  "family": "gallery",
+  "title": "Stack tilt: the world slides up out of frame, the next world rises from below",
+  "use_when": "A calm chapter step without a cut ('then…', 'below…', 'centuries later', 'underground'): the whole scene slides up out of the frame with a straight bottom edge and the next world rises from below, its hero cut-out rising a little extra.",
+  "slots": {
+   "a": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the world above (where we are)"
+   },
+   "b": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the world below / after (where we go)"
+   },
+   "hero": {
+    "type": "cutout_object",
+    "required": false,
+    "doc": "optional: a cut-out that rises in world B (a ruin, a building, an object)"
+   }
+  },
+  "dur": [
+   2.2,
+   3.6
+  ],
+  "dur_default": 2.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "scene_stack_tilt",
+     "id": "tilt",
+     "t": "=(0)+(0.9)",
+     "params": {
+      "ease": "inOutSine",
+      "from": [
+       0,
+       0,
+       1.0
+      ],
+      "to": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+       1.0
+      ],
+      "d": 0,
+      "plate": "{slot:b}",
+      "plate_rect": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+       "=max(2200, 1250*{slot:b.aspect})",
+       "=((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect})"
+      ],
+      "hero": "{slot:hero}",
+      "hero_rect": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)+540-(min(640, 1100/{slot:hero.aspect}))/2+30",
+       "=(min(640, 1100/{slot:hero.aspect}))*{slot:hero.aspect}",
+       "=min(640, 1100/{slot:hero.aspect})"
+      ],
+      "hero_rise": 160,
+      "order": 40,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 0.8
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_pre",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -16,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 0.88,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": 0.88
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_post",
+     "t": "=(0)+(1.7)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur)-1.7",
+        "x": 20,
+        "y": "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+        "zoom": 1.04,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=(dur)-1.7"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "ember_drift",
+     "id": "embers",
+     "t": "=(0)+(0)",
+     "params": {
+      "n": 46,
+      "seed": 7
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "plate_a",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.5,
+     "dof": false,
+     "src": "{slot:a}",
+     "x": 0,
+     "y": 0,
+     "w": "=max(2200, 1250*{slot:a.aspect})",
+     "h": "=((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect})",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [],
+  "example": {
+   "a": "assets/gallery/kit/forest.jpg",
+   "b": "assets/gallery/kit/ruins.jpg"
+  },
+  "preview_t": [
+   0.5,
+   1.3,
+   2.6
+  ],
+  "notes": "r01 7.85-8.65 s: scene_stack_tilt, a straight camera move down (inOutSine 0.8 s; the reel is ~30 % down at 8.15) onto world B placed edge to edge under world A, B's hero rises 160 px extra (parallax). Sound: one whoosh down.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [],
+  "needs": {
+   "cutout": 0,
+   "plate": 2,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.06
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "6aa3de709878"
+ },
+ {
+  "id": "gallery.disc_wipe",
+  "family": "gallery",
+  "title": "Spinning occluder wipe: a round object spins across the lens, the next world appears behind it",
+  "use_when": "A jump to the next place or view (from the ground to the air, one site to another): a big round object, out of focus and spinning, sweeps across the lens and the next world appears exactly behind it — the wipe edge rides its centre.",
+  "slots": {
+   "a": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the world before"
+   },
+   "b": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the world after (revealed behind the disc)"
+   },
+   "occluder": {
+    "type": "cutout_object",
+    "required": false,
+    "doc": "optional: a ROUND object cut-out (shield, wheel, coin, sign); without one the library's bronze shield (or the radiation disc, option)"
+   },
+   "disc_bronze": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gallery/kit/disc_bronze.png",
+    "doc": "a dark bronze shield disc",
+    "crop": "none"
+   },
+   "disc_radiation": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gallery/kit/disc_radiation.png",
+    "doc": "a radiation-warning disc",
+    "crop": "none"
+   }
+  },
+  "options": {
+   "disc": {
+    "values": [
+     "shield",
+     "radiation"
+    ],
+    "default": "shield",
+    "doc": "the round object when no occluder is given: a bronze shield, or the radiation-warning disc (nuclear stories only)"
+   }
+  },
+  "dur": [
+   2.0,
+   3.2
+  ],
+  "dur_default": 2.5,
+  "expand": {
+   "skills": [
+    {
+     "skill": "spinning_occluder_wipe",
+     "id": "disc",
+     "t": "=(0)+(min((dur)*0.28, (dur)-1.4))",
+     "params": {
+      "occluder": {
+       "$if": "occluder",
+       "then": "{slot:occluder}",
+       "else": {
+        "$if": "=opt_disc=='radiation'",
+        "then": "{slot:disc_radiation}",
+        "else": "{slot:disc_bronze}"
+       }
+      },
+      "size": 0.62,
+      "y": 0.52,
+      "x": [
+       -0.35,
+       1.35
+      ],
+      "spin": 60,
+      "blur": 14,
+      "next": "{slot:b}",
+      "next_rect": [
+       0,
+       "=0",
+       "=max(2200, 1250*{slot:b.aspect})",
+       "=((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect})"
+      ],
+      "ease": "inOutSine",
+      "order": 45,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 1.3
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_disc",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": "=0",
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": "=dur",
+        "x": 24,
+        "y": "=0",
+        "zoom": 1.06,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "ember_drift",
+     "id": "embers",
+     "t": "=(0)+(0)",
+     "params": {
+      "n": 46,
+      "seed": 7
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "plate_a",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.5,
+     "dof": false,
+     "src": "{slot:a}",
+     "x": 0,
+     "y": "=0",
+     "w": "=max(2200, 1250*{slot:a.aspect})",
+     "h": "=((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect})",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(min((dur)*0.28, (dur)-1.4))",
+    "sound": "whoosh_deep",
+    "db": -12
+   }
+  ],
+  "example": {
+   "a": "assets/gallery/kit/ruins.jpg",
+   "b": "assets/gallery/kit/aerial.jpg"
+  },
+  "preview_t": [
+   0.5,
+   1.05,
+   2.3
+  ],
+  "notes": "r01 10.3-11.6 s: spinning_occluder_wipe (a screen-space disc 0.62 W, blur 14, 60°/s spin, inOutSine across −0.35 → 1.35 W; the next plate's wipe mask follows the disc's centre). Study r01 §6.3: foreground objects both frame and transition.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [],
+  "needs": {
+   "cutout": 0,
+   "plate": 2,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.06
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "e6786dd81ece"
+ },
+ {
+  "id": "gallery.print_out",
+  "family": "gallery",
+  "title": "Print out: the full-frame picture shrinks into a framed print on a gallery wall",
+  "use_when": "Turning a picture into evidence / an exhibit (the photo that proves it, the document on file): the full-frame real photo shrinks into a framed print hanging on a concrete gallery wall under a warm spot; an optional museum label types under it.",
+  "slots": {
+   "picture": {
+    "type": "photo",
+    "required": true,
+    "doc": "the real photograph / document scan that becomes the print"
+   },
+   "label": {
+    "type": "text",
+    "required": false,
+    "max_chars": 32,
+    "doc": "optional: a short museum label typed under the print ('CIA BULLETIN · 2 AUG 1972')"
+   },
+   "wall": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/gallery/kit/wall.jpg",
+    "doc": "the concrete gallery wall"
+   }
+  },
+  "dur": [
+   2.0,
+   3.6
+  ],
+  "dur_default": 2.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "print_portal",
+     "id": "pp_out",
+     "t": "=(0)+(0)",
+     "params": {
+      "mode": "out",
+      "print": "{slot:picture}",
+      "rect": [
+       0,
+       "=0",
+       "=min(1500, 1100*{slot:picture.aspect})",
+       "=((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})"
+      ],
+      "edge": 4,
+      "scale": [
+       1.08,
+       "=(0.82*min(1920/(min(1500, 1100*{slot:picture.aspect})), 1080/((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})))/(max(1920/(min(1500, 1100*{slot:picture.aspect})), 1080/((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})))"
+      ],
+      "ease": "outCubic",
+      "order": 50,
+      "out": "=t0+(0)+(dur)",
+      "from": [
+       0,
+       "=((0)-(0.22*((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect}) if {slot:picture.aspect}<1 else 0))",
+       "=1.08*max(1920/(min(1500, 1100*{slot:picture.aspect})), 1080/((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect}))"
+      ],
+      "target": [
+       0,
+       "=0"
+      ],
+      "wall": "{slot:wall}",
+      "wall_rect": [
+       0,
+       "=0",
+       "=(1.3*1920/(0.82*min(1920/(min(1500, 1100*{slot:picture.aspect})), 1080/((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect}))))",
+       "=(1.3*1920/(0.82*min(1920/(min(1500, 1100*{slot:picture.aspect})), 1080/((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect}))))/1.0603"
+      ]
+     },
+     "dur": 0.6
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_print",
+     "t": "=(0)+(0.6)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": "=0",
+        "zoom": "=(0.82*min(1920/(min(1500, 1100*{slot:picture.aspect})), 1080/((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})))",
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur)-0.6",
+        "x": 50,
+        "zoom": "=(0.82*min(1920/(min(1500, 1100*{slot:picture.aspect})), 1080/((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})))*1.03",
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=(dur)-0.6"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "plaque",
+     "t": "=(0)+(0.95-0.1)",
+     "params": {
+      "layer": {
+       "kind": "rect",
+       "x": "=((min(1500, 1100*{slot:picture.aspect}))/2+40) if {slot:picture.aspect}<1.25 else ((min(1500, 1100*{slot:picture.aspect}))/2-420)",
+       "y": "=((0)+((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})/2-60) if {slot:picture.aspect}<1.25 else ((0)+((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})/2+60)",
+       "w": "=max(300, 20.5*{slot:label.n}+56)",
+       "h": 92,
+       "fill": "#ECE7DE",
+       "anchor": [
+        0,
+        0.5
+       ],
+       "z": 1,
+       "order": 50.6,
+       "shadow": {
+        "dx": 0,
+        "dy": 6,
+        "blur": 14,
+        "alpha": 0.5
+       },
+       "tags": [
+        "card"
+       ]
+      }
+     },
+     "dur": "=dur-(0)-(0.95)+0.1",
+     "when": "label"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "plaque_txt",
+     "t": "=(0)+(0.95-0.1)",
+     "params": {
+      "layer": {
+       "kind": "text",
+       "text": "{slot:label.upper}",
+       "font": "{brand:text_font}",
+       "weight": 600,
+       "size": 34,
+       "color": "{brand:ground}",
+       "x": "=((min(1500, 1100*{slot:picture.aspect}))/2+40) if {slot:picture.aspect}<1.25 else ((min(1500, 1100*{slot:picture.aspect}))/2-420)+28",
+       "y": "=((0)+((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})/2-60) if {slot:picture.aspect}<1.25 else ((0)+((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})/2+60)",
+       "z": 1,
+       "anchor": [
+        0,
+        0.5
+       ],
+       "align": "left",
+       "tracking": 1.5,
+       "order": 50.7,
+       "reveal": {
+        "mode": "typewriter",
+        "t0": "=t0+(0)+(0.95)",
+        "per": 0.035,
+        "cursor": false
+       },
+       "tags": [
+        "text"
+       ]
+      }
+     },
+     "dur": "=dur-(0)-(0.95)+0.1",
+     "when": "label"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "spot",
+     "kind": "procedural",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50.1,
+     "dof": false,
+     "gen": "r1_glow",
+     "color": "#FFE7C2",
+     "alpha": 0.3,
+     "falloff": 1.8,
+     "x": 0,
+     "y": "=(0)-0.45*((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})",
+     "w": "=1.4*(min(1500, 1100*{slot:picture.aspect}))",
+     "h": "=1.6*((min(1500, 1100*{slot:picture.aspect}))/{slot:picture.aspect})",
+     "blend": "screen",
+     "tags": [
+      "fx",
+      "spot"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "r1": {
+    "decode": {
+     "$cat": [
+      "{slot:picture}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.05)",
+    "sound": "reverse_whoosh",
+    "db": -14
+   }
+  ],
+  "example": {
+   "picture": "assets/gallery/spychalski_1965.jpg",
+   "label": "MARIAN SPYCHALSKI · 1965"
+  },
+  "preview_t": [
+   0.15,
+   0.7,
+   2.4
+  ],
+  "notes": "r01 12.30 s: print_portal mode out (zoom 1.15× → 0.82× of the print-filling zoom, outCubic; the reel does it in 0.25 s, the template in 0.6 s so the picture reads first), a warm spot pool (screen), a slow truck; the plaque is a cream card (text never on a dark ground). Study r01 §6: switch between 'being there' and 'looking at evidence' without a cut.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [
+   "text_font",
+   "ground"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "31a469c5c70b"
+ },
+ {
+  "id": "gallery.wall_truck",
+  "family": "gallery",
+  "title": "Gallery truck: the camera glides along a wall of framed prints, artefacts pass in front",
+  "use_when": "A spoken list of documents, photos, people or achievements (2-5 items): the camera glides sideways along a concrete wall hung with large framed prints of the real pictures, artefacts on plinths passing faster in front; not word-locked.",
+  "slots": {
+   "prints": {
+    "type": "photo",
+    "required": true,
+    "doc": "2-5 real photographs / document scans, in the order of the list",
+    "multiple": true,
+    "min": 2,
+    "max": 5
+   },
+   "props": {
+    "type": "cutout_object",
+    "required": false,
+    "multiple": true,
+    "min": 0,
+    "max": 3,
+    "doc": "optional: 0-3 object cut-outs (artefacts of the story) on plinths between the prints"
+   },
+   "wall": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/gallery/kit/wall.jpg",
+    "doc": "the concrete gallery wall"
+   }
+  },
+  "dur": [
+   4.0,
+   9.0
+  ],
+  "dur_default": 6.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "gallery_wall_truck",
+     "id": "truck",
+     "t": "=(0)+(0)",
+     "params": {
+      "cam_t": "=t0+(0)+(0.0)",
+      "wall": "{slot:wall}",
+      "wall_rect": [
+       "=0.0+(0+(1150/(((((dur)-0.0))-1.35)/max(1, len_prints-1+0/1150)))*((((dur)-0.0))-0.25))/2",
+       130.0,
+       "=0+(1150/(((((dur)-0.0))-1.35)/max(1, len_prints-1+0/1150)))*(((dur)-0.0))+4400",
+       1566
+      ],
+      "prints": {
+       "$map": "prints",
+       "each": {
+        "src": "{item}",
+        "rect": [
+         "=0.0+(0+(1150/(((((dur)-0.0))-1.35)/max(1, len_prints-1+0/1150)))*(0.75+i*(((((dur)-0.0))-1.35)/max(1, len_prints-1+0/1150))))",
+         "=0.0+[-30,10,-20,20,-10][i]",
+         "=min(1050, 690*{slot:prints.@i.aspect})",
+         "=min(1050, 690*{slot:prints.@i.aspect})/{slot:prints.@i.aspect}"
+        ]
+       }
+      },
+      "props": {
+       "$map": "props",
+       "each": {
+        "src": "{item}",
+        "x": "=0.0+0+(1150/(((((dur)-0.0))-1.35)/max(1, len_prints-1+0/1150)))*(0.75+(i+0.5)*(((((dur)-0.0))-1.35)/max(1, len_prints-1+0/1150)))",
+        "y": 150.0,
+        "h": 300,
+        "z": 0.8,
+        "plinth": [
+         315,
+         420
+        ]
+       }
+      },
+      "spots": {
+       "$map": "prints",
+       "each": {
+        "x": "=0.0+(0+(1150/(((((dur)-0.0))-1.35)/max(1, len_prints-1+0/1150)))*(0.75+i*(((((dur)-0.0))-1.35)/max(1, len_prints-1+0/1150))))",
+        "y": -390.0,
+        "w": 1056,
+        "h": 810,
+        "a": 0.26
+       }
+      },
+      "speed": "=(1150/(((((dur)-0.0))-1.35)/max(1, len_prints-1+0/1150)))/1920",
+      "ease_in": 0.5,
+      "y": 0.0,
+      "zoom": 1.0,
+      "x0": 0.0,
+      "d": 0,
+      "order": 49,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "r1": {
+    "decode": {
+     "$cat": [
+      "{slot:prints}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.0+(((dur)-0.0))*0.25)",
+    "sound": "whoosh",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(0.0+(((dur)-0.0))*0.5)",
+    "sound": "whoosh",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(0.0+(((dur)-0.0))*0.75)",
+    "sound": "whoosh",
+    "db": -18
+   }
+  ],
+  "example": {
+   "prints": [
+    "assets/gallery/spychalski_1965.jpg",
+    "assets/gallery/bunker_3001.jpg",
+    "assets/gallery/kit/tower.jpg",
+    "assets/gallery/cia_bulletin_1972.jpg"
+   ],
+   "props": [
+    "assets/gallery/kit/geiger.png",
+    "assets/gallery/kit/gasmask.png",
+    "assets/gallery/kit/cap.png"
+   ]
+  },
+  "preview_t": [
+   0.8,
+   3.0,
+   5.6
+  ],
+  "notes": "r01 12.55-21.0 s: gallery_wall_truck (mirrored concrete wall tiles, prints 0.55-0.65 W with drop shadows and warm spot pools, artefacts on plinths at z 0.8 pass ~1.25× faster, 0.5 s ease-in then a constant truck). Study r01 §6.4: a spoken list is a wall truck at ≈0.45 W/s, one print per 1-1.5 s, never locked to each word — here the speed follows the item count.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "dd602969a6be"
+ },
+ {
+  "id": "gallery.print_in",
+  "family": "gallery",
+  "title": "Print in: the camera pushes into a framed print on the wall until it is the full-frame picture",
+  "use_when": "Entering a document or photo from the evidence wall (now look closer…): the camera drifts along the wall to a framed print of the real picture and pushes into it until it fills the frame, then keeps creeping on it.",
+  "slots": {
+   "print": {
+    "type": "photo",
+    "required": true,
+    "doc": "the real photograph / document scan to push into"
+   },
+   "side": {
+    "type": "photo",
+    "required": false,
+    "doc": "optional: a neighbouring print on the wall at the left"
+   },
+   "wall": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/gallery/kit/wall.jpg",
+    "doc": "the concrete gallery wall"
+   }
+  },
+  "dur": [
+   1.8,
+   3.2
+  ],
+  "dur_default": 2.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "lib2_cam",
+     "id": "cam_truck_in",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -170,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 0.5,
+        "x": -110,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": 0.5
+    },
+    {
+     "skill": "print_portal",
+     "id": "pp_in",
+     "t": "=(0)+(0.5)",
+     "params": {
+      "mode": "in",
+      "rect": [
+       0,
+       0,
+       "=min(1150, 842*{slot:print.aspect})",
+       "=((min(1150, 842*{slot:print.aspect}))/{slot:print.aspect})"
+      ],
+      "target": [
+       0,
+       "=-(0.2*((min(1150, 842*{slot:print.aspect}))/{slot:print.aspect}) if {slot:print.aspect}<0.9 else 0)"
+      ],
+      "from": [
+       -110,
+       0,
+       1.0
+      ],
+      "scale": [
+       1,
+       "=(1.04*max(1920/(min(1150, 842*{slot:print.aspect})), 1080/((min(1150, 842*{slot:print.aspect}))/{slot:print.aspect})))"
+      ],
+      "ease": "inOutCubic",
+      "order": 60
+     },
+     "dur": 1.1
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_in_hold",
+     "t": "=(0)+(1.6)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": "=-(0.2*((min(1150, 842*{slot:print.aspect}))/{slot:print.aspect}) if {slot:print.aspect}<0.9 else 0)",
+        "zoom": "=(1.04*max(1920/(min(1150, 842*{slot:print.aspect})), 1080/((min(1150, 842*{slot:print.aspect}))/{slot:print.aspect})))",
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur)-1.6",
+        "zoom": "=1.025*(1.04*max(1920/(min(1150, 842*{slot:print.aspect})), 1080/((min(1150, 842*{slot:print.aspect}))/{slot:print.aspect})))",
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=(dur)-1.6"
+    },
+    {
+     "skill": "lib2_layer",
+     "id": "side_print",
+     "t": "=(0)+(0)",
+     "params": {
+      "layer": {
+       "kind": "procedural",
+       "gen": "r1_print",
+       "src": "{slot:side}",
+       "edge": 3,
+       "x": -1350,
+       "y": -20,
+       "w": "=min(1000, 700*{slot:side.aspect})",
+       "h": "=min(1000, 700*{slot:side.aspect})/{slot:side.aspect}",
+       "z": 1,
+       "order": 50.2,
+       "shadow": {
+        "dx": 0,
+        "dy": 14,
+        "blur": 34,
+        "alpha": 0.62
+       },
+       "tags": [
+        "print",
+        "gallery"
+       ]
+      }
+     },
+     "dur": "=dur",
+     "when": "side"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "wall_in",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50,
+     "dof": false,
+     "src": "{slot:wall}",
+     "x": -600,
+     "y": 130,
+     "w": 5600,
+     "h": 5281.7,
+     "tags": [
+      "wall"
+     ]
+    },
+    {
+     "id": "spot_in",
+     "kind": "procedural",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50.1,
+     "dof": false,
+     "gen": "r1_glow",
+     "color": "#FFE7C2",
+     "alpha": 0.28,
+     "falloff": 1.8,
+     "x": 0,
+     "y": "=-0.45*((min(1150, 842*{slot:print.aspect}))/{slot:print.aspect})",
+     "w": "=1.4*(min(1150, 842*{slot:print.aspect}))",
+     "h": "=1.6*((min(1150, 842*{slot:print.aspect}))/{slot:print.aspect})",
+     "blend": "screen",
+     "tags": [
+      "fx",
+      "spot"
+     ]
+    },
+    {
+     "id": "print_in",
+     "kind": "procedural",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50.2,
+     "dof": false,
+     "gen": "r1_print",
+     "src": "{slot:print}",
+     "edge": 4,
+     "x": 0,
+     "y": 0,
+     "w": "=min(1150, 842*{slot:print.aspect})",
+     "h": "=((min(1150, 842*{slot:print.aspect}))/{slot:print.aspect})",
+     "shadow": {
+      "dx": 0,
+      "dy": 14,
+      "blur": 34,
+      "alpha": 0.62
+     },
+     "tags": [
+      "print",
+      "gallery"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "r1": {
+    "decode": {
+     "$cat": [
+      "{slot:print}",
+      "{slot:side}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.5)",
+    "sound": "whoosh_deep",
+    "db": -14
+   }
+  ],
+  "example": {
+   "print": "assets/gallery/cia_bulletin_1972.jpg",
+   "side": "assets/gallery/bunker_3001.jpg"
+  },
+  "preview_t": [
+   0.3,
+   1.0,
+   2.2
+  ],
+  "notes": "r01 21.0-22.1 s: print_portal mode in (inOutCubic onto the print's centre, ending a little past filling the frame), a creep after. The next composition can start on the same picture full-frame.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "9bd8b05a5464"
+ },
+ {
+  "id": "gallery.leak_montage",
+  "family": "gallery",
+  "title": "Leak montage: real photos cut through orange / pink film-burn light leaks",
+  "use_when": "A quick run of 2-4 real photos (the evidence, the aftermath, the places): each picture holds with a slow push and the hard cut to the next hides in an orange or pink film-burn light leak that flares across the frame.",
+  "slots": {
+   "photos": {
+    "type": "photo",
+    "required": true,
+    "doc": "2-4 real photographs in order",
+    "multiple": true,
+    "min": 2,
+    "max": 4
+   }
+  },
+  "dur": [
+   2.4,
+   6.0
+  ],
+  "dur_default": 3.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "lib2_layer",
+     "id": "photo",
+     "t": "=(0)+(i*((dur)/len_photos))",
+     "params": {
+      "layer": {
+       "kind": "image",
+       "src": "{item}",
+       "x": "=i*4000",
+       "y": 0,
+       "w": 2112,
+       "h": 1188,
+       "z": 1,
+       "focus": [
+        0.5,
+        0.38
+       ],
+       "in": "=t0+(0)+i*((dur)/len_photos)-0.02",
+       "out": "=t0+(0)+(i+1)*((dur)/len_photos)+0.02",
+       "filter": {
+        "sat": 0.8,
+        "bright": 0.85,
+        "contrast": 1.08
+       },
+       "tags": [
+        "plate",
+        "photo"
+       ]
+      }
+     },
+     "dur": "=((dur)/len_photos)",
+     "for_each": "photos"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_leak",
+     "t": "=(0)+(i*((dur)/len_photos))",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": "=i*4000",
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": "=((dur)/len_photos)-0.003",
+        "x": "=i*4000+45*((dur)/len_photos)",
+        "zoom": "=1.0+0.045*((dur)/len_photos)",
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=((dur)/len_photos)",
+     "for_each": "photos"
+    },
+    {
+     "skill": "light_leak_cut",
+     "id": "leak",
+     "t": "=(0)+((i+1)*((dur)/len_photos))",
+     "params": {
+      "pre": 0.2,
+      "post": 0.13,
+      "peak": 0.92,
+      "wash": 0.5,
+      "colors": {
+       "$if": "=i%2==0",
+       "then": [
+        "{brand:accent2|lighten:0.7}",
+        "{brand:accent2}",
+        "{brand:accent2|darken:0.12}"
+       ],
+       "else": [
+        "{brand:accent|lighten:0.85}",
+        "{brand:accent|lighten:0.5}",
+        "{brand:accent|lighten:0.25}"
+       ]
+      }
+     },
+     "for_each": "photos",
+     "when_each": "=i<n-1"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [],
+  "example": {
+   "photos": [
+    "assets/gallery/cia_map_1972.jpg",
+    "assets/gallery/borne_sulinowo_ramp.jpg",
+    "assets/gallery/bunker_3001.jpg"
+   ]
+  },
+  "preview_t": [
+   0.6,
+   1.2,
+   3.2
+  ],
+  "notes": "r01 22.1-25.8 s (S3): light_leak_cut (white-hot core → yellow → orange flare sweeping L→R with a warm wash, the cut on the brightest frame; the second leak pink), each still with a slow push. Study r01 §6.9: hard cuts hide inside light leaks or black. Leak colours come from the brand (accent2 = the orange leak, accent the pink).",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [
+   "accent",
+   "accent2"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "9fb1a6d4b408"
+ },
+ {
+  "id": "gallery.ember_hold",
+  "family": "gallery",
+  "title": "Ember hold: a real photo breathes under a focus window with drifting embers",
+  "use_when": "A long sentence on one real picture (cheap, any length): the photo creeps under a focus window (sharp centre, softer darker edges) with glowing embers drifting through; an optional red flash hits on the key word.",
+  "slots": {
+   "photo": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "a real photograph (landscape)"
+   }
+  },
+  "options": {
+   "embers": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "drifting embers (screen space)"
+   },
+   "flash": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "no",
+    "doc": "a one-frame red flash at 45 % (the key word)"
+   }
+  },
+  "dur": [
+   2.0,
+   8.0
+  ],
+  "dur_default": 3.5,
+  "expand": {
+   "skills": [
+    {
+     "skill": "lib2_cam",
+     "id": "cam_hold",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -20,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": "=dur",
+        "x": 30,
+        "y": -10,
+        "zoom": "=1+0.022*(dur)",
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "hit_frame_flash",
+     "id": "flash",
+     "t": "=(0)+((dur)*0.45)",
+     "params": {
+      "at": [
+       0,
+       -100
+      ],
+      "r": 1100,
+      "color": "{brand:accent}",
+      "alpha": 0.55,
+      "z": 1,
+      "order": 0.6
+     },
+     "when": "=opt_flash=='yes'"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "ember_drift",
+     "id": "embers",
+     "t": "=(0)+(0)",
+     "params": {
+      "n": 46,
+      "seed": 7
+     },
+     "dur": "=dur",
+     "when": "=opt_embers=='yes'"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "photo",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.5,
+     "dof": false,
+     "src": "{slot:photo}",
+     "x": 0,
+     "y": 0,
+     "w": "=max(2300, 1300*{slot:photo.aspect})",
+     "h": "=((max(2300, 1300*{slot:photo.aspect}))/{slot:photo.aspect})",
+     "focus": [
+      0.5,
+      0.38
+     ],
+     "filter": {
+      "bright": 0.85,
+      "sat": 0.85
+     },
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [],
+  "example": {
+   "photo": "assets/gallery/borne_sulinowo_ramp.jpg"
+  },
+  "example_options": {
+   "embers": "yes",
+   "flash": "no"
+  },
+  "preview_t": [
+   0.5,
+   1.8,
+   3.3
+  ],
+  "notes": "r01's finish without its journey: focus_window (inset sharp rect, blur 10, −40 %, feather 34) + ember_drift (screen-space, 46 + 6 soft) + a creep (r01 §6: the camera never rests). The cheapest gallery template — use it for long beats.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.03
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "1a8584ff0f24"
+ },
+ {
+  "id": "gallery.x_number_portal",
+  "family": "gallery",
+  "title": "r01 opening: the landmark + dolly + flash + number → portal pull-back to the next world",
+  "use_when": "A cold open that names a place and a year, then leaves it for the next era in one move (5.5-7.5 s): the landmark rises between near occluders, dolly, red flash, the number rises behind its roofline; then the gate closes in and the camera pulls back ×10.",
+  "slots": {
+   "hero": {
+    "type": "cutout_object",
+    "required": true,
+    "doc": "a cut-out of the landmark / building (real photo) whose roofline hides the number — wide and low works best"
+   },
+   "number": {
+    "type": "text",
+    "required": true,
+    "max_chars": 6,
+    "doc": "the number / year as said ('1967')"
+   },
+   "new": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the new world round the gate (a wide landscape plate)"
+   },
+   "sky": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "optional: the sky / atmosphere plate behind everything (the library ships a crimson marbled sky)",
+    "default": "assets/gallery/kit/sky.jpg"
+   },
+   "occluder": {
+    "type": "cutout_object",
+    "required": false,
+    "default": "assets/gallery/kit/pine.png",
+    "doc": "optional: a tall object close to the lens that frames the shot left and right (tree trunk, pillar, statue — the library ships a pine trunk)"
+   },
+   "gate": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gallery/kit/gate_open.png",
+    "doc": "the concrete gate (its doorway is transparent)",
+    "crop": "none"
+   }
+  },
+  "options": {
+   "flash": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "a one-frame red flash behind the landmark on the beat (r01 §5: the hit)"
+   }
+  },
+  "dur": [
+   5.5,
+   7.5
+  ],
+  "dur_default": 6.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "dolly_between_occluders",
+     "id": "dolly",
+     "t": "=(0)+(0)",
+     "params": {
+      "left": "{slot:occluder}",
+      "right": "{slot:occluder}",
+      "lx": -340,
+      "rx": 340,
+      "y": 0,
+      "h": 810,
+      "z": 0.5,
+      "blur": 6,
+      "entry": 0.95,
+      "entry_dy": 420,
+      "cam": [
+       0,
+       0,
+       1.0
+      ],
+      "d": [
+       0,
+       150.0
+      ],
+      "dolly_t": 1.0,
+      "ease": "inOutSine",
+      "order": 6,
+      "out": "=t0+dur*0.55"
+     },
+     "dur": 1.4
+    },
+    {
+     "skill": "hit_frame_flash",
+     "id": "flash",
+     "t": "=(0)+(min(2.4, (dur*0.55)-1.0))",
+     "params": {
+      "at": [
+       -40,
+       "=600-0.8*min(560, 1150/{slot:hero.aspect})"
+      ],
+      "r": 900,
+      "color": "{brand:accent}",
+      "alpha": 0.95,
+      "z": 1,
+      "order": 1
+     },
+     "when": "=opt_flash=='yes'"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_push",
+     "t": "=(0)+(2.4)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "d": 150.0,
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur*0.55)-2.4",
+        "zoom": 1.05,
+        "d": 150.0,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=(dur*0.55)-2.4"
+    },
+    {
+     "skill": "rise_behind_roofline",
+     "id": "number",
+     "t": "=(0)+(min(2.5, (dur*0.55)-0.9))",
+     "params": {
+      "text": "{slot:number}",
+      "font": "{brand:display_font}",
+      "cap": 230,
+      "at": [
+       -40,
+       "=600-0.78*min(560, 1150/{slot:hero.aspect})"
+      ],
+      "rise": 240,
+      "grad": [
+       "{brand:ink}",
+       "{brand:ink|darken:0.38}"
+      ],
+      "z": 1.0,
+      "order": 2,
+      "out": "=t0+dur"
+     },
+     "dur": 0.8
+    },
+    {
+     "skill": "portal_pullback_reveal",
+     "id": "portal",
+     "t": "=(dur*0.55)+(0.25)",
+     "params": {
+      "gate": "{slot:gate}",
+      "gate_rect": [
+       -80.3,
+       -390.6,
+       4376.0,
+       5204.8
+      ],
+      "door": [
+       0.323,
+       0.271,
+       0.7137,
+       0.8791
+      ],
+      "plate": "{slot:new}",
+      "plate_rect": [
+       0,
+       "=2211.8-0.30*(26000/{slot:new.aspect})",
+       26000,
+       "=(26000/{slot:new.aspect})"
+      ],
+      "center": [
+       0,
+       0
+      ],
+      "zoom": [
+       1.05,
+       0.10500000000000001
+      ],
+      "d": 150.0,
+      "old": [
+       "old",
+       "{id:number}"
+      ],
+      "old_shrink": 2.2,
+      "sink": 900,
+      "sink_t": [
+       0.62,
+       1.1
+      ],
+      "blur": [
+       16,
+       0
+      ],
+      "ease": "outQuad",
+      "order": 30,
+      "out": "=t0+(dur*0.55)+(dur*0.45)"
+     },
+     "dur": 1.1
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_gate",
+     "t": "=(dur*0.55)+(1.35)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 0.105,
+        "d": 150.0,
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur*0.45)-1.35",
+        "zoom": 0.1113,
+        "d": 150.0,
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=(dur*0.45)-1.35"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "ember_drift",
+     "id": "embers",
+     "t": "=(0)+(0)",
+     "params": {
+      "n": 46,
+      "seed": 7
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "sky",
+     "kind": "image",
+     "z": 2.5,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+dur",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:sky}",
+     "x": 0,
+     "y": -200,
+     "w": 5400,
+     "h": "=5400/{slot:sky.aspect}",
+     "blur": 2.5,
+     "filter": {
+      "bright": 0.6,
+      "sat": 0.95
+     },
+     "tags": [
+      "plate",
+      "old"
+     ]
+    },
+    {
+     "id": "hero",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+dur",
+     "order": 3,
+     "dof": false,
+     "src": "{slot:hero}",
+     "x": -20,
+     "y": "=600-(min(560, 1150/{slot:hero.aspect}))/2",
+     "w": "=((min(560, 1150/{slot:hero.aspect}))*{slot:hero.aspect})",
+     "h": "=min(560, 1150/{slot:hero.aspect})",
+     "filter": {
+      "bright": 0.88
+     },
+     "keys": {
+      "dy": [
+       [
+        "=t0+(0)+(0)",
+        340
+       ],
+       [
+        "=t0+(0)+(0.95)",
+        0,
+        "outCubic"
+       ]
+      ]
+     },
+     "shadow": {
+      "dx": 0,
+      "dy": -6,
+      "blur": 30,
+      "alpha": 0.35
+     },
+     "tags": [
+      "hero",
+      "old"
+     ]
+    },
+    {
+     "id": "door_sky",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+dur*0.55+0.2",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": -1,
+     "dof": false,
+     "src": "{slot:sky}",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 1966.3,
+     "h": 3481.5,
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "r1": {
+    "decode": {
+     "$cat": [
+      "{slot:new}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(min(2.5, (dur*0.55)-0.9)+0.8)",
+    "sound": "impact",
+    "db": -14
+   }
+  ],
+  "example": {
+   "hero": "assets/gallery/kit/bunker_hero.png",
+   "number": "1967",
+   "new": "assets/gallery/kit/forest.jpg"
+  },
+  "example_options": {
+   "flash": "yes"
+  },
+  "preview_t": [
+   1.2,
+   3.3,
+   4.0,
+   6.2
+  ],
+  "notes": "replicas/r01_bombs 0-8.0 s 1:1: the number and the landmark are the OLD world (tagged old + the number's id), the portal starts at the push's zoom 1.05 with the dolly kept (d 150), so the gate's door is just wider than the frame at its first frame. Study r01 §6.1-6.2.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [
+   "display_font",
+   "ink",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.034
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "14d58f89814f"
+ },
+ {
+  "id": "gallery.x_tilt_disc_print",
+  "family": "gallery",
+  "title": "r01 middle: tilt down to the next world → a spinning disc wipes to the third → it becomes a print on the wall",
+  "use_when": "Three places in one move, ending on evidence (6-9 s): the world slides up and the next rises from below, a spinning round object wipes to the third place, which then shrinks into a framed print on a gallery wall.",
+  "slots": {
+   "a": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "world 1 (above)"
+   },
+   "b": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "world 2 (below)"
+   },
+   "c": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "world 3 (revealed by the disc, becomes the print)"
+   },
+   "hero": {
+    "type": "cutout_object",
+    "required": false,
+    "doc": "optional: a cut-out that rises in world 2"
+   },
+   "occluder": {
+    "type": "cutout_object",
+    "required": false,
+    "doc": "optional: a ROUND object cut-out for the wipe (else the library's bronze shield / the radiation disc)"
+   },
+   "wall": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/gallery/kit/wall.jpg",
+    "doc": "the concrete gallery wall"
+   },
+   "disc_bronze": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gallery/kit/disc_bronze.png",
+    "doc": "a dark bronze shield disc",
+    "crop": "none"
+   },
+   "disc_radiation": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gallery/kit/disc_radiation.png",
+    "doc": "a radiation-warning disc",
+    "crop": "none"
+   }
+  },
+  "options": {
+   "disc": {
+    "values": [
+     "shield",
+     "radiation"
+    ],
+    "default": "shield",
+    "doc": "the round object when no occluder is given: a bronze shield, or the radiation-warning disc (nuclear stories only)"
+   }
+  },
+  "dur": [
+   6.0,
+   9.0
+  ],
+  "dur_default": 7.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "scene_stack_tilt",
+     "id": "tilt",
+     "t": "=(0)+(0.9)",
+     "params": {
+      "ease": "inOutSine",
+      "from": [
+       0,
+       0,
+       1.0
+      ],
+      "to": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+       1.0
+      ],
+      "d": 0,
+      "plate": "{slot:b}",
+      "plate_rect": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+       "=max(2200, 1250*{slot:b.aspect})",
+       "=((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect})"
+      ],
+      "hero": "{slot:hero}",
+      "hero_rect": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)+540-(min(640, 1100/{slot:hero.aspect}))/2+30",
+       "=(min(640, 1100/{slot:hero.aspect}))*{slot:hero.aspect}",
+       "=min(640, 1100/{slot:hero.aspect})"
+      ],
+      "hero_rise": 160,
+      "order": 40,
+      "out": "=t0+dur*0.75"
+     },
+     "dur": 0.8
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_pre",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -16,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 0.88,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": 0.88
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_mid",
+     "t": "=1.7",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": "=dur*0.75-1.7",
+        "x": 22,
+        "y": "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+        "zoom": 1.05,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur*0.75-1.7"
+    },
+    {
+     "skill": "spinning_occluder_wipe",
+     "id": "disc",
+     "t": "=(dur*0.42)+(min((dur*0.33)*0.28, (dur*0.33)-1.4))",
+     "params": {
+      "occluder": {
+       "$if": "occluder",
+       "then": "{slot:occluder}",
+       "else": {
+        "$if": "=opt_disc=='radiation'",
+        "then": "{slot:disc_radiation}",
+        "else": "{slot:disc_bronze}"
+       }
+      },
+      "size": 0.62,
+      "y": 0.52,
+      "x": [
+       -0.35,
+       1.35
+      ],
+      "spin": 60,
+      "blur": 14,
+      "next": "{slot:c}",
+      "next_rect": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+       "=max(2200, 1250*{slot:c.aspect})",
+       "=((max(2200, 1250*{slot:c.aspect}))/{slot:c.aspect})"
+      ],
+      "ease": "inOutSine",
+      "order": 45,
+      "out": "=t0+dur*0.75+0.02"
+     },
+     "dur": 1.3
+    },
+    {
+     "skill": "print_portal",
+     "id": "pp_out",
+     "t": "=(dur*0.75)+(0)",
+     "params": {
+      "mode": "out",
+      "print": "{slot:c}",
+      "rect": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+       "=min(1500, 1100*{slot:c.aspect})",
+       "=((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect})"
+      ],
+      "edge": 4,
+      "scale": [
+       1.08,
+       "=(0.82*min(1920/(min(1500, 1100*{slot:c.aspect})), 1080/((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect})))/(max(1920/(min(1500, 1100*{slot:c.aspect})), 1080/((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect})))"
+      ],
+      "ease": "outCubic",
+      "order": 50,
+      "out": "=t0+(dur*0.75)+(dur*0.25)",
+      "from": [
+       0,
+       "=((((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2))-(0.22*((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect}) if {slot:c.aspect}<1 else 0))",
+       "=1.08*max(1920/(min(1500, 1100*{slot:c.aspect})), 1080/((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect}))"
+      ],
+      "target": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)"
+      ],
+      "wall": "{slot:wall}",
+      "wall_rect": [
+       0,
+       "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+       "=(1.3*1920/(0.82*min(1920/(min(1500, 1100*{slot:c.aspect})), 1080/((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect}))))",
+       "=(1.3*1920/(0.82*min(1920/(min(1500, 1100*{slot:c.aspect})), 1080/((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect}))))/1.0603"
+      ]
+     },
+     "dur": 0.6
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_print",
+     "t": "=(dur*0.75)+(0.6)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": "=((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2)",
+        "zoom": "=(0.82*min(1920/(min(1500, 1100*{slot:c.aspect})), 1080/((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect})))",
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur*0.25)-0.6",
+        "x": 50,
+        "zoom": "=(0.82*min(1920/(min(1500, 1100*{slot:c.aspect})), 1080/((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect})))*1.03",
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=(dur*0.25)-0.6"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "ember_drift",
+     "id": "embers",
+     "t": "=(0)+(0)",
+     "params": {
+      "n": 46,
+      "seed": 7
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "plate_a",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.42)",
+     "order": 0.5,
+     "dof": false,
+     "src": "{slot:a}",
+     "x": 0,
+     "y": 0,
+     "w": "=max(2200, 1250*{slot:a.aspect})",
+     "h": "=((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect})",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "spot",
+     "kind": "procedural",
+     "z": 1,
+     "in": "=t0+(dur*0.75)+(0)",
+     "out": "=t0+(dur*0.75)+(dur*0.25)",
+     "order": 50.1,
+     "dof": false,
+     "gen": "r1_glow",
+     "color": "#FFE7C2",
+     "alpha": 0.3,
+     "falloff": 1.8,
+     "x": 0,
+     "y": "=(((((max(2200, 1250*{slot:a.aspect}))/{slot:a.aspect}))/2+(((max(2200, 1250*{slot:b.aspect}))/{slot:b.aspect}))/2))-0.45*((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect})",
+     "w": "=1.4*(min(1500, 1100*{slot:c.aspect}))",
+     "h": "=1.6*((min(1500, 1100*{slot:c.aspect}))/{slot:c.aspect})",
+     "blend": "screen",
+     "tags": [
+      "fx",
+      "spot"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "r1": {
+    "decode": {
+     "$cat": [
+      "{slot:c}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(dur*0.42)+(min((dur*0.33)*0.28, (dur*0.33)-1.4))",
+    "sound": "whoosh_deep",
+    "db": -12
+   },
+   {
+    "t": "=(dur*0.75)+(0.05)",
+    "sound": "reverse_whoosh",
+    "db": -14
+   }
+  ],
+  "example": {
+   "a": "assets/gallery/kit/forest.jpg",
+   "b": "assets/gallery/kit/ruins.jpg",
+   "c": "assets/gallery/kit/aerial.jpg"
+  },
+  "preview_t": [
+   1.3,
+   3.6,
+   5.2,
+   7.0
+  ],
+  "notes": "replicas/r01_bombs 7.85-12.6 s: tilt (42 %), the disc wipe in world 2 (33 %), the print-out of world 3 (25 %) — one camera, no cut. The third world's plate (the disc's next) ends where the print takes it over.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [],
+  "needs": {
+   "cutout": 0,
+   "plate": 3,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.09
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "4dbfc41d70ad"
+ },
+ {
+  "id": "gallery.x_print_tour",
+  "family": "gallery",
+  "title": "r01 gallery: a picture becomes a print on the wall → the camera trucks past the other prints",
+  "use_when": "A spoken list that starts from the picture on screen (6-11 s): the full-frame photo shrinks into a framed print on a gallery wall, then the camera glides along the wall past the other real prints with artefacts passing in front.",
+  "slots": {
+   "first": {
+    "type": "photo",
+    "required": true,
+    "doc": "the real photo that becomes the first print"
+   },
+   "prints": {
+    "type": "photo",
+    "required": true,
+    "doc": "2-5 more real photographs / documents, in list order",
+    "multiple": true,
+    "min": 2,
+    "max": 5
+   },
+   "props": {
+    "type": "cutout_object",
+    "required": false,
+    "multiple": true,
+    "min": 0,
+    "max": 3,
+    "doc": "optional: artefacts on plinths"
+   },
+   "wall": {
+    "type": "place_photo",
+    "kit": true,
+    "default": "assets/gallery/kit/wall.jpg",
+    "doc": "the concrete gallery wall"
+   }
+  },
+  "dur": [
+   6.0,
+   11.0
+  ],
+  "dur_default": 8.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "print_portal",
+     "id": "pp_out",
+     "t": "=(0)+(0)",
+     "params": {
+      "mode": "out",
+      "print": "{slot:first}",
+      "rect": [
+       0,
+       "=0",
+       "=min(1500, 1100*{slot:first.aspect})",
+       "=((min(1500, 1100*{slot:first.aspect}))/{slot:first.aspect})"
+      ],
+      "edge": 4,
+      "scale": [
+       1.08,
+       "=(0.82*min(1920/(min(1500, 1100*{slot:first.aspect})), 1080/((min(1500, 1100*{slot:first.aspect}))/{slot:first.aspect})))/(max(1920/(min(1500, 1100*{slot:first.aspect})), 1080/((min(1500, 1100*{slot:first.aspect}))/{slot:first.aspect})))"
+      ],
+      "ease": "outCubic",
+      "order": 50,
+      "out": "=t0+(0)+(dur)",
+      "from": [
+       0,
+       "=((0)-(0.22*((min(1500, 1100*{slot:first.aspect}))/{slot:first.aspect}) if {slot:first.aspect}<1 else 0))",
+       "=1.08*max(1920/(min(1500, 1100*{slot:first.aspect})), 1080/((min(1500, 1100*{slot:first.aspect}))/{slot:first.aspect}))"
+      ],
+      "target": [
+       0,
+       "=0"
+      ]
+     },
+     "dur": 0.6
+    },
+    {
+     "skill": "gallery_wall_truck",
+     "id": "truck",
+     "t": "=(0)+(0)",
+     "params": {
+      "cam_t": "=t0+(0)+(1.2)",
+      "wall": "{slot:wall}",
+      "wall_rect": [
+       "=0.0+(1100+(1150/(((((dur)-1.2))-1.35)/max(1, len_prints-1+1100/1150)))*((((dur)-1.2))-0.25))/2",
+       130.0,
+       "=1100+(1150/(((((dur)-1.2))-1.35)/max(1, len_prints-1+1100/1150)))*(((dur)-1.2))+4400",
+       1566
+      ],
+      "prints": {
+       "$map": "prints",
+       "each": {
+        "src": "{item}",
+        "rect": [
+         "=0.0+(1100+(1150/(((((dur)-1.2))-1.35)/max(1, len_prints-1+1100/1150)))*(0.75+i*(((((dur)-1.2))-1.35)/max(1, len_prints-1+1100/1150))))",
+         "=0.0+[-30,10,-20,20,-10][i]",
+         "=min(1050, 690*{slot:prints.@i.aspect})",
+         "=min(1050, 690*{slot:prints.@i.aspect})/{slot:prints.@i.aspect}"
+        ]
+       }
+      },
+      "props": {
+       "$map": "props",
+       "each": {
+        "src": "{item}",
+        "x": "=0.0+1100+(1150/(((((dur)-1.2))-1.35)/max(1, len_prints-1+1100/1150)))*(0.75+(i+0.5)*(((((dur)-1.2))-1.35)/max(1, len_prints-1+1100/1150)))",
+        "y": 150.0,
+        "h": 300,
+        "z": 0.8,
+        "plinth": [
+         315,
+         420
+        ]
+       }
+      },
+      "spots": {
+       "$map": "prints",
+       "each": {
+        "x": "=0.0+(1100+(1150/(((((dur)-1.2))-1.35)/max(1, len_prints-1+1100/1150)))*(0.75+i*(((((dur)-1.2))-1.35)/max(1, len_prints-1+1100/1150))))",
+        "y": -390.0,
+        "w": 1056,
+        "h": 810,
+        "a": 0.26
+       }
+      },
+      "speed": "=(1150/(((((dur)-1.2))-1.35)/max(1, len_prints-1+1100/1150)))/1920",
+      "ease_in": 0.5,
+      "y": 0.0,
+      "zoom": "=0.82*min(1920/min(1500, 1100*{slot:first.aspect}), 1080/(min(1500, 1100*{slot:first.aspect})/{slot:first.aspect}))",
+      "x0": 0.0,
+      "d": 0,
+      "order": 49,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "focus_window",
+     "id": "focus",
+     "t": "=(0)+(0)",
+     "params": {
+      "blur": 10,
+      "darken": 0.4,
+      "feather": 34
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "spot",
+     "kind": "procedural",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50.1,
+     "dof": false,
+     "gen": "r1_glow",
+     "color": "#FFE7C2",
+     "alpha": 0.3,
+     "falloff": 1.8,
+     "x": 0,
+     "y": "=(0)-0.45*((min(1500, 1100*{slot:first.aspect}))/{slot:first.aspect})",
+     "w": "=1.4*(min(1500, 1100*{slot:first.aspect}))",
+     "h": "=1.6*((min(1500, 1100*{slot:first.aspect}))/{slot:first.aspect})",
+     "blend": "screen",
+     "tags": [
+      "fx",
+      "spot"
+     ]
+    },
+    {
+     "id": "vignette",
+     "kind": "vignette",
+     "amount": 0.52,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99
+    },
+    {
+     "id": "grain",
+     "kind": "grain",
+     "amount": 0.05,
+     "space": "screen",
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 99.5
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "r1": {
+    "decode": {
+     "$cat": [
+      "{slot:first}",
+      "{slot:prints}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.05)",
+    "sound": "reverse_whoosh",
+    "db": -14
+   },
+   {
+    "t": "=(0)+(1.2+(((dur)-1.2))*0.25)",
+    "sound": "whoosh",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(1.2+(((dur)-1.2))*0.5)",
+    "sound": "whoosh",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(1.2+(((dur)-1.2))*0.75)",
+    "sound": "whoosh",
+    "db": -18
+   }
+  ],
+  "example": {
+   "first": "assets/gallery/kit/aerial.jpg",
+   "prints": [
+    "assets/gallery/spychalski_1965.jpg",
+    "assets/gallery/bunker_3001.jpg",
+    "assets/gallery/cia_bulletin_1972.jpg"
+   ],
+   "props": [
+    "assets/gallery/kit/geiger.png",
+    "assets/gallery/kit/gasmask.png"
+   ]
+  },
+  "preview_t": [
+   0.3,
+   1.5,
+   4.5,
+   7.6
+  ],
+  "notes": "replicas/r01_bombs 12.3-21.0 s: print_portal out onto the truck's own wall (the wall and the prints are up from the start, the truck's camera starts 1.2 s later from the print-out's framing), then gallery_wall_truck.",
+  "fonts": [],
+  "packs": [
+   "r01"
+  ],
+  "looks": [
+   "painted"
+  ],
+  "brand": [],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "61e6a45021ea"
+ }
+]

@@ -1,0 +1,17 @@
+{
+ "fx": {
+  "transitions": []
+ },
+ "assets": [
+  {
+   "id": "lightleak",
+   "when": "chapter_turn"
+  }
+ ],
+ "kit_palette": false,
+ "kit_fonts": false,
+ "cinema": {
+  "chapter_cards": false,
+  "title_card": false
+ }
+}

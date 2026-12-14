@@ -1,0 +1,80 @@
+{
+ "id": "history_old_purple_dossier_cut_zv2sn4wz17q",
+ "status": "auto",
+ "kind": "reflearn",
+ "version": "1.1-reflearn",
+ "genre": "history_old",
+ "niche_tags": [
+  "eiffel_tower",
+  "paris",
+  "wrought_iron",
+  "world_fair_1889",
+  "demolition_permit",
+  "radio_antenna",
+  "gustave_eiffel",
+  "petition_of_artists"
+ ],
+ "fits": [
+  "history_old",
+  "culture"
+ ],
+ "avoid": [
+  "true_crime",
+  "crime_org",
+  "sports",
+  "gaming"
+ ],
+ "tones": [
+  "curious",
+  "nostalgic"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "Purple Dossier Cut",
+ "reference": "Eiffel Tower, Story Of An Incredible Bet (ZV2Sn4Wz17Q)",
+ "video": "ZV2Sn4Wz17Q",
+ "views": 5373447,
+ "ratio": 116.81,
+ "channel_hidden": true,
+ "channel_key": "18b1c3b519c9",
+ "briefs": [],
+ "first_title": "Why Paris Almost Tore Down the Eiffel Tower",
+ "titles": [
+  "why-paris-almost-tore-down-the-eiffel-tower"
+ ],
+ "written": "2026-10-14 13:23",
+ "valid": {
+  "browser": true,
+  "kept": [
+   "title",
+   "speaker_badge",
+   "date_badge",
+   "map_rise",
+   "document_push",
+   "number_callout",
+   "petition_ledge",
+   "structure_comp"
+  ],
+  "critique": {
+   "score": 4,
+   "verdict": "The grammar is well-built but several scenes have legibility and layout failures that would read as broken in a real edit.",
+   "problems": [
+    "number_callout: the plate text is heavily blurred/soft in all three frames (see number_callout 1-3) while the reference's equivalent graphics (date_badge pill, speaker lower-third) are always tack-sharp — likely a motion-blur/transform applied during the hold frame, or the plate is being captured mid-transition; the figure '2,500,000' must be crisp at rest the way the reference's name cards and dates are.",
+    "speaker_badge / date_badge: in speaker_badge the portrait photo is cropped tight into a small 104x104 box beside a dark panel, but the reference's talking-head interview frames fill most of the screen with only a small lower-third nameplate overlaid — ours instead letterboxes the photo into a small square inside the card, which reads as a sticker-card portrait, not documentary footage.",
+    "map_rise: the isometric city map is good practice, but in the reference the map/city shots are not used at all for 10s stretches with no human anchor — map_rise at NOM 10.0s is far longer than any single reference beat (which cuts every 3-6s); pacing will feel static relative to the source rhythm.",
+    "petition_ledge: name opacity defaults to 0.5 and only reaches 1.0 after the signature draws, but the signature SVG strokes are pure white on a sepia/dark photo backdrop which can wash out against bright highlights in the source footage — reference signatures/credits sit on a solid dark card, not over live photo, for guaranteed contrast.",
+    "structure_comp: silhouette fill color C.muted (a brown/tan, '#A56B42') against the dark ground is a fairly low-contrast combination for the non-hero bars (only the hero gets a white stroke), making the comparison chart's secondary bars hard to read at a glance compared to the reference's high-contrast white-on-black portrait/engraving cards.",
+    "document_push: the document crop is pushed via scale/translate like Ken-Burns footage, but there's no grounding caption/label (no date_badge-style identifier) telling the viewer what document this is, whereas the reference's equivalent documentary inserts (portraits, engravings) always sit inside a labelled, bordered frame giving context."
+   ],
+   "after": {
+    "score": 7,
+    "verdict": "The kit's typography, badges, map, and chart scenes are clean, legible, and premium, but the number_callout frames are unreadably blurred and the archival photo-based scenes repeat near-identical crops rather than varying framing like the reference's documentary cutaways."
+   }
+  }
+ },
+ "minutes": 19.16,
+ "usd": 0.0564
+}

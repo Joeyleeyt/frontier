@@ -1,0 +1,139 @@
+{
+ "_template": "cobra.intro_name_date",
+ "_slots": {
+  "person": "assets/people/mcdivitt.png",
+  "place": "assets/places/main_street.jpg",
+  "name_lines": [
+   "James",
+   "McDivitt"
+  ],
+  "date": "June 3, 1965"
+ },
+ "_options": {
+  "side": "right",
+  "grade": "teal_past",
+  "particles": "dust"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/mcdivitt.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/main_street.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.6,
+   "plate": "place",
+   "grade": "teal_past",
+   "occluder": null,
+   "particles": "dust",
+   "n": 16,
+   "push": 0.045,
+   "drift": 10,
+   "fade_in": 0.25,
+   "plate_dof": 0.9,
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.69
+  },
+  {
+   "skill": "type_date",
+   "id": "date",
+   "t": 0.25,
+   "text": "June 3, 1965",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 120,
+   "pos": [
+    0.08,
+    0.9
+   ],
+   "anchor": [
+    0,
+    1
+   ],
+   "align": "left",
+   "z": 1.0
+  },
+  {
+   "skill": "stack_name_cascade",
+   "id": "name",
+   "t": 1.0,
+   "lines": [
+    "James",
+    "McDivitt"
+   ],
+   "font": "EB Garamond",
+   "color": "#F3E3B5",
+   "glow": "#F8EED3",
+   "size": 165,
+   "pos": [
+    0.09,
+    0.1
+   ],
+   "indent": [
+    0,
+    35,
+    80
+   ],
+   "z": 1.0
+  },
+  {
+   "skill": "face_scan_dots",
+   "id": "scan",
+   "t": 2.4,
+   "color": "#F3E3B5"
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.intro_name_date (python3 -m xedit.library.expand spec cobra.intro_name_date OUT.json); paths relative to this file"
+}

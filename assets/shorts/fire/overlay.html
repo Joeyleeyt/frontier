@@ -1,0 +1,129 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- FIRE look overlay (shorts_fire.py): one transparent 1080x1200 layer laid over the bottom of a 9:16 short at
+     y=720. It draws the white paper panel of every split block, the seam line, the captions (dark in the panel,
+     white over full-frame shots) and the panel graphics. window.renderFrame(t) sets every element for the master
+     clock t (deterministic, no CSS animation); window.sfxEvents() lists the sounds the graphics ask for. -->
+<style>
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url('__FONTDIR__InstrumentSerif-normal-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url('__FONTDIR__InstrumentSerif-normal-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url('__FONTDIR__InstrumentSerif-italic-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url('__FONTDIR__InstrumentSerif-italic-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;src:url('__FONTDIR__InstrumentSans-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;src:url('__FONTDIR__InstrumentSans-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;src:url('__MONOFONT__') format('truetype')}
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1200px;overflow:hidden}
+.abs{position:absolute;left:0;top:0}
+.paper{position:absolute;left:0;width:1080px;height:960px;background:#FAF8F3}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:multiply}
+.lift{position:absolute;left:0;width:1080px;height:34px;background:linear-gradient(to top,rgba(24,14,10,.20),rgba(24,14,10,0))}
+.cap{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-family:'Instrument Serif',serif;line-height:1.02}
+.cap .w{display:inline-block;will-change:transform,opacity}
+.cap .em{font-style:italic}
+.capS{color:#17130F;font-size:74px;letter-spacing:-.4px;text-shadow:0 0 10px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.75)}
+.capF{color:#fff;font-size:84px;letter-spacing:-.3px;text-shadow:0 2px 3px rgba(0,0,0,.30),0 0 18px rgba(0,0,0,.42),0 0 42px rgba(0,0,0,.22)}
+.lbl{position:absolute;font-family:'Instrument Serif',serif;font-style:italic;color:#17130F;font-size:46px;white-space:nowrap;text-align:center}
+.mono{position:absolute;font-family:'Courier Prime',monospace;color:#7A716A;font-size:26px;letter-spacing:2.5px;text-transform:uppercase;white-space:nowrap}
+.rowtxt{position:absolute;font-family:'Instrument Serif',serif;color:#17130F;font-size:62px;white-space:nowrap;letter-spacing:-.3px}
+.num{position:absolute;font-family:'Instrument Serif',serif;color:#17130F;white-space:nowrap}
+.obj{position:absolute;will-change:transform}
+.obj img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(40,25,15,.20)) drop-shadow(0 3px 3px rgba(40,25,15,.18))}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(45,30,20,.34),rgba(45,30,20,0));}
+.card{position:absolute;background:#fff;border-radius:30px;box-shadow:0 18px 40px rgba(35,20,10,.14),0 3px 8px rgba(35,20,10,.10)}
+.ui{font-family:'Instrument Sans',sans-serif;position:absolute;white-space:nowrap}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style></head>
+<body><div id="stage"></div>
+<script>
+"use strict";
+const S = __SCENE__;
+const W = 1080, H = 1200, Y0 = S.y0 || 720, SEAM = (S.seam || 960) - Y0;   // seam in overlay pixels (240)
+const C = Object.assign({ink:'#17130F', wine:'#7B1E2C', mute:'#7A716A', green:'#2F7D4F', red:'#B3262E',
+  paper:'#FAF8F3', marker:'rgba(247,214,96,.62)'}, S.theme || {});
+const ENTER = S.enter_s || 0.42;          // the paper's slide-up: the same easeOutCubic as the picture's shift
+const CAP_S_Y = S.cap_split_y || 140;     // caption centre below the seam (panel px)
+const CAP_F_Y = (S.cap_full_y || 1190) - Y0;
+const stage = document.getElementById('stage');
+const EVENTS = [];
+const sfx = (t, name, db) => { if (isFinite(t) && t >= 0) EVENTS.push([+t.toFixed(3), name, db || 0]); };
+
+// ── maths ────────────────────────────────────────────────────────────────────
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const P = (t, a, d) => clamp((t - a) / Math.max(1e-6, d), 0, 1);
+const eoc = p => 1 - Math.pow(1 - p, 3);
+const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eob = (p, s = 1.6) => p <= 0 ? 0 : p >= 1 ? 1 : 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+function spring(t, f = 2.1, z = 0.38) {            // 0 → 1 with a natural overshoot; t in seconds
+  if (t <= 0) return 0;
+  const w = 2 * Math.PI * f, wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+function rng(seed) { let s = (seed * 9301 + 49297) % 233280; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+
+// ── elements ─────────────────────────────────────────────────────────────────
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, cls, parent, css) {
+  const e = document.createElement(tag); if (cls) e.className = cls;
+  if (css) Object.assign(e.style, css); (parent || stage).appendChild(e); return e;
+}
+function svgEl(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e); return e;
+}
+function layer(parent, w = W, h = 960) {
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('width', w); s.setAttribute('height', h); s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  parent.appendChild(s); return s;
+}
+function smoothPath(pts, closed) {                  // Catmull-Rom through the points → cubic Béziers
+  if (pts.length < 2) return '';
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  const n = pts.length;
+  for (let i = 0; i < n - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return closed ? d + 'Z' : d;
+}
+// a hand-drawn loop: one turn and a bit, the end passing a little inside the start, the radius wobbling gently
+function roughLoop(cx, cy, rx, ry, rot, seed, extra = 0.16) {
+  const r = rng(seed), ph1 = r() * 6.28, ph2 = r() * 6.28, a0 = Math.PI * (0.95 + r() * 0.2);
+  const pts = [], N = 64, span = Math.PI * 2 * (1 + extra), cr = Math.cos(rot), sr = Math.sin(rot);
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, a = a0 + span * u;
+    const k = 1 + 0.022 * Math.sin(2 * a + ph1) + 0.012 * Math.sin(3 * a + ph2) - 0.045 * u;
+    const x = Math.cos(a) * rx * k, y = Math.sin(a) * ry * k;
+    pts.push([cx + x * cr - y * sr, cy + x * sr + y * cr]);
+  }
+  return smoothPath(pts, false);
+}
+function star(cx, cy, R) {                          // the four-point sparkle of the references
+  const r = R * 0.16;
+  return `M${cx},${cy - R} Q${cx + r},${cy - r} ${cx + R * 0.62},${cy} Q${cx + r},${cy + r} ${cx},${cy + R}` +
+         ` Q${cx - r},${cy + r} ${cx - R * 0.62},${cy} Q${cx - r},${cy - r} ${cx},${cy - R}Z`;
+}
+function ink(svg, d, color, width) {                // a stroke that draws on: set(p) with p in 0..1
+  const p = svgEl('path', {d, fill: 'none', stroke: color || C.wine, 'stroke-width': width || 3,
+    'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
+  const L = p.getTotalLength() + 2;
+  p.style.strokeDasharray = `${L} ${L}`;
+  const set = q => { p.style.strokeDashoffset = (L * (1 - clamp(q, 0, 1))).toFixed(2); p.style.opacity = q > 0 ? 1 : 0; };
+  set(0); return {p, set};
+}
+function textWidth(text, font) {
+  const c = textWidth.c || (textWidth.c = document.createElement('canvas').getContext('2d'));
+  c.font = font; return c.measureText(text).width;
+}
+</script>
+<script src="__JS__"></script>
+</body></html>

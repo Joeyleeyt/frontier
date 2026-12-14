@@ -1,0 +1,156 @@
+{
+ "_template": "intel.case_board",
+ "_slots": {
+  "label": "the fifth?",
+  "notes": [
+   "who is #5?",
+   "Beirut 1963",
+   "May 1951"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.4,
+ "duration": 2.4,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "board": {
+   "src": "../assets/intel/kit/board_dark.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "wad_finish",
+   "id": "wad",
+   "t": 0.0,
+   "dur": 2.4,
+   "pose_fps": 15,
+   "scan": 0.035
+  },
+  {
+   "skill": "lib_ix",
+   "id": "brd",
+   "t": 0.0,
+   "dur": 2.4,
+   "wrap": "context_pullback_board",
+   "fonts": {
+    "InterVar": "Courier Prime",
+    "Lora": "Courier Prime",
+    "Courier Prime": "Courier Prime",
+    "EB Garamond": "Courier Prime"
+   },
+   "plate": "board",
+   "card_fill": "#6E0919",
+   "string_color": "#820A1E",
+   "notes": [
+    {
+     "text": "who is #5?",
+     "at": [
+      0.24,
+      0.52
+     ],
+     "rot": -4,
+     "size": 48
+    },
+    {
+     "text": "Beirut 1963",
+     "at": [
+      0.665,
+      0.77
+     ],
+     "rot": 2,
+     "size": 48
+    },
+    {
+     "text": "May 1951",
+     "at": [
+      0.8,
+      0.5
+     ],
+     "rot": -3,
+     "size": 48
+    }
+   ],
+   "neon": {
+    "label": "the fifth?"
+   },
+   "neon_off": [
+    2.1999999999999997,
+    2.38
+   ],
+   "cam": {
+    "su": 0.5055,
+    "sv": 0.505,
+    "zoom": {
+     "v": 0.925,
+     "d": [
+      [
+       0.08,
+       0.35
+      ],
+      [
+       0.195,
+       0.04
+      ]
+     ]
+    },
+    "exit": {
+     "t0": 1.7799999999999998,
+     "zoom": -0.125,
+     "du": -0.012,
+     "dv": -0.13,
+     "pow": 2.3
+    },
+    "blur_from": 1.8199999999999998
+   }
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 2.4,
+   "dur": 0.0
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "dof": {
+  "strength": 0
+ },
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_c",
+  "lib",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.case_board (python3 -m xedit.library.expand spec intel.case_board OUT.json); paths relative to this file"
+}

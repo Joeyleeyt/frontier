@@ -1,0 +1,274 @@
+{
+  "name": "discovery",
+  "order": 36,
+  "label": "DISCOVERY — science & archaeology discoveries, investigated",
+  "description": "Long-form investigations of real discoveries: what scientists scanned, dug up, decoded or filmed, and what it changes. Cold open on the famous picture everyone knows, then the turn. Real footage of the actual site, the team and the instruments, black-and-white archive photos, real scans and figures from the published papers, old books and maps. Red-and-black typewriter design: a dotted-paper timeline that rolls to the year that matters, a person card (the person cut out of a real photo on a red circle, the name typed in red), one key line typed on a dark contour page, satellite map dives with a red target, typewriter labels and red name bars. A serious American narrator, dark ambient drones that swell under each reveal, hard cuts every 3-4 seconds. No subtitles.",
+  "tagline": "What they found, and why it changes the story.",
+  "points": [
+    "Real footage of the site, the team and the scans",
+    "Year markers on dotted paper",
+    "Red-circle person cards, names typed in red",
+    "Typed key lines on a dark contour page",
+    "Satellite dives with a red target"
+  ],
+  "script_craft": "story",
+  "script_parts": true,
+  "cost": "about $0.20-0.60 a minute (voice, footage watching, a few drawn pictures)",
+  "render_x": 3.8,
+  "language": "English",
+  "voice": {
+    "provider": "ai33",
+    "engine": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "chunk_chars": 900,
+    "voice_id": "qkskiKFtn5qTrNTRzb6M",
+    "voice_name": "Boss pick (2026-11-20)",
+    "wavespeed_voice": "Eric",
+    "note": "The voice the boss chose for Discovery on 2026-11-20 (ElevenLabs id qkskiKFtn5qTrNTRzb6M, via ai33); before it: Eric cjVigY5qzO86Huf0OWal. Change it in the app's Voice step, not here.",
+    "gender": "male"
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "depth",
+      "objects",
+      "motion",
+      "vox",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound",
+      "avatar"
+    ],
+    "on": [
+      "youtube",
+      "motion",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "pacing": {
+    "graphic_every_min": 1.0,
+    "graphic_ratio": 0.16,
+    "graphic_dur_s": 6.4,
+    "graphic_max_s": 9.0,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 160,
+    "cut_s": 3.2,
+    "hook_s": 60,
+    "scene_share_hook": 0.36,
+    "scene_share_body": 0.36,
+    "scene_share_local": true,
+    "hook_notes": "The opening sentence sits on real footage of the famous place or thing the script opens on (no scene on it). Real footage cut every 2-4 seconds carries the hook: the site, the scientists, the scans. Inside the first minute: a yearmark graphic on the first year that matters; a spotlight with \"person\": true and \"sub\" (their role and year, e.g. \"Yale lecturer, explorer, 1911\") on the first real person named; one typed graphic on the study, its journal and date; a map of the site (\"shot\": \"zoom\" for one exact site). No collage.",
+    "body_notes": "About one graphic a minute: a yearmark on each year that matters (never two within a minute), a typed line at each turning point (one every two or three minutes). The first time a real researcher or historical person is named: a spotlight with \"person\": true and \"sub\" = who they are in a few words with a year; never the same person twice. A map whenever the story moves to a new site (\"shot\": \"zoom\" for one exact site). A headline when the narration names a real study, journal or news report. Two or three text labels a minute: site names, instruments, dates, figures. No collage, no quotes on screen."
+  },
+  "stock_queries": [],
+  "look": {
+    "graphics": "documentary",
+    "director": true,
+    "title_font": "'Courier Prime', 'Courier New', monospace",
+    "title_weight": "400",
+    "accent": [
+      "#C9262C",
+      "#F2EFE8",
+      "#9AA3A8",
+      "#C9262C",
+      "#7E8A8F"
+    ],
+    "warn": "#C9262C",
+    "good": "#9AA3A8",
+    "caption_accent": "&H2C26C9&",
+    "captions": {
+      "off": true,
+      "font": "Roboto Condensed",
+      "size": 46,
+      "upper": false,
+      "karaoke": false,
+      "outline": 0.5,
+      "shadow": 0.6,
+      "line_chars": 48
+    },
+    "labels": {
+      "mode": "popup",
+      "per_min": 2.5,
+      "only": [
+        "phrase",
+        "date",
+        "place",
+        "number"
+      ],
+      "font": "Special Elite",
+      "size": 54,
+      "bold": false,
+      "box": "#ECE6D8",
+      "box_text": "#1A1A1A",
+      "box_h": 84,
+      "pad_x": 30,
+      "pos": "tc",
+      "left": 96,
+      "y": 140,
+      "enter": "slide",
+      "upper": true,
+      "kinds": {
+        "name": {
+          "font": "Oswald",
+          "size": 50,
+          "bold": true,
+          "upper": false,
+          "box": "#C9262C",
+          "box_text": "#FFFFFF",
+          "box_h": 74,
+          "pad_x": 26,
+          "left": 96,
+          "y": 930,
+          "enter": "slide"
+        },
+        "date": {
+          "font": "Special Elite",
+          "size": 46,
+          "box": "#ECE6D8",
+          "box_text": "#1A1A1A",
+          "box_h": 72,
+          "pad_x": 26,
+          "left": 96,
+          "y": 140,
+          "enter": "slide"
+        },
+        "number": {
+          "font": "Special Elite",
+          "size": 60,
+          "box": "#C9262C",
+          "box_text": "#FFFFFF",
+          "box_h": 90,
+          "pad_x": 30,
+          "y": 540,
+          "enter": "cut"
+        }
+      }
+    },
+    "docgfx": {
+      "discovery": true,
+      "serif": "'Courier Prime'",
+      "chart_dark": true,
+      "number_skin": "box",
+      "number_box": {
+        "bg": "#C9262C",
+        "fg": "#FFFFFF"
+      },
+      "skip": [
+        "pivot",
+        "question",
+        "dateline",
+        "social",
+        "step",
+        "card",
+        "price",
+        "place",
+        "pull"
+      ]
+    },
+    "footage_grade": "eq=contrast=1.06:saturation=0.92:gamma=0.98",
+    "dust": false,
+    "vignette": false,
+    "leak": false,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "frame": "",
+      "frame_all": false,
+      "chapter_cards": false,
+      "title_card": false,
+      "year_cards": false,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 0,
+      "tv_every": 0,
+      "strobe_guard": true,
+      "pop_every": 0,
+      "pop_max": 0
+    },
+    "maps": {
+      "skin": "terrain",
+      "every_s": 75,
+      "gap_s": 5,
+      "zoom": true,
+      "fx": false
+    },
+    "headlines": {
+      "marker": "#F2A08C",
+      "real_only": true,
+      "every_s": 60,
+      "gap_s": 4
+    },
+    "photofx": {
+      "spot_move": "card",
+      "table": false,
+      "strip": false,
+      "every_s": 30,
+      "gap_s": 3,
+      "keyline": "",
+      "draw_objects": false,
+      "matchcut": false,
+      "textcut": false,
+      "spare_stills": false
+    },
+    "real_stills": {
+      "rule": "Real photographs of the period and the subject of the story, or a real document. Never another person of the same name, and never a portrait from another century than the story's. A person is shown as they looked at the time of the story (within about fifteen years of its events) — never a recent portrait, an official portrait from a later job, or a photo of them decades older than in the story. Never a modern illustration, poster, game render, film still, AI picture, collector's product shot or a photo with a watermark or big text over it.",
+      "between_film": false
+    },
+    "sound": {
+      "sfx_db": -18,
+      "music_rel_db": -13,
+      "duck_db": -8,
+      "credit": "\"{title}\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+      "note": "Music: dark ambient Kevin MacLeod tracks (CC BY 4.0) from assets/music/declassified/ on the server - Long Note One, Long Note Two, Oppressive Gloom, Crypto; one per video, credited in the description.",
+      "track": [
+        "Long Note One",
+        "Long Note Two",
+        "Oppressive Gloom",
+        "Crypto"
+      ]
+    },
+    "youtube": {
+      "hook_s": 60,
+      "hook_window_s": 20,
+      "window_s": 30,
+      "candidates": 4,
+      "repeat": false,
+      "watcher": "gemini",
+      "sources": [
+        "youtube",
+        "archive"
+      ],
+      "fill_any": true,
+      "photo_again_within": 25
+    },
+    "gapfill": {
+      "photos": true,
+      "photos_max": 30,
+      "photos_per_subject": 3,
+      "time_s": 600,
+      "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11."
+    },
+    "footage_taste": "real footage of the actual site, find or animal and of the real people involved: university and museum films, field footage, government and research agency releases (NASA, NOAA, national heritage ministries), news reports of the discovery, drone footage of the real place, lab and scanning footage (LiDAR, ground-penetrating radar, CT scans, excavation work). Black-and-white archive film for history. Never reenactments with actors, never video game or movie footage, never footage of a different place.",
+    "options_note": "DISCOVERY: real footage, archive photos and real scans carry every video; year markers, red-circle person cards, typed key lines, satellite dives; no subtitles. Stock footage and AI pictures are off - tick them only for a topic with little footage."
+  },
+  "prompts": {
+    "outline": "You are the head writer of a long-form YouTube investigation channel about real discoveries: what scientists scanned, dug up, decoded, measured or filmed, and what it changes about a story everyone thinks they know (archaeology, ancient sites, nature and wildlife, the deep sea, lost places, unsolved cases).\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 25 minutes]\n\nPlan the episode in plain prose, labelled BEAT 1, BEAT 2 and so on (one beat for about every 2 to 3 minutes of the length).\n- BEAT 1 is the cold open (about 60-90 seconds): start on the famous image or the accepted story everyone knows, described concretely (\"There is a photograph that most people have seen...\"), then turn it in one short line (\"It has not.\"). Lay out the accepted story in a few hard facts (who, when, where, real numbers), then the new evidence that breaks it: the real team, institution, journal or agency and the month and year. Name the open question the film will answer and promise it, without answering it.\n- Then the beats build an investigation: the old story and how it was formed (the real people and dates), the first crack in it, each new piece of evidence (what instrument, what it showed, real figures), the experts who disagree and why, and the strongest material in the middle. Each beat ends on a question or a turn that pulls into the next one.\n- The last beat answers what can be answered, says plainly what is still unknown, separates evidence from speculation, and ends on the question that remains — then one line teasing a related story \"next\".\n- Everything true: real researchers, institutions, journals, dates, places, instruments and numbers. Where the evidence is disputed or uncertain, say so and say who disputes it. Never invent a person, a quote, a study or a figure.\nFor each beat note what is on screen: the site, the team at work, the scans and figures, archive photos, maps, the find itself.",
+    "script": "Write the complete narration for this investigation from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nHOW IT SOUNDS\n- A serious, measured American documentary narrator: calm authority, dry, precise, a little ominous where the evidence is strange. Short declarative sentences for the turns (\"It has not.\" \"That story is clean.\"), longer ones to explain. Never breathless, never hype words (\"shocking\", \"mind-blowing\", \"insane\").\n- Open exactly on the plan's cold open: the familiar image first, then the turn, then the promise of the question.\n- Every paragraph carries something the edit can show: a place, a person, an instrument, a scan, a document, a find, a date.\n- Name real people with their role the first time (\"an American academic from Yale named Hiram Bingham\"), real journals and agencies with the month and year (\"publishing in Scientific Reports in September 2023\").\n- Numbers, years and units the way a narrator reads them aloud (\"two thousand metres\", \"fourteen fifty\", \"two and a half kilometres\") — never digits or symbols.\n- Build tension by withholding: say what was expected, then what the instruments showed. Keep the open question alive until the end.\n- Be honest about uncertainty: what is measured, what is inferred, what is speculation, and who disagrees.\n- Plain spoken narration in paragraphs only: no headings, no lists, no stage directions, no speaker labels, no \"in this video\".\n- End on the question that remains, then one short line teasing a related story as next (\"For the hidden cities beneath the Amazon... that story is next.\")."
+  },
+  "thumbnail": {
+    "brief": "A bright, sharp, real photograph of the site, find or creature the title turns on, filling the frame, high contrast and saturated; one red circle or red arrow on the exact detail that matters. Two to four words of headline in heavy white capitals with a black outline, top or bottom third. No faces of shock, no emoji.",
+    "accent": "#C9262C"
+  }
+}

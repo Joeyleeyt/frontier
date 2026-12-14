@@ -1,0 +1,205 @@
+{
+ "_template": "roster.camps_arrows",
+ "_slots": {
+  "people": [
+   "assets/roster/people/stalin.png",
+   "assets/roster/people/kju.png",
+   "assets/roster/people/gaddafi.png",
+   "assets/roster/people/saddam.png",
+   "assets/roster/people/kji.png",
+   "assets/roster/people/assad.png",
+   "assets/roster/people/mussolini.png"
+  ]
+ },
+ "_options": {
+  "eyes": "red",
+  "heads": "lit"
+ },
+ "_brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.8,
+ "duration": 4.8,
+ "seed": 7,
+ "background": "#07090A",
+ "images": {
+  "people_0": {
+   "src": "../assets/roster/people/stalin.png",
+   "max": 1800,
+   "person": true
+  },
+  "people_1": {
+   "src": "../assets/roster/people/kju.png",
+   "max": 1800,
+   "person": true
+  },
+  "people_2": {
+   "src": "../assets/roster/people/gaddafi.png",
+   "max": 1800,
+   "person": true
+  },
+  "people_3": {
+   "src": "../assets/roster/people/saddam.png",
+   "max": 1800,
+   "person": true
+  },
+  "people_4": {
+   "src": "../assets/roster/people/kji.png",
+   "max": 1800,
+   "person": true
+  },
+  "people_5": {
+   "src": "../assets/roster/people/assad.png",
+   "max": 1800,
+   "person": true
+  },
+  "people_6": {
+   "src": "../assets/roster/people/mussolini.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "rs_ground",
+   "id": "fog",
+   "t": 0.0,
+   "style": "teal",
+   "z": 3,
+   "tag": "ground"
+  },
+  {
+   "skill": "crowd_silhouette_rise",
+   "id": "crowd",
+   "t": 0.0,
+   "people": [
+    "people_0",
+    "people_1",
+    "people_2",
+    "people_3",
+    "people_4",
+    "people_5",
+    "people_6"
+   ],
+   "spread": "wide",
+   "heads": {
+    "lit": 0.88,
+    "red": 0.32,
+    "cold": 0.14
+   },
+   "eyes": {
+    "t": 0.3,
+    "stagger": 0.07,
+    "glow": 0.3,
+    "core": 0.05,
+    "pulse": 0.14,
+    "color": "#E5141B"
+   }
+  },
+  {
+   "skill": "rs_cam",
+   "id": "rs_cam_2",
+   "t": 0.0,
+   "dur": 0.6,
+   "dx": -768.0,
+   "dy": 0.0,
+   "ease": "smoother"
+  },
+  {
+   "skill": "trend_arrow_neon",
+   "id": "red",
+   "t": 0.6998,
+   "dir": "down",
+   "box": [
+    -0.02,
+    0.02,
+    0.32,
+    0.66
+   ],
+   "z": 1.45,
+   "at_t": 0.69984,
+   "color": "#E5141B"
+  },
+  {
+   "skill": "rs_cam",
+   "id": "rs_cam_4",
+   "t": 1.5,
+   "dur": 0.9998,
+   "dx": 1056.0,
+   "ease": "smoother"
+  },
+  {
+   "skill": "trend_arrow_neon",
+   "id": "green",
+   "t": 2.5498,
+   "dir": "up",
+   "box": [
+    0.69,
+    0.08,
+    1.06,
+    0.9
+   ],
+   "z": 1.45,
+   "draw_dur": 0.7,
+   "at_t": 2.54976,
+   "burn_t": 3.85008,
+   "burn_dur": 0.75,
+   "color": "#5BFF2A"
+  },
+  {
+   "skill": "smoke_dissolve",
+   "id": "smoke",
+   "t": 3.8501,
+   "dur": 0.75
+  },
+  {
+   "skill": "rs_ground",
+   "id": "dust",
+   "t": 3.9,
+   "style": "dust",
+   "z": 3,
+   "fade_in": 0.55,
+   "tag": "dust"
+  }
+ ],
+ "roster": true,
+ "roster_post": {
+  "scan": 0.05,
+  "period": 3,
+  "dust": 0.45
+ },
+ "post": {
+  "vignette": 0.55,
+  "grain": 0.04,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "roster"
+ ],
+ "_about": "example spec of library template roster.camps_arrows (python3 -m xedit.library.expand spec roster.camps_arrows OUT.json); paths relative to this file"
+}

@@ -1,0 +1,112 @@
+{
+ "_template": "cobra.arrest_bars",
+ "_slots": {
+  "person": "assets/people/oswald_arrest.png",
+  "place": "assets/places/depository.jpg",
+  "date": "November 22, 1963"
+ },
+ "_options": {
+  "side": "left",
+  "grade": "cold_blue",
+  "particles": "none"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/oswald_arrest.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/depository.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.2,
+   "plate": "place",
+   "grade": "cold_blue",
+   "occluder": null,
+   "particles": null,
+   "n": 16,
+   "push": 0.03,
+   "drift": 0,
+   "fade_in": 0.25,
+   "plate_dof": 1.0,
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.5
+  },
+  {
+   "skill": "type_date",
+   "id": "date",
+   "t": 0.3,
+   "text": "November 22, 1963",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 100.0,
+   "pos": [
+    0.08,
+    0.9
+   ],
+   "z": 1.0
+  },
+  {
+   "skill": "bars_close",
+   "id": "bars",
+   "t": 1.9,
+   "dur": 1.18,
+   "close": 0.83,
+   "dim_start": 0.85,
+   "dim_dur": 0.33,
+   "dim_to": 0.3,
+   "hold": 0.3
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.arrest_bars (python3 -m xedit.library.expand spec cobra.arrest_bars OUT.json); paths relative to this file"
+}

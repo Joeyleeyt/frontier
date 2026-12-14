@@ -1,0 +1,285 @@
+{
+ "_template": "intel.network_arrows",
+ "_slots": {
+  "portraits": [
+   "assets/intel/people/t_hyon.jpg",
+   "assets/intel/people/t_jil.jpg",
+   "assets/intel/people/t_aircraft.jpg",
+   "assets/intel/people/t_memorial.jpg"
+  ],
+  "paragraph": "Korean Air Flight 858 was destroyed over the Andaman Sea on 29 November 1987 by a bomb left in an overhead bin by two North Korean agents travelling on forged Japanese passports.",
+  "place": "assets/intel/places/pyongyang_square.jpg"
+ },
+ "_options": {
+  "focus": 0.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.6,
+ "duration": 4.6,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "portraits_0": {
+   "src": "../assets/intel/people/t_hyon.jpg",
+   "max": 1800
+  },
+  "portraits_1": {
+   "src": "../assets/intel/people/t_jil.jpg",
+   "max": 1800
+  },
+  "portraits_2": {
+   "src": "../assets/intel/people/t_aircraft.jpg",
+   "max": 1800
+  },
+  "portraits_3": {
+   "src": "../assets/intel/people/t_memorial.jpg",
+   "max": 1800
+  },
+  "place": {
+   "src": "../assets/intel/places/pyongyang_square.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.5,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 4.6
+  },
+  {
+   "skill": "lib_ix",
+   "id": "board",
+   "t": 0.0,
+   "wrap": "network_board",
+   "fonts": {
+    "InterVar": "Courier Prime",
+    "Lora": "Courier Prime",
+    "Courier Prime": "Courier Prime",
+    "EB Garamond": "Courier Prime"
+   },
+   "tiles": [
+    "portraits_0",
+    "portraits_1",
+    "portraits_2",
+    "portraits_3"
+   ],
+   "end": 4.6
+  },
+  {
+   "skill": "hand_arrow_draw",
+   "id": "arrow0",
+   "t": 0.14,
+   "from": [
+    158,
+    -156
+   ],
+   "to": [
+    380,
+    -71
+   ],
+   "centroid": [
+    0,
+    0
+   ],
+   "bulge": 0.2,
+   "color": "#E7E324",
+   "end": 4.6
+  },
+  {
+   "skill": "hand_arrow_draw",
+   "id": "arrow1",
+   "t": 0.54,
+   "from": [
+    585,
+    188
+   ],
+   "to": [
+    394,
+    338
+   ],
+   "centroid": [
+    0,
+    0
+   ],
+   "bulge": 0.3,
+   "color": "#E7E324",
+   "end": 4.6
+  },
+  {
+   "skill": "hand_arrow_draw",
+   "id": "arrow2",
+   "t": 0.94,
+   "from": [
+    72,
+    276
+   ],
+   "to": [
+    -245,
+    200
+   ],
+   "centroid": [
+    0,
+    0
+   ],
+   "bulge": 0.22,
+   "color": "#E7E324",
+   "end": 4.6
+  },
+  {
+   "skill": "wiki_paragraph_type",
+   "id": "para",
+   "t": 0.2,
+   "text": "Korean Air Flight 858 was destroyed over the Andaman Sea on 29 November 1987 by a bomb left in an overhead bin by two North Korean agents travelling on forged Japanese passports.",
+   "x": -300,
+   "y": -412,
+   "width": 0.4,
+   "font": "Courier Prime",
+   "end": 4.6
+  },
+  {
+   "skill": "marker_circle_face",
+   "id": "loop",
+   "t": 3.4,
+   "x": 0,
+   "y": -261,
+   "rx": 92,
+   "ry": 120,
+   "color": "#C8102E",
+   "end": 4.6
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "camA",
+   "t": 0.0,
+   "dur": 1.4,
+   "x": 0,
+   "y": 0,
+   "zoom": 1,
+   "drift": [
+    0,
+    18
+   ],
+   "entry": {
+    "dir": [
+     0,
+     1
+    ],
+    "dist": 90,
+    "tau": 0.5,
+    "fast": 0.5,
+    "tau_fast": 0.035
+   }
+  },
+  {
+   "skill": "ix_punch_in_cut",
+   "id": "camB",
+   "t": 1.4,
+   "dur": 3.2,
+   "x": 7,
+   "y": -170,
+   "zoom": 1.35,
+   "entry": {
+    "dir": [
+     0,
+     1
+    ],
+    "dist": 560,
+    "tau": 0.56,
+    "fast": 0,
+    "tau_fast": 0.06
+   },
+   "drift": [
+    0,
+    10
+   ],
+   "exit": {
+    "dir": [
+     -1,
+     0
+    ],
+    "dist": 90,
+    "ramp": 0.5,
+    "power": 3
+   }
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 4.6,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 4.6,
+   "order": 1,
+   "dof": false,
+   "src": "place",
+   "w": 2800,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 4,
+   "op": 1,
+   "grade": {
+    "b": 0.3,
+    "c": 1.05,
+    "s": 0.4
+   },
+   "tags": [
+    "plate"
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.network_arrows (python3 -m xedit.library.expand spec intel.network_arrows OUT.json); paths relative to this file"
+}

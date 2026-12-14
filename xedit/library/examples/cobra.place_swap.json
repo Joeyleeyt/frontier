@@ -1,0 +1,134 @@
+{
+ "_template": "cobra.place_swap",
+ "_slots": {
+  "person": "assets/people/oswald_minsk.png",
+  "place_a": "assets/places/main_street.jpg",
+  "place_b": "assets/places/mist_park.jpg",
+  "place_name": "Minsk, Soviet Union",
+  "date": "January 1960"
+ },
+ "_options": {
+  "grade_a": "warm_film",
+  "grade_b": "teal_past",
+  "particles": "dust"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/oswald_minsk.png",
+   "max": 1800,
+   "person": true
+  },
+  "place_a": {
+   "src": "../assets/places/main_street.jpg",
+   "max": 2400
+  },
+  "place_b": {
+   "src": "../assets/places/mist_park.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.4,
+   "plate": "place_a",
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.3,
+   "grade": "warm_film",
+   "occluder": null,
+   "particles": "dust",
+   "push": 0.04,
+   "drift": 8,
+   "fade_in": 0.2,
+   "plate_dof": 0.9
+  },
+  {
+   "skill": "bg_swap_wipe",
+   "id": "swap",
+   "t": 1.292,
+   "plate_b": "place_b",
+   "grade_b": "teal_past"
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "place",
+   "t": 1.792,
+   "dur": 1.558,
+   "text": "Minsk, Soviet Union",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 65.78947368421052,
+   "pos": [
+    0.67,
+    0.4
+   ],
+   "exit": 0.25,
+   "z": 1.0
+  },
+  {
+   "skill": "type_date",
+   "id": "date",
+   "t": 2.192,
+   "text": "January 1960",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 91.66666666666667,
+   "pos": [
+    0.67,
+    0.53
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "align": "center",
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.place_swap (python3 -m xedit.library.expand spec cobra.place_swap OUT.json); paths relative to this file"
+}

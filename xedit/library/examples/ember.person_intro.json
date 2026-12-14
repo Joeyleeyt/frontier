@@ -1,0 +1,104 @@
+{
+ "_template": "ember.person_intro",
+ "_slots": {
+  "place": "assets/places/doorway.jpg",
+  "person": "assets/people/fuchs.png",
+  "kicker": "Los Alamos, 1944",
+  "name": "Klaus Fuchs"
+ },
+ "_options": {
+  "side": "right"
+ },
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/doorway.jpg",
+   "max": 2400
+  },
+  "person": {
+   "src": "../build/tone/fc5fd17729320364.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_person_intro",
+   "id": "intro",
+   "t": 0.0,
+   "dur": 3.6,
+   "plate": "place",
+   "person": "person",
+   "x": 0.64,
+   "face_y": 0.4,
+   "face_h": 0.2,
+   "z": 0.93,
+   "kicker": "Los Alamos, 1944",
+   "name": "Klaus Fuchs",
+   "at": [
+    0.06,
+    0.3
+   ],
+   "frame": [
+    0.5,
+    0.5,
+    1.05
+   ]
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.person_intro (python3 -m xedit.library.expand spec ember.person_intro OUT.json); paths relative to this file"
+}

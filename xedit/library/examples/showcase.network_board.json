@@ -1,0 +1,284 @@
+{
+ "_template": "showcase.network_board",
+ "_slots": {
+  "chain": [
+   "MADRID",
+   "LONDON"
+  ],
+  "agents_label": "AGENTS",
+  "photo": "assets/people/churchill_bust.png",
+  "photo_label": "CHURCHILL"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 5.4,
+ "duration": 5.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "photo": {
+   "src": "../assets/people/churchill_bust.png",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 5.4,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 5.4,
+   "amp": 0.5,
+   "fade": 0.15
+  },
+  {
+   "skill": "sc_type_lines",
+   "id": "wall",
+   "t": 0.1,
+   "lines": [
+    "madrid",
+    "london",
+    "madrid",
+    "london",
+    "madrid",
+    "london"
+   ],
+   "wpos": [
+    -980,
+    -430
+   ],
+   "size": 26,
+   "color": "#59564F",
+   "cps": 140,
+   "gap": 1.6,
+   "blur": 2.4,
+   "cursor": false,
+   "font": "Courier Prime",
+   "until": 5.4
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "node_0",
+   "t": 0.3,
+   "text": "MADRID",
+   "pos": [
+    0.3,
+    0.22
+   ],
+   "w": 500,
+   "h": 136,
+   "rot": -2,
+   "seed": 17,
+   "until": 5.4
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "node_1",
+   "t": 1.6,
+   "text": "LONDON",
+   "pos": [
+    0.7,
+    0.22
+   ],
+   "w": 500,
+   "h": 136,
+   "rot": 2,
+   "seed": 29,
+   "until": 5.4
+  },
+  {
+   "skill": "sc_neon_connector",
+   "id": "link_0",
+   "t": 1.0,
+   "from": [
+    0.434,
+    0.22
+   ],
+   "to": [
+    0.566,
+    0.22
+   ],
+   "route": "h",
+   "thick": 1.8,
+   "until": 5.4
+  },
+  {
+   "skill": "sc_neon_connector",
+   "id": "to_agents",
+   "t": 1.7,
+   "from": [
+    0.3,
+    0.285
+   ],
+   "to": [
+    0.3,
+    0.46
+   ],
+   "route": "v",
+   "thick": 1.8,
+   "until": 5.4
+  },
+  {
+   "skill": "sc_card_pin",
+   "id": "agent0",
+   "t": 1.9,
+   "gen": "sc_silhouette",
+   "card": {
+    "color": "#2E2A27"
+   },
+   "pos": [
+    0.175,
+    0.65
+   ],
+   "w": 310,
+   "rot": -4,
+   "until": 5.4
+  },
+  {
+   "skill": "sc_card_pin",
+   "id": "agent1",
+   "t": 2.07,
+   "gen": "sc_silhouette",
+   "card": {
+    "color": "#2E2A27"
+   },
+   "pos": [
+    0.3,
+    0.73
+   ],
+   "w": 310,
+   "rot": 3,
+   "until": 5.4
+  },
+  {
+   "skill": "sc_card_pin",
+   "id": "agent2",
+   "t": 2.24,
+   "gen": "sc_silhouette",
+   "card": {
+    "color": "#2E2A27"
+   },
+   "pos": [
+    0.425,
+    0.65
+   ],
+   "w": 310,
+   "rot": -2,
+   "until": 5.4
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "agents",
+   "t": 2.5,
+   "text": "AGENTS",
+   "pos": [
+    0.22999999999999998,
+    0.93
+   ],
+   "size": 36,
+   "until": 5.4
+  },
+  {
+   "skill": "sc_neon_connector",
+   "id": "down",
+   "t": 3.9,
+   "from": [
+    0.7,
+    0.31
+   ],
+   "to": [
+    0.7,
+    0.43
+   ],
+   "route": "v",
+   "thick": 1.8,
+   "until": 5.4
+  },
+  {
+   "skill": "sc_card_pin",
+   "id": "last",
+   "t": 4.3,
+   "src": "photo",
+   "pos": [
+    0.7,
+    0.64
+   ],
+   "w": 520,
+   "rot": 3,
+   "border": 0,
+   "label": "CHURCHILL",
+   "label_size": 38,
+   "until": 5.4
+  }
+ ],
+ "layers": [
+  {
+   "id": "board",
+   "kind": "procedural",
+   "gen": "sc_page",
+   "color": "#4C1413",
+   "noise": 0.07,
+   "w": 4200,
+   "h": 2400,
+   "x": 0,
+   "y": 0,
+   "z": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "in": 0.0,
+   "out": 5.4,
+   "dof": false,
+   "order": -1,
+   "opaque": true,
+   "tags": [
+    "plate"
+   ],
+   "mottle": true
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.network_board (python3 -m xedit.library.expand spec showcase.network_board OUT.json); paths relative to this file"
+}

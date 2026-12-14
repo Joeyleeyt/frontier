@@ -1,0 +1,165 @@
+{
+ "_template": "intel.protected_source",
+ "_slots": {
+  "portrait": "assets/intel/people/t_hyon.jpg",
+  "note": "Source A. Identity withheld at her request. Interviewed in Seoul, 2010."
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.8,
+ "duration": 2.8,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "portrait": {
+   "src": "../build/tone/f426826ceac6be45.png",
+   "max": 1800
+  },
+  "paper": {
+   "src": "../assets/intel/kit/rust_dark.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "wad_finish",
+   "id": "wad",
+   "t": 0.0,
+   "dur": 2.8,
+   "pose_fps": 15,
+   "scan": 0.035
+  },
+  {
+   "skill": "faceless_blur_portrait",
+   "id": "face",
+   "t": 0.2,
+   "photo": "portrait",
+   "rect": [
+    0.52,
+    0.12,
+    0.92,
+    0.88
+   ],
+   "face": [
+    0.5,
+    0.43,
+    0.17,
+    0.21
+   ],
+   "blur_px": 26,
+   "rot": 1.0,
+   "out": 2.8
+  },
+  {
+   "skill": "paragraph_wallpaper_type",
+   "id": "note",
+   "t": 0.5,
+   "world": "collage",
+   "text": "Source A. Identity withheld at her request. Interviewed in Seoul, 2010.",
+   "at": [
+    0.07,
+    0.3
+   ],
+   "width": 0.36,
+   "size": 44,
+   "xscale": 0.8,
+   "lh": 58,
+   "cps": 90,
+   "stagger": 0.1,
+   "color": "#C6C6C4",
+   "tiles": 1,
+   "out": 2.8
+  },
+  {
+   "skill": "camera_decay_ramp",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 2.8,
+   "target": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "zoom_from": 1.07,
+   "zoom_tau": 1.3,
+   "cut": false
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 2.8,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "paper",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 2.8,
+   "order": 0.5,
+   "dof": false,
+   "src": "paper",
+   "w": 2400,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "plate"
+   ],
+   "opaque": true
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "dof": {
+  "strength": 0
+ },
+ "post": {},
+ "ic": {
+  "decode": [
+   "portrait"
+  ]
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_c",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.protected_source (python3 -m xedit.library.expand spec intel.protected_source OUT.json); paths relative to this file"
+}

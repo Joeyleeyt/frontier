@@ -1,0 +1,1093 @@
+{
+  "version": 1,
+  "learned": "2026-10-14",
+  "source": "Script study of 77 full transcripts: the top two videos of 39 of the strongest English AI-avatar channels in the avatarchannels.com library (script-engine/analysis/strong-1..8), contrasted with the top 17 uploads of 9 failing channels (analysis/weak.json: 20+ long videos, median under 300 views). Each of the 77 videos is assigned to exactly one format; evidence = videos, median views and top examples of that format. Formats give structure only - the idea always comes from the channel.",
+  "formats": [
+    {
+      "id": "big-trick-list",
+      "name": "Big trick list",
+      "title_patterns": [
+        "[N] Secret [Persona] [Topic] Tricks to Save [Big Money] a Year",
+        "[N] [Topic] Tricks [Insider Group] Teach [Audience] That Cost Pennies",
+        "[N] Surprising [Heritage] [Category] Hacks You'll Wish You Knew Sooner",
+        "[N] MORE [Things] BANNED From [Place] in [Next Year] - Here's Why",
+        "[Elder] Taught Me This [Item] Trick! Try These [N] [Region] Secrets"
+      ],
+      "when": "Broad thrift, kitchen, home-safety or rules niches with many small, independently useful tricks, told by a host whose job or household produced them (a lunch line, a locksmith's van, a grandmother's kitchen). Needs 15-35 items that are each a real action.",
+      "hook": "Open on a number or the thumbnail result happening right now, prove the host's scale in one line, promise the full count, then preview three numbered slots including #1 and say why #1 waits.",
+      "skeleton": [
+        {
+          "beat": "cold open: a number or the result on screen + one proof line",
+          "share": 0.03
+        },
+        {
+          "beat": "name + credential with a number + full-count promise",
+          "share": 0.02
+        },
+        {
+          "beat": "3-slot preview (#1 included) + why #1 waits",
+          "share": 0.02
+        },
+        {
+          "beat": "first third of the items, a teaser before each number",
+          "share": 0.3
+        },
+        {
+          "beat": "product pitch bridged out of the item just finished",
+          "share": 0.01
+        },
+        {
+          "beat": "step off the list: a lesson or exposé + re-hook to a held slot",
+          "share": 0.04
+        },
+        {
+          "beat": "middle third of the items",
+          "share": 0.27
+        },
+        {
+          "beat": "confession or myth-bust interlude before the last five",
+          "share": 0.03
+        },
+        {
+          "beat": "last items, rising in value",
+          "share": 0.15
+        },
+        {
+          "beat": "#1: the system that makes the other items work, loop closed",
+          "share": 0.05
+        },
+        {
+          "beat": "one-breath recap + one trick tonight",
+          "share": 0.04
+        },
+        {
+          "beat": "comment question + next video + fixed sign-off",
+          "share": 0.04
+        }
+      ],
+      "item_anatomy": "45-70 seconds (90-200 words): a teaser line, 'Number N' + an imperative headline, the failure image, 2-5 clipped steps with quantities, one line of why, the money or minutes saved, a memory from the host's workplace or family, an aphorism closer.",
+      "retention": [
+        "3-slot preview in the first minute; every slot paid by name ('the one I promised')",
+        "a teaser sentence before each number (24 of 24 and 14 of 14 transitions in two channels)",
+        "step-off-the-list interludes at about 20%, 45% and 70% that change register (lesson, exposé, confession)",
+        "one mental model repeated as a refrain so 25 tricks read as one lesson",
+        "progress markers ('ten down') and #1 revealed at 80-95%"
+      ],
+      "cta": "One product pitch at 7-27%, bridged from the item just finished, exited with a back-to-the-list line; a one-line subscribe right before the countdown or just before #1; a comment question with the viewer's town or county in the last 5%; next video named.",
+      "length_min": [
+        15,
+        25
+      ],
+      "evidence": {
+        "videos": 11,
+        "median_views": 510904,
+        "examples": [
+          "tuckerwes: 35 Home-Defense Tricks Retired Cops Teach Seniors Living Alone That Cost Pennies (2,411,091)",
+          "triedtrue-p7e: 20 Freezer Tricks That Make Your Groceries Last 10x Longer (1,058,186)",
+          "silasmerceryt: More Protein That BEEF. Only Takes 5 Mins To Grow On The Windowsill. Why Does Nobody Plant It? (835,466)"
+        ]
+      }
+    },
+    {
+      "id": "wrong-way-fix",
+      "name": "Most people do it wrong",
+      "title_patterns": [
+        "Most People Are [Cooking] [Staple] Wrong! Try These [Heritage] Tricks for Perfect [Staple] Every Time",
+        "Stop [Cooking] [Staple] The Wrong Way - This [Heritage] Trick Will Give You Perfect [Staple] Every Time",
+        "Stop [Doing X] the Old Way! Here's a Simple [Heritage] Trick That Not Everyone Knows",
+        "NEVER [Common Method] Your [Food] Again - Try This Old [Trade] Trick"
+      ],
+      "when": "An everyday staple the viewer already makes or does and quietly fails at (a dish, a cleaning job, a routine); a heritage cook or trade veteran who can absolve and correct. Best on mass-market items with a visible failure.",
+      "hook": "Show the viewer's own failure in second person inside 70 words, absolve them (the recipes taught you, nobody showed you), promise N fixes at no extra time or money, and tease #1 as the one people argue about.",
+      "skeleton": [
+        {
+          "beat": "the viewer's failure scene + inner voice",
+          "share": 0.04
+        },
+        {
+          "beat": "absolution + N-fix promise + #1 tease",
+          "share": 0.03
+        },
+        {
+          "beat": "host intro + heritage proof (mother, village, years)",
+          "share": 0.03
+        },
+        {
+          "beat": "the one principle every fix follows",
+          "share": 0.04
+        },
+        {
+          "beat": "fixes from N to halfway: mistake, fix, why, memory",
+          "share": 0.3
+        },
+        {
+          "beat": "like/subscribe pause + 'the next five are where...' re-hook",
+          "share": 0.03
+        },
+        {
+          "beat": "fixes from halfway to #2",
+          "share": 0.25
+        },
+        {
+          "beat": "#1: the counterintuitive fix, loop closed",
+          "share": 0.08
+        },
+        {
+          "beat": "settle the family argument / troubleshoot by symptom",
+          "share": 0.06
+        },
+        {
+          "beat": "why recipes or the store teach it the other way (fair)",
+          "share": 0.04
+        },
+        {
+          "beat": "one-principle recap + change only two things this week",
+          "share": 0.05
+        },
+        {
+          "beat": "either/or comment question + next dish + sign-off",
+          "share": 0.05
+        }
+      ],
+      "item_anatomy": "150-220 words: 'Number N' + a stakes label, what most people do and why it is understandable, the fix with exact amounts, times or temperatures, the why in one line tied to the principle, a mother or heritage memory, a short mantra, a bridge into the next fix.",
+      "retention": [
+        "#1 teased 2-4 times (hook, halfway, just before) and paid as a paradox or spectacle",
+        "a bridge line at every transition",
+        "mid-roll ask at 41-56% that re-enters with a halfway re-hook",
+        "a second loop (the family argument) settled after #1",
+        "the closing recap calls back the opening failure image"
+      ],
+      "cta": "Book, if any, once at 11-25%, bridged from the heritage line, or woven in as page citations; like/subscribe framed as a small kindness at 41-56%; an either/or comment question at the end; the next dish named.",
+      "length_min": [
+        12,
+        20
+      ],
+      "evidence": {
+        "videos": 9,
+        "median_views": 715941,
+        "examples": [
+          "cookthemexicanway: Most People Are Cooking Beans Wrong! Try These Mexican Tricks for Perfect Beans Every Time (1,043,665)",
+          "cookthemexicanway: Most People Are Making Tacos Wrong! Try These Mexican Tricks for Perfect Tacos Every Time (846,881)",
+          "hanayoshida-yt: Most People Are Cooking Salmon Wrong! Try These Japanese Tricks for Perfect Salmon Every Time (820,718)"
+        ]
+      }
+    },
+    {
+      "id": "never-again-old-method",
+      "name": "Never again: the old method",
+      "title_patterns": [
+        "NEVER [Usual Method] Your [Dish] Again — Try This Old [FARM/Region] Trick",
+        "Never [Usual Method] Your [Dish] Again. Try This Old [Region] [Cuisine] Trick Instead",
+        "I STOPPED Buying [Store Product] — This $[N] Recipe Beats Every Bottle",
+        "I STOPPED Buying [Product] — This Old [Craft] Trick Gets Twice the [Value] for Half the Price"
+      ],
+      "when": "One dish, product or job the viewer does the modern or store-bought way and is disappointed by; a craftsman or elder with a named source (a farm woman, a mentor, a mother). Cooking, BBQ, preserving, craft.",
+      "hook": "Name the failure (yours or a neighbour's) with a price or a sensory detail, say it is not your fault and prove it with a named person in a dated scene, then promise the old method in N labelled pieces with one piece withheld - or give the method away first and promise the details.",
+      "skeleton": [
+        {
+          "beat": "failure scene + 'not your fault, I can prove it'",
+          "share": 0.04
+        },
+        {
+          "beat": "named proof from a dated scene + the host's persona",
+          "share": 0.05
+        },
+        {
+          "beat": "roadmap: N pieces + the one withheld",
+          "share": 0.03
+        },
+        {
+          "beat": "name + subscribe + product, said once",
+          "share": 0.03
+        },
+        {
+          "beat": "the principle: why the usual way fails (science)",
+          "share": 0.08
+        },
+        {
+          "beat": "pieces 1-3, each with a failure mode",
+          "share": 0.22
+        },
+        {
+          "beat": "'the honest part': the dated rule or product change behind the failure",
+          "share": 0.06
+        },
+        {
+          "beat": "pieces 4-7 + a checkpoint re-hook",
+          "share": 0.2
+        },
+        {
+          "beat": "the withheld piece, with three numbered reasons",
+          "share": 0.11
+        },
+        {
+          "beat": "honest FAQ, weeknight shortcut or home test",
+          "share": 0.07
+        },
+        {
+          "beat": "plain recap + 'do just one'",
+          "share": 0.05
+        },
+        {
+          "beat": "mother or mentor memory + comment questions + sign-off",
+          "share": 0.06
+        }
+      ],
+      "item_anatomy": "180-320 words per piece: 'The Nth piece is X', why it matters or the belief it corrects, 'here is how' with exact quantities, temperatures and times, the mechanism, what the named source did, a labelled failure mode, a safety line where needed.",
+      "retention": [
+        "one withheld piece planted in the first 10% and paid at 67-92%",
+        "numbered roadmap + a 'four pieces in' checkpoint near 50%",
+        "a dated villain or rule change that explains the failure",
+        "honest FAQ that answers objections before the comments do",
+        "callbacks to the channel's earlier methods so it feels like one system"
+      ],
+      "cta": "Subscribe + product in one block at 10-16%, said once and never repeated, or bridged out of a mid-video story at 49-55%; comment questions whose most common answer becomes the next video.",
+      "length_min": [
+        15,
+        23
+      ],
+      "evidence": {
+        "videos": 6,
+        "median_views": 537584,
+        "examples": [
+          "otisgrangerkitchen: NEVER Fry Your Pork Chops Again — Try This Old FARM Trick (1,223,407)",
+          "otisgrangerkitchen: NEVER Grill Your Ribs Again — Try This Old FARM Trick (839,393)",
+          "mamapearline: Never Boil Your Collard Greens Again. Try This Old Mississippi Soul Food Trick Instead! (622,637)"
+        ]
+      }
+    },
+    {
+      "id": "home-fix-system",
+      "name": "The cheap fix, step by step",
+      "title_patterns": [
+        "The $[Tiny Price] [Heritage] Fix for a [Deadly/Costly Problem] (Save $[Big Number] This [Season])",
+        "[AGGRESSIVE VERB] EVERY [Pest] The [HERITAGE] Way. SAFE For [Things You Love]!",
+        "The Best Way to [Fix Problem] in Your [Room] (The [Origin] Way)",
+        "[METHOD] That Cuts Your [Bill] in HALF ([Industry] Hate This)"
+      ],
+      "when": "One recurring problem in the viewer's home, car or yard with a money or safety stake (heat, pests, grime, fuel); a host whose way of life proves the low-tech fix. Strongest when the fix costs under $20 against a bill in the hundreds.",
+      "hook": "Open inside the viewer's problem with exact numbers (clock time, thermostat, price) or on a mystery object with its price, remove the main objection (safe for pets, no contractor), introduce the host by name and way of life, promise the whole method in order with costs, and plant 'the part that should make you angry'.",
+      "skeleton": [
+        {
+          "beat": "the problem in numbers, or a mystery object + its price",
+          "share": 0.03
+        },
+        {
+          "beat": "objection removed + host name and way of life",
+          "share": 0.04
+        },
+        {
+          "beat": "promise in order with costs + villain loop + 'by the end of this'",
+          "share": 0.03
+        },
+        {
+          "beat": "reframe: what really causes it (myth-bust)",
+          "share": 0.08
+        },
+        {
+          "beat": "method part 1: kit, setup, why it works, measured proof",
+          "share": 0.17
+        },
+        {
+          "beat": "method part 2 or scale-up",
+          "share": 0.12
+        },
+        {
+          "beat": "who profits from the problem, with a fairness hedge",
+          "share": 0.08
+        },
+        {
+          "beat": "method part 3 + the step everybody skips",
+          "share": 0.12
+        },
+        {
+          "beat": "heritage extra: an elder's trick turned into a modern one",
+          "share": 0.09
+        },
+        {
+          "beat": "warnings and honest limits",
+          "share": 0.06
+        },
+        {
+          "beat": "FAQ: three skeptic objections answered with numbers",
+          "share": 0.08
+        },
+        {
+          "beat": "priced weekend plan + future-pacing scene",
+          "share": 0.06
+        },
+        {
+          "beat": "comment questions + next video + fixed sign-off",
+          "share": 0.04
+        }
+      ],
+      "item_anatomy": "Each step: what to buy and what it costs, exact amounts and placement, a 'Why X? Because...' with one scientific name or number, the host's own measured result, and the mistake people make.",
+      "retention": [
+        "villain loop set before 6% and paid in stages (about a third in, then near the end)",
+        "'stay with me' + 'by the end of this you will...' before word 315",
+        "timed micro-loops ('in about three minutes')",
+        "measured personal proof (my attic vs the neighbour's, same day)",
+        "test-it-yourself invitations + a closing scene that mirrors the opening"
+      ],
+      "cta": "Often nothing to sell (3 of 4 videos); at most a short guide at about 7% with a back-to-it exit. Comment asks for the viewer's situation (county, house age, how bad); the next video names another old method; fixed sign-off.",
+      "length_min": [
+        12,
+        25
+      ],
+      "evidence": {
+        "videos": 4,
+        "median_views": 1950726,
+        "examples": [
+          "eliasyoderamish: KILL EVERY Mosquito The AMISH Way. SAFE For Honey Bees & Pets! (2,268,926)",
+          "berthacleanhome: The Best Way to Clean Your Shower & Tub (The Mexican Way) (1,979,018)",
+          "eliasyoderamish: The $4 Amish Fix for a Deadly Hot House (Save $3000 This Summer) (1,922,434)"
+        ]
+      }
+    },
+    {
+      "id": "uses-list",
+      "name": "One cheap thing, N jobs",
+      "title_patterns": [
+        "Put [Cheap Product] on/in Your [Place] and Watch What Happens ([N] Uses [Group] Swear By)",
+        "[Cheap Product] Kills [Pest A], [Pest B] and [Pest C], The $1 Bottle [Professionals] Hide",
+        "[N] Ways The [Culture] Use [Cheap Product] (99% of People Don't Know)",
+        "[N] Things [Culture] Households Never Throw Away ([Others] Toss Them Every Week)",
+        "Before Spending $[Big] on a New [Thing], Try This $[Small] [Household Item] Trick"
+      ],
+      "when": "Cheap household products or free household 'trash' the viewer already owns: cleaning, pests, garden, body care, car care. The single biggest video in the study is this format.",
+      "hook": "Make the title's action the first instruction (drop it in, fill the basin, look at your trash), say what the viewer will see within 30 seconds, explain the chemistry in one plain sentence, lift the shame, then promise N uses and tease the most surprising one by name.",
+      "skeleton": [
+        {
+          "beat": "do-this-now demo or riddle + what you will see",
+          "share": 0.04
+        },
+        {
+          "beat": "the chemistry in one breath + absolution",
+          "share": 0.05
+        },
+        {
+          "beat": "N-uses promise + two named teasers + host name and mission",
+          "share": 0.04
+        },
+        {
+          "beat": "product pitch bridged from the first honest word",
+          "share": 0.02
+        },
+        {
+          "beat": "uses 1-3: recipe, dose, wait time, what you will see",
+          "share": 0.24
+        },
+        {
+          "beat": "halfway pause: the pattern behind the uses + re-tease",
+          "share": 0.04
+        },
+        {
+          "beat": "the middle uses",
+          "share": 0.22
+        },
+        {
+          "beat": "last use: the surprise or the 'truth item'",
+          "share": 0.08
+        },
+        {
+          "beat": "safety rules / never-mix list",
+          "share": 0.06
+        },
+        {
+          "beat": "honest limits: what it will not do",
+          "share": 0.06
+        },
+        {
+          "beat": "who profits: store prices vs the $1 bottle",
+          "share": 0.05
+        },
+        {
+          "beat": "one law + one action tonight",
+          "share": 0.05
+        },
+        {
+          "beat": "comment (result + county) + next product in the set + closing line",
+          "share": 0.05
+        }
+      ],
+      "item_anatomy": "150-200 words per use: 'Number N' + the problem in sensory, shame-free words, its cause, the recipe (ratio, minutes, a dollar-store tool), the step everybody skips, what you will see, the price of the store product it replaces, a warning or doctor boundary.",
+      "retention": [
+        "two or three uses teased by name in the hook ('stay for number 10'), paid with callback wording",
+        "one mental model carried through every use",
+        "halfway pause at 36-49% that shows the pattern and re-teases the last uses",
+        "'honest word' asides and a public self-correction",
+        "series references ('the fourth of the set') that make one view a binge"
+      ],
+      "cta": "Book at 11-31%, bridged from an honest word and exited with 'back to the list'; comment asks for the viewer's result + county; the next product in the set is named.",
+      "length_min": [
+        11,
+        20
+      ],
+      "evidence": {
+        "videos": 6,
+        "median_views": 1410485,
+        "examples": [
+          "hackthemexicanway: Put Hydrogen Peroxide on Your Feet and Watch What Happens (6 Uses Mexican Mothers Swear By) (6,372,524)",
+          "gardenthemexicanway: Hydrogen Peroxide Kills Roaches, Ants and Mice, The $1 Bottle Exterminators Hide (The Mexican Way) (2,749,933)",
+          "gardenthemexicanway: 10 Things Mexican Households Never Throw Away (Americans Toss Them Every Week) (1,549,947)"
+        ]
+      }
+    },
+    {
+      "id": "buy-list",
+      "name": "What to buy now",
+      "title_patterns": [
+        "[N] [Discount Store] [Category] Items That'll Be WORTH GOLD in a [Crisis]",
+        "Get Your [Appliance] Ready for [Season] — [N] Things to Buy Now",
+        "[N] [Staples] [Culture] Households Buy in Bulk, All Under $[X] at [Store]",
+        "[N] Things [Insiders] Buy at a [Store] That [Outsiders] Walk Right Past",
+        "[N] [Category] That Don't Need [Utility] (Stockpile NOW)"
+      ],
+      "when": "Seasonal, emergency or budget shopping (blackout prep, freezer stock-up, pantry staples, surplus stores); a host with a counter, shop or household past; the viewer can act on the next shop.",
+      "hook": "Open on a timed stake (a statistic, a deadline, a checkout total), name the wrong expensive fix, promise N items at a stated total, hold one hero item 'on purpose', and name the seller who profits.",
+      "skeleton": [
+        {
+          "beat": "timed stake or checkout total + the wrong expensive fix",
+          "share": 0.04
+        },
+        {
+          "beat": "promise with a total cost + hero item held + who profits",
+          "share": 0.04
+        },
+        {
+          "beat": "host credential + roadmap in the order the problem hits",
+          "share": 0.03
+        },
+        {
+          "beat": "product pitch, back to it",
+          "share": 0.02
+        },
+        {
+          "beat": "items 1-4: scene, price, how many, setup, verdict",
+          "share": 0.27
+        },
+        {
+          "beat": "halfway re-hook or bonus",
+          "share": 0.03
+        },
+        {
+          "beat": "items 5 to N-1",
+          "share": 0.38
+        },
+        {
+          "beat": "running recap + why I made you wait",
+          "share": 0.02
+        },
+        {
+          "beat": "hero item payoff",
+          "share": 0.06
+        },
+        {
+          "beat": "the quiet part: store timing, knockoffs",
+          "share": 0.04
+        },
+        {
+          "beat": "honest odds + three-move weekend plan",
+          "share": 0.04
+        },
+        {
+          "beat": "comment + share to a named person + next video + subscribe",
+          "share": 0.03
+        }
+      ],
+      "item_anatomy": "150-200 words per item: a clock-stamped second-person scene or the waste moment, what the item is and the authority or number behind it, the price to the cent and how many to buy, the exact setup or an in-store checklist, which knockoff to skip, a price-verdict closer and a teaser for the next problem.",
+      "retention": [
+        "hero item held 'on purpose', referenced 3-5 times, paid at 80-90%",
+        "a teaser naming the next problem at the end of every item",
+        "a price-verdict closer on every item",
+        "a halfway flattery re-hook for the viewers who stayed",
+        "layer or tier labels that announce escalation"
+      ],
+      "cta": "One product pitch early (2-24%) with a back-to-it exit; at the end: comment (which first + what I left off), share to a named person, next video, a benefit-framed subscribe in the last 2-5%.",
+      "length_min": [
+        14,
+        25
+      ],
+      "evidence": {
+        "videos": 6,
+        "median_views": 725870,
+        "examples": [
+          "triedtrue-p7e: Get Your Freezer Ready for Winter — 12 Things to Buy Now (1,174,052)",
+          "sutterray: 20 Heating Sources That Don't Need Electricity (Stockpile NOW) (894,254)",
+          "rhettcallahanprepping: 11 Dollar Tree Heating Items That'll Be WORTH GOLD in a Winter Blackout (765,173)"
+        ]
+      }
+    },
+    {
+      "id": "costly-habits",
+      "name": "The habits that cost you",
+      "title_patterns": [
+        "The [N] [Everyday Habits] That [Damage] Your [Expensive Thing] Years Early",
+        "Before You [Seasonal Task], Do This (Or Pay for It [Next Season])",
+        "[N] Things You MUST Do The Moment [Emergency] to [Stay Safe]",
+        "[N] Things [Insiders] Do Every [Night] That [Keep Threat Away] (Most [Audience] Don't)",
+        "[N] Things in Your [PLACE] That Are Quietly Keeping You From [Deepest Desire]"
+      ],
+      "when": "A short list (3-7) of habits or moves with rising stakes: home systems, safety, health routines, faith or family life. Fits an insider who worked for the people who send the bill, or an elder who confesses the habit.",
+      "hook": "Open on the symptom or the moment in second person with a dollar or life stake, stop the viewer's usual reaction ('before you make that call'), promise N habits ordered cheapest to costliest, and say two are probably happening in their house right now.",
+      "skeleton": [
+        {
+          "beat": "symptom scene with a stake + 'before you call'",
+          "share": 0.04
+        },
+        {
+          "beat": "insider credential + the order announced (cheapest first)",
+          "share": 0.03
+        },
+        {
+          "beat": "product pitch inside the first cliffhanger",
+          "share": 0.02
+        },
+        {
+          "beat": "habit 1: the easy one",
+          "share": 0.14
+        },
+        {
+          "beat": "habit 2: the belief everybody holds",
+          "share": 0.14
+        },
+        {
+          "beat": "step off the list: psychology, neighbours or exposé",
+          "share": 0.06
+        },
+        {
+          "beat": "habit 3: the one that feels responsible",
+          "share": 0.15
+        },
+        {
+          "beat": "habit 4: the costly one",
+          "share": 0.14
+        },
+        {
+          "beat": "last habit: the opening symptom paid off",
+          "share": 0.14
+        },
+        {
+          "beat": "recap as parallel imperatives",
+          "share": 0.04
+        },
+        {
+          "beat": "when to call a pro + the one question to ask him",
+          "share": 0.05
+        },
+        {
+          "beat": "one task this week + comment (your setting, your bill) + sign-off",
+          "share": 0.05
+        }
+      ],
+      "item_anatomy": "400-650 words per habit: the habit as you do it and why it feels right, the mechanism in plain trade language, the failure scene and its dollar cost, the upsell a technician would sell you, the fix as a metaphor, an honest caveat, a verdict line.",
+      "retention": [
+        "the cold-open symptom becomes the last item",
+        "pre-labels that type each item (the cheap one, the belief, the one that feels smart)",
+        "self-diagnosis tease ('two are happening in your house right now')",
+        "'here is what nobody tells you' inside each item + war stories from the job",
+        "stakes announced as rising with every item"
+      ],
+      "cta": "Guide plug at 13-21% inside a cliffhanger, 'no pressure', back to it; a comment that asks for a personal number (setting, bill, unit age) answered with a verdict; a conditional subscribe; catchphrase sign-off.",
+      "length_min": [
+        12,
+        22
+      ],
+      "evidence": {
+        "videos": 5,
+        "median_views": 851441,
+        "examples": [
+          "rayduttonsgarage: Before You Shut Your AC Down This Fall, Do This (Or Pay for It Next Spring) (1,126,566)",
+          "rayduttonsgarage: The 5 Thermostat Habits That Wear Out Your AC Years Early (1,105,240)",
+          "tuckerwes: 5 Things Retired Cops Do Every Night That Keep Burglars Away (Most Homeowners Don't) (851,441)"
+        ]
+      }
+    },
+    {
+      "id": "hidden-meaning",
+      "name": "What it is really telling you",
+      "title_patterns": [
+        "If Your [Pet] [Does Common Behaviour], They're Secretly Telling You THIS",
+        "Your [Pet]'s [Visible Trait] Reveals More Than You Think",
+        "The [N] Acts of Love Your [Pet] Hopes to Receive From You for Life",
+        "[Persona] Shares [N] [Signs] That Only [Appear To] People With a [Rare Virtue]",
+        "[Persona]: If You Have a [X] at Home, You Need to Hear This"
+      ],
+      "when": "Something the viewer watches every day and misreads: pets above all, also the body's signals, family members or spiritual signs. Emotional rather than numeric; a lifelong keeper or elder who says plainly what he is not (not a vet).",
+      "hook": "Open on a named animal or the viewer's own 2 a.m. moment with a mystery detail, say the usual reading is only half right, promise N meanings with the tenderest held for last, and give the humble credential.",
+      "skeleton": [
+        {
+          "beat": "frame story or 2nd-person moment + mystery detail",
+          "share": 0.04
+        },
+        {
+          "beat": "'only half right' reframe + thesis",
+          "share": 0.03
+        },
+        {
+          "beat": "promise N meanings, the tenderest held last",
+          "share": 0.02
+        },
+        {
+          "beat": "humble credential (not a vet, a lifetime of fosters)",
+          "share": 0.02
+        },
+        {
+          "beat": "meaning 1 + a small act",
+          "share": 0.13
+        },
+        {
+          "beat": "ebook pitch, said once",
+          "share": 0.03
+        },
+        {
+          "beat": "meanings 2-3 + 'only two in' re-hook",
+          "share": 0.25
+        },
+        {
+          "beat": "like/subscribe right after an emotional peak",
+          "share": 0.02
+        },
+        {
+          "beat": "meanings 4-5 + the viewer's objection voiced",
+          "share": 0.25
+        },
+        {
+          "beat": "last meaning: the frame story paid off",
+          "share": 0.12
+        },
+        {
+          "beat": "all meanings as one imperative chain",
+          "share": 0.03
+        },
+        {
+          "beat": "comment (name + spot) + next behaviour + small act tonight",
+          "share": 0.06
+        }
+      ],
+      "item_anatomy": "250-450 words per meaning: the familiar moment in second person, the owner's own search-style question, the wrong assumption, the real reason (one biology fact, number or named study), a personal anecdote, the animal's voice in one quoted line, one small timed act, a vet caution where needed.",
+      "retention": [
+        "a frame story opened at word 0 and resolved at about 90%",
+        "escalating labels ('one layer deep', 'the tenderest one')",
+        "the animal's voice in one line, 4-6 times",
+        "seeds planted mid-video (a name, a word) paid in the last 30%",
+        "likes and subscribes asked right after emotional peaks"
+      ],
+      "cta": "One ebook paragraph at 19-35% ('said once', 'everything here stays free'); like and subscribe framed as helping the next owner, placed after peaks; a comment asking for the animal's name; the next behaviour named.",
+      "length_min": [
+        14,
+        20
+      ],
+      "evidence": {
+        "videos": 5,
+        "median_views": 539872,
+        "examples": [
+          "stevecopperdogs: The 6 Acts of Love Your Dog Hopes to Receive From You for Life (1,574,772)",
+          "stevecooperpets: Your Cat’s Color Reveals More Than You Think (1,071,773)",
+          "nativeelder: Native American Elder Shares 3 Animals That Only Approach People With a Clean Heart (539,872)"
+        ]
+      }
+    },
+    {
+      "id": "insider-verdict",
+      "name": "The insider's verdict",
+      "title_patterns": [
+        "[N] Rusty [Items] in Your [Garage/Barn] Worth Thousands! (Never Sell These)",
+        "[Trade Persona] Reveals [N] BUDGET [Category] That Are WAY Better Than [Premium Benchmark]",
+        "[N] [Breeds/Models] I'd Never [Let in My House / Buy]",
+        "The Truth About [Brand A] vs [Brand B] vs [Brand C] [Category] ([Year])"
+      ],
+      "when": "Buying, selling or choosing decisions with money or regret at stake: collectibles, cuts of meat, cars, breeds, appliances. Needs an insider with years behind a counter, under cars or at auctions.",
+      "hook": "Open on a price proof or a regret statistic, promise N verdicts, plant a personal loop (the one that fooled me, the one I'd never own because it loves too hard), then the credential and an honest-odds walk-back.",
+      "skeleton": [
+        {
+          "beat": "price proof or regret stat inside 60 words",
+          "share": 0.03
+        },
+        {
+          "beat": "promise + personal open loop",
+          "share": 0.03
+        },
+        {
+          "beat": "credential + honest odds (most are not worth it)",
+          "share": 0.05
+        },
+        {
+          "beat": "primer: the tells or criteria used on every item",
+          "share": 0.05
+        },
+        {
+          "beat": "verdicts N to halfway",
+          "share": 0.3
+        },
+        {
+          "beat": "'quick pause' subscribe",
+          "share": 0.01
+        },
+        {
+          "beat": "verdicts halfway to #2 (the one that fooled me paid)",
+          "share": 0.28
+        },
+        {
+          "beat": "#1 or the grail",
+          "share": 0.08
+        },
+        {
+          "beat": "condition truth / what the expensive option does better",
+          "share": 0.05
+        },
+        {
+          "beat": "who counts on you not knowing",
+          "share": 0.05
+        },
+        {
+          "beat": "homework tonight + checklist recap",
+          "share": 0.03
+        },
+        {
+          "beat": "comment (what you found, your price) + next week + sign-off",
+          "share": 0.04
+        }
+      ],
+      "item_anatomy": "250-450 words: 'Number N' + what everybody calls it, why people pass it by, the one tell that separates cheap from valuable ('it isn't X, it's Y'), a first-person story with town and price paid then sold, the honest typical range, a three-point checklist, a gotcha.",
+      "retention": [
+        "personal open loop to a mid-list item, paid at 45-60%",
+        "proximity bets ('one of these is within ten feet of you')",
+        "an expectation reset right after every big number",
+        "progress markers ('four down, six to go')",
+        "story variety: a win, a loss, a rival's win, a keeper"
+      ],
+      "cta": "Comment 'where you're watching from' early (3-5%) and an appraisal or verdict offer at the end; a 'quick pause' subscribe at 30-55%; next week's category teased; a book is optional (one pitch at about 27%).",
+      "length_min": [
+        15,
+        23
+      ],
+      "evidence": {
+        "videos": 5,
+        "median_views": 542087,
+        "examples": [
+          "stevecopperdogs: 7 Dog Breeds Id Never Let in My House (933,673)",
+          "frankmillercuts: Butcher Reveals 7 BUDGET Meats That Are WAY Better Than Ribeye (809,530)",
+          "raydonnellycarsecrets: The Truth About Honda vs Toyota vs Hyundai Hybrids (2026) (542,087)"
+        ]
+      }
+    },
+    {
+      "id": "rules-explainer",
+      "name": "The rules, made personal",
+      "title_patterns": [
+        "WARNING: The Real [Dates] [This New Law] Hits Your [Benefit A] and [Benefit B]",
+        "Born Before [Year]? [N] [Benefit] Changes Hitting Your Birth Year In [Next Year]",
+        "[N] Things [Feared Authority] Can't Take From You — Most [Audience] Only Know 1",
+        "[AUDIENCE]: Never Tell Your [Institution] These [N] Things — Could [Feared Consequence]"
+      ],
+      "when": "High-anxiety money, benefits, tax, legal or institutional topics for older viewers; an independent explainer (no agency, no sponsor) who reads the rules so the viewer doesn't have to. Every rule must be real and checkable.",
+      "hook": "Take the scary headline the viewer has heard, say most of it is wrong, give instant relief on what does not change, reveal the hidden structure (four dates, four birth-year groups, three sentences), and plant an honest loop (one item isn't decided yet; the biggest fear comes last).",
+      "skeleton": [
+        {
+          "beat": "myth-bust of the scary headline + instant relief",
+          "share": 0.05
+        },
+        {
+          "beat": "the hidden structure + roadmap + honest loop",
+          "share": 0.03
+        },
+        {
+          "beat": "subscribe with a reason + disclaimer + host tagline",
+          "share": 0.03
+        },
+        {
+          "beat": "primer: definitions and what is NOT happening",
+          "share": 0.06
+        },
+        {
+          "beat": "unit 1: rule, who it reaches, worked dollar example, named case",
+          "share": 0.14
+        },
+        {
+          "beat": "product pitch bridged from the case",
+          "share": 0.02
+        },
+        {
+          "beat": "units 2-3",
+          "share": 0.25
+        },
+        {
+          "beat": "mid-video recap + 'the last ones are the costliest'",
+          "share": 0.02
+        },
+        {
+          "beat": "last unit: the biggest fear, myth-busted",
+          "share": 0.16
+        },
+        {
+          "beat": "free check or second pitch bridged from a second case",
+          "share": 0.02
+        },
+        {
+          "beat": "one-page recap + honesty beat (conditions vary)",
+          "share": 0.06
+        },
+        {
+          "beat": "action list: the exact calls and words for this week",
+          "share": 0.1
+        },
+        {
+          "beat": "email/comment ask + next week + disclaimer",
+          "share": 0.06
+        }
+      ],
+      "item_anatomy": "450-800 words per unit: the rule in one plain-English sentence, exactly who it reaches and who it cannot touch, a worked dollar example, the exception, a composite case with name, age and dollar figure (fear to relief), the exact words to say or form to ask for, a memory anchor.",
+      "retention": [
+        "an honest loop (one item undecided; the biggest fear held to 58-69%)",
+        "'almost nobody is explaining this' flags, 6-10 per video",
+        "named composite cases that double as pitch bridges",
+        "an anti-skip line ('your spouse may be in another group')",
+        "verbatim say / don't-say scripts"
+      ],
+      "cta": "Subscribe with a reason at 3-6%; one or two product pitches at 13-21% and 51-61%, each bridged from a case, with a refund promise; email or comment for personal situations; disclaimer at the end.",
+      "length_min": [
+        18,
+        25
+      ],
+      "evidence": {
+        "videos": 4,
+        "median_views": 280027,
+        "examples": [
+          "kevinexplainsofficial: WARNING: The Real Dates This Bill Hits Your Social Security and Medicare (434,327)",
+          "kevinexplainsofficial: Born Before 1967? 4 Social Security Changes Hitting Your Birth Year In 2027 (397,136)",
+          "lanamaynes-smartretire: 7 Things IRS Can’t Take From You — Most Retirees Only Know 1 (162,918)"
+        ]
+      }
+    },
+    {
+      "id": "truth-test",
+      "name": "The claim, tested",
+      "title_patterns": [
+        "This $[Cheap] [Old Object] Pulls FREE [Resource] From [Nothing] (No [Usual Solution] NEEDED!!)",
+        "Why Don't [Audience] Try This $[Cheap] [Object] That [Big Outcome] With No [Paid Input]?",
+        "The Truth About [Legend]... (From A [Place] Local)",
+        "There Are [N] Rules To Survive [Place]... (From A [Place] Local)",
+        "[Experts] Finally Know Why [Mystery] — Nobody Saw It Coming"
+      ],
+      "when": "Viral claims, legends, too-good-to-be-true devices and nature or science mysteries: wonder, folklore, off-grid and documentary niches. The host keeps the wonder and tells the honest number.",
+      "hook": "State the claim or mystery as fact in the first sentence (a price, a startling number about the viewer), tease two or three dated proofs or a cliffhanger, promise to show which part is real ('not a conspiracy, a single number'), then the host's name and mission - or no host at all in a documentary voice.",
+      "skeleton": [
+        {
+          "beat": "claim or mystery cold open + dated proof teases",
+          "share": 0.04
+        },
+        {
+          "beat": "host name + mission (or none in a documentary voice)",
+          "share": 0.02
+        },
+        {
+          "beat": "the story behind the claim: dated, named people",
+          "share": 0.08
+        },
+        {
+          "beat": "the mechanism in household analogies",
+          "share": 0.12
+        },
+        {
+          "beat": "the popular version corrected",
+          "share": 0.1
+        },
+        {
+          "beat": "the test or the evidence, step by step",
+          "share": 0.16
+        },
+        {
+          "beat": "the honest number + a scale comparison",
+          "share": 0.1
+        },
+        {
+          "beat": "what really works: rules, recovered methods or a build",
+          "share": 0.19
+        },
+        {
+          "beat": "safety and limits",
+          "share": 0.07
+        },
+        {
+          "beat": "callback montage of the opening proofs + wonder kept",
+          "share": 0.07
+        },
+        {
+          "beat": "comment task (a measured number or local sighting) + named next episode",
+          "share": 0.05
+        }
+      ],
+      "item_anatomy": "Sections, not items: a plain question, a household analogy, the exact part, number or named source, the pitfall or popular myth, the correction, an honest number with a scale comparison. When it becomes a list (rules, recovered methods), each unit pairs the legend or claim with the plain fact and what to do.",
+      "retention": [
+        "two or three dated proofs teased in the first 30 seconds and paid across the video",
+        "a planted question answered at 40-60%",
+        "'remember him, we come back to him' callbacks",
+        "a hypothesis rejected out loud",
+        "an honest-numbers section that corrects other videos"
+      ],
+      "cta": "5 of 8 videos sell nothing and most skip the subscribe; the comment task asks for a measured number or a local sighting; the next episode is named; a book or membership appears only after an age or means objection (44-45%).",
+      "length_min": [
+        15,
+        25
+      ],
+      "evidence": {
+        "videos": 8,
+        "median_views": 431528,
+        "examples": [
+          "glenpritchardbuilds: This $12 OLD TV ANTENNA Pulls FREE Power From The Air (No Solar NEEDED!!) (1,349,513)",
+          "glenpritchardbuilds: $30 TESLA ROOF ANTENNAS Generate Power From Thin Air?! (No Solar Needed?) (708,791)",
+          "jhonconstruction: Why Don't Seniors Try This $10 Bucket of Salt That Heats a Room All Winter With No Power? (561,186)"
+        ]
+      }
+    },
+    {
+      "id": "elder-lessons",
+      "name": "The hard truths",
+      "title_patterns": [
+        "The Hardest Stage of Life Is Between [Age] and [Age]. Here's Why!",
+        "[N] [Culture] [Topic] Lessons EVERYONE Learns Too Late",
+        "[N] Ugly Habits in [Life Stage] That Make People Avoid You (But They Are Afraid to Tell You)",
+        "The [Time-of-Day] HABITS My Mother Kept That Brought [Desired Thing] Into Our House"
+      ],
+      "when": "Ageing, family, faith, downsizing and regret: niches where the viewer wants company and recognition more than data. A peer or elder who confesses; slow, warm, no hard sell.",
+      "hook": "Open on a feeling the viewer has but can't name, or a sensory memory; absolve them (you blame yourself for what happens to almost everybody); promise N truths 'not to frighten you'; the elder's age and losses carry the authority, a name is optional.",
+      "skeleton": [
+        {
+          "beat": "the unnamed feeling or a memory scene",
+          "share": 0.03
+        },
+        {
+          "beat": "absolution + promise ('not to frighten you')",
+          "share": 0.03
+        },
+        {
+          "beat": "persona: age, losses, lineage",
+          "share": 0.02
+        },
+        {
+          "beat": "truths 1-2: confession, insight, tiny practice",
+          "share": 0.24
+        },
+        {
+          "beat": "truths 3-4: the ones nobody likes to talk about",
+          "share": 0.24
+        },
+        {
+          "beat": "the deepest truths, with a redemption story",
+          "share": 0.3
+        },
+        {
+          "beat": "belief statement or the part held back",
+          "share": 0.05
+        },
+        {
+          "beat": "reassurance: you are not failing",
+          "share": 0.04
+        },
+        {
+          "beat": "thanks + one practice this week",
+          "share": 0.03
+        },
+        {
+          "beat": "optional comment question (family tradition + county) + farewell",
+          "share": 0.02
+        }
+      ],
+      "item_anatomy": "160-350 words per truth: an ordinal + a characterising label, a second-person scene of the slow change, the narrator's own confession or a family scene with one quoted line, the insight as a reversal, a not-X-but-Y aphorism, one tiny weekly practice.",
+      "retention": [
+        "escalating chapter labels (the hardest, the one rarely admitted)",
+        "at least one first-person confession per item",
+        "redemption micro-arcs (he changed, they came back)",
+        "attention commands and 'friends' address, 4-5 times",
+        "a held-back reframe or twist after the list"
+      ],
+      "cta": "Little or none: 2 of 4 have no comment ask; at most a soft share ask, one book at about 18%, or a comment asking for a family tradition + county. The trust is the product.",
+      "length_min": [
+        15,
+        22
+      ],
+      "evidence": {
+        "videos": 4,
+        "median_views": 1184665,
+        "examples": [
+          "thejapanesemethod0: 11 Japanese Decluttering Lessons EVERYONE Learns Too Late (1,865,140)",
+          "candleofwisdom: The Hardest Stage of Life Is Between 65 and 75. Here’s Why! (1,443,641)",
+          "candleofwisdom: 13 Ugly Habits in Old Age That Make People Avoid You (But They Are Afraid to Tell You) (925,689)"
+        ]
+      }
+    },
+    {
+      "id": "audience-recipes",
+      "name": "N easy dinners for [audience]",
+      "title_patterns": [
+        "[N] One-[Vessel] Dinners for [Audience] (Nothing to [Chore])",
+        "[N] [Low-Effort Method] Dinners for [Audience in a Hard Situation] - No [Chore], No [Chore]",
+        "[N] Cheap [N]-Ingredient [Appliance] Dinners for [Audience]",
+        "[N] [Vessel] Dinners for [Audience] (No [Pain])"
+      ],
+      "when": "Practical recipes for a named audience with a real constraint (living alone, aging hands, a small budget, one pan). No villain needed; the constraint is the hook.",
+      "hook": "Name the real pain in two sentences (it was never the cooking; it's the sink, the chopping, recipes built for six), promise N dinners under a hard constraint, tease one by number, and start the first item inside 110 words.",
+      "skeleton": [
+        {
+          "beat": "the real pain in two sentences",
+          "share": 0.02
+        },
+        {
+          "beat": "constraint promise + one numbered teaser",
+          "share": 0.02
+        },
+        {
+          "beat": "the master rule(s) taught before item 1",
+          "share": 0.06
+        },
+        {
+          "beat": "dinners 1-3 on a rigid recipe card",
+          "share": 0.27
+        },
+        {
+          "beat": "dinners 4-6 + the dish that explains the whole video",
+          "share": 0.27
+        },
+        {
+          "beat": "dinners 7-9, the teased one included",
+          "share": 0.24
+        },
+        {
+          "beat": "#10: the formula behind all of them",
+          "share": 0.06
+        },
+        {
+          "beat": "'the real thing': the hardest hour of the day, dignity",
+          "share": 0.03
+        },
+        {
+          "beat": "recap + 'which one first?' + conditional subscribe + caring sign-off",
+          "share": 0.03
+        }
+      ],
+      "item_anatomy": "250-330 words per dinner with spoken headers: 'Number N, [dish]' + why it earns its slot, what you need (single portions), how you make it (temperature, minutes, a 'because' for each step), a permission or insight aside, three swaps, leftovers or cost math, a serving line that returns to the promise.",
+      "retention": [
+        "one numbered teaser in the hook paid by name at 60-80%",
+        "a one-line pre-tease before each new number",
+        "a labelled 'worth knowing' insight in every item",
+        "permission lines that answer shame and loneliness",
+        "#10 'the formula' turns the list into a reusable system"
+      ],
+      "cta": "No product in any of the 4 videos; 'which one first?' or 'what's in your freezer + your county' in the last 3%; a conditional subscribe; a caring sign-off; the next vessel teased.",
+      "length_min": [
+        15,
+        20
+      ],
+      "evidence": {
+        "videos": 4,
+        "median_views": 378954,
+        "examples": [
+          "seniorkitchenclub: 10 One-Pan Dinners for Seniors Living Alone (Nothing to Scrub) (566,766)",
+          "denisetexas: 10 Dump and Bake Dinners for Seniors Living Alone - No Chopping, No Stirring (434,581)",
+          "seniorkitchenclub: 10 Loaf Pan Dinners for Seniors Living Alone (No Leftovers) (323,327)"
+        ]
+      }
+    }
+  ]
+}

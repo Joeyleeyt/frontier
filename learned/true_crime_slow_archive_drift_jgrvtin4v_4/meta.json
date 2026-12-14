@@ -1,0 +1,78 @@
+{
+ "id": "true_crime_slow_archive_drift_jgrvtin4v_4",
+ "status": "auto",
+ "kind": "reflearn",
+ "version": "1.1-reflearn",
+ "genre": "true_crime",
+ "niche_tags": [
+  "parachute",
+  "ransom money",
+  "boeing 727",
+  "flight manifest",
+  "composite sketch",
+  "forest terrain",
+  "airline stairs",
+  "fbi case file"
+ ],
+ "fits": [
+  "true_crime",
+  "mystery"
+ ],
+ "avoid": [
+  "sports",
+  "gaming",
+  "tech",
+  "internet"
+ ],
+ "tones": [
+  "tense",
+  "curious"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "Slow Archive Drift",
+ "reference": "10 Unsolved Mysteries That Will Make You Question Reality (JGrVtIn4V-4)",
+ "video": "JGrVtIn4V-4",
+ "views": 473512,
+ "ratio": 20.59,
+ "channel_hidden": true,
+ "channel_key": "9872c64626f9",
+ "briefs": [],
+ "first_title": "D.B. Cooper: The Hijacker Who Jumped and Vanished",
+ "titles": [
+  "d-b-cooper-the-hijacker-who-jumped-and-vanished"
+ ],
+ "written": "2026-10-14 16:48",
+ "valid": {
+  "browser": true,
+  "kept": [
+   "cold_title",
+   "evidence_label",
+   "docked_compari",
+   "case_file_stam",
+   "route_drift",
+   "ledger_count"
+  ],
+  "critique": {
+   "score": 5,
+   "verdict": "The kit has the right archival bones but several scenes read flat, generic, or cramped compared to the reference's bold legible focal points.",
+   "problems": [
+    "evidence_label: label block sits at bottom edge (top 934px of 1080) with no scrim margin beyond a single gradient start at 700px — against a bright frame it can wash out; reference always frames the face/subject with a crisp bordered box plus caption, giving a clear focal anchor, while ours only offers a text stack with no visual frame around the photographic subject itself.",
+    "docked_compari: panel chip labels ('SEATTLE-TACOMA AIRPORT') are tiny (18px) in a thin corner tag that's easy to miss next to a full HD composite portrait; reference's docked comparison uses a bold magenta/neon outline box directly around the compared face so the viewer instantly sees what's being matched — ours has no visual bounding emphasis tying label to the actual compared region.",
+    "case_file_stam: the index card is 420x260 in a 1920x1080 frame — quite small and pushed to the right (left:1380) over a dim vignette; the card's 15-40px text is legible but the overall card reads as a minor prop rather than the hero evidence document the reference's handwriting/label close-ups imply.",
+    "ledger_count: number block is centered in a 700px-wide column with font capped at 64px — modest scale for a 'hero number' reveal; the reference's ransom/figure beats use near full-width dramatic type. 64px against 1920px canvas is visually small for the single most important data point in the scene.",
+    "route_drift: waypoint name labels use FL (Anton) at only 32px and notes at 18px, both anchored close to a small 16px accent dot — on a sprawling 1920x1080 map this text can look thin/lost relative to the map's visual complexity (coastlines, grid, peaks).",
+    "cold_title: kicker/date text at 22px with huge letter-spacing (.42em) against a 1920px canvas may look sparse and could clip or feel under-weighted relative to the massive 120px title, creating an imbalanced two-tier hierarchy versus the reference's single bold confident title card."
+   ],
+   "after": {
+    "score": 7,
+    "verdict": "The kit consistently applies clean, legible overlay typography and documentary-style framing across all scene types, but it favors static, well-composed graphic cards over the reference's signature messy, off-kilter, multi-layer collage overlays, making it feel more polished-corporate than the viral"
+   }
+  }
+ },
+ "minutes": 18.91,
+ "usd": 0.0054
+}

@@ -1,0 +1,91 @@
+{
+ "id": "brand-empire-maps",
+ "title": "McDonald's business documentary (warm map world)",
+ "source": "Robin's screen recording 2026-10-21 22.00.24",
+ "given": "Robin 2026-10-21",
+ "vibes": [
+  "brand",
+  "company",
+  "business",
+  "empire",
+  "franchise",
+  "restaurant",
+  "chain",
+  "store",
+  "fast food",
+  "revenue",
+  "profit",
+  "market",
+  "global",
+  "expansion",
+  "ceo",
+  "founder",
+  "billion dollar",
+  "worth",
+  "značk",
+  "firm",
+  "byznys",
+  "podnik",
+  "řetěz",
+  "obchod",
+  "tržb",
+  "zisk",
+  "marka",
+  "firma",
+  "biznes",
+  "sieć",
+  "marke",
+  "unternehmen",
+  "konzern"
+ ],
+ "look": {
+  "group": "page",
+  "group2": "painted",
+  "palette": [
+   "#E8642C",
+   "#F5EBDD",
+   "#B5121B"
+  ],
+  "framing": "the world as one warm, monochrome orange map: places glow, photo cards float above them, the brand's real logos stand on pins on a golden globe",
+  "type": "clean geometric sans for figures (\"> 40,000 restaurants\"), the brand's own logo instead of its name",
+  "grade": "warm, saturated, soft shadows"
+ },
+ "pacing": {
+  "cuts_per_min": 9.0,
+  "continuous_moves": true
+ },
+ "devices": {
+  "place": [
+   "showcase.red_flood_map",
+   "showcase.occluder_to_map",
+   "cobra.place_card",
+   "gallery.occluder_dolly"
+  ],
+  "number": [
+   "gallery.roofline_number",
+   "pages.number_count",
+   "gallery.x_number_portal"
+  ],
+  "document": [
+   "pages.marker_read",
+   "pages.headline_brush",
+   "cobra.document_proof"
+  ],
+  "list": [
+   "gallery.wall_truck",
+   "showcase.photo_cascade"
+  ],
+  "person_intro": [
+   "faces.backlit_hero",
+   "cobra.intro_name_date"
+  ],
+  "versus": [
+   "roster.versus_split"
+  ],
+  "turn": [
+   "cobra.x_rise_fall",
+   "cobra.coin_shatter"
+  ]
+ },
+ "notes": "A company's story on one warm map world: the countries it reaches glow, figures land on the map (\"> 40,000 restaurants\"), photo cards of real places float above their spot, a real article is highlighted in marker yellow; the brand's real logos, never icons."
+}

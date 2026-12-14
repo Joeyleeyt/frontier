@@ -1,0 +1,136 @@
+{
+ "_template": "intel.decode_photo",
+ "_slots": {
+  "place": "assets/places/depository.jpg",
+  "title": "The mastermind"
+ },
+ "_options": {
+  "mode": "scramble"
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.6,
+ "duration": 2.6,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/places/depository.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "wad_finish",
+   "id": "wad",
+   "t": 0.0,
+   "dur": 2.6,
+   "pose_fps": 15,
+   "scan": 0.035
+  },
+  {
+   "skill": "scramble_decode_title",
+   "id": "title",
+   "t": 0.5,
+   "text": "THE MASTERMIND",
+   "font": "Anton",
+   "lock0": 0.6,
+   "lock1": 1.07
+  },
+  {
+   "skill": "camera_decay_ramp",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 2.6,
+   "target": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "zoom_from": 1.1,
+   "zoom_tau": 1.2,
+   "cut": false
+  },
+  {
+   "skill": "vignette_close",
+   "id": "vig",
+   "t": 1.7,
+   "dur": 0.7
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 2.6,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 2.6,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "fit": "cover",
+   "at": [
+    0.5,
+    0.5
+   ],
+   "cover_from": 0.0,
+   "tags": [
+    "plate"
+   ],
+   "grade": {
+    "b": 0.7,
+    "c": 1.08,
+    "s": 0.6
+   },
+   "opaque": true
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "dof": {
+  "strength": 0
+ },
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_c",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.decode_photo (python3 -m xedit.library.expand spec intel.decode_photo OUT.json); paths relative to this file"
+}

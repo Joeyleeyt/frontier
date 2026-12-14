@@ -1,0 +1,101 @@
+{
+ "_template": "roster.hero_name",
+ "_slots": {
+  "hero": "assets/roster/hero/stalin_colour_bust.png",
+  "name": "Ioseb Jughashvili"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.5,
+ "duration": 3.5,
+ "seed": 7,
+ "background": "#07090A",
+ "images": {
+  "hero": {
+   "src": "../assets/roster/hero/stalin_colour_bust.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "rs_ground",
+   "id": "dust",
+   "t": 0.0,
+   "style": "dust",
+   "z": 3,
+   "tag": "ground"
+  },
+  {
+   "skill": "hero_rise",
+   "id": "hero",
+   "t": 0.0,
+   "subject": "hero",
+   "push": [
+    [
+     0.8,
+     1.0
+    ],
+    [
+     3.5,
+     1.035,
+     "linear"
+    ]
+   ]
+  },
+  {
+   "skill": "name_type_lowerthird",
+   "id": "name",
+   "t": 0.8999,
+   "text": "IOSEB JUGHASHVILI",
+   "at": [
+    0.5,
+    0.775
+   ],
+   "size": 146,
+   "cps": 14
+  }
+ ],
+ "roster": true,
+ "roster_post": {
+  "scan": 0.05,
+  "period": 3,
+  "dust": 0.45
+ },
+ "post": {
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "roster"
+ ],
+ "_about": "example spec of library template roster.hero_name (python3 -m xedit.library.expand spec roster.hero_name OUT.json); paths relative to this file"
+}

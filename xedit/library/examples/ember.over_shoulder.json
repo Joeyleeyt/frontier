@@ -1,0 +1,168 @@
+{
+ "_template": "ember.over_shoulder",
+ "_slots": {
+  "place_a": "assets/places/street_rain.jpg",
+  "place_b": "assets/places/courtroom.jpg",
+  "back": "assets/props/suit_back.png",
+  "caption": [
+   "Worse Than",
+   "Murder"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.4,
+ "duration": 4.4,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place_a": {
+   "src": "../assets/places/street_rain.jpg",
+   "max": 2400
+  },
+  "place_b": {
+   "src": "../assets/places/courtroom.jpg",
+   "max": 2400
+  },
+  "back": {
+   "src": "../build/tone/319f390fc7f34f41.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene_a",
+   "t": 0.0,
+   "dur": 1.2,
+   "plate": "place_a",
+   "grade": "ember_night",
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.014,
+   "pivot": [
+    0.48,
+    0.58
+   ],
+   "dust": 8
+  },
+  {
+   "skill": "ember_occluder_pan",
+   "id": "pan",
+   "t": 1.0,
+   "dur": 3.0,
+   "occluder": "back",
+   "person": true,
+   "rest_x": 0.21,
+   "occluder_z": 0.62,
+   "occluder_h": 1.12,
+   "occluder_y": 0.6,
+   "occluder_blur": 2.5,
+   "peak_at": 0.62,
+   "tail_tau": 0.8,
+   "next": {
+    "id": "scene_b",
+    "plate": "place_b",
+    "frame": [
+     0.56,
+     0.5,
+     1.06
+    ],
+    "dur": 3.4000000000000004,
+    "push": 0.024,
+    "push_tau": 1.5,
+    "pivot": [
+     0.66,
+     0.42
+    ],
+    "dust": 30,
+    "lights": [
+     {
+      "u": 0.07,
+      "v": 0.08,
+      "r": 0.18,
+      "alpha": 0.18,
+      "color": "#FFE2B0",
+      "flicker": 0.02
+     }
+    ]
+   }
+  },
+  {
+   "skill": "ember_caption",
+   "id": "cap",
+   "t": 2.6,
+   "lines": [
+    {
+     "text": "Worse Than",
+     "cap": 0.055,
+     "weight": 500,
+     "color": "#E2E4E2"
+    },
+    {
+     "text": "Murder",
+     "cap": 0.095,
+     "weight": 700,
+     "color": "#E2E4E2"
+    }
+   ],
+   "at": [
+    0.56,
+    0.12
+   ],
+   "align": "left",
+   "ref_t": 3.4
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.over_shoulder (python3 -m xedit.library.expand spec ember.over_shoulder OUT.json); paths relative to this file"
+}

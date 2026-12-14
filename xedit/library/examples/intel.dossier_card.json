@@ -1,0 +1,175 @@
+{
+ "_template": "intel.dossier_card",
+ "_slots": {
+  "place": "assets/intel/places/pyongyang_square.jpg",
+  "photo": "assets/intel/people/ac_nose.jpg",
+  "seal": "assets/intel/kit/seal_kr.png",
+  "label": "KAL",
+  "lines": [
+   "KAL 858",
+   "Boeing 707",
+   "115 on board",
+   "29 Nov 1987"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/intel/places/pyongyang_square.jpg",
+   "max": 2400
+  },
+  "photo": {
+   "src": "../assets/intel/people/ac_nose.jpg",
+   "max": 1800
+  },
+  "seal": {
+   "src": "../assets/intel/kit/seal_kr.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.5,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 3.2
+  },
+  {
+   "skill": "lib_ix",
+   "id": "card",
+   "t": 0.0,
+   "wrap": "dossier_card",
+   "fonts": {
+    "InterVar": "Courier Prime",
+    "Lora": "Courier Prime",
+    "Courier Prime": "Courier Prime",
+    "EB Garamond": "Courier Prime"
+   },
+   "x": 0,
+   "y": 20,
+   "w": 800,
+   "h": 355,
+   "seal": "seal",
+   "photo": "photo",
+   "label": "KAL",
+   "lines": [
+    "KAL 858",
+    "Boeing 707",
+    "115 on board",
+    "29 Nov 1987"
+   ],
+   "text_t": 0.3,
+   "size": 30,
+   "pitch": 1.78,
+   "fill": "#1E0207"
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 3.2,
+   "x": 0,
+   "y": 0,
+   "zoom": 1,
+   "drift": [
+    -30,
+    0
+   ],
+   "entry": {
+    "dir": [
+     0,
+     1
+    ],
+    "dist": 450,
+    "T": 1.8,
+    "p": 2.16,
+    "fast": 0.25,
+    "tau_fast": 0.07
+   },
+   "whip_max": 200
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.2,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.2,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 3000,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 3,
+   "op": 1,
+   "grade": {
+    "b": 0.42,
+    "c": 1.05,
+    "s": 0.55
+   },
+   "tags": [
+    "plate"
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.dossier_card (python3 -m xedit.library.expand spec intel.dossier_card OUT.json); paths relative to this file"
+}

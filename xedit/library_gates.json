@@ -1,0 +1,43 @@
+{
+ "made": "2026-10-15 18:14",
+ "rule": "motion_audit.py at the template's MAX duration: any 1.5 s with mean |diff| < 3 on 160x90 grey, or >= 2 consecutive black/empty grid frames (gates.scan rules)",
+ "fail": {
+  "ember.ink_swap": "black / empty frames at [1.1, 1.6] (>= 0.5 s)",
+  "gambit.board_end": "black / empty frames at [4.1, 4.15] (>= 0.5 s)",
+  "gambit.chapter_slam": "black / empty frames at [0.6, 1.1] (>= 0.5 s)",
+  "gambit.countdown": "still 1 x 1.5 s at max dur (worst d 2.86)",
+  "intel.flight_map": "black / empty frames at [0.1, 0.6, 1.1, 1.6, 2.1, 2.6, 3.05, 3.1, 3.6, 4.1, 4.55] (>= 0.5 s)",
+  "intel.map_callouts": "black / empty frames at [0.1, 0.6, 1.1, 1.6, 2.1, 2.6, 3.05, 3.1, 3.6, 4.1, 4.55] (>= 0.5 s)",
+  "intel.unknown_collage": "black / empty frames at [0.1, 0.6] (>= 0.5 s)",
+  "pages.date_portrait_open": "black / empty frames at [0.1, 0.6, 1.1] (>= 0.5 s)",
+  "roster.camps_arrows": "black / empty frames at [0.1, 3.1, 5.1, 5.6, 5.95] (>= 0.5 s)",
+  "roster.colour_drain": "black / empty frames at [3.6, 3.75] (>= 0.5 s)",
+  "roster.crowd_rise": "black / empty frames at [0.1, 0.6] (>= 0.5 s)",
+  "roster.list_intro": "black / empty frames at [0.1, 0.6, 1.1, 12.1, 12.45] (>= 0.5 s)",
+  "showcase.case_folder": "black / empty frames at [8.1, 8.6, 8.95] (>= 0.5 s)",
+  "showcase.iris_out": "black / empty frames at [4.1, 4.55] (>= 0.5 s)",
+  "showcase.officer_swap": "black / empty frames at [0.1, 0.6, 1.1, 1.6, 2.1] (>= 0.5 s)",
+  "showcase.unknown_card": "black / empty frames at [0.1, 0.6, 1.1, 1.6, 2.1] (>= 0.5 s)"
+ },
+ "soft": {
+  "cobra.arrest_bars": "one dark frame at [3.95] (an entry over the dark ground / an end fade)",
+  "cobra.coin_money": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "cobra.coin_shatter": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "cobra.iris_flashback": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "ember.verdict_tear": "one dark frame at [1.6] (an entry over the dark ground / an end fade)",
+  "intel.flight_dossier": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "intel.neon_mark": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "intel.newspaper_flyin": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "intel.red_strings": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "intel.unmask": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "pages.quote_select": "one dark frame at [5.95] (an entry over the dark ground / an end fade)",
+  "roster.hero_name": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "roster.hook_title": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "roster.polaroid_lineup": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "roster.red_drips": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "roster.string_board": "one dark frame at [13.95] (an entry over the dark ground / an end fade)",
+  "roster.versus_split": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "showcase.dossier_photo": "one dark frame at [0.1] (an entry over the dark ground / an end fade)",
+  "showcase.network_board": "one dark frame at [0.1] (an entry over the dark ground / an end fade)"
+ }
+}

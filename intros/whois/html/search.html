@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#fff;}
+body{width:1280px;height:800px;position:relative;overflow:hidden;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;}
+#mark{position:absolute;top:22px;left:0;width:1280px;text-align:center;font:700 168px "Arial Rounded MT Bold",Arial,sans-serif;letter-spacing:-4px;transform:translateX(60px)}
+#mark span:nth-child(1){color:#4285f4}#mark span:nth-child(2){color:#ea4335}#mark span:nth-child(3){color:#fbbc05}
+#mark span:nth-child(4){color:#4285f4}#mark span:nth-child(5){color:#34a853}#mark span:nth-child(6){color:#ea4335}
+#box{position:absolute;left:-30px;top:262px;width:1400px;border-top:1px solid #dadce0;}
+#box.card{left:70px;width:1300px;top:250px;border:1px solid #dfe1e5;border-radius:26px 0 0 26px;box-shadow:0 2px 8px rgba(32,33,36,.18);background:#fff;border-right:none}
+.row{position:relative;height:90px;display:flex;align-items:center;font-size:36px;color:#202124;white-space:pre}
+.row.q{height:100px;font-size:40px}
+.ico{width:36px;height:36px;margin:0 38px 0 48px;flex:none}
+.q .ico{width:40px;height:40px}
+.row.hl{background:#e8eaed}
+.row.bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#1a5fd6}
+.sel{background:#3367d6;color:#fff}
+.grey{color:#70757a}
+.b{font-weight:700}
+.cur{display:inline-block;width:2px;height:44px;background:#202124;vertical-align:-8px;margin-left:1px}
+.cur.off{visibility:hidden}
+#ptr{position:absolute;width:24px;height:36px;opacity:.92}
+</style></head><body>
+<div id="mark"><span>S</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span></div>
+<div id="box"></div>
+<svg id="ptr" viewBox="0 0 12 19" style="display:none"><path d="M1 1 L1 15 L4.6 11.6 L7.1 17.6 L9.4 16.6 L6.9 10.8 L11.6 10.8 Z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
+<script>
+const MAG='<svg class="ico" viewBox="0 0 24 24"><path fill="#9aa0a6" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>';
+const QMAG=MAG.replace('#9aa0a6','#5f6368');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+window.setState=function(st){
+  const box=document.getElementById('box');
+  document.getElementById('mark').style.top=st.card?'-48px':'22px';
+  box.className=st.card?'card':'';
+  let h='<div class="row q">'+QMAG+'<span>'+esc(st.q)+'</span>'+(st.sel?'<span class="sel">'+esc(st.sel)+'</span>':'')+(st.cursor===undefined?'':'<span class="cur'+(st.cursor?'':' off')+'"></span>')+'</div>';
+  (st.sugg||[]).forEach((s,i)=>{
+    const cls='row'+(i===st.hl?' hl':'')+(i===st.hl&&st.bar?' bar':'');
+    let t=esc(s.t); if(s.b){t=t.replace(esc(s.b),'<span class="b">'+esc(s.b)+'</span>')}
+    h+='<div class="'+cls+'">'+MAG+'<span>'+t+'</span>'+(s.g?'<span class="grey"> - '+esc(s.g)+'</span>':'')+'</div>';
+  });
+  box.innerHTML=h;
+  const p=document.getElementById('ptr');
+  if(st.ptr){p.style.display='block';p.style.left=st.ptr[0]+'px';p.style.top=st.ptr[1]+'px'} else p.style.display='none';
+  // where the query text sits (for camera framing)
+  const r=box.querySelector('.row.q span').getBoundingClientRect();
+  const r2=box.querySelector('.row.q').getBoundingClientRect();
+  return {qx:r.left,qy:r.top,qh:r.height,rowTop:r2.top,rowH:r2.height};
+}
+</script></body></html>

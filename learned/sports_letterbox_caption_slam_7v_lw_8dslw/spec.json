@@ -1,0 +1,209 @@
+{
+ "style_name": "Letterbox Caption Slam",
+ "grammar": "Real photos and stadium footage carry the film, and the type is the device. Heavy, condensed, uppercase labels sit in hard black bars or pinned to a photo's edge, and they arrive with a short mechanical snap, not a drift. Age and era labels act as the spine, shown as paired photos or stamped slabs, so a viewer can read the years in a glance. Stats and titles land as big yellow numbers and phrases over black ribbons, each hit paired with a sub-bass impact. Red pointer rings and arrows mark one exact subject for a beat, then leave. Captions stay small and low, and every graphic sits above the bottom 13 percent. Footage is never burned on, and each clip plays once.",
+ "rules": [
+  "Photos and footage stay sharp and real; graphics sit on black bars or ribbons, never over a face.",
+  "Each device appears once per beat and leaves before the next; no two identical layouts run back to back.",
+  "Age and year labels are short numerals in a yellow slab; name facts go in the black bar.",
+  "Stats are yellow numbers on a dark ribbon, and every stat reveal gets one sub-bass hit.",
+  "Pointer rings and arrows target a single subject for 1.5 to 2 seconds, then clear.",
+  "Type snaps in with a hard cut-scale, no bounce; everything exits by a short wipe or cut.",
+  "Captions are small yellow words with a black outline, one or two at a time, above the bottom 13 percent.",
+  "Text names facts only: names, places, dates, numbers, one to six words."
+ ],
+ "palette": {
+  "ground": "#0B0B0D",
+  "ink": "#FFFFFF",
+  "accent": "#FFEA00",
+  "accent2": "#E50914",
+  "muted": "#8A8F98"
+ },
+ "type": {
+  "hero": {
+   "font": "Anton",
+   "weight": 800,
+   "case": "upper",
+   "size_px": 140,
+   "look": "Tall condensed stacked lines, white or yellow with a hard black outline, tight leading, slammed on with no drift."
+  },
+  "label": {
+   "font": "Barlow Condensed",
+   "weight": 600,
+   "case": "upper",
+   "size_px": 38,
+   "look": "Compact bold caps in a black bar or yellow slab, tracked slightly, sitting flush to a photo edge."
+  },
+  "mono": {
+   "font": "Courier Prime",
+   "look": "Small grey typewritten archive dates and credits in the top-right corner, 14px, low contrast."
+  }
+ },
+ "signatures": [
+  {
+   "id": "age_pair",
+   "name": "Age Pair Split",
+   "serves": "a person at two ages or two eras, such as Vardy at 24 and at 29",
+   "layout": "Two real photos side by side, each 900x506 px, at x=0-900 and x=1020-1920, y=120-626. A yellow slab 420x84 px sits flush to the bottom-left of each photo at y=540, holding the age label in black Anton 56px.",
+   "motion": "0.0-0.3 s: left photo cuts in with a short horizontal wipe. 0.3-0.5 s: right photo wipes in. 0.5-0.8 s: both slabs snap on. Hold to 3.4 s, then both cut out together.",
+   "colour": "#FFEA00 slab, #0B0B0D text, #FFFFFF outline",
+   "type": "Anton 56px uppercase for the age number; Barlow Condensed 600 38px uppercase for the subject name below each photo",
+   "ground": "footage sharp",
+   "needs": "photo",
+   "seconds": 4.0
+  },
+  {
+   "id": "club_band",
+   "name": "Club Ribbon Crest",
+   "serves": "a club, league or small-town origin, such as a non-league side",
+   "layout": "Real photo fills the frame. A black band 1920x150 px sits at y=640-790. The club crest (real, 120px) sits at x=60, y=650, and the club name runs in yellow to its right at x=210, vertically centred in the band.",
+   "motion": "0.0-0.25 s: band wipes in left to right. 0.25-0.45 s: crest scales from 0.9 to 1.0 with a cut. Hold to 2.6 s, then band wipes out right.",
+   "colour": "#0B0B0D band, #FFEA00 name, #E50914 thin rule under the band",
+   "type": "Barlow Condensed 600 38px uppercase for the name; no more than four words",
+   "ground": "footage sharp",
+   "needs": "photo",
+   "seconds": 3.0
+  },
+  {
+   "id": "letterbox_slam",
+   "name": "Letterbox Stamp",
+   "serves": "an award, title or role the subject held",
+   "layout": "Real stadium footage letterboxed to 1920x810 px at y=135-945, with black bars above and below. Two stacked Anton lines, each 120px, sit centred inside the bottom black bar at y=955-1065, which is kept clear of captions by holding the stamp inside the bar only for the title.",
+   "motion": "0.0-0.12 s: text cuts in at 1.12x scale and snaps to 1.0x in one frame. 0.12-0.9 s: static hold. 0.9-1.0 s: a single 1-frame chromatic offset flash, then a cut. No shake.",
+   "colour": "#FFEA00 text, #000000 outline, #0B0B0D bar",
+   "type": "Anton 120px uppercase, two lines, tight leading",
+   "ground": "footage sharp",
+   "needs": "footage",
+   "seconds": 4.0
+  },
+  {
+   "id": "pulse_ring",
+   "name": "Pulse Focus Ring",
+   "serves": "one specific moment or body part, such as the boot that struck the ball",
+   "layout": "Real footage or photo at full frame. A red ring 220px diameter, 6px stroke, centred on the target, with a short red arrow entering from the lower-left at 45 degrees.",
+   "motion": "0.0-0.35 s: arrow slides in 60px and stops. 0.35-0.45 s: ring snaps in at full size. Ring pulses 1.0 to 1.08 twice over 1.4 s. 2.0-2.3 s: ring and arrow cut out together.",
+   "colour": "#E50914 ring and arrow, #FFFFFF 2px inner keyline",
+   "type": "none",
+   "ground": "footage sharp",
+   "needs": "footage",
+   "seconds": 2.5
+  },
+  {
+   "id": "stat_ribbon",
+   "name": "Odds Ribbon",
+   "serves": "a number that carries the story, such as the 5000-1 odds",
+   "layout": "A black ribbon 1200x200 px centred at y=420-620. The yellow number is 260px tall, centred inside the ribbon, with a small white label line under it at y=640.",
+   "motion": "0.0-0.15 s: number snaps in at 1.2x scale and settles to 1.0x in one frame, with a sub-bass hit at 0.0 s. 0.15-2.6 s: hold. 2.6-2.9 s: ribbon wipes out left.",
+   "colour": "#FFEA00 number, #0B0B0D ribbon, #FFFFFF label, #E50914 underline",
+   "type": "Anton 260px for the number; Barlow Condensed 600 36px uppercase for the label",
+   "ground": "footage blurred",
+   "needs": "none",
+   "seconds": 3.0
+  },
+  {
+   "id": "huddle_card",
+   "name": "Group Card Sweep",
+   "serves": "a team, a group of people, or a dressing-room moment",
+   "layout": "A real group photo letterboxed to 1920x810 px. The bottom bar at y=955-1065 carries a white label of one short phrase, 56px, left-aligned at x=120.",
+   "motion": "0.0-0.5 s: photo slides 40px left to right with a smooth ease-in. 0.4-0.8 s: label wipes in left to right. Hold to 3.0 s, then cut.",
+   "colour": "#0B0B0D bars, #FFFFFF label, #FFEA00 accent word",
+   "type": "Barlow Condensed 600 56px uppercase",
+   "ground": "photo",
+   "needs": "photo",
+   "seconds": 3.5
+  },
+  {
+   "id": "quote_word_fil",
+   "name": "Word Fill Quote",
+   "serves": "a real interview line from the subject",
+   "layout": "A real interview still at full frame, lower-left. A single quote line sits centred at y=860-920, white base with yellow fill that rises across each word as it is spoken, with a black outline.",
+   "motion": "Each word fills yellow across its own duration, left to right, with no slide. The whole line cuts out at the end of the phrase.",
+   "colour": "#FFFFFF base, #FFEA00 fill, #000000 outline",
+   "type": "Barlow Condensed 600 48px uppercase, quote marks included",
+   "ground": "footage sharp",
+   "needs": "footage",
+   "seconds": 4.0
+  },
+  {
+   "id": "ledger_stamp",
+   "name": "Archive Ledger Date",
+   "serves": "a year or a date that jumps the timeline",
+   "layout": "Archive still at full frame, with a 220px tall yellow-outlined black box at upper-left x=80, y=80. Inside, a year in Anton 140px, with a Courier Prime 18px grey line of place name below.",
+   "motion": "0.0-0.2 s: box snaps in at 1.1x and settles. 0.2-2.8 s: static hold. 2.8-3.0 s: box cuts out.",
+   "colour": "#FFEA00 outline, #0B0B0D box, #FFFFFF year, #8A8F98 place line",
+   "type": "Anton 140px for the year; Courier Prime 18px for the place line",
+   "ground": "footage blurred",
+   "needs": "photo",
+   "seconds": 3.0
+  }
+ ],
+ "pacing": {
+  "median_shot_s": 3.0,
+  "hook_s": 40,
+  "graphics_share": 0.3,
+  "cold_open": "A stadium photo of Vardy in full blue kit, with the age pair device and a stat ribbon over the first 20 seconds, moving fast and building the premise of the 5000-1 odds.",
+  "body": "Shots of 2 to 4 seconds. Each beat uses one device: the age split for early life, a club ribbon for the non-league years, a letterbox stamp for awards, and a pulse ring for the goal moments. Quotes appear word by word and always cut out at the end of the line.",
+  "chapters": "Chapters open with a black card and a short yellow slab reading the chapter number and the place, cut in on a single flash, then the first shot of the chapter follows immediately."
+ },
+ "footage": {
+  "treatment": "Warm grade with a gentle lift in the shadows and a slight contrast pull, so the 2015-16 blues and golds look sunlit. Photos are kept sharp, not desaturated. Stadium plates get a faint film grain and no vignette.",
+  "literalness": "Show the real subject first, then the real place, then one exact detail. Use real stadium footage of King Power and real photos of the players, and never invent visuals.",
+  "credits": "Source credits go in 14px Courier Prime grey in the top-right corner for the length of the archive clip. No watermark or channel mark is burned in."
+ },
+ "captions": {
+  "reference": "Bold uppercase captions with word-by-word yellow fill and black outlines, at the bottom centre, with quote marks on interview lines.",
+  "ours": "bottom (locked by the engine), small, never over the graphics"
+ },
+ "sound": {
+  "vibe": "Upbeat and nostalgic, warm horns and a steady sports pulse under the voiceover, with crowd swells in stadium shots.",
+  "hits": "Sub-bass hit on every stat ribbon and letterbox stamp. A short riser sweep on each chapter card transition. A soft silence of 0.4 s before the final title. Crowd noise rises under the celebration shots and drops out for each quote."
+ },
+ "assets": [
+  {
+   "id": "lightleak",
+   "when": "time_jump"
+  },
+  {
+   "id": "overlay_dust",
+   "when": "archive_shots"
+  }
+ ],
+ "genome_wants": {
+  "frame": "full",
+  "grade": "kodachrome_warm",
+  "push": "slow_in",
+  "glow": "soft",
+  "motion": "snap_punch",
+  "text_hero": "kinetic_stack",
+  "text_label": "condensed_label",
+  "map_look": "clean",
+  "music_vibe": "sports_drive",
+  "sfx_flavor": "cinematic_subtle",
+  "headline_skin": "default"
+ },
+ "niche_tags": [
+  "football",
+  "premier league",
+  "underdog",
+  "sports biography",
+  "league title",
+  "nostalgia",
+  "stadium",
+  "match day",
+  "against the odds"
+ ],
+ "fits": [
+  "sports",
+  "biography",
+  "culture"
+ ],
+ "avoid_genres": [
+  "war",
+  "disaster",
+  "true_crime",
+  "regime",
+  "geopolitics",
+  "finance_scandal"
+ ],
+ "faceless": true,
+ "presenter_on_camera": false
+}

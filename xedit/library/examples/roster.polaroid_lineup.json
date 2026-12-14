@@ -1,0 +1,238 @@
+{
+ "_template": "roster.polaroid_lineup",
+ "_slots": {
+  "members": [
+   "assets/roster/prints/gaddafi.jpg",
+   "assets/roster/prints/kim_jong_un.jpg",
+   "assets/roster/prints/saddam_hussein.jpg",
+   "assets/roster/prints/bashar_al_assad.jpg",
+   "assets/roster/prints/joseph_stalin.jpg",
+   "assets/roster/prints/kim_jong_il.jpg"
+  ],
+  "hero": "assets/roster/hero/stalin_colour_bust.png"
+ },
+ "_options": {
+  "lightning": "on"
+ },
+ "_brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 8.1,
+ "duration": 8.1,
+ "seed": 7,
+ "background": "#07090A",
+ "images": {
+  "members_0": {
+   "src": "../assets/roster/prints/gaddafi.jpg",
+   "max": 1800
+  },
+  "members_1": {
+   "src": "../assets/roster/prints/kim_jong_un.jpg",
+   "max": 1800
+  },
+  "members_2": {
+   "src": "../assets/roster/prints/saddam_hussein.jpg",
+   "max": 1800
+  },
+  "members_3": {
+   "src": "../assets/roster/prints/bashar_al_assad.jpg",
+   "max": 1800
+  },
+  "members_4": {
+   "src": "../assets/roster/prints/joseph_stalin.jpg",
+   "max": 1800
+  },
+  "members_5": {
+   "src": "../assets/roster/prints/kim_jong_il.jpg",
+   "max": 1800
+  },
+  "hero": {
+   "src": "../assets/roster/hero/stalin_colour_bust.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "rs_ground",
+   "id": "dust",
+   "t": 0.0,
+   "style": "dust",
+   "z": 3,
+   "tag": "ground"
+  },
+  {
+   "skill": "polaroid_flip_toss",
+   "id": "p0",
+   "t": 0.3896,
+   "src": "members_0",
+   "at": [
+    0.24,
+    0.5
+   ],
+   "w": 0.34,
+   "aspect": 1.1,
+   "rot": -3,
+   "rot_from": -15,
+   "dx": -0.05,
+   "order": 0.05
+  },
+  {
+   "skill": "polaroid_flip_toss",
+   "id": "p1",
+   "t": 1.5398,
+   "src": "members_1",
+   "at": [
+    0.765,
+    0.58
+   ],
+   "w": 0.33,
+   "aspect": 0.95,
+   "rot": 4,
+   "rot_from": 15,
+   "dx": 0.05,
+   "order": 0.05
+  },
+  {
+   "skill": "rs_pullback",
+   "id": "rs_pullback_3",
+   "t": 2.98,
+   "dur": 0.35,
+   "scale": 1.45
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "p2",
+   "t": 3.3299,
+   "src": "members_2",
+   "at": [
+    0.145,
+    0.26
+   ],
+   "rot": -8,
+   "w": 0.2,
+   "aspect": 1.12
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "p3",
+   "t": 3.3801,
+   "src": "members_3",
+   "at": [
+    0.84,
+    0.255
+   ],
+   "rot": -6,
+   "w": 0.2,
+   "aspect": 1.12
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "p4",
+   "t": 3.5097,
+   "src": "members_4",
+   "at": [
+    0.15,
+    0.755
+   ],
+   "rot": 3,
+   "w": 0.2,
+   "aspect": 1.12
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "p5",
+   "t": 3.5599,
+   "src": "members_5",
+   "at": [
+    0.82,
+    0.765
+   ],
+   "rot": 10,
+   "w": 0.2,
+   "aspect": 1.12
+  },
+  {
+   "skill": "versus_lightning_crack",
+   "id": "bolt",
+   "t": 3.9204,
+   "x": 0.497,
+   "at_t": 3.9204,
+   "core_px": 9,
+   "glow_px": 32,
+   "retract_t": 6.519689999999999,
+   "retract_dur": 0.6,
+   "color": "#E5141B"
+  },
+  {
+   "skill": "rs_cam",
+   "id": "rs_cam_9",
+   "t": 4.28,
+   "dur": 1.6897,
+   "dd": 42,
+   "ease": "linear"
+  },
+  {
+   "skill": "hero_rise",
+   "id": "hero",
+   "t": 5.9697,
+   "subject": "hero",
+   "push": [
+    [
+     6.769979999999999,
+     1.0
+    ],
+    [
+     8.1,
+     1.02,
+     "linear"
+    ]
+   ]
+  },
+  {
+   "skill": "cards_scatter_out",
+   "id": "scatter",
+   "t": 7.1199
+  }
+ ],
+ "roster": true,
+ "roster_post": {
+  "scan": 0.05,
+  "period": 3,
+  "dust": 0.45
+ },
+ "post": {
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "roster"
+ ],
+ "_about": "example spec of library template roster.polaroid_lineup (python3 -m xedit.library.expand spec roster.polaroid_lineup OUT.json); paths relative to this file"
+}

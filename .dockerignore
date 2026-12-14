@@ -1,0 +1,12 @@
+# What `fly deploy` must never send to the builder: keys, videos, local leftovers.
+.env
+.env.*
+!.env.example
+output/
+uploads/
+.frontier/backup/
+**/__pycache__/
+*.bak*
+*.pyc
+Start Frontier.bat
+tests/

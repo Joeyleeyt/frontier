@@ -1,0 +1,424 @@
+{
+ "_template": "pages.number_count",
+ "_slots": {
+  "page": "assets/pages/ww2_wiki.jpg",
+  "number": 2403
+ },
+ "_options": {
+  "mark": "yes",
+  "marker": "red",
+  "look": "pg_white"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.8,
+ "duration": 2.8,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "page": {
+   "src": "../assets/pages/ww2_wiki.jpg",
+   "max": 4600
+  },
+  "page__plate": {
+   "src": "../assets/pages/ww2_wiki.num_plate.png",
+   "max": 1200
+  },
+  "page__atlas": {
+   "src": "../assets/pages/ww2_wiki.num_atlas.png",
+   "max": 1200
+  }
+ },
+ "timeline": [
+  {
+   "skill": "pg_look",
+   "id": "pg_look_0",
+   "t": 0.0,
+   "preset": "pg_white",
+   "dur": 0.05,
+   "vignette": 0.95,
+   "scan": {
+    "period": 14,
+    "amp": 0.026
+   }
+  },
+  {
+   "skill": "pg_ground",
+   "id": "pg_ground_1",
+   "t": 0.0,
+   "dur": 2.8
+  },
+  {
+   "skill": "screen_plane_3d",
+   "id": "plane",
+   "t": 0.0,
+   "dur": 2.8,
+   "surface": "plane",
+   "page": "page",
+   "persp": 1700,
+   "cam": [
+    [
+     0.0,
+     {
+      "at": "num",
+      "fdx": -0.1,
+      "fdy": 0.2,
+      "fit_h": 0.055,
+      "rx": 7.0,
+      "ry": -9.0,
+      "rz": -1.5
+     }
+    ]
+   ],
+   "dof": {
+    "px": 6,
+    "band": 0.34,
+    "ramp": 0.32,
+    "far": 1,
+    "near": 0.72
+   },
+   "focus": "num",
+   "drift": {
+    "zoom": 0.008
+   },
+   "shutter": 0.024
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_3",
+   "t": 0.0,
+   "dur": 0.6,
+   "surface": "plane",
+   "ease": "outCubic",
+   "at": "num",
+   "fdx": -0.1,
+   "fdy": 0.04,
+   "fit_h": 0.055
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_4",
+   "t": 0.616,
+   "dur": 2.128,
+   "surface": "plane",
+   "ease": "linear",
+   "dx": 20,
+   "zmul": 1.035
+  },
+  {
+   "skill": "number_race",
+   "id": "number_race_5",
+   "t": 0.392,
+   "dur": 1.54,
+   "surface": "plane",
+   "page": "page",
+   "dur_box": "num",
+   "total": 2403.0,
+   "from": 0,
+   "show_from": 0.0,
+   "ease": "outCubic"
+  },
+  {
+   "skill": "highlighter_swipe",
+   "id": "highlighter_swipe_6",
+   "t": 2.016,
+   "dur": 0.672,
+   "surface": "plane",
+   "page": "page",
+   "words": "hl2",
+   "times": [],
+   "color": "#ED0C2A",
+   "edge": "rough",
+   "mode": "auto",
+   "lead": 0.1,
+   "pad_y": 0.14
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "pages"
+ ],
+ "pages": {
+  "page": {
+   "img": "page",
+   "w": 1998,
+   "h": 3628,
+   "theme": "light",
+   "boxes": {
+    "hl": [
+     1213.6,
+     2163.0,
+     225.4,
+     32.0
+    ],
+    "hl2": [
+     1213.6,
+     2712.2,
+     283.3,
+     74.2
+    ],
+    "num": [
+     1213.6,
+     2712.2,
+     70.5,
+     32.0
+    ],
+    "origin": [
+     1213.6,
+     2163.0,
+     225.4,
+     32.0
+    ],
+    "title": [
+     1391.3,
+     404.5,
+     335.5,
+     36.0
+    ],
+    "photo": [
+     1309.0,
+     503.0,
+     500.0,
+     355.0
+    ]
+   },
+   "words": {
+    "hl": [
+     [
+      1213.6,
+      2163.0,
+      15.7,
+      32.0,
+      "4"
+     ],
+     [
+      1237.1,
+      2163.0,
+      134.7,
+      32.0,
+      "battleships"
+     ],
+     [
+      1379.5,
+      2163.0,
+      59.5,
+      32.0,
+      "sunk"
+     ]
+    ],
+    "hl2": [
+     [
+      1213.6,
+      2712.2,
+      70.5,
+      32.0,
+      "2,403"
+     ],
+     [
+      1291.9,
+      2712.2,
+      53.2,
+      32.0,
+      "total"
+     ],
+     [
+      1352.9,
+      2712.2,
+      89.2,
+      32.0,
+      "military"
+     ],
+     [
+      1449.9,
+      2712.2,
+      47.0,
+      32.0,
+      "and"
+     ],
+     [
+      1241.8,
+      2754.5,
+      98.6,
+      32.0,
+      "civilians"
+     ],
+     [
+      1348.2,
+      2754.5,
+      64.2,
+      32.0,
+      "killed"
+     ]
+    ],
+    "quote": [
+     [
+      24.1,
+      2004.8,
+      20.5,
+      36.0,
+      "A"
+     ],
+     [
+      52.5,
+      2004.8,
+      60.5,
+      36.0,
+      "total"
+     ],
+     [
+      121.9,
+      2004.8,
+      26.7,
+      36.0,
+      "of"
+     ],
+     [
+      157.5,
+      2004.8,
+      80.1,
+      36.0,
+      "2,403"
+     ],
+     [
+      245.6,
+      2004.8,
+      150.3,
+      36.0,
+      "Americans"
+     ],
+     [
+      404.8,
+      2004.8,
+      69.4,
+      36.0,
+      "were"
+     ],
+     [
+      483.0,
+      2004.8,
+      72.9,
+      36.0,
+      "killed"
+     ]
+    ]
+   },
+   "chars": {},
+   "lines": {},
+   "parts": {
+    "plate_img": "page__plate",
+    "plate_box": [
+     1201.6,
+     2700.2,
+     174.5,
+     56
+    ],
+    "atlas_img": "page__atlas",
+    "atlas_chars": [
+     [
+      20.0,
+      16.0,
+      15.7,
+      32.0,
+      "0"
+     ],
+     [
+      35.7,
+      16.0,
+      15.7,
+      32.0,
+      "1"
+     ],
+     [
+      51.3,
+      16.0,
+      15.7,
+      32.0,
+      "2"
+     ],
+     [
+      67.0,
+      16.0,
+      15.7,
+      32.0,
+      "3"
+     ],
+     [
+      82.6,
+      16.0,
+      15.7,
+      32.0,
+      "4"
+     ],
+     [
+      98.3,
+      16.0,
+      15.7,
+      32.0,
+      "5"
+     ],
+     [
+      113.9,
+      16.0,
+      15.7,
+      32.0,
+      "6"
+     ],
+     [
+      129.6,
+      16.0,
+      15.7,
+      32.0,
+      "7"
+     ],
+     [
+      145.3,
+      16.0,
+      15.7,
+      32.0,
+      "8"
+     ],
+     [
+      160.9,
+      16.0,
+      15.7,
+      32.0,
+      "9"
+     ],
+     [
+      176.6,
+      16.0,
+      7.8,
+      32.0,
+      ","
+     ]
+    ]
+   }
+  }
+ },
+ "_about": "example spec of library template pages.number_count (expand + pages_prep.attach); paths relative to this file"
+}

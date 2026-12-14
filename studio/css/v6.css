@@ -1,0 +1,50 @@
+/* ════════════════════════════════════════════════════════════════════════════════════════════════
+   FRONTIER STUDIO · v6.css (engine v6, UI row) — the measured render time and the 3D option
+   .v6-est      the render-time line on a style card (js/v6/estimates.js cardHTML; .loading = before the table)
+   .v6-3d       the composer's "Add 3D" chip: off by default, its own render time beside it
+   .v6-fact     the "Render time" fact in a style's detail sheet
+   Only base.css variables.
+   ════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+.v6-est{
+  display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; margin-top:6px;
+  font:500 12px/18px var(--font-mono); color:var(--text-2); min-height:18px;
+}
+.v6-est svg{ color:var(--text-3); }
+.v6-est .v6-est-v{ color:var(--text-1); }
+.v6-est .v6-est-sub{ color:var(--text-3); font-family:var(--font-ui); font-weight:400; }
+.v6-est .v6-est-3d{
+  display:inline-flex; align-items:center; gap:4px; padding:0 6px; border-radius:var(--r-full);
+  border:1px dashed var(--line-3); color:var(--text-2); font-size:11px; line-height:16px;
+}
+.v6-est[data-basis="measured"] .v6-est-v::after{
+  content:""; display:inline-block; width:6px; height:6px; margin-left:6px; border-radius:50%;
+  background:var(--ok); vertical-align:1px;
+}
+.v6-est.loading{ visibility:hidden; }
+.st-ai .v6-est{ margin-top:2px; }
+
+/* the composer chip */
+.v6-3d{
+  display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; margin-left:8px;
+  border-radius:var(--r-full); border:1px dashed var(--line-3); color:var(--text-2);
+  font:500 12px/1 var(--font-ui); background:transparent; vertical-align:middle;
+  transition:background-color var(--dur-1) var(--ease-std),border-color var(--dur-1) var(--ease-std),color var(--dur-1) var(--ease-std);
+}
+.v6-3d:hover{ border-color:var(--accent-line); color:var(--text-1); }
+.v6-3d .v6-3d-t{ color:var(--text-3); font-size:11px; }
+.v6-3d.on{ border-style:solid; border-color:var(--accent-line); background:var(--accent-soft); color:var(--text-1); }
+.v6-3d.on .v6-3d-t{ color:var(--accent); }
+.v6-3d:focus-visible{ box-shadow:var(--ring); }
+
+/* the detail sheet fact */
+.v6-fact-note dd{ color:var(--text-2); font-size:13px; line-height:20px; }
+.v6-fact dd small{ display:flex; margin-top:6px; color:var(--text-3); font-size:12px; line-height:18px; }
+.v6-fact dd .subtle{ color:var(--text-3); }
+.v6-fact .v6-fact-3d{ display:flex; gap:6px; align-items:flex-start; color:var(--text-2); }
+.v6-fact .v6-fact-3d svg{ margin-top:3px; flex:none; }
+
+/* the 3D switch's own time in Options */
+.of-price.v6-3d-tag{ color:var(--text-2); }
+
+@media (prefers-reduced-motion:reduce){ .v6-3d{ transition:none; } }

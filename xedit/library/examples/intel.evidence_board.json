@@ -1,0 +1,237 @@
+{
+ "_template": "intel.evidence_board",
+ "_slots": {
+  "photos": [
+   "assets/intel/people/kju_portrait.jpg",
+   "assets/intel/places/pyongyang_square.jpg",
+   "assets/intel/people/kkh_dia.png"
+  ],
+  "place": "assets/intel/kit/slate.jpg",
+  "paragraph": "Jang Song-thaek, born 1946, married Kim Kyong-hui, the sister of Kim Jong-il, in 1972. From 2010 he was vice-chairman of the National Defence Commission.",
+  "paragraph2": "A special military tribunal tried him and he was executed on 12 December 2013, the state news agency announced on 13 December.",
+  "note": [
+   "Jang Song-thaek",
+   "Kim Jong-un's uncle",
+   "married Kim Kyong-hui",
+   "Kim Jong-il's sister"
+  ],
+  "word": "pyongyang"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.3,
+ "duration": 4.3,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "photos_0": {
+   "src": "../assets/intel/people/kju_portrait.jpg",
+   "max": 1800
+  },
+  "photos_1": {
+   "src": "../assets/intel/places/pyongyang_square.jpg",
+   "max": 1800
+  },
+  "photos_2": {
+   "src": "../assets/intel/people/kkh_dia.png",
+   "max": 1800
+  },
+  "place": {
+   "src": "../assets/intel/kit/slate.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.5,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 4.3
+  },
+  {
+   "skill": "lib_ix",
+   "id": "board",
+   "t": 0.0,
+   "wrap": "evidence_collage_board",
+   "fonts": {
+    "InterVar": "Courier Prime",
+    "Lora": "Courier Prime",
+    "Courier Prime": "Courier Prime",
+    "EB Garamond": "Courier Prime"
+   },
+   "photos": [
+    "photos_0",
+    "photos_1",
+    "photos_2"
+   ],
+   "texture": "place",
+   "end": 4.3,
+   "hand_color": "#C8102E",
+   "handwriting": "Caveat",
+   "layout": [
+    {
+     "u": 0.45,
+     "v": 0.5,
+     "w": 0.3,
+     "h": 0.7,
+     "rot": -2,
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "u": 0.72,
+     "v": 0.43,
+     "w": 0.33,
+     "h": 0.575,
+     "rot": 5,
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "u": 0.56,
+     "v": 0.66,
+     "w": 0.21,
+     "h": 0.42,
+     "rot": -3,
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "blocks": [
+    {
+     "text": "Jang Song-thaek, born 1946, married Kim Kyong-hui, the sister of Kim Jong-il, in 1972. From 2010 he was vice-chairman of the National Defence Commission.",
+     "u": 0.66,
+     "v": 0.115,
+     "w": 0.27,
+     "size": 21,
+     "rot": 0
+    },
+    {
+     "text": "A special military tribunal tried him and he was executed on 12 December 2013, the state news agency announced on 13 December.",
+     "u": 0.13,
+     "v": 0.67,
+     "w": 0.25,
+     "size": 21,
+     "rot": 0
+    }
+   ],
+   "note": {
+    "u": 0.19,
+    "v": 0.3,
+    "w": 0.19,
+    "h": 0.4,
+    "rot": -2,
+    "lines": [
+     "Jang Song-thaek",
+     "Kim Jong-un's uncle",
+     "married Kim Kyong-hui",
+     "Kim Jong-il's sister"
+    ]
+   },
+   "strip": {
+    "u": 0.8,
+    "v": 0.74,
+    "w": 0.28,
+    "h": 0.17,
+    "rot": -6,
+    "word": "pyongyang"
+   },
+   "script_t": 0.05,
+   "script_dur": 0.9,
+   "note_t": 1.9,
+   "pins_t": 0.9,
+   "links": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 4.3,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.0,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    -8,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.2,
+    "entry_tau": 0.22,
+    "entry": 0.3,
+    "creep": 0.3,
+    "exit": 0.4,
+    "exit_ramp": 0.6,
+    "power": 3
+   },
+   "whip": true
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 4.3,
+   "dur": 0.0
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "lib",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.evidence_board (python3 -m xedit.library.expand spec intel.evidence_board OUT.json); paths relative to this file"
+}

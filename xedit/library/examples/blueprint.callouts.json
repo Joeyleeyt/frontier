@@ -1,0 +1,170 @@
+{
+ "_template": "blueprint.callouts",
+ "_slots": {
+  "lines": [
+   "REACTOR HALL",
+   "TURBINE HALL",
+   "VENT STACK"
+  ]
+ },
+ "_options": {
+  "hero": "plant",
+  "size": 330.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.4,
+ "duration": 4.4,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {},
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 4.4,
+   "panels": [
+    "BP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    4.1000000000000005,
+    0.3
+   ]
+  },
+  {
+   "skill": "blueprint_ground",
+   "id": "ground_bp",
+   "t": 0.0,
+   "dur": 4.4,
+   "panel": "BP",
+   "cell": 60
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "panel": "BP",
+   "kind": "bp",
+   "keys": [
+    {
+     "t": 0,
+     "x": 480,
+     "y": 270,
+     "z": 1.0
+    },
+    {
+     "t": 4.4,
+     "x": 480,
+     "y": 270,
+     "z": 1.04,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "skill": "bp_hero",
+   "id": "hero",
+   "t": 0.1,
+   "dur": 4.3,
+   "panel": "BP",
+   "kind": "plant",
+   "x": 480,
+   "by": 478,
+   "size": 330.0,
+   "rise_dur": 0.85,
+   "shines": [
+    1.0
+   ]
+  },
+  {
+   "skill": "bp_tag",
+   "id": "tg_0",
+   "t": 0.9,
+   "dur": 3.3,
+   "panel": "BP",
+   "text": "REACTOR HALL",
+   "space": "world",
+   "size": 22,
+   "ptr": 0.14,
+   "x": 320.625,
+   "y": 290.5
+  },
+  {
+   "skill": "bp_tag",
+   "id": "tg_1",
+   "t": 1.6,
+   "dur": 2.6,
+   "panel": "BP",
+   "text": "TURBINE HALL",
+   "space": "world",
+   "size": 22,
+   "ptr": 0.14,
+   "x": 592.5,
+   "y": 388.0
+  },
+  {
+   "skill": "bp_tag",
+   "id": "tg_2",
+   "t": 2.3,
+   "dur": 1.9,
+   "panel": "BP",
+   "text": "VENT STACK",
+   "space": "world",
+   "size": 22,
+   "ptr": 0.14,
+   "x": 234.375,
+   "y": 365.5
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.callouts (python3 -m xedit.library.expand spec blueprint.callouts OUT.json); paths relative to this file"
+}

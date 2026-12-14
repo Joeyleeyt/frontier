@@ -1,0 +1,166 @@
+{
+ "_template": "blueprint.photo_tag_hero",
+ "_slots": {
+  "photo": "assets/blueprint/photos/pripyat_center.jpg",
+  "tag": "PRIPYAT",
+  "caption": "THE CITY BESIDE THE PLANT"
+ },
+ "_options": {
+  "hero": "block",
+  "size": 290.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.0,
+ "duration": 4.0,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {
+  "photo": {
+   "src": "../assets/blueprint/photos/pripyat_center.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 4.0,
+   "panels": [
+    "BP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    3.7,
+    0.3
+   ]
+  },
+  {
+   "skill": "blueprint_ground",
+   "id": "ground_bp",
+   "t": 0.0,
+   "dur": 4.0,
+   "panel": "BP",
+   "cell": 60
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "panel": "BP",
+   "kind": "bp",
+   "keys": [
+    {
+     "t": 0,
+     "x": 480,
+     "y": 270,
+     "z": 1.0
+    },
+    {
+     "t": 4.0,
+     "x": 495,
+     "y": 270,
+     "z": 1.04,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "skill": "bp_hero",
+   "id": "hero",
+   "t": 0.1,
+   "dur": 3.9,
+   "panel": "BP",
+   "kind": "block",
+   "x": 250,
+   "by": 478,
+   "size": 290.0,
+   "rise_dur": 0.8
+  },
+  {
+   "skill": "photo_inset_leader",
+   "id": "inset",
+   "t": 0.9,
+   "dur": 2.9,
+   "panel": "BP",
+   "pic": "photo",
+   "x": 250,
+   "y": 298.2,
+   "lon": null,
+   "lat": null,
+   "text": "PRIPYAT",
+   "dx": 340,
+   "dy": -30,
+   "w": 430,
+   "h": 280,
+   "rot": -3,
+   "enter": "right",
+   "tag_dx": 0,
+   "tag_dy": 0,
+   "ptr": 0.2,
+   "kb": 0.07
+  },
+  {
+   "skill": "bp_typed",
+   "id": "cap",
+   "t": 1.6,
+   "dur": 2.2,
+   "panel": "BP",
+   "text": "THE CITY BESIDE THE PLANT",
+   "x": 480,
+   "y": 488,
+   "align": "center",
+   "size": 19
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.photo_tag_hero (python3 -m xedit.library.expand spec blueprint.photo_tag_hero OUT.json); paths relative to this file"
+}

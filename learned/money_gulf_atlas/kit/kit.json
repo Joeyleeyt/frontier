@@ -1,0 +1,308 @@
+{
+ "name": "gen_dubai",
+ "js": "kit.js",
+ "label": "DUBAI · learned (money documentary)",
+ "fonts": [
+  [
+   "DB Cinzel",
+   "Cinzel.ttf",
+   "400 900",
+   "normal"
+  ],
+  [
+   "DB Garamond",
+   "EB-Garamond.ttf",
+   "400 800",
+   "normal"
+  ],
+  [
+   "DB Mono",
+   "SpaceMono-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "DB Bebas",
+   "BebasNeue.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "DB Sans",
+   "MontserratVar.ttf",
+   "100 900",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "night": "#070402",
+  "cream": "#E9DCC6",
+  "red": "#E3141B",
+  "gold": "#E8A325",
+  "glow": "#FFB547",
+  "rose": "#D9BFB3",
+  "sage": "#B9CDB6",
+  "sky": "#A9C3D3",
+  "blue": "#1E6FD9"
+ },
+ "types": {
+  "title": 7.0,
+  "hexpin": 8.0,
+  "namebar": 5.5,
+  "portrait": 6.0,
+  "lower": 4.5,
+  "chapter": 4.0,
+  "citymap": 8.0,
+  "globe": 7.0,
+  "outline": 7.0,
+  "blocks": 6.0
+ },
+ "min_s": {
+  "title": 5.0,
+  "hexpin": 6.0,
+  "namebar": 4.2,
+  "portrait": 4.0,
+  "lower": 3.2,
+  "chapter": 3.0,
+  "citymap": 6.0,
+  "globe": 5.5,
+  "outline": 5.0,
+  "blocks": 4.2
+ },
+ "libs": [
+  "../maps/lib/d3-array.min.js",
+  "../maps/lib/d3-geo.min.js",
+  "../maps/lib/topojson-client.min.js"
+ ],
+ "grounds": {
+  "chapter": [
+   0,
+   1.0,
+   1.0
+  ],
+  "lower": [
+   0,
+   1.0,
+   1.0
+  ],
+  "hexpin": [
+   0,
+   1.0,
+   1.0
+  ],
+  "citymap": [
+   0,
+   1.0,
+   1.0
+  ],
+  "title": [
+   14,
+   0.3,
+   0.5
+  ],
+  "namebar": [
+   14,
+   0.3,
+   0.5
+  ],
+  "portrait": [
+   14,
+   0.3,
+   0.5
+  ],
+  "globe": [
+   14,
+   0.3,
+   0.5
+  ],
+  "outline": [
+   14,
+   0.3,
+   0.5
+  ],
+  "blocks": [
+   14,
+   0.3,
+   0.5
+  ]
+ },
+ "photo_types": [
+  "namebar",
+  "portrait",
+  "lower"
+ ],
+ "frame_types": [
+  "chapter",
+  "lower",
+  "hexpin",
+  "citymap"
+ ],
+ "sounds": {
+  "title": [
+   [
+    0.0,
+    "riser",
+    -12
+   ],
+   [
+    0.7,
+    "braam",
+    -9
+   ]
+  ],
+  "hexpin": [
+   [
+    0.15,
+    "whoosh",
+    -17
+   ],
+   [
+    1.1,
+    "tap",
+    -20
+   ],
+   [
+    1.6,
+    "tap",
+    -22
+   ],
+   [
+    2.1,
+    "tap",
+    -22
+   ]
+  ],
+  "namebar": [
+   [
+    0.4,
+    "whoosh",
+    -18
+   ],
+   [
+    0.8,
+    "typekey",
+    -20
+   ],
+   [
+    1.05,
+    "typekey",
+    -22
+   ],
+   [
+    1.3,
+    "typekey",
+    -22
+   ],
+   [
+    1.55,
+    "typekey",
+    -22
+   ],
+   [
+    -0.85,
+    "whoosh",
+    -20
+   ]
+  ],
+  "portrait": [
+   [
+    0.0,
+    "whoosh",
+    -21
+   ]
+  ],
+  "lower": [
+   [
+    0.15,
+    "whoosh",
+    -22
+   ]
+  ],
+  "chapter": [
+   [
+    0.12,
+    "whoosh",
+    -14
+   ],
+   [
+    0.3,
+    "hit",
+    -12
+   ],
+   [
+    -0.6,
+    "whoosh",
+    -18
+   ]
+  ],
+  "citymap": [
+   [
+    0.0,
+    "whoosh",
+    -18
+   ],
+   [
+    0.6,
+    "pop",
+    -22
+   ],
+   [
+    1.05,
+    "pop",
+    -22
+   ],
+   [
+    1.5,
+    "pop",
+    -22
+   ],
+   [
+    1.95,
+    "pop",
+    -22
+   ]
+  ],
+  "globe": [
+   [
+    0.2,
+    "flash",
+    -18
+   ],
+   [
+    0.6,
+    "whoosh",
+    -18
+   ],
+   [
+    1.2,
+    "whoosh",
+    -22
+   ]
+  ],
+  "outline": [
+   [
+    0.3,
+    "riser",
+    -20
+   ],
+   [
+    1.95,
+    "stamp_thud",
+    -14
+   ]
+  ],
+  "blocks": [
+   [
+    0.0,
+    "whoosh",
+    -20
+   ],
+   [
+    0.35,
+    "hit",
+    -18
+   ]
+  ]
+ },
+ "prompt": "- graphic — a gen_dubai scene (learned from a viral Dubai documentary: warm, physical, literal). Every scene shows a\n  real PLACE, PERSON or NUMBER the narration names at that moment; text only names things — never retype the sentence.\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"...\", \"type\": \"title\", \"title\": \"A City Out of the Desert\", \"sub\": \"Dubai, 1958-2010\"}\n  {\"tool\": \"graphic\", \"cue\": 2, \"words\": \"...\", \"type\": \"hexpin\", \"lon\": 55.30, \"lat\": 25.26, \"tags\": [\"Dubai Creek\", \"Trucial Coast\", \"1966\"], \"span_from\": 20, \"span_to\": 10}\n  {\"tool\": \"graphic\", \"cue\": 4, \"words\": \"...\", \"type\": \"namebar\", \"top\": \"Sheikh Rashid bin Saeed\", \"name\": \"Al Maktoum\", \"lon\": 55.30, \"lat\": 25.26, \"subject\": \"Rashid bin Saeed Al Maktoum\", \"query\": \"Sheikh Rashid bin Saeed Al Maktoum portrait\"}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"...\", \"type\": \"portrait\", \"name\": \"Sheikh Mohammed bin Rashid\", \"subject\": \"Mohammed bin Rashid Al Maktoum\", \"query\": \"Sheikh Mohammed bin Rashid Al Maktoum portrait\"}\n  {\"tool\": \"graphic\", \"cue\": 13, \"words\": \"...\", \"type\": \"lower\", \"name\": \"Easa Al Gurg\", \"role\": \"Diplomat\", \"subject\": \"Easa Saleh Al Gurg\", \"query\": \"Easa Saleh Al Gurg\"}\n  {\"tool\": \"graphic\", \"cue\": 5, \"words\": \"...\", \"type\": \"chapter\", \"text\": \"The Creek Gamble\"}\n  {\"tool\": \"graphic\", \"cue\": 6, \"words\": \"...\", \"type\": \"citymap\"}\n  {\"tool\": \"graphic\", \"cue\": 10, \"words\": \"...\", \"type\": \"globe\", \"hub\": \"Dubai\", \"label\": \"Dubai\", \"to\": [\"London\", \"Moscow\", \"Mumbai\", \"Beijing\", \"New York\", \"Lagos\"]}\n  {\"tool\": \"graphic\", \"cue\": 5, \"words\": \"...\", \"type\": \"outline\", \"country\": \"KWT\", \"flag\": \"kuwait\", \"tone\": \"white\", \"tag\": \"Kuwait\"}\n  {\"tool\": \"graphic\", \"cue\": 14, \"words\": \"...\", \"type\": \"blocks\", \"text\": \"828 m\", \"sub\": \"tallest ever built\"}\n  title = the film's name once, inside the first 45 s, right after the hook (it fades to black: the music should drop\n  out under its last second). hexpin = the first place named (a photo of it pinned on the real relief map; tags = the\n  place, the region, the year). namebar = a ruler or founder the first time he is named (his first names on top, the\n  family name on the red bar). portrait = his successor or any named person when the story turns to him (his real\n  photo in a frame by candlelight; name on the brass plate). lower = a witness or expert quoted or named in passing.\n  chapter = 2-3 words at a turn of the story, max one per minute. citymap = the Creek, the port, the old town: the\n  real street map with the footage stills as glowing cards. globe = Dubai reaching the world (trade, tourists,\n  creditors): routes to real cities. outline = a country or emirate that acts on Dubai (country: KWT, SAU, QAT, BHR,\n  OMN, IRN, IRQ, ARE, or AUH for the emirate of Abu Dhabi; flag: kuwait | abudhabi | uae; tone red for money or\n  power arriving). blocks = one number the script states, as 3D letters (\"828 m\", \"94,000,000 m³\", \"$20 billion\",\n  \"£400,000\"), sub = what it counts. Never the same type twice in a row; at most one graphic per 30 s outside the hook."
+}

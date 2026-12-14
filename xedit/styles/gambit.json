@@ -1,0 +1,126 @@
+{
+ "name": "gambit",
+ "label": "GAMBIT — power politics as a paper collage",
+ "family": "gambit",
+ "ref": "r07 (createwadnan 2038861878332723352)",
+ "study": "~/frontier_refs/xedit/study/r07/STUDY.md §9",
+ "pack": "xedit/js/skills_gambit.js",
+ "sample": "~/frontier_refs/xedit/replicas/r07_gambit/final.mp4 ('The Standoff', Cuban Missile Crisis, 30.8 s)",
+ "idea": "Power is a game. Leaders, buildings and weapons become printed paper pieces moved on graphic stages: a 1960s-80s propaganda / screen-print collage seen through an old CRT, animated on twos. Serious subject, playful staging.",
+ "look": {
+  "graphics": "xedit",
+  "xedit": {
+   "family": "gambit",
+   "global": [{"skill": "on_twos_stepping", "t": 0, "fps": 12}, {"skill": "crt_grille_texture", "t": 0}],
+   "scene_keys": {"shutter": 1, "post": {}, "background": "#000000"},
+   "notes": "shutter 1: the pack renders its own step motion blur (blur windows) — kits sub-frames would only repeat poses. Core post grain/vignette/bloom stay off: the GAMBIT finishing stack draws them screen-fixed after the frame."
+  }
+ },
+ "palette": {
+  "stage_blue": "#1A30A6", "stage_blue_hot": "#2B40C0", "stage_blue_edge": "#0E1A6A",
+  "klein_blue": "#0A14B8", "print_blue": "#1A2BE0", "token_blue": "#1D3DAE", "token_blue_light": "#2948C5",
+  "crimson": "#B00020", "board_red": "#610009", "board_red_dark": "#3D0005", "shadow_red": "#1A0005",
+  "paper_grey": "#9C9C9C", "paper_light": "#D3D3D3", "paper_dark": "#696969",
+  "ink": "#131216", "ink_outline": "#0A0A0A", "paper_white": "#E8E8E8", "ghost_grey": "#6E6E6E",
+  "rules": [
+   "one background family per scene (blue stage OR grey paper) + max 2 accents",
+   "photos are never in colour: grayscale cut-outs with an ink outline and a blue offset",
+   "red = conflict / danger / title; Klein blue = the subject's frame (year, window, banner); black = facts (numbers)"
+  ]
+ },
+ "fonts": {
+  "title": {"family": "Anton", "file": "Anton-Regular.ttf", "use": "red titles (cap 14.5 % H, hard shadow #1A0005 +5/+6) and black numerals (roughened ink edges)", "fallback": "Oswald 700"},
+  "tag": {"family": "Courier Prime", "weight": 700, "file": "CourierPrime-Bold.ttf", "use": "CAPS location/date tags on a dark label box; white #E8E8E8 + hard black shadow", "note": "kit.json ships only CourierPrime.ttf (400) — the 700 is synthesised until the bold face is added (CORE_REQUESTS.md)"},
+  "caption": {"family": "Courier Prime", "weight": 700, "use": "1-2 line Title Case captions in the left third, white with soft shadow (study: Cutive — not in assets/fonts)"},
+  "rules": ["max 2 families per poster", "title ≤ 3 words", "caption ≤ 8 words", "on-screen words come from the narration or the facts file"]
+ },
+ "texture_stack": {
+  "order": ["defocus/smear/shake/tear (transitions)", "CRT grille 6 px vertical ±12 levels (overlay)", "mono grain 0.10 held per pose step", "white hairline scratches 3-6 per step (+ blueprint rules on the blue stage)", "vignette 0.40", "bloom 0.25", "black"],
+  "grille": {"period_px": 6, "levels": 12}, "grain": 0.10, "scratches": 4, "vignette": 0.40, "bloom": 0.25,
+  "cutout_treatment": "grey_cutout_offset_print — baked at asset prep (replicas/r07_gambit/work/gb_prep.py offset_print): grayscale, contrast 1.25, levels 10..242, 3 px #0A0A0A outline, 2 px #1A2BE0 silhouette offset (+3,+3); props in colour families only (blue pawns, duotone crimson chess pieces)",
+  "paper": "every coloured shape has torn edges (value noise 4-8 px) + a lighter fibre rim; flat ink colour + printing speckle; numerals roughened 2-3 px"
+ },
+ "motion": {
+  "clock": "on twos: 12 poses/s at 30 fps output (3-2-3-2 holds) — camera, grain, typewriters included",
+  "eases": {"arrivals": "outCubic", "camera_gestures": "outCubic (tilts) / outExpo (fast)", "exits": "inQuad / inCubic"},
+  "no_overshoot": "paper is rigid: settle by rotation (lean ±10-14° → 0), never by springs",
+  "poster": "one idea per poster, 1.8-4 s: 3-5 arrivals 2-6 steps apart, exactly ONE camera gesture (pull-back reveal, punch-in + tilt, or mirrored spread) + a 1.5-3 %/s push on every hold",
+  "motion_blur": "only on fast moves (token slides, rises, tilts): 5-7 sub-poses over 0.6-0.9 of a step; never across a cut"
+ },
+ "transitions": {
+  "blur_out_cut": "defocus 0→12 px + 3 % zoom over 2-3 steps, hard cut, sub boom",
+  "smear_exit_cut": "horizontal smear 0→40 px + 4 % shift over 2-3 steps, whoosh into the cut",
+  "punch_in_tilt_up": "jump cut to 1.8x on the landmark + fast tilt up (step motion blur)",
+  "paper_slam": "a full-frame torn Klein sheet flies in over 2 steps and becomes the next background (shake + slam + sub boom)",
+  "tear_away": "the poster rips along a jagged vertical tear, halves slide off ±x revealing the next one",
+  "rule": "hard cuts are allowed but never naked: blur, smear, slam or tear + a sound on every cut"
+ },
+ "archetypes": {
+  "P1_BOARD": {"use": "versus: rivalries, negotiations, proxy wars", "skills": ["stage_rise_set_build", "versus_slide_settle", "head_on_token", "letter_pop_rise", "slow_push_hold"]},
+  "P2_SANDWICH": {"use": "when + where: year and city/institution", "skills": ["year_landmark_card", "torn_paper_unroll", "digit_focus_in", "typewriter_smear_reveal", "punch_in_tilt_up"]},
+  "P3_SHRINE": {"use": "power: arsenals, money, propaganda — the person in the middle commands it", "skills": ["mirror_arsenal_spread", "rise_in_window"]}
+ },
+ "footage_rules": [
+  "never full colour, never unframed, never longer than 2.5 s per appearance",
+  "re-time to 12 fps (drop frames) and pre-grade at asset prep: grayscale, contrast 1.3, barrel 6 %, horizontal scanlines every 3rd row, vignette (ffmpeg lenscorrection + geq) — the frames enter as an image sequence (no codec dependency in headless Chromium)",
+  "TV prop: footage behind the transparent screen of a grayscale 1960s TV cut-out (tv_broadcast)",
+  "torn window: footage/photo inside a torn Klein-rimmed window, tilted -2° (surveillance_crosshairs bakes the window into the PNG)",
+  "rotoscoped people as moving cut-outs on twos; duotone blue/black plate under torn grey strips; film strip; footage behind giant numerals"
+ ],
+ "assets": {
+  "people": "real photographs only (PD / CC with credit) → WaveSpeed cut-out → baked offset print; head-only tokens cut under the jaw",
+  "ai": "kie nano-banana (≈ $0.03): props and plates only — chess-piece clusters, pawn bodies, TV set, microphones, pedestals; never a named person, never a fake real document",
+  "documents": "real documents (Commons/NARA) or plainly typeset factual lines without letterhead/seal/signature (redaction_memo)"
+ },
+ "audio": {
+  "voice": "-14 LUFS integrated", "music": "dark low pulse bed at -26…-24 LUFS (sample: Epidemic 'Out There', edited to length); SFX-only intros are valid",
+  "kit": {
+   "hiss_swell": "wind_1", "clack": "stamp_1 + impact_2 (-12)", "pop": "pop_2", "riser": "reverse_2 (last 0.6 s, ends on the cut)",
+   "sub_boom": "sub_drop_1 + impact_2", "paper_slap": "paper_whoosh_1", "paper_tear": "paper_whoosh_2", "typewriter": "typing_1 / typing_2 cut to the run",
+   "whoosh_up": "swoosh_2", "whoosh": "swoosh_1", "big_boom": "impact_1 + sub_drop_2", "rumble": "synth (brown noise LP + 38 Hz)",
+   "shutter": "shutter_1", "marker": "marker_1", "tv_hum": "synth 60 Hz + harmonics", "stamp": "stamp_2 + impact_2", "tick": "click_ui_2",
+   "heartbeat": "heartbeat_1", "reverse_whoosh": "reverse_1", "drone": "synth 55/82 Hz + boom_tail_2", "slam": "impact_2 + paper_whoosh_2"
+  },
+  "rules": ["every arrival has its sound, placed on the frame where its pose first shows", "the biggest hit goes to the person's entrance, not to the text"],
+  "mixer": "~/frontier_refs/xedit/replicas/r07_gambit/work/mix.py (cue list = xcomp render's <out>.sfx.json)"
+ },
+ "skill_palette": [
+  {"skill": "on_twos_stepping", "use_when": "Always (global): the whole GAMBIT piece is animated on twos."},
+  {"skill": "crt_grille_texture", "use_when": "Always (global): grille, held grain, scratches, vignette, bloom over everything."},
+  {"skill": "stage_rise_set_build", "use_when": "Opening a rivalry/power-game story: the arena is built before the players arrive."},
+  {"skill": "versus_slide_settle", "use_when": "Introducing two opponents / two sides of a conflict (head tokens slide in, lean, settle, clack)."},
+  {"skill": "head_on_token", "use_when": "Leaders as game pieces on a board, a map or a pedestal."},
+  {"skill": "letter_pop_rise", "use_when": "The 1-3 word red title of a poster (THE STANDOFF, THE DEAL)."},
+  {"skill": "slow_push_hold", "use_when": "Every hold longer than ~0.6 s (push 2-3 %/s) or a pull-back reveal."},
+  {"skill": "year_landmark_card", "use_when": "Establishing the year + the city/institution (giant year sandwiched behind a landmark cut-out, typed tag)."},
+  {"skill": "torn_paper_unroll", "use_when": "Laying a colour field for a year, number or title (Klein; crimson for danger)."},
+  {"skill": "digit_focus_in", "use_when": "A year, a count, a death toll or an amount that anchors the beat."},
+  {"skill": "typewriter_smear_reveal", "use_when": "Location/date tags (CAPS + label box) and the one-line caption of a poster (left third)."},
+  {"skill": "punch_in_tilt_up", "use_when": "Second beat on the same place: 'inside this building…' — escalate without changing scene."},
+  {"skill": "mirror_arsenal_spread", "use_when": "Military power, threat, an arms race: mirrored weapons flank the man in the window (exit_at / sink_at reverse it for a climb-down)."},
+  {"skill": "rise_in_window", "use_when": "The decision-maker appears (or disappears: mode sink) inside a torn Klein window."},
+  {"skill": "surveillance_crosshairs", "use_when": "Reconnaissance, evidence photos, targets: crosshairs pop on what the photo shows."},
+  {"skill": "map_torn_shapes", "use_when": "Geography of the conflict: countries as torn paper shapes, red route/pins."},
+  {"skill": "number_sandwich", "use_when": "A single stat with its unit (MILES, TONS, DEAD) — numerals on a red banner, object in front."},
+  {"skill": "tv_broadcast", "use_when": "A speech/address/broadcast: real footage on a 1960s TV prop with mirrored microphones and a stamp on the key word."},
+  {"skill": "countdown_digits", "use_when": "Days/hours counting down (or up) with dates typing below."},
+  {"skill": "redaction_memo", "use_when": "Secrecy, a hidden deal, a classified decision — words get redacted, one stays red."},
+  {"skill": "ending_board", "use_when": "The outro: back on the board, title again, defocus to black (or one token missing = cliff-hanger)."},
+  {"skill": "blur_out_cut", "use_when": "Default poster change (topic/place)."},
+  {"skill": "smear_exit_cut", "use_when": "Fast exit into an escalation beat."},
+  {"skill": "paper_slam", "use_when": "Chapter breaks and number cards: the next background slams in."},
+  {"skill": "tear_away", "use_when": "Leaving a chapter card / ripping a document to reveal the consequence."},
+  {"skill": "gb_title_card", "use_when": "Chapter or topic title with one object on a pedestal."},
+  {"skill": "gb_date_card", "use_when": "A date that matters; tear-off to a later date ('13 days later')."},
+  {"skill": "gb_person_intro", "use_when": "First appearance of a person: window, name tag, mirrored attribute props."},
+  {"skill": "gb_quote", "use_when": "A real quote with its speaker; key words re-set in red."},
+  {"skill": "gb_ranking", "use_when": "Top-3 / list beats on pedestals."},
+  {"skill": "gb_versus_ring", "use_when": "A head-to-head 'fight' (elections, trade wars, duels): boxing ring + ROUND title."},
+  {"skill": "gb_power_pyramid", "use_when": "Hierarchy / chain of command: tilt from the ranks up to the leader."},
+  {"skill": "gb_timeline_chips", "use_when": "3-5 dated steps of a story in one shot."},
+  {"skill": "gb_two_worlds", "use_when": "Two capitals / two camps / before-after, each leader on his side."},
+  {"skill": "gb_escalation_meter", "use_when": "Escalation levels (alert states, prices, troops) rising behind a leader."}
+ ],
+ "assets_pipeline": "~/frontier_refs/xedit/replicas/r07_gambit/work/gb_prep.py (offset print, head tokens, duotone props, TV hole, torn windows, 12 fps footage frames, map polygons)",
+ "built": "2026-10-15 by the GAMBIT builder (b2)"
+}

@@ -1,0 +1,54 @@
+/* FRONTIER STUDIO · logointro.css — Logo intro (#/logointro). Every class is li- (all page CSS loads globally). */
+.li-page .page-head p{ margin-top:6px; max-width:62ch; }
+.li-card{ background:var(--bg-2); border:1px solid var(--line-1); border-radius:var(--r-lg); padding:20px; margin-bottom:20px; }
+.li-make{ display:grid; grid-template-columns:minmax(220px,300px) 1fr; gap:24px; align-items:start; }
+.li-drop{ position:relative; aspect-ratio:1; border:1.5px dashed var(--line-3); border-radius:var(--r-md); display:flex;
+  flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; padding:16px; cursor:pointer;
+  background:repeating-conic-gradient(var(--bg-3) 0 25%, var(--bg-2) 0 50%) 0 0/18px 18px; color:var(--text-2); }
+.li-drop:hover,.li-drop.over{ border-color:var(--accent-line); color:var(--text-1); }
+.li-drop:focus-visible{ box-shadow:var(--ring); outline:none; }
+.li-drop b{ color:var(--text-1); font-weight:600; }
+.li-drop span{ font-size:12px; max-width:24ch; }
+.li-logo{ max-width:86%; max-height:86%; object-fit:contain; filter:drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
+.li-fields{ display:flex; flex-direction:column; gap:16px; min-width:0; }
+.li-f{ display:flex; flex-direction:column; gap:6px; }
+.li-row{ display:flex; gap:10px; align-items:center; }
+.li-row .input{ flex:1; min-width:0; }
+.li-sws{ display:flex; gap:4px; }
+.li-sw{ width:18px; height:18px; border-radius:50%; border:1px solid rgba(255,255,255,.18); }
+.li-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.li-star{ color:var(--accent); margin-right:2px; font-size:11px; }
+.li-why{ font-size:12px; margin-top:2px; }
+.li-why b{ color:var(--text-1); font-weight:500; }
+.li-go{ display:flex; align-items:center; gap:14px; margin-top:4px; flex-wrap:wrap; }
+.li-sets{ display:flex; flex-direction:column; }
+.li-set-head{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.li-set-head > div{ flex:1; min-width:0; }
+.li-set-head h3{ font-size:16px; font-weight:600; margin:0 0 2px; }
+.li-set-head .muted{ font-size:12px; }
+.li-state{ font-size:12px; color:var(--text-2); }
+.li-state.busy{ color:var(--accent); }
+.li-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+.li-tile{ margin:0; background:var(--bg-3); border:1px solid var(--line-1); border-radius:var(--r-md); overflow:hidden;
+  display:flex; flex-direction:column; }
+.li-tile.is-used{ border-color:var(--accent-line); box-shadow:0 0 0 1px var(--accent-line); }
+.li-media{ position:relative; aspect-ratio:16/9; background:#000; overflow:hidden; }
+.li-media img,.li-media video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.li-play{ position:absolute; inset:auto 10px 10px auto; width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(0,0,0,.55); color:#fff; border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(6px); }
+.li-play:hover{ background:var(--accent); color:var(--accent-ink); }
+.li-tile figcaption{ display:flex; align-items:baseline; gap:8px; padding:10px 12px 4px; flex-wrap:wrap; }
+.li-tile figcaption b{ font-weight:600; }
+.li-tile figcaption .muted{ font-size:12px; }
+.li-used{ display:inline-flex; align-items:center; gap:4px; font-size:11px; color:var(--accent); margin-left:auto; }
+.li-actions{ display:flex; gap:6px; padding:6px 10px 12px; }
+.li-actions .li-use{ flex:1; }
+.li-ghost .li-media{ background:linear-gradient(100deg,var(--bg-3) 30%,var(--bg-4) 50%,var(--bg-3) 70%) 0 0/300% 100%;
+  animation:li-shine 1.6s linear infinite; }
+@keyframes li-shine{ to{ background-position:-300% 0; } }
+.li-player{ width:100%; border-radius:var(--r-md); background:#000; display:block; }
+@media (max-width:759.98px){
+  .li-make{ grid-template-columns:1fr; }
+  .li-drop{ aspect-ratio:auto; min-height:180px; }
+}
+@media (prefers-reduced-motion:reduce){ .li-ghost .li-media{ animation:none; } }

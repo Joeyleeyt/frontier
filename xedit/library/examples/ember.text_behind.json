@@ -1,0 +1,159 @@
+{
+ "_template": "ember.text_behind",
+ "_slots": {
+  "place": "assets/places/lab_bg.jpg",
+  "foreground": "assets/places/lab_fg.png",
+  "person": "assets/people/oppenheimer_groves.png",
+  "title": "The Bomb"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/lab_bg.jpg",
+   "max": 2400
+  },
+  "foreground": {
+   "src": "../assets/places/lab_fg.png",
+   "max": 1400
+  },
+  "person": {
+   "src": "../build/tone/019678541f8f5aa5.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene",
+   "t": 0.0,
+   "dur": 3.6,
+   "plate": "place",
+   "strip": "foreground",
+   "strip_z": 0.9,
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02,
+   "push_tau": 1.5,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "moves": [
+    {
+     "t": 0.3,
+     "dur": 3.2,
+     "to": [
+      0.5,
+      0.5,
+      1.12
+     ],
+     "ease": "smoother"
+    }
+   ],
+   "people": [
+    {
+     "src": "person",
+     "x": 0.5,
+     "y": 1.03,
+     "h": 0.64,
+     "z": 0.95,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "shadow": 0.38,
+     "shadow_dx": 34,
+     "shadow_dy": 6,
+     "shadow_blur": 40,
+     "wrap": 0.2
+    }
+   ],
+   "dust": 16,
+   "lights": [
+    {
+     "u": 0.5,
+     "v": 0.15,
+     "r": 0.13,
+     "alpha": 0.3,
+     "back": true
+    }
+   ]
+  },
+  {
+   "skill": "text_behind_subject",
+   "id": "title",
+   "t": 0.5,
+   "text": "The Bomb",
+   "cap": 0.09,
+   "weight": 500,
+   "at": [
+    0.5,
+    0.31
+   ],
+   "align": "center",
+   "ref_t": 2.16,
+   "color": "#E2E4E2",
+   "per": 0.3
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.text_behind (python3 -m xedit.library.expand spec ember.text_behind OUT.json); paths relative to this file"
+}

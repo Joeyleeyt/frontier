@@ -1,0 +1,228 @@
+{
+ "name": "nocturne",
+ "builtin": true,
+ "order": 1.55,
+ "label": "NOCTURNE — 3D + archive",
+ "description": "True stories of war, spies and assassinations told the way the best 3D history channels tell them: the moments nobody filmed rebuilt in real-time 3D at night — moonlight, haze, silhouettes, FPV drone moves through the clouds and into the scene — cut against short bursts of real black-and-white newsreel on the people and events the narration names. The real photographs lie on a dossier desk under a lamp, a real portrait lights up in a black void, and a negative flash marks every cut between the 3D and the archive. Claude directs every 3D shot from the narration, looks at preview stills of each one and fixes what is wrong before the final render on this computer's graphics card.",
+ "tagline": "The night nobody filmed, rebuilt in 3D — cut against the real archive.",
+ "points": [
+  "Night reconstructions in real-time 3D: moonlight, haze, silhouettes, one light you can explain",
+  "FPV drone one-takes — through the clouds, into the bomber, down with the parachutes",
+  "Real black-and-white newsreel on the people and events the narration names",
+  "Real photographs on a dossier desk and a real portrait in a black void — never a 3D face",
+  "Negative-flash cuts between the 3D and the archive, typewriter date strips",
+  "Claude directs and checks every shot; renders on your own graphics card"
+ ],
+ "script_craft": "story",
+ "cost": "the voice is about $0.05 a minute; the archive film is watched free on the Gemini free tier; Claude's directing runs on your Claude Code plan (a 10-minute video uses about 5 % of a Claude Max 5x week); the 3D renders on this computer, about 10-15 minutes per minute of video",
+ "render_x": 10,
+ "language": "English",
+ "voice": {
+  "provider": "algrow",
+  "engine": "elevenlabs",
+  "model": "eleven_multilingual_v2",
+  "chunk_chars": 900,
+  "voice_id": "MFZUKuGQUsGJPQjTS4wC",
+  "voice_name": "Jon — Warm & Grounded Storyteller",
+  "wavespeed_voice": "Brian",
+  "note": "Jon, a calm, grounded documentary narrator from the public ElevenLabs library (the 3D channel's voice), so a NOCTURNE video speaks out of the box. Pick another in the app (Voice step) or paste its id here. wavespeed_voice is the voice used when WaveSpeed speaks instead of Algrow.",
+  "gender": "male"
+ },
+ "features": {
+  "offered": [
+   "threed",
+   "youtube",
+   "stock",
+   "ai_images",
+   "motion",
+   "maps",
+   "headlines",
+   "sound"
+  ],
+  "on": [
+   "threed",
+   "youtube",
+   "maps",
+   "sound"
+  ],
+  "prefer": "youtube"
+ },
+ "look": {
+  "graphics": "documentary",
+  "threed": {
+   "share": 0.65,
+   "min_share": 0.55,
+   "max_share": 0.72,
+   "fill": "auto",
+   "archive_share": 0.3,
+   "archive_after_s": 8,
+   "archive_burst_s": 14,
+   "edge_fx": true,
+   "photos": true,
+   "photos_max": 5,
+   "films": 4,
+   "preset": "nocturne",
+   "map_max_s": 3,
+   "review_rounds": 3,
+   "sub": 6,
+   "model": "claude-opus-5-5"
+  },
+  "title_font": "'EB Garamond', Georgia, serif",
+  "title_weight": "500",
+  "accent": [
+   "#EFEAE0",
+   "#C8322A",
+   "#6F8FE0",
+   "#D8DDE6"
+  ],
+  "warn": "#C8322A",
+  "good": "#7FA58F",
+  "skins": [
+   "noir"
+  ],
+  "caption_accent": "&HE08F6F&",
+  "captions": {
+   "font": "Roboto Condensed",
+   "size": 44,
+   "upper": false,
+   "karaoke": false,
+   "outline": 0.5,
+   "shadow": 0.6,
+   "line_chars": 48
+  },
+  "footage_grade": "hue=s=0,curves=all='0/0.03 0.25/0.22 0.5/0.52 0.8/0.86 1/0.97',eq=contrast=1.08",
+  "fx": {
+   "frame": "full",
+   "grade": "mono_silver",
+   "push": "slow_in",
+   "push_amount": 0.03,
+   "finish": {
+    "grain": "35mm",
+    "grain_amount": 0.3,
+    "weave": true,
+    "vignette": "soft"
+   },
+   "treatments": [
+    {
+     "id": "film_gate_weave",
+     "rule": "archive",
+     "max": 6
+    }
+   ],
+   "transitions": []
+  },
+  "credits": {
+   "font": "Roboto Condensed",
+   "size": 22,
+   "opacity": 0.4,
+   "x": 99,
+   "y": 1027,
+   "spacing": -0.3,
+   "min_s": 0.4
+  },
+  "dust": false,
+  "vignette": false,
+  "leak": false,
+  "encode": {
+   "preset": "medium",
+   "tune": "film",
+   "crf": 19
+  },
+  "cinema": {
+   "chapter_cards": false,
+   "title_card": false,
+   "year_cards": false,
+   "labels": false,
+   "dust_on_archive": false,
+   "framed_every": 0,
+   "tv_every": 0,
+   "pop_every": 0
+  },
+  "sound": {
+   "sfx_db": -18,
+   "music_rel_db": -6,
+   "duck_db": -7,
+   "intro_s": 25,
+   "intro_db": 2,
+   "moods": true,
+   "opening": "tension",
+   "epidemic": {
+    "music": {
+     "dramatic": "dark cinematic",
+     "tension": "suspense tension",
+     "wonder": "dark ambient drone",
+     "eerie": "eerie drone",
+     "epic": "dark epic orchestral",
+     "hopeful": "melancholic cinematic",
+     "quiet": "cinematic ambient",
+     "inspiring": "solemn orchestral",
+     "finale": "solemn orchestral"
+    },
+    "sfx_flavor": "cinematic world war two documentary",
+    "avoid": [
+     "comedy",
+     "funny",
+     "quirky",
+     "cartoon",
+     "kids",
+     "children",
+     "trap",
+     "edm",
+     "christmas",
+     "happy",
+     "lofi",
+     "uplifting pop"
+    ]
+   }
+  },
+  "youtube": {
+   "hook_s": 60,
+   "hook_window_s": 20,
+   "window_s": 30,
+   "candidates": 4,
+   "repeat": false,
+   "watcher": "gemini",
+   "sources": [
+    "archive",
+    "youtube"
+   ],
+   "archive_min_height": 360,
+   "min_height": {
+    "modern": 720,
+    "archive": 360
+   },
+   "strict_text": true,
+   "brief": "Black-and-white newsreel film and archive photographs of the 1930s-1940s (or the story's own era) showing exactly the people, places, institutions and events the narration names: rallies, parades, funerals, troops, officials, streets of the time. No modern footage, no colourised or AI-upscaled copies, no documentary presenters, no burned-in titles or subtitles.",
+   "pick_taste": "A clean full-frame shot of the named person or event beats a wide generic one; real movement (marching, a car arriving, a crowd turning) beats a static frame; 1-2 s of the strongest part is enough."
+  },
+  "options_note": "NOCTURNE videos are about two thirds real-time 3D at night; the rest is real black-and-white archive film on the sentences that name real people and events, and maps where the geography matters. The first seconds of the cold open stay 3D. Where the 3D meets the archive Frontier cuts with a flash: one punched-in frame and one negative frame. Up to five real photographs of the people the script names (found by PHOTO FX or on Wikimedia Commons) are placed on a dossier desk or lit in a black void: a real face is only ever shown through a real photograph. Claude directs every 3D shot, checks preview frames of each one and fixes what fails before this computer's graphics card renders the final. Keep YouTube footage on (it brings the archive.org films too): with it off the whole video is 3D (no AI pictures). The render farm cannot render 3D: NOCTURNE videos are made on this computer.",
+  "reference": "styles/nocturne.jpg",
+  "music": {
+   "shelf": "3d"
+  }
+ },
+ "pacing": {
+  "graphic_every_min": 0.75,
+  "graphic_ratio": 0.18,
+  "graphic_dur_s": 6.0,
+  "graphic_max_s": 8.0,
+  "cold_open_s": 0,
+  "white_fade": 0.0,
+  "punch": false,
+  "wpm": 140
+ },
+ "stock_queries": [],
+ "prompts": {
+  "outline": "You are the head writer of a premium history documentary channel whose pictures are real-time 3D reconstructions at night cut against real black-and-white archival film: true stories of war, espionage, assassinations and resistance, told as a story you cannot stop watching.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nPlan the episode in plain prose, as numbered beats of about one minute each, in causal or chronological order.\n- Everything is real: real people, real places, real dates, real numbers. Use only facts you are certain of. Where sources disagree, plan the widely cited round figure with \"around\", or the range.\n- Beat 1 is a cold open in ONE specific, dated moment (the date, the hour, the place) at the most dramatic point of the story — something nobody filmed, so the 3D can show it — then name the person it is all about and pull back to how it came to that.\n- Every beat carries two kinds of pictures and names both: the private moments nobody filmed (a room at night, a figure at a window, a car on a dark road, a parachute drop) for the 3D, and the public, documented events of the time (rallies, parades, funerals, troops, officials, newspaper photographs) for the archival film.\n- Name the people and say exactly what each of them did and when. Name the institutions and the places.\n- Build tension: every few beats a turn, a question the viewer wants answered, and the answer a beat later.\n- The last beat lands the consequence as a fact or a number, and returns to the image of the cold open.\nFor each beat, write the facts it states, the 3D sights that show it, and the archival film or photographs that prove it.",
+  "script": "Write the complete narration for this documentary from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nHOW IT SOUNDS\n- A calm, confident narrator. Short declarative sentences, mostly present tense for the story, past tense for background. Fragments are welcome at turning points: \"Two minutes.\" \"Nobody answered.\"\n- The first words are the cold open: the moment, the place, what the people in it are doing — the date itself is shown on screen, so the first sentence can go straight to the people.\n- Name real people, places and events in full the first time (\"Reinhard Heydrich, the head of the Reich Security Main Office\"): those sentences carry the real archival film.\n- Every other sentence carries something a camera could film at night: a place, a person doing something, a vehicle, the weather, the light.\n- Real facts only. No invented quotes, no invented figures; disputed figures are rounded and said with \"around\".\n- Plain spoken text only: no headings, no stage directions, no speaker labels, no quotation marks around dialogue, no lists, no markdown — no asterisks or underscores for emphasis or a ship's name (write: the ferry Hydro, never *Hydro*): every character you write is burned into the captions.\n- Write dates and numbers the way a narrator reads them aloud (\"May twenty-seventh, nineteen forty-two\"), never digits or symbols.\n- Every minute or two, a question the viewer wants answered, answered soon after.\n- Never say \"in this video\". End on the consequence, back at the image of the cold open; then one short line asking viewers to subscribe for the next story."
+ },
+ "thumbnail": {
+  "brief": "One cinematic 3D night frame from the story: blue moonlight and haze, a silhouetted figure or vehicle lit by one motivated light, one element in red (a light, a slit across a face in shadow, a flag) — or the real black-and-white portrait of the person as a print lit by a red slit of light. Two to four words of headline in a quiet serif, off-white, with one word in red (#C8322A). No CG faces, no arrows, no stickers, no cartoon.",
+  "accent": "#C8322A",
+  "note": "Send Claude five thumbnails you wish were yours and ask it to rewrite this brief."
+ },
+ "tabs": [
+  "production",
+  "3d"
+ ]
+}

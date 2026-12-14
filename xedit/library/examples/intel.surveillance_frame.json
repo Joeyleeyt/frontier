@@ -1,0 +1,201 @@
+{
+ "_template": "intel.surveillance_frame",
+ "_slots": {
+  "place": "assets/places/depository.jpg",
+  "note": "Texas School Book Depository, Dallas."
+ },
+ "_options": {
+  "mx": 0.66,
+  "my": 0.41,
+  "mrx": 80.0,
+  "mry": 95.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/places/depository.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.5,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 3.2
+  },
+  {
+   "skill": "viewfinder_overlay",
+   "id": "vf",
+   "t": 0.2,
+   "end": 3.2
+  },
+  {
+   "skill": "marker_circle_face",
+   "id": "loop",
+   "t": 0.9,
+   "x": 307.20000000000005,
+   "y": -97.20000000000003,
+   "rx": 80.0,
+   "ry": 95.0,
+   "color": "#C8102E",
+   "end": 3.2
+  },
+  {
+   "skill": "casefile_typewriter_title",
+   "id": "note",
+   "t": 1.2,
+   "text": "Texas School Book Depository, Dallas.",
+   "x": -790,
+   "y": 372,
+   "cols": 40,
+   "size": 36,
+   "pitch": 1.36,
+   "font": "Courier Prime",
+   "color": "#D64C62",
+   "end": 3.2
+  },
+  {
+   "skill": "ember_particles",
+   "id": "embers",
+   "t": 0.0,
+   "until": 3.2
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 3.2,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.0,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    -5,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.12,
+    "entry_tau": 0.25,
+    "entry": 0.2,
+    "creep": 0.8,
+    "exit": 0.0,
+    "exit_ramp": 0.1
+   }
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.2,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.2,
+   "order": 1,
+   "dof": false,
+   "src": "place",
+   "w": 2300,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 0,
+   "op": 1,
+   "grade": {
+    "b": 0.82,
+    "c": 1.05,
+    "s": 0.65
+   },
+   "tags": [
+    "plate"
+   ]
+  },
+  {
+   "id": "noteplate",
+   "kind": "rect",
+   "z": 1,
+   "in": 1.15,
+   "out": 3.2,
+   "order": 29,
+   "dof": false,
+   "w": 849.2,
+   "h": 71,
+   "x": -377.4,
+   "y": 392.5,
+   "fill": "#050506",
+   "radius": 3,
+   "tags": [
+    "card"
+   ],
+   "keys": {
+    "op": [
+     [
+      1.15,
+      0
+     ],
+     [
+      1.2167,
+      0.7
+     ]
+    ]
+   }
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.surveillance_frame (python3 -m xedit.library.expand spec intel.surveillance_frame OUT.json); paths relative to this file"
+}

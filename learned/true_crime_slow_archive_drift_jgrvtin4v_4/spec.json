@@ -1,0 +1,181 @@
+{
+ "style_name": "Slow Archive Drift",
+ "grammar": "Long, patient archival photographs breathe under a very slow Ken Burns push while a single data-bearing caption sits locked at bottom-center in bold outlined type; the film opens on a centered thin-line title card swept once by a cold blue lens flare, then settles into a steady rhythm of one photo per fact — a name, a date, a place — never narrating what the voice already says, just anchoring it; occasional split comparisons (two or three photos docked edge to edge) let the eye cross-reference evidence without cutting away; the drone-pad score never spikes, so every transition is a dissolve or a static hold, letting mystery accumulate through stillness rather than montage energy.",
+ "rules": [
+  "One photograph per idea, held 6-9 seconds minimum with slow push-in only",
+  "Bottom-center caption only: bold uppercase fact-label with heavy outline, never a retyped narration line",
+  "Open once on a centered thin-line title card with a single cold lens-flare sweep, never repeated",
+  "Comparisons are built as docked multi-photo layouts, not cuts between separate shots",
+  "No whip pans, no snap zooms, no beat-synced cuts — every move is smoothstep slow",
+  "Keep the bottom 13% clear beneath the fact-label for subtitle safety",
+  "Score stays a single unbroken drone pad; silence and stillness carry tension, not stingers",
+  "Text only ever names a verifiable fact: a date, a place, a number, a name"
+ ],
+ "palette": {
+  "ground": "#1A1C29",
+  "ink": "#FFFFFF",
+  "accent": "#FFD700",
+  "accent2": "#4A90E2",
+  "muted": "#2E3142"
+ },
+ "type": {
+  "hero": {
+   "font": "Oswald",
+   "weight": 300,
+   "case": "upper",
+   "size_px": 120,
+   "look": "thin tracked-out uppercase, centered, one thin rule beneath"
+  },
+  "label": {
+   "font": "Anton",
+   "weight": 700,
+   "case": "upper",
+   "size_px": 40,
+   "look": "bold condensed uppercase with heavy black outline, sits bottom-center on a soft dark gradient pad"
+  },
+  "mono": {
+   "font": "Courier Prime",
+   "look": "typewriter case-file stamps for dates and FBI reference numbers, used sparingly on inset documents"
+  }
+ },
+ "signatures": [
+  {
+   "id": "cold_title",
+   "name": "Flare Title Card",
+   "serves": "film open: naming the case",
+   "layout": "centered text block at 960,480, thin horizontal rule 600px wide beneath, 1920x1080 dark void ground",
+   "motion": "0.0-1.5s fade up from black; 1.0-2.5s a single blue flare sweeps left to right across the text; text holds static to 7s then fades under the first photo",
+   "colour": "#FFFFFF text, #4A90E2 flare, #1A1C29 ground",
+   "type": "Oswald thin, upper, tracked 180, 120px",
+   "ground": "void",
+   "needs": "none",
+   "seconds": 7.0
+  },
+  {
+   "id": "evidence_label",
+   "name": "Fact Label",
+   "serves": "any date, place, or name tied to a specific photo (e.g. 'Portland International Airport, Nov 24 1971')",
+   "layout": "bottom-center, 1920px wide safe zone, text block 900px wide, sits above the 13% bottom margin",
+   "motion": "static overlay, fades in 0.3s after photo cut, holds for shot duration, fades out 0.3s before next cut",
+   "colour": "#FFD700 text, #000000 2px outline",
+   "type": "Anton upper, 40px",
+   "ground": "photo sharp",
+   "needs": "photo",
+   "seconds": 7.0
+  },
+  {
+   "id": "docked_compari",
+   "name": "Docked Comparison Frame",
+   "serves": "contrasting two pieces of evidence — the hijacker's composite sketch vs. a suspect photo, or the plane's flight path before/after the jump",
+   "layout": "two photos docked edge-to-edge at 960px split, or one large (1280px) left + two stacked (640px) right; thin 2px white divider line",
+   "motion": "both panels slow-zoom independently at different rates (0.3% vs 0.5% per second) to create parallax depth; caption fades in beneath spanning full width",
+   "colour": "#FFFFFF divider, #FFFFFF caption text",
+   "type": "Roboto Condensed regular, sentence case, 32px",
+   "ground": "photo sharp",
+   "needs": "photo",
+   "seconds": 8.0
+  },
+  {
+   "id": "case_file_stam",
+   "name": "Case File Stamp Insert",
+   "serves": "an official number or document detail — the FBI case number, the ransom serial numbers, the flight manifest tail number",
+   "layout": "small inset box 420x260px lower-right third, drawn over the main photo like a docked index card",
+   "motion": "slides in from right edge over 0.6s with smoothstep ease, holds 4s, slides out",
+   "colour": "#F5F0E1 card ground, #000000 typewriter text, #1A1C29 drop shadow",
+   "type": "Courier Prime, upper, 28px, stamped letterspacing",
+   "ground": "paper",
+   "needs": "photo",
+   "seconds": 5.0
+  },
+  {
+   "id": "route_drift",
+   "name": "Flight Path Drift Map",
+   "serves": "the hijacking's geography — Portland to Seattle, the descent point over the forest",
+   "layout": "full-bleed dark map 1920x1080, route line drawn left to right, waypoint dots at Portland and Seattle",
+   "motion": "line draws on over 3s following the plane's path, camera drifts slowly south-east at 0.2px/frame, dot pulses once at jump point",
+   "colour": "#4A90E2 route line, #FFD700 waypoint dots, #1A1C29 map ground",
+   "type": "Anton upper 32px for place names docked beside each dot",
+   "ground": "map",
+   "needs": "none",
+   "seconds": 8.0
+  },
+  {
+   "id": "ledger_count",
+   "name": "Ransom Ledger Overlay",
+   "serves": "the $200,000 ransom figure or the 10,000 unmarked bills",
+   "layout": "bottom-center numeral block, 700px wide, sits just above caption-safe zone, over a sharp photo of cash or the briefcase",
+   "motion": "digits count up smoothstep over 2s then hold static for remainder of shot",
+   "colour": "#FFD700 numerals, #000000 outline",
+   "type": "Anton upper, 64px",
+   "ground": "photo sharp",
+   "needs": "photo",
+   "seconds": 6.0
+  }
+ ],
+ "pacing": {
+  "median_shot_s": 7.0,
+  "hook_s": 15,
+  "graphics_share": 0.15,
+  "cold_open": "flare title card over a single black-and-white photo of the Northwest Orient 727 on the tarmac, no narration text yet, just the drone pad building",
+  "body": "one photo per fact at 7-9s each, occasional 8s docked comparisons, rare 5-6s inserts for documents or numbers",
+  "chapters": "no chapter cards — mystery is sustained through continuous slow accumulation, not sectioned"
+ },
+ "footage": {
+  "treatment": "real archival stills only — FBI case photos, period news photographs, airline documents — graded slightly desaturated toward the dark-blue palette, soft grain, slow 2-4% push-ins",
+  "literalness": "every image must be the real documented artifact or location, never a stand-in or stock reenactment",
+  "credits": "small unobtrusive source credit may sit inside the bottom-center caption zone when required"
+ },
+ "captions": {
+  "reference": "bottom-center bold yellow-outlined labels or plain white sentence-case comparison captions, static, never animated in place",
+  "ours": "bottom (locked by the engine), small, never over the graphics"
+ },
+ "sound": {
+  "vibe": "a single unbroken low atmospheric synth drone with a mysterious, investigative mood, no percussion",
+  "hits": "no risers or stingers; the only sonic shift is a near-imperceptible swell under the title card flare and a brief dip to near-silence at the jump-point map reveal"
+ },
+ "assets": [
+  {
+   "id": "overlay_dust",
+   "when": "archive_shots"
+  }
+ ],
+ "genome_wants": {
+  "frame": "full",
+  "grade": "cold_steel",
+  "push": "slow_in",
+  "glow": "soft",
+  "motion": "smooth_drift",
+  "text_hero": "editorial_line",
+  "text_label": "chyron",
+  "map_look": "midnight",
+  "music_vibe": "mystery_drone",
+  "sfx_flavor": "cinematic_subtle",
+  "headline_skin": "microfilm",
+  "world": "case_file",
+  "opening": "object_reveal"
+ },
+ "niche_tags": [
+  "parachute",
+  "ransom money",
+  "boeing 727",
+  "flight manifest",
+  "composite sketch",
+  "forest terrain",
+  "airline stairs",
+  "fbi case file"
+ ],
+ "fits": [
+  "true_crime",
+  "mystery",
+  "history_modern",
+  "crime_org"
+ ],
+ "avoid_genres": [
+  "sports",
+  "gaming",
+  "tech",
+  "internet"
+ ],
+ "faceless": true,
+ "presenter_on_camera": false
+}

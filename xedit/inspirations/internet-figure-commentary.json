@@ -1,0 +1,124 @@
+{
+ "id": "internet-figure-commentary",
+ "title": "Andrew Tate's Life Is Completely Over (Internet Anarchist, 15:40, 895 k views) — Robin's main edit reference",
+ "source": "https://www.youtube.com/watch?v=ZQwdpF6Z9gs",
+ "given": "Robin 2026-10-21 ('tohle pošli té kvalitě, jak dělá ty videa')",
+ "vibes": [
+  "influencer",
+  "youtuber",
+  "streamer",
+  "tiktok",
+  "twitch",
+  "podcast",
+  "manosphere",
+  "tweet",
+  "posted",
+  "followers",
+  "instagram",
+  "viral",
+  "controversy",
+  "cancelled",
+  "arrested",
+  "charged",
+  "trafficking",
+  "crypto",
+  "celebrity",
+  "rapper",
+  "creator",
+  "online",
+  "internet",
+  "social media",
+  "drama",
+  "influencer",
+  "youtuber",
+  "sociální sítě",
+  "příspěvek",
+  "sledující",
+  "obviněn",
+  "zatčen",
+  "influencerka",
+  "youtuberka",
+  "obserwujący",
+  "oskarżony",
+  "zatrzymany",
+  "follower",
+  "angeklagt"
+ ],
+ "look": {
+  "group": "page",
+  "group2": "diorama",
+  "palette": [
+   "#0C0C0E",
+   "#F4F1EA",
+   "#E8C547",
+   "#D3142A"
+  ],
+  "framing": "the subject cut out into themed scenes (behind bars, beside the cars, before flags, in red smoke, on a boat); real posts and articles as white cards the camera travels along, the key line in yellow highlighter; TV news footage keeps moving; few hard cuts — compositions build and move",
+  "type": "big clean sans for names standing BESIDE the person (never a box, never bottom-left); a glowing serif line in smoke or over a darkened real photo for each turn ('Here's The Thing', 'Persona')",
+  "grade": "rich, high contrast, glow on titles, light film texture"
+ },
+ "pacing": {
+  "hard_cuts_per_min": 2.0,
+  "visual_changes_per_min": 23.8,
+  "median_shot_s": 10.0,
+  "loudness_lufs": -16.8,
+  "loudness_range_lu": 5.1,
+  "turn_line_every_s": 90
+ },
+ "devices": {
+  "person_intro": [
+   "faces.backlit_hero",
+   "meta.face_rise",
+   "meta.face_arrive",
+   "cobra.intro_name_date"
+  ],
+  "document": [
+   "pages.post_over_page",
+   "pages.marker_read",
+   "pages.headline_brush"
+  ],
+  "quote": [
+   "pages.quote_select",
+   "meta.serif_quote"
+  ],
+  "place": [
+   "intel.place_pin",
+   "cobra.place_card"
+  ],
+  "number": [
+   "pages.number_count",
+   "meta.counter"
+  ],
+  "list": [
+   "intel.polaroid_desk"
+  ],
+  "cause_effect": [
+   "intel.red_strings"
+  ],
+  "turn": [
+   "meta.serif_quote",
+   "meta.screen_words",
+   "cobra.status_swap"
+  ],
+  "aftermath": [
+   "cobra.arrest_bars",
+   "cobra.x_downfall"
+  ],
+  "mystery": [
+   "intel.inspect_punch"
+  ],
+  "versus": [
+   "roster.versus_split"
+  ],
+  "chapter": [
+   "meta.serif_quote"
+  ]
+ },
+ "extras": [
+  "cobra.arrest_bars",
+  "cobra.yt_proof",
+  "meta.phone_reveal",
+  "intel.stamp_file"
+ ],
+ "notes": "The commentary documentary about an internet figure, Robin's bar for the edit: the subject is cut out into a scene for every claim (behind bars for the arrest, between the cars for the money, before the flags for the countries, in red smoke for the threat); his own posts and the press are the evidence — white post cards and real articles the camera travels along, the key line highlighted yellow, the post's date and views big; every turn is ONE glowing serif line over smoke or a darkened real photo; names stand big beside the person, never in a box; the subject's own mark (logo, slogan) returns as the motif and closes the film. Hard cuts only in the TV footage; everything else builds and moves. Sound breathes: quiet before the reveal, the hit on it."
+}

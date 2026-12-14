@@ -1,0 +1,106 @@
+{
+ "_template": "cobra.date_stamp",
+ "_slots": {
+  "person": "assets/people/oswald_minsk.png",
+  "place": "assets/places/mist_park.jpg",
+  "date": "October 31, 1959"
+ },
+ "_options": {
+  "side": "left",
+  "grade": "teal_past",
+  "particles": "dust"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.4,
+ "duration": 2.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/oswald_minsk.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/mist_park.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 2.4,
+   "plate": "place",
+   "grade": "teal_past",
+   "occluder": null,
+   "particles": "dust",
+   "n": 16,
+   "push": 0.045,
+   "drift": -12,
+   "fade_in": 0.25,
+   "plate_dof": 0.9,
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.31
+  },
+  {
+   "skill": "type_date",
+   "id": "date",
+   "t": 0.35,
+   "text": "October 31, 1959",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 118.75,
+   "pos": [
+    0.92,
+    0.9
+   ],
+   "anchor": [
+    1,
+    1
+   ],
+   "align": "right",
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.date_stamp (python3 -m xedit.library.expand spec cobra.date_stamp OUT.json); paths relative to this file"
+}

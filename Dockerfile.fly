@@ -1,0 +1,75 @@
+# Frontier on Fly.io — the whole app (page + video queue) in one machine.
+#
+# Built by `fly deploy` from this folder (fly.toml points here). The image holds the code and every tool; the
+# keys, the videos and Frontier's memory live on the Fly volume mounted at /data (fly/entrypoint.sh), so a new
+# deploy replaces the code and keeps everything else. Nothing private is in the image: .dockerignore keeps .env
+# and output/ out.
+#
+# The system part follows linux/install.sh (fonts, pinned ffmpeg 8.1, Deno, Chromium, the subtitle model,
+# Claude Code), squeezed into a container: no systemd, no firewall (Fly's proxy is the only way in).
+
+FROM python:3.11-slim-bookworm
+
+# the Mac's Playwright: the same Chromium draws the same pixels on both machines (farm/Dockerfile pins it too)
+ARG PLAYWRIGHT_VERSION=1.58.0
+# yt-dlp solves YouTube's JavaScript check with Deno (2.3.0 or newer; Debian's Node.js 18 is too old for it)
+ARG DENO_VERSION=2.9.7
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/opt/pw \
+    HF_HOME=/opt/hf \
+    WHISPER_MODEL=base \
+    DISABLE_AUTOUPDATER=1 \
+    FRONTIER_NO_BROWSER=1 \
+    FRONTIER_PORT=7860
+
+RUN apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends \
+      ca-certificates curl unzip xz-utils rsync jq procps lsof nodejs \
+      fontconfig fonts-noto-core fonts-noto-color-emoji fonts-noto-cjk fonts-liberation fonts-dejavu-core \
+ && fc-cache -f >/dev/null 2>&1 || true \
+ && rm -rf /var/lib/apt/lists/*
+
+# Deno for yt-dlp, checksum-checked like linux/install.sh does
+RUN set -e; t=x86_64-unknown-linux-gnu; tmp=$(mktemp -d); \
+    url="https://github.com/denoland/deno/releases/download/v${DENO_VERSION}/deno-$t.zip"; \
+    curl -fsSL --retry 3 -o "$tmp/deno-$t.zip" "$url"; \
+    curl -fsSL --retry 3 -o "$tmp/deno-$t.zip.sha256sum" "$url.sha256sum"; \
+    (cd "$tmp" && sha256sum -c --quiet "deno-$t.zip.sha256sum"); \
+    unzip -o -q "$tmp/deno-$t.zip" -d /usr/local/bin; chmod 755 /usr/local/bin/deno; rm -rf "$tmp"
+
+# ffmpeg: the pinned, checksum-checked static 8.1 build (farm/ffmpeg_static.py); Debian's only if that fails
+COPY farm/ffmpeg_static.py /tmp/ffmpeg_static.py
+RUN python /tmp/ffmpeg_static.py install \
+ || (apt-get update -qq && apt-get install -y -qq --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*)
+
+# Python packages + Chromium with the shared libraries headless Chromium needs
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt "playwright==${PLAYWRIGHT_VERSION}" "yt-dlp[default]" \
+ && python -m playwright install --with-deps chromium \
+ && chmod -R a+rX /opt/pw \
+ && rm -rf /var/lib/apt/lists/*
+
+# the subtitle model, downloaded now so no render pays for it
+RUN python -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', compute_type='int8')" \
+ && chmod -R a+rwX /opt/hf
+
+# Claude Code through Anthropic's own installer, put where every user finds it. It signs in with
+# CLAUDE_CODE_OAUTH_TOKEN (a Fly secret) — nothing about the account is in the image.
+RUN curl -fsSL https://claude.ai/install.sh | HOME=/opt/cc bash \
+ && ln -sf "$(readlink -f /opt/cc/.local/bin/claude)" /usr/local/bin/claude \
+ && chmod -R a+rX /opt/cc \
+ && claude --version
+
+# Frontier runs as a user of its own (Claude Code refuses some modes as root); its home is on the volume
+RUN useradd --no-create-home --home-dir /data/home --shell /bin/bash frontier
+
+COPY . /opt/frontier
+RUN sed -i 's/\r$//' /opt/frontier/fly/entrypoint.sh
+
+EXPOSE 7860
+CMD ["bash", "/opt/frontier/fly/entrypoint.sh"]

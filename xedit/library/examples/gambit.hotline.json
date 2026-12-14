@@ -1,0 +1,768 @@
+{
+ "_template": "gambit.hotline",
+ "_slots": {
+  "head_a": "assets/gambit/people/khr_bust.png",
+  "head_b": "assets/gambit/people/jfk_waist.png",
+  "tag": "Moscow - Washington"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 0.9,
+   "sound": "marker",
+   "db": -16
+  },
+  {
+   "t": 0.9,
+   "sound": "pop",
+   "db": -18
+  },
+  {
+   "t": 1.35,
+   "sound": "pop",
+   "db": -18
+  },
+  {
+   "t": 1.8,
+   "sound": "pop",
+   "db": -18
+  },
+  {
+   "t": 2.0,
+   "sound": "clack",
+   "db": -14
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "head_a": {
+   "src": "../build/gambit/338ed6c42fdddf0c__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "head_b": {
+   "src": "../build/gambit/68d0dceae4ece9a1__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "pieces_left": {
+   "src": "../assets/gambit/kit/pieces_left.png",
+   "max": 1400
+  },
+  "pieces_right": {
+   "src": "../assets/gambit/kit/pieces_right.png",
+   "max": 1400
+  },
+  "pawn": {
+   "src": "../assets/gambit/kit/pawn.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fx_cut",
+   "t": 0.0,
+   "dur": 0.1,
+   "kind": "cut"
+  },
+  {
+   "skill": "lib_gb_layers",
+   "id": "raw",
+   "t": 0.0,
+   "layers": [
+    {
+     "id": "stage",
+     "kind": "procedural",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.5980000000000003,
+     "order": 0,
+     "dof": false,
+     "gen": "gb_stage",
+     "w": 1920,
+     "h": 1080,
+     "fit": "cover",
+     "x": 0,
+     "y": 0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ],
+     "seed": "stage"
+    },
+    {
+     "id": "floor",
+     "kind": "procedural",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.5980000000000003,
+     "order": 2,
+     "dof": false,
+     "gen": "gb_board",
+     "w": 3264.0,
+     "h": 669.6,
+     "anchor": [
+      0.5,
+      0
+     ],
+     "x": 0,
+     "y": 162.0,
+     "half": 1.6
+    },
+    {
+     "id": "pl_far",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.5980000000000003,
+     "order": 3,
+     "dof": false,
+     "src": "pieces_left",
+     "h": 180.8,
+     "anchor": [
+      0,
+      1
+     ],
+     "x": -768.0,
+     "y": 197.6,
+     "filter": {
+      "bright": 0.62
+     }
+    },
+    {
+     "id": "pr_far",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.5980000000000003,
+     "order": 3,
+     "dof": false,
+     "src": "pieces_right",
+     "h": 180.8,
+     "anchor": [
+      1,
+      1
+     ],
+     "x": 768.0,
+     "y": 197.6,
+     "filter": {
+      "bright": 0.62
+     }
+    },
+    {
+     "id": "pl",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.5980000000000003,
+     "order": 4,
+     "dof": false,
+     "src": "pieces_left",
+     "h": 291.6,
+     "anchor": [
+      0,
+      1
+     ],
+     "x": -1027.2,
+     "y": 210.6
+    },
+    {
+     "id": "pr",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.5980000000000003,
+     "order": 4,
+     "dof": false,
+     "src": "pieces_right",
+     "h": 291.6,
+     "anchor": [
+      1,
+      1
+     ],
+     "x": 1027.2,
+     "y": 210.6
+    },
+    {
+     "id": "cord",
+     "kind": "line",
+     "z": 1,
+     "in": 0.9,
+     "out": 3.5980000000000003,
+     "order": 20,
+     "dof": false,
+     "pts": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       34.4,
+       24.0
+      ],
+      [
+       68.8,
+       45.8
+      ],
+      [
+       103.2,
+       65.6
+      ],
+      [
+       137.6,
+       83.3
+      ],
+      [
+       172.0,
+       99.0
+      ],
+      [
+       206.4,
+       112.5
+      ],
+      [
+       240.8,
+       124.0
+      ],
+      [
+       275.2,
+       133.3
+      ],
+      [
+       309.6,
+       140.6
+      ],
+      [
+       344.0,
+       145.8
+      ],
+      [
+       378.4,
+       149.0
+      ],
+      [
+       412.8,
+       150.0
+      ],
+      [
+       447.2,
+       149.0
+      ],
+      [
+       481.6,
+       145.8
+      ],
+      [
+       516.0,
+       140.6
+      ],
+      [
+       550.4,
+       133.3
+      ],
+      [
+       584.8,
+       124.0
+      ],
+      [
+       619.2,
+       112.5
+      ],
+      [
+       653.6,
+       99.0
+      ],
+      [
+       688.0,
+       83.3
+      ],
+      [
+       722.4,
+       65.6
+      ],
+      [
+       756.8,
+       45.8
+      ],
+      [
+       791.2,
+       24.0
+      ],
+      [
+       825.6,
+       0.0
+      ]
+     ],
+     "stroke": "#B00020",
+     "lw": 9,
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -412.8,
+     "y": 108.0,
+     "w": 4,
+     "h": 0,
+     "tags": [
+      "fx"
+     ],
+     "keys": {
+      "progress": [
+       [
+        0.9,
+        0
+       ],
+       [
+        2.0,
+        1,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cord_hi",
+     "kind": "line",
+     "z": 1,
+     "in": 0.9,
+     "out": 3.5980000000000003,
+     "order": 20.1,
+     "dof": false,
+     "pts": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       34.4,
+       24.0
+      ],
+      [
+       68.8,
+       45.8
+      ],
+      [
+       103.2,
+       65.6
+      ],
+      [
+       137.6,
+       83.3
+      ],
+      [
+       172.0,
+       99.0
+      ],
+      [
+       206.4,
+       112.5
+      ],
+      [
+       240.8,
+       124.0
+      ],
+      [
+       275.2,
+       133.3
+      ],
+      [
+       309.6,
+       140.6
+      ],
+      [
+       344.0,
+       145.8
+      ],
+      [
+       378.4,
+       149.0
+      ],
+      [
+       412.8,
+       150.0
+      ],
+      [
+       447.2,
+       149.0
+      ],
+      [
+       481.6,
+       145.8
+      ],
+      [
+       516.0,
+       140.6
+      ],
+      [
+       550.4,
+       133.3
+      ],
+      [
+       584.8,
+       124.0
+      ],
+      [
+       619.2,
+       112.5
+      ],
+      [
+       653.6,
+       99.0
+      ],
+      [
+       688.0,
+       83.3
+      ],
+      [
+       722.4,
+       65.6
+      ],
+      [
+       756.8,
+       45.8
+      ],
+      [
+       791.2,
+       24.0
+      ],
+      [
+       825.6,
+       0.0
+      ]
+     ],
+     "stroke": "#E8505E",
+     "lw": 2.5,
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -412.8,
+     "y": 105.0,
+     "w": 4,
+     "h": 0,
+     "tags": [
+      "fx"
+     ],
+     "keys": {
+      "progress": [
+       [
+        0.9,
+        0
+       ],
+       [
+        2.0,
+        1,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ring_a_0",
+     "kind": "circle",
+     "z": 1,
+     "in": 0.9,
+     "out": 1.3,
+     "order": 21,
+     "dof": false,
+     "w": 90,
+     "h": 90,
+     "stroke": "#B00020",
+     "lw": 6,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "x": -412.8,
+     "y": 108.0,
+     "keys": {
+      "scale": [
+       [
+        0.9,
+        0.6
+       ],
+       [
+        1.3,
+        1.8,
+        "outCubic"
+       ]
+      ],
+      "op": [
+       [
+        0.9,
+        0.9
+       ],
+       [
+        1.3,
+        0,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ring_a_1",
+     "kind": "circle",
+     "z": 1,
+     "in": 1.35,
+     "out": 1.75,
+     "order": 21,
+     "dof": false,
+     "w": 90,
+     "h": 90,
+     "stroke": "#B00020",
+     "lw": 6,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "x": -412.8,
+     "y": 108.0,
+     "keys": {
+      "scale": [
+       [
+        1.35,
+        0.6
+       ],
+       [
+        1.75,
+        1.8,
+        "outCubic"
+       ]
+      ],
+      "op": [
+       [
+        1.35,
+        0.9
+       ],
+       [
+        1.75,
+        0,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ring_b_0",
+     "kind": "circle",
+     "z": 1,
+     "in": 0.9,
+     "out": 1.3,
+     "order": 21,
+     "dof": false,
+     "w": 90,
+     "h": 90,
+     "stroke": "#B00020",
+     "lw": 6,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "x": 412.8,
+     "y": 108.0,
+     "keys": {
+      "scale": [
+       [
+        0.9,
+        0.6
+       ],
+       [
+        1.3,
+        1.8,
+        "outCubic"
+       ]
+      ],
+      "op": [
+       [
+        0.9,
+        0.9
+       ],
+       [
+        1.3,
+        0,
+        "linear"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ring_b_1",
+     "kind": "circle",
+     "z": 1,
+     "in": 1.35,
+     "out": 1.75,
+     "order": 21,
+     "dof": false,
+     "w": 90,
+     "h": 90,
+     "stroke": "#B00020",
+     "lw": 6,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "x": 412.8,
+     "y": 108.0,
+     "keys": {
+      "scale": [
+       [
+        1.35,
+        0.6
+       ],
+       [
+        1.75,
+        1.8,
+        "outCubic"
+       ]
+      ],
+      "op": [
+       [
+        1.35,
+        0.9
+       ],
+       [
+        1.75,
+        0,
+        "linear"
+       ]
+      ]
+     }
+    }
+   ],
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "tok_a",
+   "t": 0.1,
+   "dur": 3.5,
+   "wrap": "head_on_token",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "face": "head_a",
+   "pawn": "pawn",
+   "u": 0.175,
+   "v": 0.92,
+   "face_h": 0.44
+  },
+  {
+   "skill": "lib_gb",
+   "id": "tok_b",
+   "t": 0.1,
+   "dur": 3.5,
+   "wrap": "head_on_token",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "face": "head_b",
+   "pawn": "pawn",
+   "u": 0.825,
+   "v": 0.92,
+   "face_h": 0.44
+  },
+  {
+   "skill": "lib_gb",
+   "id": "tag",
+   "t": 2.1,
+   "dur": 1.5,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "MOSCOW - WASHINGTON",
+   "u": 0.3518,
+   "v": 0.9,
+   "cap_h": 0.036,
+   "font": "Courier Prime",
+   "box": true,
+   "box_keep": true,
+   "space": "world"
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0.0,
+   "y": -53.999999999999986,
+   "sx": 0.0,
+   "sy": -53.999999999999986,
+   "zoom": 1.0,
+   "d": 0,
+   "rot": 0,
+   "ease": "hold"
+  },
+  {
+   "t": 0.0001,
+   "dur": 3.5996,
+   "zmul": 1.072,
+   "ease": "linear"
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.hotline (python3 -m xedit.library.expand spec gambit.hotline OUT.json); paths relative to this file"
+}

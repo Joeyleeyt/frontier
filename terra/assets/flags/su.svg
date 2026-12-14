@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-su" viewBox="0 0 640 480">
+  <!-- USSR (1923-1991), drawn for TERRA (no third-party art): red field, gold hammer and sickle + outlined star.
+       4:3 canvas like flag-icons; TERRA stretches every flag to 1.53:1 anyway. -->
+  <rect width="640" height="480" fill="#cc0000"/>
+  <g fill="#ffd700" transform="translate(52 92) scale(1.38)">
+    <!-- sickle: blade curving over the top from the lower-left handle to the tip on the right -->
+    <path d="M88.6 55.4 A40 40 0 1 0 12.4 58.7 L21.2 62.3 A36 36 0 1 1 90.6 55.6 Z"/>
+    <path d="M11 57 L23 62 L16 82 Q11 88 5 83 Z"/>
+    <!-- hammer: handle lower-right -> head upper-left -->
+    <rect x="17" y="56" width="76" height="10" rx="2" transform="rotate(45 55 61)"/>
+    <rect x="20.5" y="14" width="15" height="40" rx="2" transform="rotate(45 28 34)"/>
+  </g>
+  <!-- five-pointed star outline above the emblem -->
+  <path fill="none" stroke="#ffd700" stroke-width="5" stroke-linejoin="miter"
+        d="M121 30 L125.9 45.2 L141.9 45.2 L129 54.6 L133.9 69.8 L121 60.4 L108.1 69.8 L113 54.6 L100.1 45.2 L116.1 45.2 Z"/>
+</svg>

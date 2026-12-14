@@ -1,0 +1,267 @@
+{
+  "name": "gta6",
+  "order": 36,
+  "label": "GTA 6 — details, leaks and news",
+  "description": "Fast, detail-packed GTA 6 and Rockstar news videos: every new screenshot, trailer frame and hands-on report picked apart. Official screenshots and trailer footage, cut every two to three seconds to an energetic young narrator. Each part opens on a wall of every screenshot with the ones in this part lit up and \"PART 01\" over it; lime circles and boxes point at the details; screenshots carry a small filename tag and footage its source tag; shots sit in a tablet frame or a split screen beside a screenshot; a game HUD explains the wanted system; a mission progress bar shows how far through the video you are.",
+  "tagline": "Every GTA 6 detail, circled.",
+  "points": [
+    "Screenshot wall opens every part",
+    "Lime circles and boxes on the details",
+    "Filename and source tags",
+    "Tablet frames and split screens",
+    "Wanted HUD and mission progress bar"
+  ],
+  "script_craft": "story",
+  "script_parts": true,
+  "cost": "about $0.40–0.80 a minute (voice, screenshot search, footage watching)",
+  "render_x": 3.8,
+  "language": "English",
+  "voice": {
+    "provider": "algrow",
+    "engine": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "chunk_chars": 900,
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam — Energetic, Social Media Creator",
+    "wavespeed_voice": "Liam",
+    "gender": "male",
+    "note": "Young, upbeat, made for gaming YouTube. Change it in the app's Voice step, not here."
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "depth",
+      "objects",
+      "motion",
+      "vox",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound",
+      "avatar"
+    ],
+    "on": [
+      "youtube",
+      "motion",
+      "spotlight",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "pacing": {
+    "graphic_every_min": 1.2,
+    "graphic_ratio": 0.15,
+    "graphic_dur_s": 6.4,
+    "graphic_max_s": 9.0,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 140,
+    "cut_s": 2.4,
+    "hook_s": 30,
+    "scene_share_hook": 0.3,
+    "scene_share_body": 0.3,
+    "scene_share_local": true,
+    "hook_notes": "The hook is fast: official screenshots and trailer shots cut every 2 to 3 seconds. At most one text label. No maps, no collage, no headlines.",
+    "body_notes": "Each part opens on its own screenshot-wall card (the engine places it; never add one yourself). Inside a part: official GTA 6 screenshots and trailer or gameplay footage. A real photo moment (spotlight) on the official screenshot the narration describes, often. About one text label a minute: a character's name the first time (\"Jason Duval\" with \"Protagonist\"), a place (\"Vice City\"), a date or a price. Graphics, each only on the words that describe it: \"wanted\" for the police / wanted / witness system; \"phone\" for an in-game phone app (\"layout\": \"map\" for a delivery, taxi or map app); \"stats\" for health, stamina, hunger or a stat like muscle going up; \"chat\" for an in-game livestream or social feed; \"wheel\" for weapons or the weapon wheel; \"inventory\" for items, a bag or carrying limits; \"minimap\" for the map, GPS or navigation. No maps, no collage, no charts, no timelines, no quotes, no price cards.",
+    "same_tool_penalty": 0.8,
+    "short_redraft": false
+  },
+  "stock_queries": [],
+  "look": {
+    "graphics": "documentary",
+    "director": true,
+    "title_font": "'Doc Display','Inter Display Black',sans-serif",
+    "title_weight": "500",
+    "accent": [
+      "#C6F432",
+      "#FFFFFF",
+      "#C6F432",
+      "#FF5A5A",
+      "#2EC4D6"
+    ],
+    "warn": "#FF5A5A",
+    "good": "#C6F432",
+    "skins": [
+      "noir"
+    ],
+    "caption_accent": "&HD02F7B&",
+    "captions": {
+      "off": true,
+      "font": "Roboto Condensed",
+      "size": 46,
+      "upper": false,
+      "karaoke": false,
+      "outline": 0.5,
+      "shadow": 0.6,
+      "line_chars": 48
+    },
+    "labels": {
+      "mode": "popup",
+      "per_min": 1.0,
+      "only": [
+        "name",
+        "place",
+        "date",
+        "number"
+      ],
+      "font": "Montserrat ExtraBold",
+      "size": 50,
+      "bold": false,
+      "box": "#C6F432",
+      "box_text": "#0B0B0B",
+      "upper": true,
+      "pad_x": 30,
+      "box_h": 78,
+      "pos": "bc",
+      "left": 64,
+      "y": 948,
+      "radius": 10,
+      "enter": "slide",
+      "kinds": {
+        "name": {
+          "sub": "under",
+          "sub_font": "Roboto Condensed",
+          "sub_size": 40,
+          "sub_text": "#FFFFFF"
+        }
+      }
+    },
+    "docgfx": {
+      "serif": "'Doc Sans'",
+      "hud": true,
+      "skip": [
+        "pivot",
+        "question",
+        "dateline",
+        "social",
+        "chart",
+        "timeline",
+        "quote",
+        "card",
+        "step",
+        "price",
+        "pull",
+        "table",
+        "place"
+      ],
+      "number_skin": "box",
+      "number_box": {
+        "bg": "#C6F432",
+        "fg": "#0B0B0B",
+        "font": "display"
+      }
+    },
+    "footage_grade": "eq=contrast=1.05:saturation=1.06:gamma=0.98",
+    "dust": false,
+    "vignette": false,
+    "leak": false,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "frame": "gta",
+      "frame_all": false,
+      "chapter_cards": true,
+      "title_card": false,
+      "year_cards": false,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 0,
+      "tv_every": 0,
+      "strobe_guard": true,
+      "pop_every": 0,
+      "pop_max": 0,
+      "ground": "",
+      "frame_every": 3,
+      "chapter_layout": "wall",
+      "chapter_count": "up",
+      "chapter_word": "Part",
+      "chapter_dish_prompt": "A bright, professional, full-colour photograph of {item}, one item of the list \"{list}\". If the item is a dish or a food, a close, appetising food photograph from a 45-degree angle on a period American table setting. Otherwise show the object or the setup itself as the item describes it, clearly and close, filling most of the frame, in a real American home. Warm natural light, sharp focus, rich true colours. No people, no hands, no text, no labels, no logos, no watermark.",
+      "chapter_kicker": "title",
+      "opener": false,
+      "chapter_items": ""
+    },
+    "maps": {
+      "skin": "engraved_atlas",
+      "every_s": 900,
+      "gap_s": 5,
+      "zoom": false,
+      "fx": false
+    },
+    "headlines": {
+      "marker": "#F2A08C",
+      "real_only": true,
+      "every_s": 900,
+      "gap_s": 4
+    },
+    "photofx": {
+      "table": false,
+      "strip": false,
+      "every_s": 18,
+      "gap_s": 3,
+      "keyline": "",
+      "draw_objects": true,
+      "matchcut": false,
+      "textcut": false,
+      "spare_stills": false,
+      "table_look": ""
+    },
+    "sound": {
+      "sfx_db": -16,
+      "music_rel_db": -15,
+      "duck_db": -8
+    },
+    "youtube": {
+      "hook_s": 60,
+      "hook_window_s": 20,
+      "window_s": 30,
+      "candidates": 3,
+      "repeat": false,
+      "watcher": "gemini",
+      "sources": [
+        "youtube",
+        "archive"
+      ],
+      "fill_any": true,
+      "photo_again_within": 25
+    },
+    "gapfill": {
+      "photos": true,
+      "photos_max": 30,
+      "photos_per_subject": 3,
+      "time_s": 600,
+      "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11."
+    },
+    "footage_taste": "official GTA 6 trailers and Rockstar gameplay first; then hands-on and preview footage from big outlets (IGN, Edge, GameSpot) and GTA Online / GTA 5 footage only when the narration compares with it. Never fan-made trailers or concepts, never reaction videos, never a streamer's face cam, never a channel's logo or big text on screen.",
+    "options_note": "GTA 6: official screenshots and trailers, a screenshot wall for every part, lime circles and boxes on the details, filename and source tags, tablet and split-screen frames, a wanted HUD.",
+    "still_suffix": "",
+    "zoom": "alternate",
+    "real_stills": {
+      "rule": "Official GTA 6 screenshots, key art and trailer frames released by Rockstar Games that show exactly what the sentence names: the characters, the place, the vehicle, the scene. Never fan art, concept mock-ups, GTA 5 pictures presented as GTA 6, thumbnails with text, or anything with a watermark.",
+      "between_film": true,
+      "keep_graphics": true
+    },
+    "gta": {
+      "tags": true,
+      "highlights": true,
+      "progress": true
+    },
+    "overlay_png": "kits/gta/logo_bug.png"
+  },
+  "prompts": {
+    "outline": "You are the head writer of a fast, fun, detail-obsessed GTA 6 YouTube channel. Your viewers have watched every trailer ten times; you give them the details they missed.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 10 minutes, 15 minutes]\n\nPlan the video in plain prose, labelled BEAT 1, BEAT 2 and so on.\n- BEAT 1 is the hook (about 20-30 seconds): the single most surprising detail first, then the promise of the rest.\n- Then 4 to 7 PARTS, each a theme (heists and cops, the city, cars, NPCs, characters...). Each part covers several numbered details. If the title has a number (\"40 details\"), the details across all parts add up to it.\n- Every detail is real and sourced: official Rockstar trailers, screenshots, the official site, or hands-on reports from named outlets. Say where it comes from. Rumours and leaks are called rumours. Never invent a feature.\n- For each detail note what is on screen: the screenshot or the trailer moment that shows it.\n- The last beat: a quick verdict, which detail matters most, and a question for the comments.",
+    "script": "Write the complete narration from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nFORMAT — this matters to the edit\n- Before each PART write one line holding only two hash signs and the part's name, e.g. \"## Heists & Cops\". Nothing else on that line. The engine draws its card. The hook comes before the first \"##\" line; the verdict after the last part's paragraphs, with no heading of its own.\n- Everything else is plain spoken narration in short paragraphs: no other headings, no lists, no stage directions.\n\nHOW IT SOUNDS\n- An energetic, friendly gaming YouTuber who knows everything about GTA. Quick sentences, a joke now and then, never cringe.\n- Each detail: what it is, where it was spotted (which trailer, which screenshot, which outlet), and why it matters.\n- Real facts only. Rumours are labelled as rumours. No invented features, dates or quotes.\n- Every sentence names something the edit can show: a character, a place, a car, a screenshot, a trailer moment.\n- Numbers and dates written as a narrator reads them aloud. Never say \"in this video\". End with a question for the comments and a quick ask to subscribe."
+  },
+  "thumbnail": {
+    "brief": "A sharp official GTA 6 screenshot or key art, saturated sunset colours, one or two characters close. Two to four words of heavy white sans-serif capitals with a black outline, one word in lime green, and a lime circle around one small detail in the picture. No arrows, no shocked faces.",
+    "accent": "#C6F432"
+  },
+  "chapters": {
+    "pause_s": 0.8
+  }
+}

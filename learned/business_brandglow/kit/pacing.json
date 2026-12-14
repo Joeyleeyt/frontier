@@ -1,0 +1,12 @@
+{
+ "_why": "The rest of the edit measured on the reference (v21/ms/STYLE.md): full 16:9 frame, a camera that never stops, people in black and white, a dip to black before every chapter card, a glitch to close the hook, no captions of its own, prints that float, highlighter phrases, one soft bloom on white type.",
+ "pacing": {
+  "_note": "measured: hard-cut median 3.1 s (hook 2.1 s), a designed composite every 10-20 s, graphics 65-85 % of the screen in the reference; Frontier keeps footage first, so the body share is set to half",
+  "cut_s": 3.1,
+  "graphic_every_min": 0.3,
+  "graphic_dur_s": 6.0,
+  "scene_share_body": 0.5,
+  "scene_share_hook": 0.6,
+  "hook_s": 30.0
+ }
+}

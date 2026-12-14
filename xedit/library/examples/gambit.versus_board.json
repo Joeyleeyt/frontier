@@ -1,0 +1,163 @@
+{
+ "_template": "gambit.versus_board",
+ "_slots": {
+  "head_a": "assets/gambit/people/jfk_waist.png",
+  "head_b": "assets/gambit/people/khr_bust.png",
+  "title": "THE STANDOFF"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.8,
+ "duration": 3.8,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "head_a": {
+   "src": "../build/gambit/68d0dceae4ece9a1__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "head_b": {
+   "src": "../build/gambit/338ed6c42fdddf0c__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "pieces_left": {
+   "src": "../assets/gambit/kit/pieces_left.png",
+   "max": 1400
+  },
+  "pieces_right": {
+   "src": "../assets/gambit/kit/pieces_right.png",
+   "max": 1400
+  },
+  "pawn": {
+   "src": "../assets/gambit/kit/pawn.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "stage_rise_set_build",
+   "t": 0.0,
+   "dur": 3.8,
+   "wrap": "stage_rise_set_build",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "left": "pieces_left",
+   "right": "pieces_right"
+  },
+  {
+   "skill": "lib_gb",
+   "id": "versus_slide_settle",
+   "t": 0.5,
+   "dur": 3.3,
+   "wrap": "versus_slide_settle",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "face_h": 0.44,
+   "a": {
+    "face": "head_a",
+    "pawn": "pawn"
+   },
+   "b": {
+    "face": "head_b",
+    "pawn": "pawn"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "letter_pop_rise",
+   "t": 2.4,
+   "dur": 1.3,
+   "wrap": "letter_pop_rise",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "THE STANDOFF",
+   "font": "Anton",
+   "cap_top": 0.11
+  },
+  {
+   "skill": "lib_gb",
+   "id": "slow_push_hold",
+   "t": 1.3,
+   "dur": 2.5,
+   "wrap": "slow_push_hold",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "rate": 0.02
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.versus_board (python3 -m xedit.library.expand spec gambit.versus_board OUT.json); paths relative to this file"
+}

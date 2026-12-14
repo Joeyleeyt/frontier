@@ -1,0 +1,206 @@
+{
+ "_template": "showcase.cold_open",
+ "_slots": {
+  "place": "assets/places/mortuary.jpg",
+  "title": "April 1943",
+  "forms": [
+   "NAME  ______________",
+   "RANK  ______________"
+  ]
+ },
+ "_options": {
+  "glint_u": 0.7,
+  "glint_v": 0.62
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 5.0,
+ "duration": 5.0,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/mortuary.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.2,
+   "vignette": 0.5,
+   "grain": 18,
+   "chroma_px": 2.0
+  },
+  {
+   "skill": "sc_chroma",
+   "id": "lens",
+   "t": 0.0,
+   "dur": 5.0,
+   "px": 2.4,
+   "fade": 0.4
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene",
+   "t": 0.0,
+   "dur": 5.0,
+   "plate": "place",
+   "strip": null,
+   "strip_z": 0.9,
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02,
+   "push_tau": 2.4,
+   "push_delay": 2.75,
+   "pivot": [
+    0.55,
+    0.55
+   ],
+   "dust": 20,
+   "lights": [
+    {
+     "u": 0.5,
+     "v": 0.1,
+     "r": 0.13,
+     "alpha": 0.2,
+     "color": "#FFD9A0",
+     "flicker": 0.04,
+     "back": true
+    }
+   ]
+  },
+  {
+   "skill": "crane_pullback_reveal",
+   "id": "crane",
+   "t": 0.0,
+   "dur": 3.1,
+   "from": [
+    0.5,
+    0.3,
+    2.4
+   ],
+   "peak_at": 1.5,
+   "tau": 1.0,
+   "start_speed": 0.0,
+   "sfx": null
+  },
+  {
+   "skill": "sc_world_text",
+   "id": "wtitle",
+   "t": 1.3,
+   "text": "April 1943",
+   "screen": [
+    0.52,
+    0.415
+   ],
+   "ref_t": 3.1,
+   "size": 150,
+   "weight": 500,
+   "font": "EB Garamond",
+   "color": "#E9E1CF",
+   "glow": 0.45,
+   "shadow": 0.85,
+   "reveal": {
+    "mode": "word_blur",
+    "per": 0.42,
+    "dur": 0.42,
+    "blur": 16,
+    "dx": 34,
+    "streak": true
+   },
+   "exit": {
+    "mode": "blur",
+    "t0": 4.1,
+    "dur": 0.5
+   },
+   "out": 4.6
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "form_0",
+   "t": 2.5,
+   "text": "NAME  ______________",
+   "wpos": [
+    -458,
+    -340
+   ],
+   "size": 40,
+   "until": 4.6,
+   "box": 0.6
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "form_1",
+   "t": 3.2,
+   "text": "RANK  ______________",
+   "wpos": [
+    -458,
+    -274
+   ],
+   "size": 40,
+   "until": 4.6,
+   "box": 0.6
+  },
+  {
+   "skill": "sc_glint",
+   "id": "glint",
+   "t": 2.75,
+   "dur": 0.7,
+   "pos": [
+    0.7,
+    0.62
+   ],
+   "z": 0.9,
+   "w": 460,
+   "h": 44,
+   "order": 0.47
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "post": {
+  "bloom": 0.22,
+  "vignette": 0.38,
+  "grain": 0.05,
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.cold_open (python3 -m xedit.library.expand spec showcase.cold_open OUT.json); paths relative to this file"
+}

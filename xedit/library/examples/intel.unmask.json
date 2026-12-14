@@ -1,0 +1,279 @@
+{
+ "_template": "intel.unmask",
+ "_slots": {
+  "paragraph": "The Cambridge Five was a spy ring in the United Kingdom that passed information to the Soviet Union during the Second World War and the Cold War and was active from the 1930s until at least the early 1950s.[1] None of the known members were ever prosecuted for spying.[2] The general public first became aware of the conspiracy in 1951 after the sudden flight of Donald Maclean and Guy Burgess to the Soviet Union.[3]",
+  "place": "assets/places/london_night.jpg",
+  "portrait": "assets/intel/people/ring_philby.jpg",
+  "label_before": "the fifth?",
+  "label": "Kim Philby"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.8,
+ "duration": 3.8,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/places/london_night.jpg",
+   "max": 2400
+  },
+  "portrait": {
+   "src": "../build/tone/5864514dc88dc25f.png",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "wad_finish",
+   "id": "wad",
+   "t": 0.0,
+   "dur": 3.8,
+   "pose_fps": 15,
+   "scan": 0.035
+  },
+  {
+   "skill": "dark_collage_board",
+   "id": "col",
+   "t": 0.0,
+   "dur": 3.8,
+   "out": 3.8,
+   "text": "The Cambridge Five was a spy ring in the United Kingdom that passed information to the Soviet Union during the Second World War and the Cold War and was active from the 1930s until at least the early 1950s.[1] None of the known members were ever prosecuted for spying.[2] The general public first became aware of the conspiracy in 1951 after the sudden flight of Donald Maclean and Guy Burgess to the Soviet Union.[3]",
+   "small_text": "The Cambridge Five was a spy ring in the United Kingdom that passed information to the Soviet Union during the Second World War and the Cold War and was active from the 1930s until at least the early 1950s.[1] None of the known members were ever prosecuted for spying.[2] The general public first became aware of the conspiracy in 1951 after the sudden flight of Donald Maclean and Guy Burgess to the Soviet Union.[3]",
+   "text_t0": 0.1,
+   "small_blocks": [
+    {
+     "at": [
+      0.0,
+      0.84
+     ],
+     "width": 0.5,
+     "t0": 0.3
+    },
+    {
+     "at": [
+      0.62,
+      0.0
+     ],
+     "width": 0.4,
+     "t0": 0.4,
+     "max_lines": 4
+    }
+   ]
+  },
+  {
+   "skill": "silhouette_unknown_card",
+   "id": "card",
+   "t": 0.0,
+   "slot": "hero",
+   "out": 1.75,
+   "fill": "#6E0919",
+   "fill_lo": "#4C0611"
+  },
+  {
+   "skill": "neon_loop_label",
+   "id": "neon",
+   "t": 0.3,
+   "card": "card",
+   "label": "the fifth?",
+   "draw": 0.65,
+   "label_t0": 0.7,
+   "label_dur": 0.6,
+   "flick_p": 0.5,
+   "seed": 2,
+   "loop": {
+    "tilt": -18,
+    "wobble": 0.075
+   },
+   "out": 1.75,
+   "core": "#E7E324",
+   "glow": "#7F7D14",
+   "glow2": "#D0CC20"
+  },
+  {
+   "skill": "camera_decay_ramp",
+   "id": "cam1",
+   "t": 0.0,
+   "dur": 1.75,
+   "target": "card",
+   "aim": [
+    0,
+    0
+   ],
+   "at": [
+    0.55,
+    0.5
+   ],
+   "zoom": 1.75,
+   "zoom_from": 2.4,
+   "zoom_tau": 0.6,
+   "entry": [
+    0.0,
+    0.0
+   ],
+   "creep": [
+    0.004,
+    0.0
+   ],
+   "cut": true
+  },
+  {
+   "skill": "torn_photo_piece",
+   "id": "photo",
+   "t": 1.75,
+   "dur": 0.42,
+   "slot": "hero",
+   "photo": "portrait",
+   "reveal": "grow_up",
+   "ease": "outCubic",
+   "amp": {
+    "t": 6,
+    "r": 7,
+    "b": 5,
+    "l": 5
+   },
+   "rim": "trbl",
+   "seed": 8,
+   "order": 5,
+   "out": 3.8
+  },
+  {
+   "skill": "neon_loop_label",
+   "id": "neon2",
+   "t": 1.95,
+   "card": "photo",
+   "label": "Kim Philby",
+   "draw": 0.6,
+   "label_t0": 2.35,
+   "label_dur": 0.8,
+   "flick_p": 0.5,
+   "seed": 4,
+   "loop": {
+    "cx": 0.5,
+    "cy": 0.4,
+    "rx": 0.29,
+    "ry": 0.32,
+    "tilt": -8,
+    "wobble": 0.05
+   },
+   "label_at": [
+    0.05,
+    0.95
+   ],
+   "label_size": 0.24,
+   "out": 3.8,
+   "order": 6,
+   "core": "#E7E324",
+   "glow": "#7F7D14",
+   "glow2": "#D0CC20"
+  },
+  {
+   "skill": "camera_decay_ramp",
+   "id": "cam2",
+   "t": 1.75,
+   "dur": 2.05,
+   "target": "photo",
+   "aim": [
+    0,
+    0
+   ],
+   "at": [
+    0.55,
+    0.5
+   ],
+   "zoom": 1.75,
+   "zoom_from": 2.15,
+   "zoom_tau": 0.35,
+   "entry": [
+    0.07,
+    0.0
+   ],
+   "tau": 0.15,
+   "creep": [
+    0.004,
+    0.0
+   ],
+   "cut": true
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.8,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.8,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 3300,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 2,
+   "op": 0.4,
+   "grade": {
+    "b": 0.5,
+    "c": 1.05,
+    "s": 0.4
+   },
+   "tags": [
+    "plate"
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "dof": {
+  "strength": 0
+ },
+ "post": {},
+ "ic": {
+  "decode": [
+   "portrait"
+  ]
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_c",
+  "lib",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.unmask (python3 -m xedit.library.expand spec intel.unmask OUT.json); paths relative to this file"
+}

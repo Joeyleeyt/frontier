@@ -1,0 +1,138 @@
+{
+ "_template": "cobra.chapter_turn",
+ "_slots": {
+  "place_a": "assets/places/parade_ground.jpg",
+  "place_b": "assets/places/mist_park.jpg",
+  "date": "October 1959",
+  "person": "assets/people/oswald_usmc.png",
+  "person_b": "assets/people/oswald_minsk.png"
+ },
+ "_options": {
+  "grade_a": "sepia_archive",
+  "grade_b": "teal_past",
+  "particles": "dust"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.0,
+ "duration": 4.0,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place_a": {
+   "src": "../assets/places/parade_ground.jpg",
+   "max": 2400
+  },
+  "place_b": {
+   "src": "../assets/places/mist_park.jpg",
+   "max": 2400
+  },
+  "person": {
+   "src": "../assets/people/oswald_usmc.png",
+   "max": 1800,
+   "person": true
+  },
+  "person_b": {
+   "src": "../assets/people/oswald_minsk.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "worlda",
+   "t": 0.0,
+   "dur": 1.68,
+   "plate": "place_a",
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.5,
+   "grade": "sepia_archive",
+   "occluder": null,
+   "particles": "dust",
+   "push": 0.04,
+   "drift": 8,
+   "fade_in": 0.2,
+   "plate_dof": 0.9
+  },
+  {
+   "skill": "dip_black",
+   "id": "dip",
+   "t": 1.68,
+   "out_s": 0.3,
+   "hold_s": 0.2,
+   "in_s": 0.35
+  },
+  {
+   "skill": "diorama_scene",
+   "id": "worldb",
+   "t": 2.18,
+   "dur": 1.82,
+   "plate": "place_b",
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person_b",
+   "subject_x": 0.62,
+   "grade": "teal_past",
+   "occluder": null,
+   "particles": "dust",
+   "push": 0.04,
+   "drift": -8,
+   "fade_in": 0,
+   "plate_dof": 0.9
+  },
+  {
+   "skill": "type_date",
+   "id": "date",
+   "t": 2.58,
+   "text": "October 1959",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 140,
+   "pos": [
+    0.08,
+    0.9
+   ],
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.chapter_turn (python3 -m xedit.library.expand spec cobra.chapter_turn OUT.json); paths relative to this file"
+}

@@ -1,0 +1,188 @@
+{
+ "_template": "intel.bullet_facts",
+ "_slots": {
+  "place": "assets/intel/people/ac_nose.jpg",
+  "lines": [
+   "Korean Air 858",
+   "Boeing 707",
+   "115 on board",
+   "29 Nov 1987"
+  ],
+  "emblem": "assets/intel/kit/seal_kr.png",
+  "label": "kal"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/intel/people/ac_nose.jpg",
+   "max": 2400
+  },
+  "emblem": {
+   "src": "../assets/intel/kit/seal_kr.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.5,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 3.2
+  },
+  {
+   "skill": "bullet_type",
+   "id": "bullets",
+   "t": 0.3,
+   "lines": [
+    "Korean Air 858",
+    "Boeing 707",
+    "115 on board",
+    "29 Nov 1987"
+   ],
+   "x": -780,
+   "y": -150,
+   "size": 46,
+   "pitch": 1.7,
+   "cps": 30,
+   "gap": 0.12,
+   "font": "Courier Prime",
+   "color": "#E9E9E6",
+   "order": 5
+  },
+  {
+   "skill": "lib_ix",
+   "id": "badge",
+   "t": 1.0,
+   "wrap": "neon_emblem_badge",
+   "fonts": {
+    "InterVar": "Courier Prime",
+    "Lora": "Courier Prime",
+    "Courier Prime": "Courier Prime",
+    "EB Garamond": "Courier Prime"
+   },
+   "x": 560,
+   "y": -60,
+   "r": 170,
+   "sx": 1.09,
+   "emblem": "emblem",
+   "emblem_k": 1.0,
+   "label": "KAL",
+   "label_size": 32,
+   "label_track": 0.1,
+   "label_dy": 1.05,
+   "stroke_px": 5,
+   "glow_px": 16,
+   "stroke": "#C8102E",
+   "order": 8,
+   "hold": 2.2
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 3.2,
+   "x": 0,
+   "y": 0,
+   "zoom": 1,
+   "drift": [
+    -20,
+    0
+   ],
+   "entry": {
+    "dir": [
+     0,
+     1
+    ],
+    "dist": 260,
+    "T": 1.4,
+    "p": 2.16,
+    "fast": 0.2,
+    "tau_fast": 0.07
+   },
+   "whip_max": 180
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.2,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.2,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2600,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 3,
+   "op": 1,
+   "grade": {
+    "b": 0.38,
+    "c": 1.05,
+    "s": 0.5
+   },
+   "tags": [
+    "plate"
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.bullet_facts (python3 -m xedit.library.expand spec intel.bullet_facts OUT.json); paths relative to this file"
+}

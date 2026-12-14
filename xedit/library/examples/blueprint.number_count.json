@@ -1,0 +1,161 @@
+{
+ "_template": "blueprint.number_count",
+ "_slots": {
+  "number": {
+   "value": 105,
+   "unit": "FLOORS",
+   "label": "ABOVE THE CITY"
+  }
+ },
+ "_options": {
+  "hero": "tower",
+  "size": 360.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {},
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 3.6,
+   "panels": [
+    "BP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    3.3000000000000003,
+    0.3
+   ]
+  },
+  {
+   "skill": "blueprint_ground",
+   "id": "ground_bp",
+   "t": 0.0,
+   "dur": 3.6,
+   "panel": "BP",
+   "cell": 60
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "panel": "BP",
+   "kind": "bp",
+   "keys": [
+    {
+     "t": 0,
+     "x": 480,
+     "y": 270,
+     "z": 1.0
+    },
+    {
+     "t": 3.6,
+     "x": 455,
+     "y": 270,
+     "z": 1.05,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "skill": "bp_hero",
+   "id": "hero",
+   "t": 0.1,
+   "dur": 3.5,
+   "panel": "BP",
+   "kind": "tower",
+   "x": 740,
+   "by": 478,
+   "size": 360.0,
+   "rise_dur": 0.7
+  },
+  {
+   "skill": "count_up_number",
+   "id": "num",
+   "t": 0.2,
+   "dur": 3.25,
+   "panel": "BP",
+   "to": 105.0,
+   "x": 56,
+   "y": 250,
+   "size": 200,
+   "align": "left",
+   "enter": "left",
+   "suffix": "",
+   "prefix": "",
+   "caption": "FLOORS",
+   "count_dur": 1.62,
+   "count_delay": 0.1,
+   "group": true,
+   "dec": 0,
+   "cap_gap": 0.46,
+   "cap_size": 0.2
+  },
+  {
+   "skill": "bp_typed",
+   "id": "label",
+   "t": 1.2,
+   "dur": 2.2,
+   "panel": "BP",
+   "text": "ABOVE THE CITY",
+   "x": 60,
+   "y": 398,
+   "size": 22
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.number_count (python3 -m xedit.library.expand spec blueprint.number_count OUT.json); paths relative to this file"
+}

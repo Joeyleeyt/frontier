@@ -1,0 +1,112 @@
+{
+ "_template": "gambit.shrine_money",
+ "_slots": {
+  "person": "assets/gambit/people/khr_bust.png",
+  "money": "assets/props/rubles.png",
+  "amount": {
+   "value": 4.5,
+   "prefix": "$",
+   "suffix": " billion"
+  }
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.0,
+ "duration": 3.0,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "person": {
+   "src": "../build/gambit/4ed10d8f548bb97a__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "money": {
+   "src": "../build/gambit/0f13dae351d404dd__gambit.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "mirror_arsenal_spread",
+   "t": 0.0,
+   "dur": 3.0,
+   "wrap": "mirror_arsenal_spread",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "subject": "person",
+   "tag": "$4.5 billion",
+   "props": [
+    {
+     "src": "money",
+     "w": 0.1852,
+     "v": 0.66,
+     "nose": 0.1,
+     "points_left": true
+    },
+    {
+     "src": "money",
+     "w": 0.1389,
+     "v": 0.2,
+     "nose": 0.16,
+     "points_left": true
+    }
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.shrine_money (python3 -m xedit.library.expand spec gambit.shrine_money OUT.json); paths relative to this file"
+}

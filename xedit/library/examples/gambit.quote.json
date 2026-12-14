@@ -1,0 +1,102 @@
+{
+ "_template": "gambit.quote",
+ "_slots": {
+  "quote": {
+   "text": "We will not prematurely or unnecessarily risk the costs of worldwide nuclear war",
+   "by": "JFK",
+   "date": "22 OCT 1962",
+   "key": [
+    "NUCLEAR WAR"
+   ]
+  },
+  "speaker": "assets/gambit/people/jfk_waist.png"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "speaker": {
+   "src": "../build/gambit/f4961b6bdd01f6c4__gambit.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "gb_quote",
+   "t": 0.0,
+   "dur": 3.6,
+   "wrap": "gb_quote",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "lines": [
+    "We will not prematurely",
+    "or unnecessarily risk",
+    "the costs of worldwide",
+    "nuclear war"
+   ],
+   "key": "NUCLEAR WAR",
+   "source": "JFK, 22 OCT 1962",
+   "circle": "speaker",
+   "key_at": 2.0
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.quote (python3 -m xedit.library.expand spec gambit.quote OUT.json); paths relative to this file"
+}

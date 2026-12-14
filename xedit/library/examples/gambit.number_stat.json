@@ -1,0 +1,202 @@
+{
+ "_template": "gambit.number_stat",
+ "_slots": {
+  "number": "90",
+  "unit": "miles",
+  "photo": "assets/gambit/places/san_cristobal_recon.jpg",
+  "object": "assets/gambit/props/r12.png"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 0.12,
+   "sound": "paper_slap",
+   "db": -14
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 3.0,
+ "duration": 3.0,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "photo": {
+   "src": "../build/gambit/26a01867eb00eb45__gambit.png",
+   "max": 1800
+  },
+  "object": {
+   "src": "../build/gambit/296029092268820d__gambit.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fx_cut",
+   "t": 0.0,
+   "dur": 0.1,
+   "kind": "cut"
+  },
+  {
+   "skill": "lib_gb_layers",
+   "id": "raw",
+   "t": 0.0,
+   "layers": [
+    {
+     "id": "paper",
+     "kind": "procedural",
+     "z": 1,
+     "in": 0.0,
+     "out": 2.998,
+     "order": 0,
+     "dof": false,
+     "gen": "gb_paper",
+     "w": 1920,
+     "h": 1080,
+     "fit": "cover",
+     "x": 0,
+     "y": 0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ],
+     "seed": "paper"
+    },
+    {
+     "id": "photo",
+     "kind": "image",
+     "z": 1,
+     "in": 0.12,
+     "out": 2.998,
+     "order": 6,
+     "dof": false,
+     "src": "photo",
+     "w": 1036.8000000000002,
+     "x": -384.0,
+     "y": 21.6,
+     "rot": -2,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "scale": [
+       [
+        0.12,
+        1.09
+       ],
+       [
+        0.25329999999999997,
+        1,
+        "outCubic"
+       ]
+      ],
+      "op": [
+       [
+        0.12,
+        0
+       ],
+       [
+        0.18669999999999998,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "stat",
+   "t": 0.25,
+   "dur": 2.75,
+   "wrap": "number_sandwich",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "90",
+   "unit": "MILES",
+   "object": "object",
+   "object_w": 0.24,
+   "digits": {
+    "height": 0.4
+   },
+   "banner": {
+    "color": "#B00020"
+   }
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0.0,
+   "y": 0.0,
+   "sx": 0.0,
+   "sy": 0.0,
+   "zoom": 1.0,
+   "d": 0,
+   "rot": 0,
+   "ease": "hold"
+  },
+  {
+   "t": 0.0001,
+   "dur": 2.9996,
+   "zmul": 1.06,
+   "ease": "linear"
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.number_stat (python3 -m xedit.library.expand spec gambit.number_stat OUT.json); paths relative to this file"
+}

@@ -1,0 +1,58 @@
+{
+ "id": "business_brandglow",
+ "status": "ok",
+ "kind": "reflearn-seed",
+ "version": "1.0-reflearn",
+ "niche_tags": [
+  "business",
+  "tech",
+  "corporate",
+  "power",
+  "brand",
+  "startup",
+  "billion",
+  "deal",
+  "ceo",
+  "acquisition",
+  "silicon",
+  "company"
+ ],
+ "fits": [
+  "business",
+  "tech",
+  "finance_scandal",
+  "internet"
+ ],
+ "avoid": [
+  "history_old",
+  "war",
+  "disaster",
+  "nature",
+  "tragedy",
+  "regime"
+ ],
+ "tones": [
+  "serious",
+  "tense",
+  "curious"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "Brand Glow",
+ "reference": "MagnatesMedia — The INSANE Truth About OpenAI (dsDcQmJHwQc)",
+ "video": "dsDcQmJHwQc",
+ "views": 1230000,
+ "ratio": 1.6,
+ "first_title": "How Microsoft Swallowed a $4 Billion AI Startup",
+ "titles": [
+  "how-microsoft-swallowed-a-4-billion-ai-startup"
+ ],
+ "written": "2026-10-04",
+ "learned_by": "hand run wf_ba84536f-74a (autostyle2/build/v21/ms)",
+ "note": "its 'brand' / 'tracker' types draw Microsoft's four-pane mark only when the scene says mark: microsoft",
+ "genre": "business",
+ "channel_key": "e0d5f8d63630"
+}

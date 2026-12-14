@@ -1,0 +1,17 @@
+{
+ "assets": [
+  {
+   "id": "overlay_dust",
+   "when": "archive_shots"
+  },
+  {
+   "id": "lightleak",
+   "when": "time_jump"
+  }
+ ],
+ "kit_palette": false,
+ "kit_fonts": false,
+ "cinema": {
+  "title_card": false
+ }
+}

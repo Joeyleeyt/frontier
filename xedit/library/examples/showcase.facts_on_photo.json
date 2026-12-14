@@ -1,0 +1,145 @@
+{
+ "_template": "showcase.facts_on_photo",
+ "_slots": {
+  "place": "assets/places/mortuary.jpg",
+  "facts": [
+   "Found in a disused warehouse",
+   "near King's Cross, London.",
+   "Died 28 January 1943."
+  ],
+  "tag": "THE FACTS"
+ },
+ "_options": {
+  "grade": "sc_ink"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.8,
+ "duration": 3.8,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/mortuary.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 3.8,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 3.8,
+   "amp": 0.35,
+   "fade": 0.15
+  },
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.8,
+   "plate": "place",
+   "subject": null,
+   "grade": "sc_ink",
+   "occluder": null,
+   "particles": null,
+   "plate_z": 1.6,
+   "plate_dof": 0.4,
+   "push": 0.02,
+   "drift": 4,
+   "fade_in": 0.15
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "tag",
+   "t": 0.25,
+   "text": "THE FACTS",
+   "pos": [
+    0.1,
+    0.14
+   ],
+   "size": 34,
+   "box": 0.6,
+   "until": 3.8
+  },
+  {
+   "skill": "sc_type_lines",
+   "id": "facts",
+   "t": 0.7,
+   "lines": [
+    "Found in a disused warehouse",
+    "near King's Cross, London.",
+    "Died 28 January 1943."
+   ],
+   "wpos": [
+    -740,
+    -285
+   ],
+   "size": 46,
+   "color": "#E9E1CF",
+   "cps": 40,
+   "gap": 1.55,
+   "font": "Courier Prime",
+   "shadow": 0.6,
+   "until": 3.8
+  }
+ ],
+ "layers": [
+  {
+   "id": "scrim",
+   "kind": "fill",
+   "color": "#000000",
+   "alpha": 0.42,
+   "z": 1.5,
+   "in": 0.0,
+   "out": 3.8,
+   "tags": [
+    "grade"
+   ]
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.facts_on_photo (python3 -m xedit.library.expand spec showcase.facts_on_photo OUT.json); paths relative to this file"
+}

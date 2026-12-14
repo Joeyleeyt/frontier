@@ -1,0 +1,679 @@
+{
+ "_template": "intel.portrait_fracture",
+ "_slots": {
+  "portrait": "assets/intel/people/kju_portrait.jpg",
+  "place": "assets/places/mist_park.jpg",
+  "hook": "Who is he?"
+ },
+ "_options": {
+  "eye_y": 0.245,
+  "eye_x": 0.365
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.0,
+ "duration": 3.0,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "portrait": {
+   "src": "../build/tone/bb8cbf0caeb11a0c.png",
+   "max": 1800
+  },
+  "place": {
+   "src": "../assets/places/mist_park.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 5.0,
+   "vignette": 0.55,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 3.0
+  },
+  {
+   "skill": "casefile_typewriter_title",
+   "id": "hook",
+   "t": 1.3,
+   "text": "Who is he?",
+   "x": 330,
+   "y": -170,
+   "cols": 7,
+   "size": 150,
+   "pitch": 1.04,
+   "font": "Anton",
+   "weight": 400,
+   "color": "#C8102E",
+   "glow": 0.6,
+   "glow_px": 8,
+   "cps": 8,
+   "click_every": 1,
+   "end": 3.0
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 3.0,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.0,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    0,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.1,
+    "entry_tau": 0.25,
+    "entry": 0.2,
+    "creep": 0.8,
+    "exit": 0.0,
+    "exit_ramp": 0.1
+   }
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.0,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.0,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2300,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 3,
+   "op": 1,
+   "grade": {
+    "b": 0.55,
+    "c": 1.05,
+    "s": 0.6
+   },
+   "tags": [
+    "plate"
+   ]
+  },
+  {
+   "id": "base",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.0,
+   "order": 1,
+   "dof": false,
+   "src": "portrait",
+   "w": 796,
+   "x": -250,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "plate"
+   ],
+   "shadow": {
+    "blur": 30,
+    "dx": 10,
+    "dy": 16,
+    "alpha": 0.65
+   },
+   "grade": {
+    "gray": 1,
+    "c": 1.2,
+    "b": 0.95
+   }
+  },
+  {
+   "id": "strip0",
+   "kind": "image",
+   "z": 1,
+   "in": 0.45,
+   "out": 3.0,
+   "order": 2.0,
+   "dof": false,
+   "src": "portrait",
+   "w": 796,
+   "x": -250,
+   "y": -443.7,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "crop": [
+    0,
+    0.03,
+    1,
+    0.1
+   ],
+   "grade": {
+    "gray": 1,
+    "c": 1.3,
+    "b": 1.05,
+    "wash": [
+     [
+      "#C8102E",
+      0.6,
+      "multiply"
+     ]
+    ]
+   },
+   "keys": {
+    "dx": [
+     [
+      0.45,
+      0
+     ],
+     [
+      0.5167,
+      150
+     ],
+     [
+      0.5833,
+      -90.0
+     ],
+     [
+      0.65,
+      195.0
+     ],
+     [
+      0.7167,
+      -60.0
+     ],
+     [
+      0.9,
+      0,
+      "outCubic"
+     ]
+    ],
+    "op": [
+     [
+      0.45,
+      0
+     ],
+     [
+      0.5167,
+      1
+     ]
+    ]
+   },
+   "tags": [
+    "fx"
+   ]
+  },
+  {
+   "id": "strip1",
+   "kind": "image",
+   "z": 1,
+   "in": 0.54,
+   "out": 3.0,
+   "order": 2.01,
+   "dof": false,
+   "src": "portrait",
+   "w": 796,
+   "x": -250,
+   "y": -346.8,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "crop": [
+    0,
+    0.13,
+    1,
+    0.19
+   ],
+   "grade": {
+    "gray": 1,
+    "c": 1.3,
+    "b": 1.05,
+    "wash": [
+     [
+      "#E7E324",
+      0.6,
+      "multiply"
+     ]
+    ]
+   },
+   "keys": {
+    "dx": [
+     [
+      0.54,
+      0
+     ],
+     [
+      0.6067,
+      -210
+     ],
+     [
+      0.6733,
+      126.0
+     ],
+     [
+      0.74,
+      -273.0
+     ],
+     [
+      0.8067,
+      84.0
+     ],
+     [
+      0.99,
+      0,
+      "outCubic"
+     ]
+    ],
+    "op": [
+     [
+      0.54,
+      0
+     ],
+     [
+      0.6067,
+      1
+     ]
+    ]
+   },
+   "tags": [
+    "fx"
+   ]
+  },
+  {
+   "id": "strip2",
+   "kind": "image",
+   "z": 1,
+   "in": 0.63,
+   "out": 3.0,
+   "order": 2.02,
+   "dof": false,
+   "src": "portrait",
+   "w": 796,
+   "x": -250,
+   "y": -260.1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "crop": [
+    0,
+    0.205,
+    1,
+    0.285
+   ],
+   "grade": {
+    "gray": 1,
+    "c": 1.3,
+    "b": 1.05,
+    "wash": [
+     [
+      "#C8102E",
+      0.6,
+      "multiply"
+     ]
+    ]
+   },
+   "keys": {
+    "dx": [
+     [
+      0.63,
+      0
+     ],
+     [
+      0.6967,
+      120
+     ],
+     [
+      0.7633,
+      -72.0
+     ],
+     [
+      0.8300000000000001,
+      156.0
+     ],
+     [
+      0.8967,
+      -48.0
+     ],
+     [
+      1.08,
+      0,
+      "outCubic"
+     ]
+    ],
+    "op": [
+     [
+      0.63,
+      0
+     ],
+     [
+      0.6967,
+      1
+     ]
+    ]
+   },
+   "tags": [
+    "fx"
+   ]
+  },
+  {
+   "id": "strip3",
+   "kind": "image",
+   "z": 1,
+   "in": 0.72,
+   "out": 3.0,
+   "order": 2.03,
+   "dof": false,
+   "src": "portrait",
+   "w": 796,
+   "x": -250,
+   "y": -132.6,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "crop": [
+    0,
+    0.34,
+    1,
+    0.4
+   ],
+   "grade": {
+    "gray": 1,
+    "c": 1.3,
+    "b": 1.05,
+    "wash": [
+     [
+      "#E7E324",
+      0.6,
+      "multiply"
+     ]
+    ]
+   },
+   "keys": {
+    "dx": [
+     [
+      0.72,
+      0
+     ],
+     [
+      0.7867,
+      -170
+     ],
+     [
+      0.8533,
+      102.0
+     ],
+     [
+      0.9199999999999999,
+      -221.0
+     ],
+     [
+      0.9866999999999999,
+      68.0
+     ],
+     [
+      1.17,
+      0,
+      "outCubic"
+     ]
+    ],
+    "op": [
+     [
+      0.72,
+      0
+     ],
+     [
+      0.7867,
+      1
+     ]
+    ]
+   },
+   "tags": [
+    "fx"
+   ]
+  },
+  {
+   "id": "strip4",
+   "kind": "image",
+   "z": 1,
+   "in": 0.81,
+   "out": 3.0,
+   "order": 2.04,
+   "dof": false,
+   "src": "portrait",
+   "w": 796,
+   "x": -250,
+   "y": 15.3,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "crop": [
+    0,
+    0.47,
+    1,
+    0.56
+   ],
+   "grade": {
+    "gray": 1,
+    "c": 1.3,
+    "b": 1.05,
+    "wash": [
+     [
+      "#C8102E",
+      0.6,
+      "multiply"
+     ]
+    ]
+   },
+   "keys": {
+    "dx": [
+     [
+      0.81,
+      0
+     ],
+     [
+      0.8767,
+      230
+     ],
+     [
+      0.9433,
+      -138.0
+     ],
+     [
+      1.01,
+      299.0
+     ],
+     [
+      1.0767,
+      -92.0
+     ],
+     [
+      1.26,
+      0,
+      "outCubic"
+     ]
+    ],
+    "op": [
+     [
+      0.81,
+      0
+     ],
+     [
+      0.8767,
+      1
+     ]
+    ]
+   },
+   "tags": [
+    "fx"
+   ]
+  },
+  {
+   "id": "strip5",
+   "kind": "image",
+   "z": 1,
+   "in": 0.9,
+   "out": 3.0,
+   "order": 2.05,
+   "dof": false,
+   "src": "portrait",
+   "w": 796,
+   "x": -250,
+   "y": 193.8,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "crop": [
+    0,
+    0.66,
+    1,
+    0.72
+   ],
+   "grade": {
+    "gray": 1,
+    "c": 1.3,
+    "b": 1.05,
+    "wash": [
+     [
+      "#E7E324",
+      0.6,
+      "multiply"
+     ]
+    ]
+   },
+   "keys": {
+    "dx": [
+     [
+      0.9,
+      0
+     ],
+     [
+      0.9667,
+      -130
+     ],
+     [
+      1.0333,
+      78.0
+     ],
+     [
+      1.1,
+      -169.0
+     ],
+     [
+      1.1667,
+      52.0
+     ],
+     [
+      1.35,
+      0,
+      "outCubic"
+     ]
+    ],
+    "op": [
+     [
+      0.9,
+      0
+     ],
+     [
+      0.9667,
+      1
+     ]
+    ]
+   },
+   "tags": [
+    "fx"
+   ]
+  },
+  {
+   "id": "neg",
+   "kind": "rect",
+   "z": 1,
+   "in": 1.0,
+   "out": 3.0,
+   "order": 3,
+   "dof": false,
+   "w": 916,
+   "h": 105,
+   "x": -259.20000000000005,
+   "y": -275.4,
+   "fill": "#FFFFFF",
+   "blend": "difference",
+   "tags": [
+    "fx"
+   ],
+   "keys": {
+    "op": [
+     [
+      1.0,
+      0
+     ],
+     [
+      1.0667,
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.portrait_fracture (python3 -m xedit.library.expand spec intel.portrait_fracture OUT.json); paths relative to this file"
+}

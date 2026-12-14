@@ -1,0 +1,162 @@
+{
+ "name": "gen_d_b_cooper_the_hij_67fc",
+ "js": "kit.js",
+ "label": "SLOW ARCHIVE DRIFT (learned)",
+ "fonts": [
+  [
+   "SAD Thin",
+   "Oswald.ttf",
+   "200 700",
+   "normal"
+  ],
+  [
+   "SAD Label",
+   "Anton-Regular.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "SAD Type",
+   "CourierPrime.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "SAD TypeB",
+   "CourierPrime-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "SAD Cond",
+   "Roboto-Condensed.ttf",
+   "400",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#1A1C29",
+  "ink": "#FFFFFF",
+  "accent": "#FFD700",
+  "accent2": "#4A90E2",
+  "muted": "#2E3142",
+  "paper": "#F5F0E1",
+  "ocean": "#11131D",
+  "land": "#232638",
+  "stamp_ink": "#2F63B0"
+ },
+ "types": {
+  "cold_title": 7.0,
+  "evidence_label": 7.0,
+  "docked_compari": 8.0,
+  "case_file_stam": 5.0,
+  "route_drift": 8.0,
+  "ledger_count": 6.0
+ },
+ "min_s": {
+  "cold_title": 4.5,
+  "evidence_label": 4.0,
+  "docked_compari": 5.0,
+  "case_file_stam": 3.5,
+  "route_drift": 5.0,
+  "ledger_count": 3.5
+ },
+ "photo_types": [
+  "evidence_label",
+  "docked_compari",
+  "case_file_stam",
+  "ledger_count"
+ ],
+ "frame_types": [
+  "evidence_label",
+  "docked_compari",
+  "case_file_stam",
+  "ledger_count"
+ ],
+ "grounds": {
+  "cold_title": [
+   3.0,
+   0.5,
+   0.0
+  ],
+  "evidence_label": [
+   0.0,
+   0.95,
+   0.8
+  ],
+  "docked_compari": [
+   0.0,
+   0.95,
+   0.8
+  ],
+  "case_file_stam": [
+   0.0,
+   0.88,
+   0.7
+  ],
+  "ledger_count": [
+   0.0,
+   0.92,
+   0.8
+  ],
+  "route_drift": [
+   24.0,
+   0.3,
+   0.2
+  ]
+ },
+ "sounds": {
+  "cold_title": [
+   [
+    0.9,
+    "hum",
+    -26.0
+   ]
+  ],
+  "docked_compari": [
+   [
+    0.2,
+    "paper",
+    -30.0
+   ]
+  ],
+  "case_file_stam": [
+   [
+    0.2,
+    "paper",
+    -24.0
+   ],
+   [
+    1.0,
+    "typekey",
+    -30.0
+   ],
+   [
+    2.3,
+    "stamp",
+    -24.0
+   ],
+   [
+    -0.6,
+    "paper",
+    -28.0
+   ]
+  ],
+  "route_drift": [
+   [
+    0.5,
+    "hum",
+    -30.0
+   ]
+  ],
+  "ledger_count": [
+   [
+    0.45,
+    "paper",
+    -30.0
+   ]
+  ]
+ },
+ "prompt": "- graphic — a SLOW ARCHIVE DRIFT (learned) scene: patient archival stills breathe under a very slow push while one bold outlined fact-label (a name, a date, a place, a number) sits locked bottom-center; evidence is cross-referenced in docked side-by-side frames, documents arrive as typewritten index cards, the route lives on one midnight map, and nothing ever snaps — every change is a dissolve.\nOne of:\n  {\"tool\": \"graphic\", \"cue\": 0, \"words\": \"...\", \"type\": \"cold_title\", \"title\": \"D.B. Cooper\", \"kicker\": \"November 24, 1971\", \"sub\": \"Northwest Orient Flight 305\"}\n  {\"tool\": \"graphic\", \"cue\": 4, \"words\": \"...\", \"type\": \"evidence_label\", \"subject\": \"Portland International Airport\", \"query\": \"Portland International Airport 1971 terminal\", \"label\": \"Portland International Airport\", \"detail\": \"Nov 24, 1971\", \"credit\": \"\"}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"...\", \"type\": \"docked_compari\", \"subject\": \"D. B. Cooper\", \"query\": \"D.B. Cooper FBI composite sketch 1971\", \"left_label\": \"FBI composite sketch\", \"right_label\": \"Seattle-Tacoma Airport\", \"caption\": \"FBI composite, 1971 — drawn from the Flight 305 crew's descriptions\", \"layout\": \"pair\"}\n  {\"tool\": \"graphic\", \"cue\": 14, \"words\": \"...\", \"type\": \"case_file_stam\", \"subject\": \"Northwest Orient Flight 305\", \"query\": \"Northwest Orient Boeing 727 N467US\", \"heading\": \"Northwest Orient Flight 305\", \"value\": \"N467US\", \"lines\": [\"Boeing 727-51\", \"Portland – Seattle\", \"Nov 24, 1971\"], \"stamp\": \"NORJAK\"}\n  {\"tool\": \"graphic\", \"cue\": 18, \"words\": \"...\", \"type\": \"ledger_count\", \"subject\": \"D.B. Cooper ransom money\", \"query\": \"D.B. Cooper ransom $20 bills FBI evidence\", \"value\": 200000, \"prefix\": \"$\", \"label\": \"Ransom\", \"sub\": \"10,000 × $20 bills\"}\n  {\"tool\": \"graphic\", \"cue\": 23, \"words\": \"...\", \"type\": \"route_drift\", \"heading\": \"Flight 305 · Nov 24, 1971\", \"points\": [{\"name\": \"Portland\", \"lat\": 45.59, \"lon\": -122.6, \"note\": \"2:50 PM\"}, {\"name\": \"Seattle\", \"lat\": 47.45, \"lon\": -122.31, \"note\": \"5:39 PM\"}, {\"name\": \"Jump zone\", \"lat\": 45.95, \"lon\": -122.55, \"jump\": true, \"note\": \"~8:13 PM\"}, {\"name\": \"Reno\", \"lat\": 39.5, \"lon\": -119.77, \"offmap\": true}], \"zone_km\": 12}\nPlacement rules:\n- cold_title exactly ONCE, as the very first graphic (cue 0) over the opening shot (ideally the Northwest Orient 727 on the tarmac) — never again, no chapter cards anywhere.\n- evidence_label is the workhorse: use it whenever the narration names a specific place, date, person or aircraft tied to the image; \"label\" is the fact itself (2-6 words), \"detail\" a date or place, \"credit\" only when a source must be shown — never retype the narration sentence.\n- docked_compari when two pieces of evidence are weighed (composite sketch vs. a suspect, before vs. after): the left panel shows \"subject\", the right panel shows the film's own footage under that cue, so \"right_label\" must name what that footage shows; \"layout\": \"trio\" adds a third typed panel from \"note\" (with \"labels\": [left, right, third]).\n- case_file_stam for an official number or document (tail N467US, case name NORJAK, Series 1969-C $20 notes); ledger_count once for the $200,000 ransom or the 10,000 bills; route_drift once, when the flight leaves Seattle or at the jump — mark the jump point \"jump\": true (the route after it runs dashed), and \"offmap\": true for Reno.\n- Graphics stay near 15% of runtime: one every 40-60 s, never the same type twice in a row; every on-screen string is a verifiable fact (date, place, number, name) written in the narration's language.",
+ "learned": true
+}

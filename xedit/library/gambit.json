@@ -1,0 +1,6567 @@
+[
+ {
+  "id": "gambit.versus_board",
+  "family": "gambit",
+  "title": "Versus: two head-tokens on the red board",
+  "use_when": "A rivalry, summit or negotiation between two people: the blue stage and the red chess board build, two bobble-head pawns slide in, lean upright and face each other under a red title.",
+  "slots": {
+   "head_a": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the first person: a real photograph cut-out, face visible (the library cuts the head and prints it)",
+    "crop": "head",
+    "print_h": 432
+   },
+   "head_b": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the second person (faces the first)",
+    "crop": "head",
+    "print_h": 432
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 18,
+    "doc": "1-3 words ('THE STANDOFF')"
+   },
+   "pieces_left": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_left.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pieces_right": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_right.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pawn": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pawn.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   }
+  },
+  "dur": [
+   3.4,
+   4.8
+  ],
+  "dur_default": 3.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "stage_rise_set_build",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "stage_rise_set_build",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "left": "{slot:pieces_left}",
+      "right": "{slot:pieces_right}"
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "versus_slide_settle",
+     "t": 0.5,
+     "dur": "=dur-0.5",
+     "params": {
+      "wrap": "versus_slide_settle",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "face_h": 0.44,
+      "a": {
+       "face": "{slot:head_a}",
+       "pawn": "{slot:pawn}"
+      },
+      "b": {
+       "face": "{slot:head_b}",
+       "pawn": "{slot:pawn}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "letter_pop_rise",
+     "t": 2.4,
+     "dur": 1.3,
+     "params": {
+      "wrap": "letter_pop_rise",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:title}",
+      "font": "{brand:display_font}",
+      "cap_top": 0.11
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "slow_push_hold",
+     "t": 1.3,
+     "dur": "=dur-1.3",
+     "params": {
+      "wrap": "slow_push_hold",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "rate": 0.02
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "head_a": "assets/gambit/people/jfk_waist.png",
+   "head_b": "assets/gambit/people/khr_bust.png",
+   "title": "THE STANDOFF"
+  },
+  "preview_t": [
+   1.25,
+   2.75,
+   3.5
+  ],
+  "notes": "r07 poster A (0-3.9 s): the empty blue cyclorama, the perspective red checkerboard and the two dark-red chess armies rise from the bottom edge in four stepped jumps, the camera pulls back 1.25 -> 1; the two head-tokens slide in from the frame edges leaning outward and straighten (a wooden clack on the landing); the red Anton title pops letter by letter, two letters per pose step; a 2 %/s push holds the poster. Everything on twos at 15 poses/s.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.versus_ring",
+  "family": "gambit",
+  "title": "Versus: two head-tokens in the boxing ring",
+  "use_when": "A fight, a feud, a campaign or a trial between two people: a boxing-ring floor with crimson ropes under the blue stage, two bobble-head tokens slide in and a red ROUND title pops.",
+  "slots": {
+   "head_a": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the first fighter: a real photograph cut-out, face visible",
+    "crop": "head",
+    "print_h": 432
+   },
+   "head_b": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the second fighter",
+    "crop": "head",
+    "print_h": 432
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 18,
+    "doc": "1-3 words ('ROUND 1', 'THE TRIAL')"
+   },
+   "pawn": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pawn.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   }
+  },
+  "dur": [
+   3.0,
+   4.4
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_versus_ring",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_versus_ring",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "a": {
+       "face": "{slot:head_a}",
+       "pawn": "{slot:pawn}",
+       "face_h": 0.44
+      },
+      "b": {
+       "face": "{slot:head_b}",
+       "pawn": "{slot:pawn}",
+       "face_h": 0.44
+      },
+      "title": "{slot:title}"
+     }
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "t": 0.18,
+    "sound": "whoosh",
+    "db": -14
+   },
+   {
+    "t": 1.263,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 1.347,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 1.43,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 1.513,
+    "sound": "pop",
+    "db": -21
+   }
+  ],
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "head_a": "assets/gambit/people/khr_bust.png",
+   "head_b": "assets/gambit/people/jfk_waist.png",
+   "title": "ROUND 1"
+  },
+  "preview_t": [
+   1.0,
+   1.9,
+   3.0
+  ],
+  "notes": "Study 9.9 #10 'Versus 2.0': the chessboard becomes a boxing ring (a perspective canvas floor with three crimson ropes), the same slide-and-settle tokens, a red ROUND title. Anton + hard shadow, 15 poses per second.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.power_pyramid",
+  "family": "gambit",
+  "title": "Power pyramid: the camera climbs from the pawns to the king",
+  "use_when": "Who really decides: the camera tilts up the red chess armies to a leader standing alone on a blue pedestal above them, and a red title lands on arrival.",
+  "slots": {
+   "head": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the ruler at the top of the pyramid: a real photograph cut-out, face visible",
+    "crop": "head",
+    "print_h": 432
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 18,
+    "doc": "1-3 words ('WHO DECIDES')"
+   },
+   "pieces_left": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_left.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pieces_right": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_right.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pawn": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pawn.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   }
+  },
+  "dur": [
+   3.0,
+   4.4
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_power_pyramid",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_power_pyramid",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "face": "{slot:head}",
+      "title": "{slot:title}"
+     }
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "t": 1.663,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 1.747,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 1.83,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 1.913,
+    "sound": "pop",
+    "db": -21
+   }
+  ],
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera_drift": {
+    "x": 6,
+    "d": 20
+   }
+  },
+  "example": {
+   "head": "assets/gambit/people/khr_bust.png",
+   "title": "WHO DECIDES"
+  },
+  "preview_t": [
+   0.8,
+   1.3,
+   2.8
+  ],
+  "notes": "Study 9.9 #11 'Power hierarchy': the shot starts below the horizon among the dark-red pieces (the ranks) and tilts up (a smooth tilt with a stepped motion blur) to the head-token on a tall blue pedestal; the red title pops once the tilt has landed.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.board_end",
+  "family": "gambit",
+  "title": "Cliff-hanger: back on the board, then defocus to black",
+  "use_when": "The closing beat of a chapter or a film: the same blue stage and red board, the token(s) alone, the title pops again, a slow push, then the whole frame defocuses into black.",
+  "slots": {
+   "head_a": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the main person: a real photograph cut-out, face visible",
+    "crop": "head",
+    "print_h": 432
+   },
+   "head_b": {
+    "type": "cutout_person",
+    "required": false,
+    "tone": "gambit",
+    "doc": "the opponent (optional: one token alone reads as 'the other piece is missing')",
+    "crop": "head",
+    "print_h": 432
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 20,
+    "doc": "1-3 words ('THE STANDOFF', 'TO BE CONTINUED')"
+   },
+   "pieces_left": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_left.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pieces_right": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_right.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pawn": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pawn.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   }
+  },
+  "dur": [
+   2.8,
+   4.2
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "ending_board",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "ending_board",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "a": {
+       "face": "{slot:head_a}",
+       "pawn": "{slot:pawn}",
+       "face_h": 0.44
+      },
+      "b": {
+       "$if": "head_b",
+       "then": {
+        "face": "{slot:head_b}",
+        "pawn": "{slot:pawn}",
+        "face_h": 0.44
+       }
+      },
+      "title": "{slot:title}",
+      "title_at": 0.5
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "head_a": "assets/gambit/people/jfk_waist.png",
+   "head_b": "assets/gambit/people/khr_bust.png",
+   "title": "THE STANDOFF"
+  },
+  "preview_t": [
+   0.9,
+   2.2,
+   3.2
+  ],
+  "notes": "Study 9.9 #24 'Ending / cliff-hanger': the blue stage and the red board with the two tokens (or one alone), the red title pops, a 2.5 %/s push, the last 0.5 s defocus (0 -> 18 px) and fade to black. The black at the very end is the film's own: no text sits on it.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.title_stage",
+  "family": "gambit",
+  "title": "Title card: one object on a blue pedestal",
+  "use_when": "A chapter or topic title built around ONE object (a missile, a crown, a ballot box, a phone): the object rises onto a blue pedestal on the blue stage and a red Anton title letter-pops above it.",
+  "slots": {
+   "object": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 330,
+    "doc": "one real object, cut out (a missile, a tank, a TV set…): the library prints it grayscale",
+    "print_w": 620
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 16,
+    "doc": "1-3 words ('THE MISSILES')"
+   }
+  },
+  "options": {
+   "object_h": {
+    "type": "number",
+    "min": 0.18,
+    "max": 0.4,
+    "default": 0.3,
+    "doc": "height of the object in frame heights"
+   }
+  },
+  "dur": [
+   2.6,
+   4.0
+  ],
+  "dur_default": 3.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_title_card",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_title_card",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "object": "{slot:object}",
+      "object_h": "=opt_object_h",
+      "object_w": "=min(0.46, opt_object_h*1080*{slot:object.aspect}/1920)",
+      "title": "{slot:title}"
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera_drift": {
+    "x": 6,
+    "d": 20
+   }
+  },
+  "example": {
+   "object": "assets/gambit/props/r12.png",
+   "title": "THE MISSILES"
+  },
+  "example_options": {
+   "object_h": 0.3
+  },
+  "preview_t": [
+   1.0,
+   1.7,
+   2.7
+  ],
+  "notes": "Study 9.9 #1 'Title card': blue stage, a blue pedestal (a painted cylinder with an elliptical top), the grayscale object rising out from behind its top edge (a mask keeps the part below the top hidden), the red title letter-pops 0.6 s later; a 2.5 %/s push.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.ranking",
+  "family": "gambit",
+  "title": "Ranking: three pedestals, 3-2-1",
+  "use_when": "A top-three list (the biggest, the deadliest, the richest): three blue pedestals with a grayscale object each, red numerals pop 3, 2, 1, typed tags name them and the camera pushes in on the winner.",
+  "slots": {
+   "items": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 260,
+    "doc": "three real objects, cut out, in order: 1st, 2nd, 3rd place",
+    "multiple": true,
+    "min": 3,
+    "max": 3
+   },
+   "labels": {
+    "type": "text_lines",
+    "min": 3,
+    "max": 3,
+    "max_chars": 14,
+    "doc": "what each object is, in the same order (typed under its pedestal)"
+   }
+  },
+  "dur": [
+   3.0,
+   4.2
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_ranking",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_ranking",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "items": {
+       "$map": "items",
+       "each": {
+        "src": "{item}",
+        "h": "=min(0.24, 0.3556/{item.aspect})"
+       }
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "label",
+     "t": "=[1.35,1.0,0.7][i]",
+     "dur": "=dur-1.0",
+     "params": {
+      "wrap": "typewriter_smear_reveal",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{item}",
+      "space": "screen",
+      "u": "=[0.5,0.2,0.8][i]-len({item})*0.0077",
+      "v": "=[0.955,0.955,0.955][i]",
+      "cap_h": 0.032,
+      "font": "{brand:text_font}",
+      "box": true,
+      "cps": 34
+     },
+     "for_each": "labels"
+    }
+   ]
+  },
+  "sfx": [],
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "items": [
+    "assets/gambit/props/u2a_side.png",
+    "assets/gambit/props/r12.png",
+    "assets/gambit/kit/tv.png"
+   ],
+   "labels": [
+    "U-2 SPY PLANE",
+    "R-12 MISSILE",
+    "TV SET"
+   ]
+  },
+  "preview_t": [
+   0.9,
+   1.7,
+   3.0
+  ],
+  "notes": "Study 9.9 #9 'List / ranking': three blue pedestals (winner in the middle, higher), a grayscale object on each; red Anton numerals pop in the order 3, 2, 1 and a 22 % push settles on the winner. Objects are sized to fit the pedestal width whatever their aspect; the typed tags are screen-fixed so the push cannot carry them out of the frame.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.tv_stage",
+  "family": "gambit",
+  "title": "TV broadcast: real footage on a 1960s set between two microphones",
+  "use_when": "A speech, a news bulletin or an archive clip: a grayscale 1960s TV set on the blue stage plays the clip at the pose rate, two microphones flank it and a red stamp hits on the key word.",
+  "slots": {
+   "frames": {
+    "type": "photo",
+    "required": true,
+    "multiple": true,
+    "min": 2,
+    "max": 40,
+    "doc": "the clip as stills at 15 per second, already graded (grayscale, contrast 1.3, barrel, scanlines): the asset step cuts them with ffmpeg"
+   },
+   "stamp": {
+    "type": "text",
+    "max_chars": 14,
+    "doc": "the key word stamped under the set ('QUARANTINE')"
+   },
+   "tv": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/tv.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "mic": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/mic.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   }
+  },
+  "dur": [
+   2.0,
+   3.6
+  ],
+  "dur_default": 2.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "tv_broadcast",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "tv_broadcast",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "frames": "{slot:frames}",
+      "stamp": {
+       "$if": "stamp",
+       "then": "{slot:stamp}",
+       "else": ""
+      },
+      "stamp_at": 1.1,
+      "stamp_pos": [
+       0.5,
+       0.835
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "frames": [
+    "assets/gambit/frames/f_01.jpg",
+    "assets/gambit/frames/f_02.jpg",
+    "assets/gambit/frames/f_03.jpg",
+    "assets/gambit/frames/f_04.jpg",
+    "assets/gambit/frames/f_05.jpg",
+    "assets/gambit/frames/f_06.jpg",
+    "assets/gambit/frames/f_07.jpg",
+    "assets/gambit/frames/f_08.jpg",
+    "assets/gambit/frames/f_09.jpg",
+    "assets/gambit/frames/f_10.jpg",
+    "assets/gambit/frames/f_11.jpg",
+    "assets/gambit/frames/f_12.jpg",
+    "assets/gambit/frames/f_13.jpg",
+    "assets/gambit/frames/f_14.jpg",
+    "assets/gambit/frames/f_15.jpg",
+    "assets/gambit/frames/f_16.jpg",
+    "assets/gambit/frames/f_17.jpg",
+    "assets/gambit/frames/f_18.jpg",
+    "assets/gambit/frames/f_19.jpg",
+    "assets/gambit/frames/f_20.jpg",
+    "assets/gambit/frames/f_21.jpg",
+    "assets/gambit/frames/f_22.jpg",
+    "assets/gambit/frames/f_23.jpg",
+    "assets/gambit/frames/f_24.jpg",
+    "assets/gambit/frames/f_25.jpg",
+    "assets/gambit/frames/f_26.jpg",
+    "assets/gambit/frames/f_27.jpg",
+    "assets/gambit/frames/f_28.jpg",
+    "assets/gambit/frames/f_29.jpg",
+    "assets/gambit/frames/f_30.jpg",
+    "assets/gambit/frames/f_31.jpg",
+    "assets/gambit/frames/f_32.jpg",
+    "assets/gambit/frames/f_33.jpg"
+   ],
+   "stamp": "QUARANTINE"
+  },
+  "preview_t": [
+   0.5,
+   1.4,
+   2.3
+  ],
+  "notes": "Study 9.8 #2 'TV prop': the footage is NEVER full colour and never unframed: it plays inside the screen hole of a grayscale 1960s TV cut-out at 15 poses per second (pre-graded stills: lens barrel 6 %, every 3rd scan row darkened), mirrored microphones on stands, a red stamp slams on the key word with a 2-step shake, a TV hum under it. XCOMP draws image sequences, not video.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.year_landmark",
+  "family": "gambit",
+  "title": "When and where: a giant year behind a landmark",
+  "use_when": "Establishing the year and the place of a scene: a torn blue banner unrolls on grey paper, a giant black year focuses in digit by digit BEHIND a grayscale landmark whose top piece rises into place, a typewriter location tag types.",
+  "slots": {
+   "year": {
+    "type": "text",
+    "required": true,
+    "max_chars": 6,
+    "doc": "the year or a short number ('1962')"
+   },
+   "location": {
+    "type": "place_name",
+    "required": true,
+    "doc": "the place as it should be typed ('Washington D.C.')"
+   },
+   "landmark": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 754,
+    "doc": "a WIDE cut-out of the landmark (a building, a skyline); the library prints it grayscale",
+    "print_w": 1650
+   },
+   "top": {
+    "type": "cutout_object",
+    "required": false,
+    "tone": "gambit",
+    "print_h": 274,
+    "doc": "optional: the top piece of the landmark (a dome, a flag, a spire) that rises into place — set top_x / top_y for where it sits"
+   }
+  },
+  "options": {
+   "base_w": {
+    "type": "number",
+    "min": 0.4,
+    "max": 1.0,
+    "default": 0.86,
+    "doc": "landmark width in frame widths"
+   },
+   "base_top": {
+    "type": "number",
+    "min": 0.25,
+    "max": 0.8,
+    "default": 0.565,
+    "doc": "y of the landmark's top edge (frame heights)"
+   },
+   "top_x": {
+    "type": "number",
+    "min": 0.0,
+    "max": 1.0,
+    "default": 0.3743,
+    "doc": "where the top piece sits: x, in landmark widths"
+   },
+   "top_y": {
+    "type": "number",
+    "min": -1.0,
+    "max": 0.3,
+    "default": -0.3469,
+    "doc": "where the top piece sits: y relative to the landmark's top, in landmark heights"
+   }
+  },
+  "dur": [
+   3.8,
+   5.6
+  ],
+  "dur_default": 4.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "year_landmark_card",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "year_landmark_card",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "year": "{slot:year}",
+      "location": "{slot:location.upper}",
+      "base": "{slot:landmark}",
+      "top": "{slot:top}",
+      "top_off": [
+       "=opt_top_x",
+       "=opt_top_y"
+      ],
+      "base_w": "=opt_base_w",
+      "base_top": "=opt_base_top"
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera_drift": {
+    "x": 6,
+    "d": 20
+   }
+  },
+  "example": {
+   "year": "1962",
+   "location": "Washington D.C.",
+   "landmark": "assets/gambit/props/wh_base__gambit.png",
+   "top": "assets/gambit/props/wh_flag__gambit.png"
+  },
+  "preview_t": [
+   0.9,
+   1.9,
+   3.6
+  ],
+  "notes": "Study 9.5 P2 SANDWICH (r07 3.88-5.7 s): grey paper, a Klein-blue torn strip unrolls from the left to a wide tilted banner (a new tear on the moving edge every pose), the year's digits focus in one by one (blurred oversized grey ghost -> sharp near-black, multiplied) BEHIND the grayscale landmark, the landmark's top piece rises 12 % of the frame, 'WASHINGTON D.C.' types on a dark label box, a 4 %/s push.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.year_tilt",
+  "family": "gambit",
+  "title": "When and where, then punch in and tilt up the landmark",
+  "use_when": "The sandwich with its second beat: after the year card holds, a jump cut punches in 1.8x on the landmark, a fast tilt up smears and decelerates while a two-line typewriter caption types in the left third, then a smear exit.",
+  "slots": {
+   "year": {
+    "type": "text",
+    "required": true,
+    "max_chars": 6,
+    "doc": "the year ('1962')"
+   },
+   "location": {
+    "type": "place_name",
+    "required": true,
+    "doc": "the place ('Washington D.C.')"
+   },
+   "landmark": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 754,
+    "doc": "a WIDE cut-out of the landmark; the library prints it grayscale",
+    "print_w": 1650
+   },
+   "top": {
+    "type": "cutout_object",
+    "required": false,
+    "tone": "gambit",
+    "print_h": 274,
+    "doc": "optional: the top piece of the landmark (set top_x / top_y)"
+   },
+   "caption": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 2,
+    "max_chars": 18,
+    "doc": "the one typed sentence, 1-2 lines ('The Decisions / Were Made here')"
+   }
+  },
+  "options": {
+   "base_w": {
+    "type": "number",
+    "min": 0.4,
+    "max": 1.0,
+    "default": 0.86
+   },
+   "base_top": {
+    "type": "number",
+    "min": 0.25,
+    "max": 0.8,
+    "default": 0.565
+   },
+   "top_x": {
+    "type": "number",
+    "min": 0.0,
+    "max": 1.0,
+    "default": 0.3743
+   },
+   "top_y": {
+    "type": "number",
+    "min": -1.0,
+    "max": 0.3,
+    "default": -0.3469
+   }
+  },
+  "dur": [
+   4.6,
+   6.4
+  ],
+  "dur_default": 5.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "year_landmark_card",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "year_landmark_card",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "year": "{slot:year}",
+      "location": "{slot:location.upper}",
+      "base": "{slot:landmark}",
+      "top": "{slot:top}",
+      "top_off": [
+       "=opt_top_x",
+       "=opt_top_y"
+      ],
+      "base_w": "=opt_base_w",
+      "base_top": "=opt_base_top",
+      "push_at": 1.1,
+      "push_until": 1.85,
+      "tag_until": 1.95
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "punch",
+     "t": 1.95,
+     "dur": "=dur-1.95",
+     "params": {
+      "wrap": "punch_in_tilt_up",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "caption",
+     "t": 2.4,
+     "dur": "=dur-2.4",
+     "params": {
+      "wrap": "typewriter_smear_reveal",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "lines": "{slot:caption}",
+      "space": "screen",
+      "u": 0.06,
+      "v": 0.4,
+      "cap_h": 0.04,
+      "cps": 50,
+      "box": false,
+      "weight": 400,
+      "font": "{brand:text_font}",
+      "line_gap": 0.13
+     }
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fx_smear",
+     "t": "=dur-0.22",
+     "dur": 0.2,
+     "params": {
+      "kind": "smear",
+      "px": 40,
+      "dir": [
+       1,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "year": "1962",
+   "location": "Washington D.C.",
+   "landmark": "assets/gambit/props/wh_base__gambit.png",
+   "top": "assets/gambit/props/wh_flag__gambit.png",
+   "caption": [
+    "The Decisions",
+    "Were Made here"
+   ]
+  },
+  "preview_t": [
+   1.2,
+   2.7,
+   3.9
+  ],
+  "notes": "Study r07 5.71-7.8 s: the same poster at 1.8x on the landmark (a jump cut), a fast tilt up that decelerates (expo; here cubic), heavy vertical motion blur for 0.4 s, the caption in Courier Prime Regular at 50 chars/s in the left third, then a 0-40 px smear + 3 % zoom before the next cut.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.year_person",
+  "family": "gambit",
+  "title": "A year and a person in front of it",
+  "use_when": "A person's entrance in time: the blue banner unrolls, the giant year focuses in behind a grayscale cut-out who rises in front of it, a typewriter name tag types bottom-left.",
+  "slots": {
+   "year": {
+    "type": "text",
+    "required": true,
+    "max_chars": 6,
+    "doc": "the year ('1961')"
+   },
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "a real photograph cut-out of the person, waist-up or bust",
+    "print_h": 860
+   },
+   "name": {
+    "type": "text",
+    "required": true,
+    "max_chars": 24,
+    "doc": "the name tag ('NIKITA KHRUSHCHEV')"
+   },
+   "role": {
+    "type": "text",
+    "max_chars": 28,
+    "doc": "optional second tag line ('Soviet Premier')"
+   }
+  },
+  "dur": [
+   3.2,
+   4.8
+  ],
+  "dur_default": 3.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fx_cut",
+     "t": 0,
+     "dur": 0.1,
+     "params": {
+      "kind": "cut"
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "banner",
+     "t": 0.1,
+     "dur": "=dur-0.1",
+     "params": {
+      "wrap": "torn_paper_unroll",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "year",
+     "t": 0.2,
+     "dur": "=dur-0.2",
+     "params": {
+      "wrap": "digit_focus_in",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:year}",
+      "cx": 0.385,
+      "height": 0.5
+     }
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "rise_blur",
+     "t": 0.62,
+     "dur": 0.14,
+     "params": {
+      "kind": "blur",
+      "n": 5,
+      "span": 0.9
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "name",
+     "t": 0.75,
+     "dur": "=dur-0.75",
+     "params": {
+      "wrap": "typewriter_smear_reveal",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:name.upper}",
+      "u": 0.055,
+      "v": 0.885,
+      "cap_h": 0.04,
+      "box": true,
+      "box_keep": true,
+      "font": "{brand:text_font}",
+      "space": "world"
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "role",
+     "t": 1.55,
+     "dur": "=dur-1.55",
+     "params": {
+      "wrap": "typewriter_smear_reveal",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:role}",
+      "u": 0.055,
+      "v": 0.94,
+      "cap_h": 0.026,
+      "weight": 400,
+      "box": true,
+      "box_keep": true,
+      "font": "{brand:text_font}",
+      "space": "world"
+     },
+     "when": "role"
+    }
+   ],
+   "layers": [
+    {
+     "id": "paper",
+     "kind": "procedural",
+     "gen": "gb_paper",
+     "w": 1920,
+     "h": 1080,
+     "fit": "cover",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "opaque": true,
+     "in": "=t0",
+     "out": "=t0+dur-0.002",
+     "order": 0,
+     "tags": [
+      "plate"
+     ],
+     "dof": false,
+     "seed": "paper",
+     "colors": [
+      "{brand:ground|lighten:0.58}",
+      "{brand:ground|lighten:0.27}",
+      "{brand:ground}",
+      "{brand:ground|darken:0.33}"
+     ]
+    },
+    {
+     "id": "figure",
+     "kind": "image",
+     "src": "{slot:person}",
+     "h": 880,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 570,
+     "y": 585,
+     "z": 1,
+     "in": "=t0",
+     "out": "=t0+dur-0.002",
+     "order": 12,
+     "dof": false,
+     "tags": [
+      "subject"
+     ],
+     "keys": {
+      "dy": [
+       [
+        "=t0+0.55",
+        560
+       ],
+       [
+        "=t0+1.05",
+        0,
+        "outCubic"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera": [
+    {
+     "t": "=0",
+     "x": "=0.0",
+     "y": "=0.0",
+     "sx": "=0.0",
+     "sy": "=0.0",
+     "zoom": 1.0,
+     "d": 0,
+     "rot": 0,
+     "ease": "hold"
+    },
+    {
+     "t": 0.0001,
+     "dur": 3.0,
+     "zmul": 1.05,
+     "ease": "linear"
+    }
+   ],
+   "camera_drift": {
+    "x": 6,
+    "d": 20
+   }
+  },
+  "sfx": [
+   {
+    "t": 0.12,
+    "sound": "paper_slap",
+    "db": -13
+   },
+   {
+    "t": 0.55,
+    "sound": "big_boom",
+    "db": -9
+   }
+  ],
+  "example": {
+   "year": "1961",
+   "person": "assets/gambit/people/khr_bust.png",
+   "name": "Nikita Khrushchev",
+   "role": "Soviet Premier"
+  },
+  "preview_t": [
+   0.8,
+   1.5,
+   3.0
+  ],
+  "notes": "Study 9.5 P2 SANDWICH with a person instead of a landmark: the layer order is paper < banner < giant year < the grayscale person < typewriter tags; the person rises out of the bottom edge (motion-blurred, 0.5 s outCubic) with the biggest hit of the poster.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.place_window",
+  "family": "gambit",
+  "title": "A place: a photograph in a torn blue window with typed tags",
+  "use_when": "Naming a place or a scene with a real photograph (a city, a base, a street): the photo is pinned in a torn Klein-blue window on grey paper, tilted -2 degrees, and typewriter tags give the place and the date.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "crop": "window",
+    "print_w": 1500,
+    "doc": "a real photograph of the place (any colour: the library prints it grayscale, contrast 1.3, inside a torn blue window)"
+   },
+   "tags": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 2,
+    "max_chars": 22,
+    "doc": "typed on the photo: the place and the date ('KEY WEST', '14 OCT 1962')"
+   }
+  },
+  "dur": [
+   2.4,
+   4.0
+  ],
+  "dur_default": 3.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "surveillance_crosshairs",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "surveillance_crosshairs",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "photo": "{slot:photo}",
+      "targets": [],
+      "plane": "",
+      "tags": "{slot:tags}",
+      "tag_at": 0.6,
+      "push": 0.03,
+      "v": 0.47,
+      "w": "=min(0.8, 0.7*1080*{slot:photo.aspect}/1920)",
+      "tag_pos": [
+       "=0.5-min(0.8, 0.7*1080*{slot:photo.aspect}/1920)/2",
+       "=0.47+(min(0.8, 0.7*1080*{slot:photo.aspect}/1920)*1920/{slot:photo.aspect})/2/1080+0.06"
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "photo": "assets/gambit/places/san_cristobal_recon.jpg",
+   "tags": [
+    "SAN CRISTOBAL",
+    "14 OCT 1962"
+   ]
+  },
+  "preview_t": [
+   0.5,
+   1.2,
+   2.4
+  ],
+  "notes": "Study 9.9 #23 / 9.8 #1 'Torn window': a grayscale photo inside a torn Klein-rimmed window on grey paper, tilted -2 degrees, Courier Prime Bold tags on dark label boxes typing at 32 chars/s on its top-left corner, a 2.5 %/s push.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.surveillance",
+  "family": "gambit",
+  "title": "Surveillance: crosshairs pop on the targets of a recon photo",
+  "use_when": "Something is being watched or found (a launch site, a hideout, a convoy): an aerial / recon photograph in a torn window, red crosshairs pop on three targets one after another, tags type the place and the date and a spy plane crosses the top edge.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "crop": "window",
+    "print_w": 1500,
+    "doc": "the real aerial / recon / surveillance photograph (the library prints it grayscale in a torn window)"
+   },
+   "tags": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 2,
+    "max_chars": 22,
+    "doc": "typed on the photo: place and date ('SAN CRISTOBAL', '14 OCT 1962')"
+   },
+   "plane": {
+    "type": "cutout_object",
+    "required": false,
+    "tone": "gambit",
+    "print_h": 170,
+    "doc": "optional: a real aircraft cut-out (U-2, drone) that crosses the top edge",
+    "print_w": 300
+   }
+  },
+  "options": {
+   "t1x": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.224,
+    "doc": "target 1: x on the photo (0-1)"
+   },
+   "t1y": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.894,
+    "doc": "target 1: y"
+   },
+   "t2x": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.332,
+    "doc": "target 2: x"
+   },
+   "t2y": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.618,
+    "doc": "target 2: y"
+   },
+   "t3x": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.585,
+    "doc": "target 3: x"
+   },
+   "t3y": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.85,
+    "doc": "target 3: y"
+   }
+  },
+  "dur": [
+   3.0,
+   4.6
+  ],
+  "dur_default": 3.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "surveillance_crosshairs",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "surveillance_crosshairs",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "photo": "{slot:photo}",
+      "plane": "{slot:plane}",
+      "tags": "{slot:tags}",
+      "w": "=min(0.8, 0.7*1080*{slot:photo.aspect}/1920)",
+      "push": 0.025,
+      "v": 0.47,
+      "plane_v": 0.07,
+      "targets": [
+       [
+        "=opt_t1x",
+        "=opt_t1y"
+       ],
+       [
+        "=opt_t2x",
+        "=opt_t2y"
+       ],
+       [
+        "=opt_t3x",
+        "=opt_t3y"
+       ]
+      ],
+      "target_at": [
+       0.9,
+       1.08,
+       1.24
+      ],
+      "tag_at": 1.15,
+      "plane_at": [
+       0.05,
+       1.45
+      ],
+      "tag_pos": [
+       "=0.5-min(0.8, 0.7*1080*{slot:photo.aspect}/1920)/2",
+       "=0.47+(min(0.8, 0.7*1080*{slot:photo.aspect}/1920)*1920/{slot:photo.aspect})/2/1080+0.06"
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "photo": "assets/gambit/places/san_cristobal_recon.jpg",
+   "tags": [
+    "SAN CRISTOBAL",
+    "14 OCT 1962"
+   ],
+   "plane": "assets/gambit/props/u2_flight.png"
+  },
+  "preview_t": [
+   1.0,
+   1.5,
+   3.0
+  ],
+  "notes": "Study 9.9 #23 'Surveillance': red crosshairs (ring, inner ring, four ticks, dot) pop at scale 1.8 -> 1 in two poses on the targets, 0.17 s apart, a shutter click each; the tags type after the third; the spy plane (never mirrored: it carries markings) crosses the top edge in 1.4 s. The director picks the target coordinates by looking at the photo.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.shrine_arsenal",
+  "family": "gambit",
+  "title": "Shrine: a person rises between mirrored weapons",
+  "use_when": "Power, threat, escalation or an arms race: mirrored tanks / missiles at the sides and mirrored aircraft on top flank a torn blue window, spread slowly apart, and the commander rises out of the window.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the commander: a real photograph cut-out, waist-up",
+    "print_h": 580
+   },
+   "prop_side": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 230,
+    "doc": "a weapon or vehicle in side view, pointing RIGHT (it is mirrored for the other side)",
+    "print_w": 540
+   },
+   "prop_top": {
+    "type": "cutout_object",
+    "required": false,
+    "tone": "gambit",
+    "print_h": 130,
+    "doc": "optional: an aircraft / second weapon in side view, pointing right, for the top row",
+    "print_w": 420
+   },
+   "tag": {
+    "type": "text",
+    "max_chars": 24,
+    "doc": "optional typed tag bottom-left ('SOVIET UNION')"
+   }
+  },
+  "dur": [
+   2.4,
+   3.8
+  ],
+  "dur_default": 3.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "mirror_arsenal_spread",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "mirror_arsenal_spread",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "subject": "{slot:person}",
+      "tag": "{slot:tag.upper}",
+      "props": [
+       {
+        "src": "{slot:prop_side}",
+        "w": "=min(0.28, 0.1575*{slot:prop_side.aspect})",
+        "v": 0.63,
+        "nose": 0.12
+       },
+       {
+        "$if": "prop_top",
+        "then": {
+         "src": "{slot:prop_top}",
+         "w": "=min(0.24, 0.1*{slot:prop_top.aspect})",
+         "v": 0.15,
+         "nose": 0.16
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera_drift": {
+    "x": 6,
+    "d": 20
+   }
+  },
+  "example": {
+   "person": "assets/gambit/people/khr_bust.png",
+   "prop_side": "assets/gambit/props/r12.png",
+   "prop_top": "assets/gambit/props/u2a_side.png",
+   "tag": "Soviet Union"
+  },
+  "preview_t": [
+   0.7,
+   1.4,
+   2.7
+  ],
+  "notes": "Study 9.5 P3 SHRINE (r07 7.8-10 s): grey paper, a torn Klein window centred (x 0.30-0.70), mirrored props behind it spreading apart 0.12 W in 2 s (the left copy flipped so both point outward), the waist-up person rises 0.62 of the window height out of its bottom edge (masked by it, the torn rim over the cut) with the biggest hit of the poster; a rumble under it.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.shrine_money",
+  "family": "gambit",
+  "title": "Shrine: the owner between mirrored stacks of money",
+  "use_when": "Wealth, bribes, funding or a fortune: mirrored banknotes / coins / gold at the sides and on top flank a torn blue window, the owner rises out of it and the amount types in the corner.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the owner: a real photograph cut-out, waist-up",
+    "print_h": 580
+   },
+   "money": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 240,
+    "doc": "banknotes / a stack of cash / gold bars cut out (any side: it is mirrored)",
+    "print_w": 480
+   },
+   "amount": {
+    "type": "number",
+    "required": true,
+    "doc": "the amount as it should read ('$4.5 billion')"
+   }
+  },
+  "dur": [
+   2.4,
+   3.8
+  ],
+  "dur_default": 3.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "mirror_arsenal_spread",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "mirror_arsenal_spread",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "subject": "{slot:person}",
+      "tag": "{slot:amount.text}",
+      "props": [
+       {
+        "src": "{slot:money}",
+        "w": "=min(0.24, 0.16*{slot:money.aspect})",
+        "v": 0.66,
+        "nose": 0.1,
+        "points_left": true
+       },
+       {
+        "src": "{slot:money}",
+        "w": "=min(0.20, 0.12*{slot:money.aspect})",
+        "v": 0.2,
+        "nose": 0.16,
+        "points_left": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera_drift": {
+    "x": 6,
+    "d": 20
+   }
+  },
+  "example": {
+   "person": "assets/gambit/people/khr_bust.png",
+   "money": "assets/props/rubles.png",
+   "amount": {
+    "value": 4.5,
+    "prefix": "$",
+    "suffix": " billion"
+   }
+  },
+  "preview_t": [
+   0.7,
+   1.4,
+   2.7
+  ],
+  "notes": "Study 9.9 #18 'Money': the P3 shrine with banknote stacks instead of weapons (mirrored, spreading) and the amount typed bottom-left on the dark label box.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.shrine_fall",
+  "family": "gambit",
+  "title": "The fall: the commander sinks out of his window, the weapons slide away",
+  "use_when": "A downfall, a purge, a resignation or a defeat: the same shrine already in place — the person sinks down out of the torn window (motion-blurred), the mirrored props slide off the frame and a typed tag marks the end.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the fallen: a real photograph cut-out, waist-up",
+    "print_h": 580
+   },
+   "prop_side": {
+    "type": "cutout_object",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 230,
+    "doc": "a weapon / vehicle / symbol of his power in side view, pointing RIGHT",
+    "print_w": 540
+   },
+   "tag": {
+    "type": "text",
+    "max_chars": 24,
+    "doc": "optional typed tag ('REMOVED', 'ARRESTED 1953')"
+   }
+  },
+  "dur": [
+   2.8,
+   4.2
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "mirror_arsenal_spread",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "mirror_arsenal_spread",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "mode": "sink",
+      "sink_at": 0.9,
+      "exit_at": 1.7,
+      "subject": "{slot:person}",
+      "tag": "{slot:tag.upper}",
+      "tag_at": 1.9,
+      "props": [
+       {
+        "src": "{slot:prop_side}",
+        "w": "=min(0.28, 0.1575*{slot:prop_side.aspect})",
+        "v": 0.63,
+        "nose": 0.12
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera_drift": {
+    "x": 6,
+    "d": 20
+   }
+  },
+  "example": {
+   "person": "assets/gambit/people/khr_bust.png",
+   "prop_side": "assets/gambit/props/r12.png",
+   "tag": "Removed 1964"
+  },
+  "preview_t": [
+   0.7,
+   1.5,
+   2.9
+  ],
+  "notes": "Study 9.9 #15 'The fall' on the shrine: everything starts in place (props already spread, the person in the window), the person sinks 0.65 of the window height (inCubic, blurred), the props slide out 0.75 W (inCubic) and the tag types on the empty window. Rumble + reverse whoosh.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.person_intro",
+  "family": "gambit",
+  "title": "Person intro: a bust in the torn window, name tag, mirrored props",
+  "use_when": "Introducing a person: a head-and-shoulders cut-out rises in the central torn blue window on grey paper, two mirrored attribute props (microphones, flags, medals) flank it and the name types bottom-left on a dark label box.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "a real photograph cut-out of the person, head and shoulders",
+    "print_h": 640
+   },
+   "name": {
+    "type": "text",
+    "required": true,
+    "max_chars": 26,
+    "doc": "the name ('JOHN F. KENNEDY')"
+   },
+   "role": {
+    "type": "text",
+    "max_chars": 30,
+    "doc": "optional second line ('35th President')"
+   },
+   "prop": {
+    "type": "cutout_object",
+    "crop": "none",
+    "default": "assets/gambit/kit/mic.png",
+    "doc": "optional attribute prop that flanks the window (mirrored); default = a microphone stand. Any cut-out: a flag, a medal, a gavel"
+   }
+  },
+  "dur": [
+   2.6,
+   4.0
+  ],
+  "dur_default": 3.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_person_intro",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_person_intro",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "subject": "{slot:person}",
+      "name": "{slot:name.upper}",
+      "role": "{slot:role}",
+      "prop": "{slot:prop}"
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera_drift": {
+    "x": 6,
+    "d": 20
+   }
+  },
+  "example": {
+   "person": "assets/gambit/people/jfk_waist.png",
+   "name": "John F. Kennedy",
+   "role": "35th President"
+  },
+  "preview_t": [
+   0.8,
+   1.6,
+   2.9
+  ],
+  "notes": "Study 9.9 #3 'Person intro': a torn Klein window x 0.31-0.69 on grey paper, the grayscale person rises 0.62 of the window height out of its bottom edge, two mirrored attribute props flank it (screen-print outline), the name types bottom-left (Courier Prime Bold on a dark box) and the role under it.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.quote",
+  "family": "gambit",
+  "title": "Quote: typewriter lines on a blue banner, the speaker in a torn circle",
+  "use_when": "A documented quote: the lines type on a torn Klein-blue banner in the left part, the speaker stands in a small torn blue circle on the right, the key words are re-set big in red Anton and the source types small.",
+  "slots": {
+   "quote": {
+    "type": "quote",
+    "required": true,
+    "lines": 4,
+    "max_chars": 26,
+    "doc": "the quote: a string or {text, by, date, key: [the words to re-set in red]}"
+   },
+   "speaker": {
+    "type": "cutout_person",
+    "required": false,
+    "doc": "the speaker: a real photograph cut-out, face visible (head and shoulders go in a torn blue circle)",
+    "crop": "circle",
+    "print_h": 560
+   }
+  },
+  "dur": [
+   3.0,
+   4.8
+  ],
+  "dur_default": 3.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_quote",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_quote",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "lines": "{slot:quote.lines}",
+      "key": "{slot:quote.key.joined}",
+      "source": "{slot:quote.attribution}",
+      "circle": "{slot:speaker}",
+      "key_at": 2.0
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "quote": {
+    "text": "We will not prematurely or unnecessarily risk the costs of worldwide nuclear war",
+    "by": "JFK",
+    "date": "22 OCT 1962",
+    "key": [
+     "NUCLEAR WAR"
+    ]
+   },
+   "speaker": "assets/gambit/people/jfk_waist.png"
+  },
+  "preview_t": [
+   0.7,
+   1.7,
+   3.2
+  ],
+  "notes": "Study 9.9 #6 'Quote': Cutive-style typewriter lines (Courier Prime Regular, 46 chars/s) on a torn Klein banner, the speaker's grayscale face in a small torn blue circle (right), the key words re-set in red Anton at the bottom, the source small on a dark box.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.calendar",
+  "family": "gambit",
+  "title": "Calendar page: the day number, then the page tears away to the next day",
+  "use_when": "A date that matters ('16 October 1962', then '28 October'): a tear-off calendar page on grey paper with a Klein header, the month types in Courier, the day number focuses in; the page tears off to reveal the day that ends the story.",
+  "slots": {
+   "month": {
+    "type": "text",
+    "required": true,
+    "max_chars": 18,
+    "doc": "month and year as typed on the header ('OCTOBER 1962')"
+   },
+   "day": {
+    "type": "text",
+    "required": true,
+    "max_chars": 2,
+    "doc": "the first day number ('16')"
+   },
+   "day2": {
+    "type": "text",
+    "max_chars": 2,
+    "doc": "the day the page tears away to ('28')"
+   }
+  },
+  "dur": [
+   2.6,
+   4.0
+  ],
+  "dur_default": 3.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_date_card",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_date_card",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "month": "{slot:month.upper}",
+      "day": "{slot:day}",
+      "day2": {
+       "$if": "day2",
+       "then": "{slot:day2}",
+       "else": "{slot:day}"
+      },
+      "tear_at": "=dur*0.57"
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "month": "October 1962",
+   "day": "16",
+   "day2": "28"
+  },
+  "preview_t": [
+   0.6,
+   1.5,
+   2.6
+  ],
+  "notes": "Study 9.9 #2 'Date card': a grey torn calendar page (Klein header band with seven binding holes) on grey paper, the month types (Courier Prime Bold, 34 chars/s), the day number focuses in from a blurred ghost, then the page tears away up and left (inCubic, rotating -14 degrees) onto the second day.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.countdown",
+  "family": "gambit",
+  "title": "Countdown: a slammed blue sheet, the number replaced on its slot",
+  "use_when": "A countdown or a day-by-day count (13 days, 6 hours, 5 rounds): a full-frame blue sheet slams in, every number is replaced on the same slot by a blurred ghost that resolves to a sharp numeral, typed dates change below.",
+  "slots": {
+   "digits": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 8,
+    "max_chars": 2,
+    "split": "none",
+    "doc": "the numbers in the order they appear ('6', '5', '4' …)"
+   },
+   "dates": {
+    "type": "text_lines",
+    "max": 8,
+    "max_chars": 12,
+    "split": "none",
+    "doc": "optional: the label typed under each number ('OCT 22', 'OCT 23' …), same count"
+   }
+  },
+  "dur": [
+   2.2,
+   4.4
+  ],
+  "dur_default": 2.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "countdown_digits",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "countdown_digits",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "digits": "{slot:digits}",
+      "dates": "{slot:dates}",
+      "per": "=max(0.22, (dur-0.45)/max(1,len_digits))"
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera_drift": {
+    "x": 10,
+    "d": 40
+   }
+  },
+  "example": {
+   "digits": [
+    "6",
+    "5",
+    "4",
+    "3",
+    "2",
+    "1"
+   ],
+   "dates": [
+    "OCT 22",
+    "OCT 23",
+    "OCT 24",
+    "OCT 25",
+    "OCT 26",
+    "OCT 27"
+   ]
+  },
+  "preview_t": [
+   0.5,
+   1.4,
+   2.4
+  ],
+  "notes": "Study 9.9 #21 'Countdown': the Klein sheet slams in over two poses (scale 1.22 -> 1, a shake on impact), the first digit is printed on the flying sheet, then each digit is replaced on its slot: a blurred oversized ghost -> sharp near-black numeral inside 3 poses, held; typewriter dates change below; ticks and a heartbeat under it.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.redaction_memo",
+  "family": "gambit",
+  "title": "Classified memo: bars strike out every word but one",
+  "use_when": "A secret or a deal (a classified order, a withdrawal, a payment): a plain typed sheet on grey paper, black redaction bars wipe across the words one by one, one word stays and turns red; the speaker sits in a small torn blue circle.",
+  "slots": {
+   "lines": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 4,
+    "max_chars": 20,
+    "split": "none",
+    "doc": "the typed lines of the sheet (a plain graphic — never a fake letterhead or seal)"
+   },
+   "keep_word": {
+    "type": "text",
+    "required": true,
+    "max_chars": 20,
+    "doc": "the one word that is NOT struck out and turns red (it must occur in the lines)"
+   },
+   "speaker": {
+    "type": "cutout_person",
+    "required": false,
+    "doc": "optional: who is speaking / who signed it (head and shoulders go in a torn blue circle)",
+    "crop": "circle",
+    "print_h": 560
+   }
+  },
+  "dur": [
+   3.0,
+   4.6
+  ],
+  "dur_default": 3.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb_memo",
+     "id": "memo",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "lines": "{slot:lines}",
+      "keep_word": "{slot:keep_word}",
+      "circle": "{slot:speaker}",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "first_bar": 1.5,
+      "bar_step": 0.3,
+      "line_pos": [
+       0.095,
+       0.34
+      ],
+      "cap_h": 0.04
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "lines": [
+    "MISSILES IN TURKEY",
+    "TO BE WITHDRAWN",
+    "APRIL 1963"
+   ],
+   "keep_word": "TURKEY",
+   "speaker": "assets/gambit/people/jfk_waist.png"
+  },
+  "preview_t": [
+   0.9,
+   2.1,
+   3.3
+  ],
+  "notes": "Study 9.9 #14 'Classified / redaction': a plain typed sheet (a graphic, not a record: no letterhead, seal or signature), typed at 26 chars/s; black bars wipe across the words step by step (0.3 s each, a marker squeak), the one word that stays pops red (scale 1.35 -> 1); the speaker rises into a torn blue circle.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.chapter_slam",
+  "family": "gambit",
+  "title": "Chapter break: a blue sheet slams in, a huge number, a white title",
+  "use_when": "A chapter or part break (CHAPTER 2, DAY 7, ROUND 3): a full-frame torn Klein-blue sheet slams in over two poses, the frame shakes, a huge chapter number focuses in and the chapter title pops under it.",
+  "slots": {
+   "number": {
+    "type": "text",
+    "required": true,
+    "max_chars": 3,
+    "doc": "the chapter / day number ('02')"
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 20,
+    "doc": "the chapter title (1-3 words)"
+   }
+  },
+  "dur": [
+   2.2,
+   3.4
+  ],
+  "dur_default": 2.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "paper_slam",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "paper_slam",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "number",
+     "t": 0.55,
+     "dur": "=dur-0.55",
+     "params": {
+      "wrap": "digit_focus_in",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:number}",
+      "cx": 0.5,
+      "cy": 0.39,
+      "height": 0.5,
+      "color": "{brand:ink}",
+      "blend": "source-over",
+      "order": 60
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "title",
+     "t": 1.15,
+     "dur": "=dur-1.15",
+     "params": {
+      "wrap": "letter_pop_rise",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:title}",
+      "cap_top": 0.68,
+      "cap_h": 0.13,
+      "color": "#E8E8E8",
+      "max_w": 0.84,
+      "order": 62
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera_drift": {
+    "x": 6,
+    "d": 20
+   }
+  },
+  "example": {
+   "number": "02",
+   "title": "THE MISSILES"
+  },
+  "preview_t": [
+   0.4,
+   1.2,
+   2.2
+  ],
+  "notes": "Study 9.7 'paper_slam' + 9.9 #13 'Chapter break': a torn Klein sheet (1.16 x 1.22 of the frame) flies in tilted and big -> flat in two poses, a 2-step shake + slam + sub boom on the landing, the chapter number in black Anton focuses in digit by digit, the title in off-white Anton pops letter by letter with the dark-red hard shadow.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.two_worlds",
+  "family": "gambit",
+  "title": "Two worlds: blue stage vs grey paper, a leader rises on each side",
+  "use_when": "Two sides, two capitals, two camps: the frame splits at a torn white seam — a blue stage on the left, grey paper on the right — and each leader rises on his side under a typewriter place tag.",
+  "slots": {
+   "left": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the left leader: a real photograph cut-out, bust or waist-up",
+    "print_h": 840
+   },
+   "right": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the right leader",
+    "print_h": 840
+   },
+   "place_left": {
+    "type": "place_name",
+    "required": true,
+    "doc": "the left place ('Moscow')"
+   },
+   "place_right": {
+    "type": "place_name",
+    "required": true,
+    "doc": "the right place ('Washington')"
+   }
+  },
+  "dur": [
+   3.0,
+   4.4
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_two_worlds",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_two_worlds",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "left": "{slot:left}",
+      "right": "{slot:right}",
+      "left_tag": "{slot:place_left.upper}",
+      "right_tag": "{slot:place_right.upper}"
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "left": "assets/gambit/people/khr_bust.png",
+   "right": "assets/gambit/people/jfk_waist.png",
+   "place_left": "Moscow",
+   "place_right": "Washington"
+  },
+  "preview_t": [
+   0.7,
+   1.6,
+   2.8
+  ],
+  "notes": "Study 9.9 #25 'Two worlds split': the left half is the blue stage (side A), the right half grey paper (side B), a torn off-white seam between; each leader rises 0.8 H out of the bottom (blurred, with the big hit) on his side, place tags type at the top of each half.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.escalation",
+  "family": "gambit",
+  "title": "Escalation meter: a blue thermometer grows behind the leader",
+  "use_when": "Rising tension in steps (alert levels, ultimatums, casualties, prices): a vertical torn blue strip grows upward behind the person like a thermometer and a red tick label pops at each level it passes.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the person the meter is about: a real photograph cut-out, waist-up",
+    "print_h": 670
+   },
+   "levels": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 4,
+    "max_chars": 14,
+    "split": "none",
+    "doc": "the levels from low to high ('DEFCON 4', 'DEFCON 3', 'DEFCON 2')"
+   }
+  },
+  "dur": [
+   3.0,
+   4.4
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_escalation_meter",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_escalation_meter",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "subject": "{slot:person}",
+      "levels": {
+       "$map": "levels",
+       "each": [
+        "{item}",
+        "=0.60-0.46*i/max(1,n-1)"
+       ]
+      },
+      "grow_dur": "=dur*0.55"
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "person": "assets/gambit/people/jfk_waist.png",
+   "levels": [
+    "DEFCON 4",
+    "DEFCON 3",
+    "DEFCON 2"
+   ]
+  },
+  "preview_t": [
+   0.9,
+   1.8,
+   3.0
+  ],
+  "notes": "Study 9.9 #22 'Escalation meter': a torn blue strip grows upward behind the person in nine stepped jumps (outCubic), each red Anton label pops with a red tick the moment the strip passes its height; the person stands in front, grayscale and printed.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.timeline",
+  "family": "gambit",
+  "title": "Timeline: dated blue chips slide past on grey paper",
+  "use_when": "A sequence of dated events (14 Oct, 16 Oct, 22 Oct, 28 Oct): a row of torn blue chips with Anton dates and a grayscale photo above each; the camera slides along on twos and every chip punches in as it reaches the centre.",
+  "slots": {
+   "dates": {
+    "type": "text_lines",
+    "required": true,
+    "min": 3,
+    "max": 5,
+    "max_chars": 9,
+    "split": "none",
+    "doc": "the dates in order ('OCT 14', 'OCT 16' …)"
+   },
+   "photos": {
+    "type": "photo",
+    "required": true,
+    "multiple": true,
+    "min": 3,
+    "max": 5,
+    "tone": "gambit",
+    "print_h": 367,
+    "doc": "one real photograph per date, same order (the library prints them grayscale with an ink outline)"
+   }
+  },
+  "dur": [
+   3.0,
+   5.2
+  ],
+  "dur_default": 3.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb",
+     "id": "gb_timeline_chips",
+     "t": 0,
+     "dur": "=dur",
+     "params": {
+      "wrap": "gb_timeline_chips",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "items": {
+       "$map": "dates",
+       "each": {
+        "date": "{item}",
+        "photo": "{slot:photos.@i}"
+       }
+      },
+      "spacing": 0.42,
+      "slide_at": 0.25
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {}
+  },
+  "example": {
+   "dates": [
+    "OCT 14",
+    "OCT 22",
+    "OCT 28"
+   ],
+   "photos": [
+    "assets/gambit/places/san_cristobal_recon.jpg",
+    "assets/gambit/frames/f_20.jpg",
+    "assets/gambit/frames/f_05.jpg"
+   ]
+  },
+  "preview_t": [
+   0.5,
+   1.5,
+   3.0
+  ],
+  "notes": "Study 9.9 #12 'Timeline': torn Klein chips (alternating +-1.5 degrees) with off-white Anton dates on a black rule, a grayscale printed photo pinned above each; the camera slides along on twos (smooth), each chip punches 1.0 -> 1.14 -> 1.04 as it passes the centre.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.number_stat",
+  "family": "gambit",
+  "title": "A big number on a red banner next to its photograph",
+  "use_when": "A single decisive figure (90 miles, 13 days, 4,000 tons): a photograph in a torn window on the left, a torn red banner unrolls on the right, giant black numerals focus in on it, a cut-out object slides in front of the digits and the unit types under them.",
+  "slots": {
+   "number": {
+    "type": "number",
+    "required": true,
+    "doc": "the figure ('90', '4,000', '$27')"
+   },
+   "unit": {
+    "type": "text",
+    "required": true,
+    "max_chars": 10,
+    "doc": "the unit, typed under the number ('MILES', 'TONS', 'DEAD')"
+   },
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "crop": "window",
+    "print_w": 1100,
+    "doc": "a real photograph that shows what the number measures (printed grayscale in a torn blue window)"
+   },
+   "object": {
+    "type": "cutout_object",
+    "required": false,
+    "tone": "gambit",
+    "print_h": 250,
+    "doc": "optional: a cut-out object that slides in front of the digits (a missile, a ship, a coin)",
+    "print_w": 460
+   }
+  },
+  "dur": [
+   2.4,
+   3.8
+  ],
+  "dur_default": 3.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fx_cut",
+     "t": 0,
+     "dur": 0.1,
+     "params": {
+      "kind": "cut"
+     }
+    },
+    {
+     "skill": "lib_gb_layers",
+     "id": "raw",
+     "t": 0,
+     "params": {
+      "layers": [
+       {
+        "id": "paper",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 0,
+        "dof": false,
+        "gen": "gb_paper",
+        "w": 1920,
+        "h": 1080,
+        "fit": "cover",
+        "x": 0,
+        "y": 0,
+        "opaque": true,
+        "tags": [
+         "plate"
+        ],
+        "seed": "paper"
+       },
+       {
+        "id": "photo",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0+0.12",
+        "out": "=t0+dur-0.002",
+        "order": 6,
+        "dof": false,
+        "src": "{slot:photo}",
+        "w": "=1920*min(0.54, 0.62*1080*{slot:photo.aspect}/1920)",
+        "x": -384.0,
+        "y": 21.6,
+        "rot": -2,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "scale": [
+          [
+           "=t0+0.12",
+           1.09
+          ],
+          [
+           "=t0+0.12+0.1333",
+           1,
+           "outCubic"
+          ]
+         ],
+         "op": [
+          [
+           "=t0+0.12",
+           0
+          ],
+          [
+           "=t0+0.12+0.0667",
+           1
+          ]
+         ]
+        }
+       }
+      ],
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "stat",
+     "t": 0.25,
+     "dur": "=dur-0.25",
+     "params": {
+      "wrap": "number_sandwich",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:number.text}",
+      "unit": "{slot:unit.upper}",
+      "object": "{slot:object}",
+      "object_w": "=min(0.24, 0.30*1080*{slot:object.aspect}/1920)",
+      "digits": {
+       "height": "=min(0.4, 0.9/max(1,len_number))"
+      },
+      "banner": {
+       "color": "{brand:accent}"
+      }
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera": [
+    {
+     "t": "=0",
+     "x": "=0.0",
+     "y": "=0.0",
+     "sx": "=0.0",
+     "sy": "=0.0",
+     "zoom": 1.0,
+     "d": 0,
+     "rot": 0,
+     "ease": "hold"
+    },
+    {
+     "t": "=0.0001",
+     "dur": "=dur-0.0004",
+     "zmul": "=1+0.02*dur",
+     "ease": "linear"
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "t": 0.12,
+    "sound": "paper_slap",
+    "db": -14
+   }
+  ],
+  "example": {
+   "number": "90",
+   "unit": "miles",
+   "photo": "assets/gambit/places/san_cristobal_recon.jpg",
+   "object": "assets/gambit/props/r12.png"
+  },
+  "preview_t": [
+   0.5,
+   1.2,
+   2.5
+  ],
+  "notes": "Study 9.9 #5 'Number / stat' (r07 sample 12.9-14.8 s): the photograph slaps in (scale 1.09 -> 1, a paper slap), a torn red banner unrolls on the right, the numerals (black Anton, 0.40 H) focus in digit by digit ON it, the grayscale object slides in front of the digits (the sandwich), the unit types under them on a dark label box.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.document_stamp",
+  "family": "gambit",
+  "title": "Document: a real page slides in, a blue strip marks a line, a red stamp hits",
+  "use_when": "Proof on paper (a memo, an order, a telegram, a charge sheet): a REAL scan slides in at -4 degrees, a torn blue strip unrolls behind the key line, a red stamp slams on it with a two-pose shake and a typewriter tag names the document.",
+  "slots": {
+   "document": {
+    "type": "document",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 842,
+    "doc": "a scan of a REAL document page (the library prints it grayscale with an ink outline) — never a generated record"
+   },
+   "stamp": {
+    "type": "text",
+    "required": true,
+    "max_chars": 14,
+    "doc": "the red stamp ('TOP SECRET', 'APPROVED', 'WANTED')"
+   },
+   "tag": {
+    "type": "text",
+    "max_chars": 28,
+    "doc": "typed tag under the stamp: the document and its date ('CIA MEMO, 14 OCT 1962')"
+   }
+  },
+  "options": {
+   "strip_y": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.95,
+    "default": 0.45,
+    "doc": "where the key line is, from the top of the page (0-1)"
+   }
+  },
+  "dur": [
+   2.8,
+   4.2
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fx_cut",
+     "t": 0,
+     "dur": 0.1,
+     "params": {
+      "kind": "cut"
+     }
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "slide_blur",
+     "t": 0.3,
+     "dur": 0.14,
+     "params": {
+      "kind": "blur",
+      "n": 5,
+      "span": 0.9
+     }
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "shake",
+     "t": 1.95,
+     "dur": 0.14,
+     "params": {
+      "kind": "shake",
+      "amp": 10
+     }
+    },
+    {
+     "skill": "lib_gb_layers",
+     "id": "raw",
+     "t": 0,
+     "params": {
+      "layers": [
+       {
+        "id": "paper",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 0,
+        "dof": false,
+        "gen": "gb_paper",
+        "w": 1920,
+        "h": 1080,
+        "fit": "cover",
+        "x": 0,
+        "y": 0,
+        "opaque": true,
+        "tags": [
+         "plate"
+        ],
+        "seed": "paper"
+       },
+       {
+        "id": "page",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0+0.3",
+        "out": "=t0+dur-0.002",
+        "order": 10,
+        "dof": false,
+        "src": "{slot:document}",
+        "h": 842,
+        "x": -268.8,
+        "y": 0.0,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0+0.3",
+           1000
+          ],
+          [
+           "=t0+0.75",
+           0,
+           "outCubic"
+          ]
+         ],
+         "rot": [
+          [
+           "=t0+0.3",
+           6
+          ],
+          [
+           "=t0+0.75",
+           -4,
+           "outCubic"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "hilite",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0+1.1",
+        "out": "=t0+dur-0.002",
+        "order": 11,
+        "dof": false,
+        "gen": "gb_torn",
+        "color": "{brand:accent2}",
+        "w": "=842*{slot:document.aspect}*0.86",
+        "h": 58,
+        "amp": 5,
+        "seed": 7,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "x": -268.8,
+        "y": "=(0.11+opt_strip_y*0.78-0.5)*1080",
+        "rot": -4,
+        "blend": "multiply",
+        "mask": {
+         "type": "wipe",
+         "dir": "right",
+         "t0": "=t0+1.1",
+         "dur": 0.45,
+         "ease": "outCubic",
+         "hard": true
+        }
+       },
+       {
+        "id": "stamp",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0+1.85",
+        "out": "=t0+dur-0.002",
+        "order": 30,
+        "dof": false,
+        "gen": "gb_stamp",
+        "text": "{slot:stamp.upper}",
+        "color": "{brand:accent}",
+        "w": 820,
+        "h": 200,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "x": 384.0,
+        "y": -108.0,
+        "rot": -7,
+        "shadow": {
+         "blur": 0,
+         "dx": 5,
+         "dy": 6,
+         "alpha": 0.7
+        },
+        "keys": {
+         "scale": [
+          [
+           "=t0+1.85",
+           2.3
+          ],
+          [
+           "=t0+1.85+0.1333",
+           1,
+           "outQuart"
+          ]
+         ],
+         "op": [
+          [
+           "=t0+1.85",
+           0.3
+          ],
+          [
+           "=t0+1.85+0.0667",
+           1
+          ]
+         ]
+        }
+       }
+      ],
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "tag",
+     "t": 2.2,
+     "dur": "=dur-2.2",
+     "params": {
+      "wrap": "typewriter_smear_reveal",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:tag.upper}",
+      "u": 0.5,
+      "v": 0.62,
+      "cap_h": 0.036,
+      "font": "{brand:text_font}",
+      "box": true,
+      "box_keep": true,
+      "space": "world"
+     },
+     "when": "tag"
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera": [
+    {
+     "t": "=0",
+     "x": "=0.0",
+     "y": "=0.0",
+     "sx": "=0.0",
+     "sy": "=0.0",
+     "zoom": 1.0,
+     "d": 0,
+     "rot": 0,
+     "ease": "hold"
+    },
+    {
+     "t": "=0.0001",
+     "dur": "=dur-0.0004",
+     "zmul": "=1+0.02*dur",
+     "ease": "linear"
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "t": 0.3,
+    "sound": "paper_whoosh",
+    "db": -14
+   },
+   {
+    "t": 1.1,
+    "sound": "marker",
+    "db": -16
+   },
+   {
+    "t": "=1.85+0.13",
+    "sound": "stamp",
+    "db": -9
+   }
+  ],
+  "example": {
+   "document": "assets/docs/usmc_record.jpg",
+   "stamp": "On record",
+   "tag": "USMC record, 1959"
+  },
+  "example_options": {
+   "strip_y": 0.45
+  },
+  "preview_t": [
+   0.8,
+   1.6,
+   2.9
+  ],
+  "notes": "Study 9.9 #7 'Document': a real declassified page (grayscale photocopy, ink outline) slides in rotated -4 degrees, a torn Klein strip wipes behind one line (multiply, so the type stays dark), a red Anton stamp inside a double 4 px frame slams 2.3 -> 1 with a 2-pose shake and a stamp hit.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.headline_strip",
+  "family": "gambit",
+  "title": "Headline: a real front page, the key words get a blue strip",
+  "use_when": "What the papers said: a REAL newspaper front page flies in rotated and lands with a hit, a torn blue strip is laid behind the key words of the headline and the date types in the tag.",
+  "slots": {
+   "page": {
+    "type": "document",
+    "required": true,
+    "tone": "gambit",
+    "print_h": 1400,
+    "doc": "a scan or photograph of a REAL newspaper front page / clipping (the library prints it grayscale)"
+   },
+   "date": {
+    "type": "date",
+    "required": true,
+    "doc": "the date of the paper as it should read ('8 MAY 1945')"
+   },
+   "paper_name": {
+    "type": "text",
+    "max_chars": 24,
+    "doc": "optional: the paper's name for the tag ('AACHENER NACHRICHTEN')"
+   }
+  },
+  "options": {
+   "crop_top": {
+    "type": "number",
+    "min": 0.0,
+    "max": 0.6,
+    "default": 0.03,
+    "doc": "where the visible part of the page starts (0-1 of its height)"
+   },
+   "crop_bottom": {
+    "type": "number",
+    "min": 0.15,
+    "max": 1.0,
+    "default": 0.3,
+    "doc": "where it ends"
+   },
+   "strip_y": {
+    "type": "number",
+    "min": 0.0,
+    "max": 0.95,
+    "default": 0.67,
+    "doc": "the key line of the headline, from the top of the visible part (0-1)"
+   },
+   "strip_x": {
+    "type": "number",
+    "min": 0.0,
+    "max": 1.0,
+    "default": 0.27,
+    "doc": "the centre of the key words across the page (0-1)"
+   },
+   "strip_w": {
+    "type": "number",
+    "min": 0.1,
+    "max": 1.0,
+    "default": 0.44,
+    "doc": "how wide the strip is (page widths)"
+   }
+  },
+  "dur": [
+   2.8,
+   4.2
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fx_cut",
+     "t": 0,
+     "dur": 0.1,
+     "params": {
+      "kind": "cut"
+     }
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fly_blur",
+     "t": 0.25,
+     "dur": 0.14,
+     "params": {
+      "kind": "blur",
+      "n": 5,
+      "span": 0.9
+     }
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "shake",
+     "t": 0.78,
+     "dur": 0.14,
+     "params": {
+      "kind": "shake",
+      "amp": 9
+     }
+    },
+    {
+     "skill": "lib_gb_layers",
+     "id": "raw",
+     "t": 0,
+     "params": {
+      "layers": [
+       {
+        "id": "paper",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 0,
+        "dof": false,
+        "gen": "gb_paper",
+        "w": 1920,
+        "h": 1080,
+        "fit": "cover",
+        "x": 0,
+        "y": 0,
+        "opaque": true,
+        "tags": [
+         "plate"
+        ],
+        "seed": "paper"
+       },
+       {
+        "id": "page",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0+0.25",
+        "out": "=t0+dur-0.002",
+        "order": 10,
+        "dof": false,
+        "src": "{slot:page}",
+        "crop": [
+         "=0.0",
+         "=opt_crop_top",
+         "=1.0",
+         "=opt_crop_bottom"
+        ],
+        "w": "=min(1500, 864*{slot:page.px.0}/({slot:page.px.1}*(opt_crop_bottom-opt_crop_top)))",
+        "x": 0,
+        "y": 0,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "rot": -3,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dy": [
+          [
+           "=t0+0.25",
+           -900
+          ],
+          [
+           "=t0+0.7",
+           0,
+           "outCubic"
+          ]
+         ],
+         "scale": [
+          [
+           "=t0+0.25",
+           1.35
+          ],
+          [
+           "=t0+0.7",
+           1,
+           "outCubic"
+          ]
+         ],
+         "rot": [
+          [
+           "=t0+0.25",
+           -14
+          ],
+          [
+           "=t0+0.7",
+           -3,
+           "outCubic"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "hilite",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0+1.1",
+        "out": "=t0+dur-0.002",
+        "order": 11,
+        "dof": false,
+        "gen": "gb_torn",
+        "color": "{brand:accent2}",
+        "w": "=opt_strip_w*min(1500, 864*{slot:page.px.0}/({slot:page.px.1}*(opt_crop_bottom-opt_crop_top)))",
+        "h": "=0.2*(min(1500, 864*{slot:page.px.0}/({slot:page.px.1}*(opt_crop_bottom-opt_crop_top)))*({slot:page.px.1}*(opt_crop_bottom-opt_crop_top))/{slot:page.px.0})",
+        "amp": 6,
+        "seed": 5,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "x": "=(opt_strip_x-0.5)*min(1500, 864*{slot:page.px.0}/({slot:page.px.1}*(opt_crop_bottom-opt_crop_top)))",
+        "y": "=(opt_strip_y-0.5)*(min(1500, 864*{slot:page.px.0}/({slot:page.px.1}*(opt_crop_bottom-opt_crop_top)))*({slot:page.px.1}*(opt_crop_bottom-opt_crop_top))/{slot:page.px.0})",
+        "rot": -3,
+        "blend": "multiply",
+        "mask": {
+         "type": "wipe",
+         "dir": "right",
+         "t0": "=t0+1.1",
+         "dur": 0.5,
+         "ease": "outCubic",
+         "hard": true
+        }
+       }
+      ],
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "tag",
+     "t": 1.5,
+     "dur": "=dur-1.5",
+     "params": {
+      "wrap": "typewriter_smear_reveal",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:date.upper}",
+      "u": 0.055,
+      "v": 0.93,
+      "cap_h": 0.04,
+      "font": "{brand:text_font}",
+      "box": true,
+      "box_keep": true,
+      "space": "world"
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "tag2",
+     "t": 1.2,
+     "dur": "=dur-1.2",
+     "params": {
+      "wrap": "typewriter_smear_reveal",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:paper_name.upper}",
+      "u": 0.055,
+      "v": 0.865,
+      "cap_h": 0.03,
+      "weight": 400,
+      "font": "{brand:text_font}",
+      "box": true,
+      "box_keep": true,
+      "space": "world"
+     },
+     "when": "paper_name"
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera": [
+    {
+     "t": "=0",
+     "x": "=0.0",
+     "y": "=0.0",
+     "sx": "=0.0",
+     "sy": "=0.0",
+     "zoom": 1.0,
+     "d": 0,
+     "rot": 0,
+     "ease": "hold"
+    },
+    {
+     "t": "=0.0001",
+     "dur": "=dur-0.0004",
+     "zmul": "=1+0.02*dur",
+     "ease": "linear"
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "t": 0.25,
+    "sound": "whoosh",
+    "db": -14
+   },
+   {
+    "t": 0.72,
+    "sound": "paper_slap",
+    "db": -10
+   },
+   {
+    "t": 1.1,
+    "sound": "marker",
+    "db": -16
+   }
+  ],
+  "example": {
+   "page": "assets/docs/aachener_nachrichten_1945.jpg",
+   "date": "8 May 1945",
+   "paper_name": "Aachener Nachrichten"
+  },
+  "preview_t": [
+   0.5,
+   1.4,
+   2.8
+  ],
+  "notes": "Study 9.9 #19 'Newspaper': a real headline (grayscale clipping) flies in rotated (-14 -> -3 degrees, scale 1.35 -> 1, outCubic) and lands with a shake and a paper slap, a torn Klein strip wipes in behind the key words (multiply), the date types in the tag on the dark label box.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.hotline",
+  "family": "gambit",
+  "title": "The hotline: a red cord draws between two tokens at the far edges",
+  "use_when": "Two sides talking across a distance (a hotline, a summit by phone, secret talks, a letter): two head-tokens stand at the far edges of the board and a red telephone cord draws between them in steps while a typewriter line names the call.",
+  "slots": {
+   "head_a": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the first caller: a real photograph cut-out, face visible",
+    "crop": "head",
+    "print_h": 432
+   },
+   "head_b": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the second caller",
+    "crop": "head",
+    "print_h": 432
+   },
+   "tag": {
+    "type": "text",
+    "required": true,
+    "max_chars": 28,
+    "doc": "the call, typed in the middle ('MOSCOW - WASHINGTON')"
+   },
+   "pieces_left": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_left.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pieces_right": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_right.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pawn": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pawn.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   }
+  },
+  "dur": [
+   3.0,
+   4.4
+  ],
+  "dur_default": 3.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fx_cut",
+     "t": 0,
+     "dur": 0.1,
+     "params": {
+      "kind": "cut"
+     }
+    },
+    {
+     "skill": "lib_gb_layers",
+     "id": "raw",
+     "t": 0,
+     "params": {
+      "layers": [
+       {
+        "id": "stage",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 0,
+        "dof": false,
+        "gen": "gb_stage",
+        "w": 1920,
+        "h": 1080,
+        "fit": "cover",
+        "x": 0,
+        "y": 0,
+        "opaque": true,
+        "tags": [
+         "plate"
+        ],
+        "seed": "stage"
+       },
+       {
+        "id": "floor",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 2,
+        "dof": false,
+        "gen": "gb_board",
+        "w": 3264.0,
+        "h": 669.6,
+        "anchor": [
+         0.5,
+         0
+        ],
+        "x": 0,
+        "y": 162.0,
+        "half": 1.6
+       },
+       {
+        "id": "pl_far",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 3,
+        "dof": false,
+        "src": "pieces_left",
+        "h": 180.8,
+        "anchor": [
+         0,
+         1
+        ],
+        "x": -768.0,
+        "y": 197.6,
+        "filter": {
+         "bright": 0.62
+        }
+       },
+       {
+        "id": "pr_far",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 3,
+        "dof": false,
+        "src": "pieces_right",
+        "h": 180.8,
+        "anchor": [
+         1,
+         1
+        ],
+        "x": 768.0,
+        "y": 197.6,
+        "filter": {
+         "bright": 0.62
+        }
+       },
+       {
+        "id": "pl",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 4,
+        "dof": false,
+        "src": "pieces_left",
+        "h": 291.6,
+        "anchor": [
+         0,
+         1
+        ],
+        "x": -1027.2,
+        "y": 210.6
+       },
+       {
+        "id": "pr",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 4,
+        "dof": false,
+        "src": "pieces_right",
+        "h": 291.6,
+        "anchor": [
+         1,
+         1
+        ],
+        "x": 1027.2,
+        "y": 210.6
+       },
+       {
+        "id": "cord",
+        "kind": "line",
+        "z": 1,
+        "in": "=t0+0.9",
+        "out": "=t0+dur-0.002",
+        "order": 20,
+        "dof": false,
+        "pts": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          34.4,
+          24.0
+         ],
+         [
+          68.8,
+          45.8
+         ],
+         [
+          103.2,
+          65.6
+         ],
+         [
+          137.6,
+          83.3
+         ],
+         [
+          172.0,
+          99.0
+         ],
+         [
+          206.4,
+          112.5
+         ],
+         [
+          240.8,
+          124.0
+         ],
+         [
+          275.2,
+          133.3
+         ],
+         [
+          309.6,
+          140.6
+         ],
+         [
+          344.0,
+          145.8
+         ],
+         [
+          378.4,
+          149.0
+         ],
+         [
+          412.8,
+          150.0
+         ],
+         [
+          447.2,
+          149.0
+         ],
+         [
+          481.6,
+          145.8
+         ],
+         [
+          516.0,
+          140.6
+         ],
+         [
+          550.4,
+          133.3
+         ],
+         [
+          584.8,
+          124.0
+         ],
+         [
+          619.2,
+          112.5
+         ],
+         [
+          653.6,
+          99.0
+         ],
+         [
+          688.0,
+          83.3
+         ],
+         [
+          722.4,
+          65.6
+         ],
+         [
+          756.8,
+          45.8
+         ],
+         [
+          791.2,
+          24.0
+         ],
+         [
+          825.6,
+          0.0
+         ]
+        ],
+        "stroke": "{brand:accent}",
+        "lw": 9,
+        "anchor": [
+         0,
+         0
+        ],
+        "x": -412.8,
+        "y": 108.0,
+        "w": 4,
+        "h": 0,
+        "tags": [
+         "fx"
+        ],
+        "keys": {
+         "progress": [
+          [
+           "=t0+0.9",
+           0
+          ],
+          [
+           "=t0+0.9+1.1",
+           1,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "cord_hi",
+        "kind": "line",
+        "z": 1,
+        "in": "=t0+0.9",
+        "out": "=t0+dur-0.002",
+        "order": 20.1,
+        "dof": false,
+        "pts": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          34.4,
+          24.0
+         ],
+         [
+          68.8,
+          45.8
+         ],
+         [
+          103.2,
+          65.6
+         ],
+         [
+          137.6,
+          83.3
+         ],
+         [
+          172.0,
+          99.0
+         ],
+         [
+          206.4,
+          112.5
+         ],
+         [
+          240.8,
+          124.0
+         ],
+         [
+          275.2,
+          133.3
+         ],
+         [
+          309.6,
+          140.6
+         ],
+         [
+          344.0,
+          145.8
+         ],
+         [
+          378.4,
+          149.0
+         ],
+         [
+          412.8,
+          150.0
+         ],
+         [
+          447.2,
+          149.0
+         ],
+         [
+          481.6,
+          145.8
+         ],
+         [
+          516.0,
+          140.6
+         ],
+         [
+          550.4,
+          133.3
+         ],
+         [
+          584.8,
+          124.0
+         ],
+         [
+          619.2,
+          112.5
+         ],
+         [
+          653.6,
+          99.0
+         ],
+         [
+          688.0,
+          83.3
+         ],
+         [
+          722.4,
+          65.6
+         ],
+         [
+          756.8,
+          45.8
+         ],
+         [
+          791.2,
+          24.0
+         ],
+         [
+          825.6,
+          0.0
+         ]
+        ],
+        "stroke": "{brand:accent|lighten:0.3}",
+        "lw": 2.5,
+        "anchor": [
+         0,
+         0
+        ],
+        "x": -412.8,
+        "y": 105.0,
+        "w": 4,
+        "h": 0,
+        "tags": [
+         "fx"
+        ],
+        "keys": {
+         "progress": [
+          [
+           "=t0+0.9",
+           0
+          ],
+          [
+           "=t0+0.9+1.1",
+           1,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ring_a_0",
+        "kind": "circle",
+        "z": 1,
+        "in": "=t0+0.9",
+        "out": "=t0+1.3",
+        "order": 21,
+        "dof": false,
+        "w": 90,
+        "h": 90,
+        "stroke": "{brand:accent}",
+        "lw": 6,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "x": -412.8,
+        "y": 108.0,
+        "keys": {
+         "scale": [
+          [
+           "=t0+0.9",
+           0.6
+          ],
+          [
+           "=t0+1.3",
+           1.8,
+           "outCubic"
+          ]
+         ],
+         "op": [
+          [
+           "=t0+0.9",
+           0.9
+          ],
+          [
+           "=t0+1.3",
+           0,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ring_a_1",
+        "kind": "circle",
+        "z": 1,
+        "in": "=t0+1.35",
+        "out": "=t0+1.75",
+        "order": 21,
+        "dof": false,
+        "w": 90,
+        "h": 90,
+        "stroke": "{brand:accent}",
+        "lw": 6,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "x": -412.8,
+        "y": 108.0,
+        "keys": {
+         "scale": [
+          [
+           "=t0+1.35",
+           0.6
+          ],
+          [
+           "=t0+1.75",
+           1.8,
+           "outCubic"
+          ]
+         ],
+         "op": [
+          [
+           "=t0+1.35",
+           0.9
+          ],
+          [
+           "=t0+1.75",
+           0,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ring_b_0",
+        "kind": "circle",
+        "z": 1,
+        "in": "=t0+0.9",
+        "out": "=t0+1.3",
+        "order": 21,
+        "dof": false,
+        "w": 90,
+        "h": 90,
+        "stroke": "{brand:accent}",
+        "lw": 6,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "x": 412.8,
+        "y": 108.0,
+        "keys": {
+         "scale": [
+          [
+           "=t0+0.9",
+           0.6
+          ],
+          [
+           "=t0+1.3",
+           1.8,
+           "outCubic"
+          ]
+         ],
+         "op": [
+          [
+           "=t0+0.9",
+           0.9
+          ],
+          [
+           "=t0+1.3",
+           0,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ring_b_1",
+        "kind": "circle",
+        "z": 1,
+        "in": "=t0+1.35",
+        "out": "=t0+1.75",
+        "order": 21,
+        "dof": false,
+        "w": 90,
+        "h": 90,
+        "stroke": "{brand:accent}",
+        "lw": 6,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "x": 412.8,
+        "y": 108.0,
+        "keys": {
+         "scale": [
+          [
+           "=t0+1.35",
+           0.6
+          ],
+          [
+           "=t0+1.75",
+           1.8,
+           "outCubic"
+          ]
+         ],
+         "op": [
+          [
+           "=t0+1.35",
+           0.9
+          ],
+          [
+           "=t0+1.75",
+           0,
+           "linear"
+          ]
+         ]
+        }
+       }
+      ],
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "tok_a",
+     "t": 0.1,
+     "dur": "=dur-0.1",
+     "params": {
+      "wrap": "head_on_token",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "face": "{slot:head_a}",
+      "pawn": "{slot:pawn}",
+      "u": 0.175,
+      "v": 0.92,
+      "face_h": 0.44
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "tok_b",
+     "t": 0.1,
+     "dur": "=dur-0.1",
+     "params": {
+      "wrap": "head_on_token",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "face": "{slot:head_b}",
+      "pawn": "{slot:pawn}",
+      "u": 0.825,
+      "v": 0.92,
+      "face_h": 0.44
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "tag",
+     "t": 2.1,
+     "dur": "=dur-2.1",
+     "params": {
+      "wrap": "typewriter_smear_reveal",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:tag.upper}",
+      "u": "=0.5-len_tag*0.0078",
+      "v": 0.9,
+      "cap_h": 0.036,
+      "font": "{brand:text_font}",
+      "box": true,
+      "box_keep": true,
+      "space": "world"
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera": [
+    {
+     "t": "=0",
+     "x": "=0.0",
+     "y": "=-53.999999999999986",
+     "sx": "=0.0",
+     "sy": "=-53.999999999999986",
+     "zoom": 1.0,
+     "d": 0,
+     "rot": 0,
+     "ease": "hold"
+    },
+    {
+     "t": "=0.0001",
+     "dur": "=dur-0.0004",
+     "zmul": "=1+0.02*dur",
+     "ease": "linear"
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "t": 0.9,
+    "sound": "marker",
+    "db": -16
+   },
+   {
+    "t": 0.9,
+    "sound": "pop",
+    "db": -18
+   },
+   {
+    "t": 1.35,
+    "sound": "pop",
+    "db": -18
+   },
+   {
+    "t": 1.8,
+    "sound": "pop",
+    "db": -18
+   },
+   {
+    "t": 2.0,
+    "sound": "clack",
+    "db": -14
+   }
+  ],
+  "example": {
+   "head_a": "assets/gambit/people/khr_bust.png",
+   "head_b": "assets/gambit/people/jfk_waist.png",
+   "tag": "Moscow - Washington"
+  },
+  "preview_t": [
+   0.8,
+   1.7,
+   3.0
+  ],
+  "notes": "Study 9.9 #17 'Hotline / phone call': two head-tokens at the far edges of the board, a red cord (hanging in a catenary, a light highlight line above it) draws between them in the pose steps (1.1 s), call rings pulse at both ends, a typewriter line names the call on the board between the pawns.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.token_fall",
+  "family": "gambit",
+  "title": "The fall: a head-token tips over on the red board",
+  "use_when": "A downfall, an assassination, a coup, a resignation: the bobble-head token stands alone on the blue stage, tips over in four stepped poses and lies on the red board, the stage darkens and a wooden thud lands; an optional red title closes it.",
+  "slots": {
+   "head": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the person who falls: a real photograph cut-out, face visible",
+    "crop": "head",
+    "print_h": 432
+   },
+   "title": {
+    "type": "text",
+    "max_chars": 18,
+    "doc": "optional red title after the fall ('GAME OVER', 'THE END OF DIEM')"
+   },
+   "pieces_left": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_left.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pieces_right": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pieces_right.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   },
+   "pawn": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/gambit/kit/pawn.png",
+    "crop": "none",
+    "doc": "shipped with the library"
+   }
+  },
+  "dur": [
+   2.6,
+   4.0
+  ],
+  "dur_default": 3.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fx_cut",
+     "t": 0,
+     "dur": 0.1,
+     "params": {
+      "kind": "cut"
+     }
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fall_blur",
+     "t": 1.05,
+     "dur": 0.2,
+     "params": {
+      "kind": "blur",
+      "n": 6,
+      "span": 0.8
+     }
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "dim",
+     "t": 1.5,
+     "dur": 1.4,
+     "params": {
+      "kind": "dim",
+      "a": 0.35,
+      "pend": 1.9
+     }
+    },
+    {
+     "skill": "lib_gb_layers",
+     "id": "raw",
+     "t": 0,
+     "params": {
+      "layers": [
+       {
+        "id": "stage",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 0,
+        "dof": false,
+        "gen": "gb_stage",
+        "w": 1920,
+        "h": 1080,
+        "fit": "cover",
+        "x": 0,
+        "y": 0,
+        "opaque": true,
+        "tags": [
+         "plate"
+        ],
+        "seed": "stage"
+       },
+       {
+        "id": "floor",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 2,
+        "dof": false,
+        "gen": "gb_board",
+        "w": 3264.0,
+        "h": 669.6,
+        "anchor": [
+         0.5,
+         0
+        ],
+        "x": 0,
+        "y": 162.0,
+        "half": 1.6
+       },
+       {
+        "id": "pl_far",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 3,
+        "dof": false,
+        "src": "pieces_left",
+        "h": 180.8,
+        "anchor": [
+         0,
+         1
+        ],
+        "x": -768.0,
+        "y": 197.6,
+        "filter": {
+         "bright": 0.62
+        }
+       },
+       {
+        "id": "pr_far",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 3,
+        "dof": false,
+        "src": "pieces_right",
+        "h": 180.8,
+        "anchor": [
+         1,
+         1
+        ],
+        "x": 768.0,
+        "y": 197.6,
+        "filter": {
+         "bright": 0.62
+        }
+       },
+       {
+        "id": "pl",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 4,
+        "dof": false,
+        "src": "pieces_left",
+        "h": 291.6,
+        "anchor": [
+         0,
+         1
+        ],
+        "x": -1027.2,
+        "y": 210.6
+       },
+       {
+        "id": "pr",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 4,
+        "dof": false,
+        "src": "pieces_right",
+        "h": 291.6,
+        "anchor": [
+         1,
+         1
+        ],
+        "x": 1027.2,
+        "y": 210.6
+       },
+       {
+        "id": "pawn",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 10,
+        "dof": false,
+        "src": "{slot:pawn}",
+        "h": 253.8,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 0,
+        "y": 280.8,
+        "tags": [
+         "token"
+        ],
+        "keys": {
+         "rot": [
+          [
+           "=t0+0.9",
+           0
+          ],
+          [
+           "=t0+1.15",
+           9,
+           "inQuad"
+          ],
+          [
+           "=t0+1.5",
+           88,
+           "inCubic"
+          ]
+         ],
+         "dx": [
+          [
+           "=t0+0.9",
+           0
+          ],
+          [
+           "=t0+1.5",
+           40,
+           "inCubic"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "face",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 11,
+        "dof": false,
+        "src": "{slot:head}",
+        "h": 475.2,
+        "anchor": [
+         0.5,
+         1.4807
+        ],
+        "x": 0,
+        "y": 280.8,
+        "tags": [
+         "token",
+         "subject"
+        ],
+        "keys": {
+         "rot": [
+          [
+           "=t0+0.9",
+           0
+          ],
+          [
+           "=t0+1.15",
+           9,
+           "inQuad"
+          ],
+          [
+           "=t0+1.5",
+           88,
+           "inCubic"
+          ]
+         ],
+         "dx": [
+          [
+           "=t0+0.9",
+           0
+          ],
+          [
+           "=t0+1.5",
+           40,
+           "inCubic"
+          ]
+         ]
+        }
+       }
+      ],
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "title",
+     "t": 2.0,
+     "dur": "=dur-2.0",
+     "params": {
+      "wrap": "letter_pop_rise",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:title}",
+      "cap_top": 0.11
+     },
+     "when": "title"
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera": [
+    {
+     "t": "=0",
+     "x": "=0.0",
+     "y": "=-53.999999999999986",
+     "sx": "=0.0",
+     "sy": "=-53.999999999999986",
+     "zoom": 1.0,
+     "d": 0,
+     "rot": 0,
+     "ease": "hold"
+    },
+    {
+     "t": "=0.0001",
+     "dur": "=dur-0.0004",
+     "zmul": "=1+0.015*dur",
+     "ease": "linear"
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "t": 0.9,
+    "sound": "whoosh",
+    "db": -17
+   },
+   {
+    "t": 1.5,
+    "sound": "clack",
+    "db": -9
+   },
+   {
+    "t": 1.5,
+    "sound": "sub_boom",
+    "db": -13
+   },
+   {
+    "t": 2.063,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 2.147,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 2.23,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 2.313,
+    "sound": "pop",
+    "db": -21
+   }
+  ],
+  "example": {
+   "head": "assets/gambit/people/khr_bust.png",
+   "title": "Game over"
+  },
+  "preview_t": [
+   0.6,
+   1.3,
+   2.6
+  ],
+  "notes": "Study 9.9 #15 'The fall': the token (blue pawn + head sharing ONE pivot, the pawn base) rotates 0 -> 9 degrees (inQuad) -> 88 degrees (inCubic) in four stepped poses with a motion-blur window, lands with a wooden thud, the stage dims 35 %.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.verdict_stamp",
+  "family": "gambit",
+  "title": "Verdict: a red stamp across the person in the window",
+  "use_when": "The verdict on a person (GUILTY, WANTED, EXECUTED, FREE): the grayscale person rises in the torn blue window on grey paper and a huge red stamp slams across them with a two-pose shake.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "the person: a real photograph cut-out, waist-up",
+    "print_h": 580
+   },
+   "stamp": {
+    "type": "text",
+    "required": true,
+    "max_chars": 12,
+    "doc": "the verdict ('GUILTY', 'WANTED')"
+   },
+   "tag": {
+    "type": "text",
+    "max_chars": 28,
+    "doc": "optional typed tag ('TRIAL OF OCT 1962')"
+   }
+  },
+  "dur": [
+   2.6,
+   4.0
+  ],
+  "dur_default": 3.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fx_cut",
+     "t": 0,
+     "dur": 0.1,
+     "params": {
+      "kind": "cut"
+     }
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "shake",
+     "t": 1.75,
+     "dur": 0.14,
+     "params": {
+      "kind": "shake",
+      "amp": 11
+     }
+    },
+    {
+     "skill": "lib_gb_layers",
+     "id": "raw",
+     "t": 0,
+     "params": {
+      "layers": [
+       {
+        "id": "paper",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 0,
+        "dof": false,
+        "gen": "gb_paper",
+        "w": 1920,
+        "h": 1080,
+        "fit": "cover",
+        "x": 0,
+        "y": 0,
+        "opaque": true,
+        "tags": [
+         "plate"
+        ],
+        "seed": "paper"
+       },
+       {
+        "id": "stamp",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0+1.6",
+        "out": "=t0+dur-0.002",
+        "order": 40,
+        "dof": false,
+        "gen": "gb_stamp",
+        "text": "{slot:stamp.upper}",
+        "color": "{brand:accent}",
+        "w": 1100,
+        "h": 280,
+        "anchor": [
+         0.5,
+         0.5
+        ],
+        "x": 0.0,
+        "y": 129.6,
+        "rot": -9,
+        "shadow": {
+         "blur": 0,
+         "dx": 6,
+         "dy": 7,
+         "alpha": 0.7
+        },
+        "keys": {
+         "scale": [
+          [
+           "=t0+1.6",
+           2.4
+          ],
+          [
+           "=t0+1.6+0.1333",
+           1,
+           "outQuart"
+          ]
+         ],
+         "op": [
+          [
+           "=t0+1.6",
+           0.3
+          ],
+          [
+           "=t0+1.6+0.0667",
+           1
+          ]
+         ]
+        }
+       }
+      ],
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "win",
+     "t": 0.1,
+     "dur": "=dur-0.1",
+     "params": {
+      "wrap": "rise_in_window",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "subject": "{slot:person}",
+      "at": 0.1
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "tag",
+     "t": 2.2,
+     "dur": "=dur-2.2",
+     "params": {
+      "wrap": "typewriter_smear_reveal",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:tag.upper}",
+      "u": 0.055,
+      "v": 0.93,
+      "cap_h": 0.036,
+      "font": "{brand:text_font}",
+      "box": true,
+      "box_keep": true,
+      "space": "world"
+     },
+     "when": "tag"
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera": [
+    {
+     "t": "=0",
+     "x": "=0.0",
+     "y": "=0.0",
+     "sx": "=0.0",
+     "sy": "=0.0",
+     "zoom": 1.0,
+     "d": 0,
+     "rot": 0,
+     "ease": "hold"
+    },
+    {
+     "t": "=0.0001",
+     "dur": "=dur-0.0004",
+     "zmul": "=1+0.015*dur",
+     "ease": "linear"
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "t": "=1.6+0.13",
+    "sound": "stamp",
+    "db": -8
+   },
+   {
+    "t": "=1.6+0.13",
+    "sound": "sub_boom",
+    "db": -14
+   }
+  ],
+  "example": {
+   "person": "assets/gambit/people/khr_bust.png",
+   "stamp": "Removed",
+   "tag": "Politburo, 1964"
+  },
+  "preview_t": [
+   0.6,
+   1.4,
+   2.6
+  ],
+  "notes": "Study 9.7 'stamp_cut' idea in the paper world: the person rises out of the torn window (the P3 device), then a red Anton stamp in a double frame (worn ink) slams 2.4 -> 1 across them with a 2-pose shake, stamp hit and sub boom.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ },
+ {
+  "id": "gambit.crowd_rows",
+  "family": "gambit",
+  "title": "The army: rows of the same soldier slide past, a red title between",
+  "use_when": "An army, a crowd, a regime's rank and file (soldiers, workers, voters): rows of the same grayscale cut-out repeat like a pattern, each row sliding the other way, with a red title in the band between them.",
+  "slots": {
+   "soldier": {
+    "type": "cutout_person",
+    "required": true,
+    "tone": "gambit",
+    "doc": "one full-length (or waist-up) real photograph cut-out, repeated in the rows",
+    "print_h": 330
+   },
+   "title": {
+    "type": "text",
+    "required": true,
+    "max_chars": 18,
+    "doc": "1-3 words in the middle band ('THE ARMY', 'ONE MILLION MEN')"
+   }
+  },
+  "dur": [
+   2.6,
+   4.0
+  ],
+  "dur_default": 3.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "on_twos_stepping",
+     "id": "twos",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {
+      "fps": 15
+     }
+    },
+    {
+     "skill": "crt_grille_texture",
+     "id": "crt",
+     "t": "=0-t0",
+     "dur": 0,
+     "params": {}
+    },
+    {
+     "skill": "lib_gb_fx",
+     "id": "fx_cut",
+     "t": 0,
+     "dur": 0.1,
+     "params": {
+      "kind": "cut"
+     }
+    },
+    {
+     "skill": "lib_gb_layers",
+     "id": "raw",
+     "t": 0,
+     "params": {
+      "layers": [
+       {
+        "id": "paper",
+        "kind": "procedural",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 0,
+        "dof": false,
+        "gen": "gb_paper",
+        "w": 1920,
+        "h": 1080,
+        "fit": "cover",
+        "x": 0,
+        "y": 0,
+        "opaque": true,
+        "tags": [
+         "plate"
+        ],
+        "seed": "paper"
+       },
+       {
+        "id": "s0_0",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -1075.2,
+        "y": -151.2,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_1",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -844.8,
+        "y": -151.2,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_2",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -614.4,
+        "y": -151.2,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_3",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -384.0,
+        "y": -151.2,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_4",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -153.6,
+        "y": -151.2,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_5",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 76.8,
+        "y": -151.2,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_6",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 307.2,
+        "y": -151.2,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_7",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 537.6,
+        "y": -151.2,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_8",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 768.0,
+        "y": -151.2,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_9",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 998.4,
+        "y": -151.2,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s0_10",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 12,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 1228.8,
+        "y": -151.2,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           -268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_0",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -1075.2,
+        "y": 572.4,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_1",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -844.8,
+        "y": 572.4,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_2",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -614.4,
+        "y": 572.4,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_3",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -384.0,
+        "y": 572.4,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_4",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": -153.6,
+        "y": 572.4,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_5",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 76.8,
+        "y": 572.4,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_6",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 307.2,
+        "y": 572.4,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_7",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 537.6,
+        "y": 572.4,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_8",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 768.0,
+        "y": 572.4,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_9",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 998.4,
+        "y": 572.4,
+        "flip": false,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "s1_10",
+        "kind": "image",
+        "z": 1,
+        "in": "=t0",
+        "out": "=t0+dur-0.002",
+        "order": 13,
+        "dof": false,
+        "src": "{slot:soldier}",
+        "h": 330,
+        "anchor": [
+         0.5,
+         1
+        ],
+        "x": 1228.8,
+        "y": 572.4,
+        "flip": true,
+        "tags": [
+         "card"
+        ],
+        "keys": {
+         "dx": [
+          [
+           "=t0",
+           0
+          ],
+          [
+           "=t0+dur",
+           268.8,
+           "linear"
+          ]
+         ]
+        }
+       }
+      ],
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      }
+     }
+    },
+    {
+     "skill": "lib_gb",
+     "id": "title",
+     "t": 0.35,
+     "dur": "=dur-0.35",
+     "params": {
+      "wrap": "letter_pop_rise",
+      "brand": {
+       "accent": "{brand:accent}",
+       "accent2": "{brand:accent2}",
+       "ink": "{brand:ink}",
+       "ground": "{brand:ground}",
+       "display_font": "{brand:display_font}",
+       "text_font": "{brand:text_font}"
+      },
+      "text": "{slot:title}",
+      "cap_top": 0.43,
+      "cap_h": 0.16,
+      "max_w": 0.8
+     }
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "post": {},
+   "camera": [
+    {
+     "t": "=0",
+     "x": "=0.0",
+     "y": "=0.0",
+     "sx": "=0.0",
+     "sy": "=0.0",
+     "zoom": 1.0,
+     "d": 0,
+     "rot": 0,
+     "ease": "hold"
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "t": 0.1,
+    "sound": "rumble",
+    "db": -22
+   },
+   {
+    "t": 0.413,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 0.497,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 0.58,
+    "sound": "pop",
+    "db": -21
+   },
+   {
+    "t": 0.663,
+    "sound": "pop",
+    "db": -21
+   }
+  ],
+  "example": {
+   "soldier": "assets/gambit/people/khr_waist.png",
+   "title": "The army"
+  },
+  "preview_t": [
+   0.5,
+   1.4,
+   2.8
+  ],
+  "notes": "Study 9.9 #16 'Army / crowd': two rows of one grayscale cut-out (alternate copies flipped) on grey paper, the rows glide in opposite directions at 0.14 W over the whole poster, the red Anton title pops in the clear band between them.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2",
+   "ground"
+  ]
+ }
+]

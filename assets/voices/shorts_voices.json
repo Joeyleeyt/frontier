@@ -1,0 +1,1048 @@
+{
+ "about": "ElevenLabs library voices for the Short-form studio (a person talking to a phone, not a studio read). shorts_voice.cast scores them together with the online library search, and alone when Frontier is offline: they cover every library face (its 3 best library voices, found by the same scoring through the library search on 2026-10-12). Rows with tested_v4 were read on eleven_v4 (stability 0.5, similarity 0.75) with the same 25-word line and measured: words a minute, median pitch, pitch movement between the 10th and 90th percentile in semitones (Bella, the old default: 159 wpm, 9.6 st), the quietest 5 % of 10 ms frames (-85 dB = gated studio silence, -60 to -75 = real room tone), whisper word accuracy. 'faces' pins the voices auditioned for a library face, best first (pick by ear); the user's own pick always wins. Library voices speak by id on any paid ElevenLabs plan, take no voice slot, and can be withdrawn by their owner.",
+ "version": 1,
+ "faces": {
+  "priya": [
+   "mfcRqero6KzKFK5P6y1q",
+   "unOLncGEZHyisV6yF1a5",
+   "skNETUxpPRQlRrLwu88x",
+   "ch9J8IB6HKlEHQaWQFdk"
+  ]
+ },
+ "voices": [
+  {
+   "eleven_id": "mfcRqero6KzKFK5P6y1q",
+   "name": "Arvy Grace - Calm, Caring and Supportive",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "narrative_story"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "A soft-spoken yet confident British Indian female voice with a calm, compassionate tone. Arvy Grace is ideal for therapeutic bots, narrations, mental health content, inclusive branding, and empathetic customer support. Her delivery is warm, articulate, and emotionally intelligent — perfectly suited for brands and apps that want to sound caring and trustworthy.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/1pvtd4OYjjUkhLzsmMMMKdnwZJK2/voices/mfcRqero6KzKFK5P6y1q/X53ZSrMFWw4lDcuNHLmH.mp3",
+   "tested_v4": {
+    "wpm": 150,
+    "pitch_hz": 213.3,
+    "pitch_move_st": 14.7,
+    "noise_floor_db": -87.4,
+    "whisper_word_acc": 1.0,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "unOLncGEZHyisV6yF1a5",
+   "name": "Aakancha - Warm, Perceptive, Deeply human",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "narrative_story"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "Warm, mature Indian female voice, late 30s–early 40s. Intelligent, emotionally perceptive, and deeply human. Slightly husky, natural and textured, with quiet emotional fatigue beneath a calm, reassuring presence. Conversational and intimate—not motivational or theatrical.  Natural Indian English pronunciation, deliberate pacing and meaningful pauses. \nEmotional arc: vulnerability → recognition → understanding → quiet strength → hope.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/4785651a76b44a5a8bd6705b6a6080f1/voices/unOLncGEZHyisV6yF1a5/7877709a-f595-4e25-9ef6-737dc50f4c0c.mp3",
+   "tested_v4": {
+    "wpm": 153,
+    "pitch_hz": 258.1,
+    "pitch_move_st": 13.5,
+    "noise_floor_db": -74.5,
+    "whisper_word_acc": 1.0,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "skNETUxpPRQlRrLwu88x",
+   "name": "SaRa - Warm Instructional",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "narrative_story"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "SaRa is a warm, clear female voice with a warm Indian-British accent. Natural authority, genuine care, Deliberate pace, quiet confidence.Best use cases: E-learning, AI and PM courses, corporate training, explainer videos, onboarding, and professional development audio.\n\nKey qualities: Warm but not soft. Authoritative, not cold. Paced for comprehension, not performance.\n\nRecommended settings for best results: Stability 66 ·Similarity 97-100 · Style 17 · Speaker Boost ON.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/skNETUxpPRQlRrLwu88x/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiZjc1N2NkZDk5ZjM0M2ExYmM5ZGE3ZTRhMzIyZWE5MCIsImZpbGVuYW1lIjoiRmpvQ3hrRktsRm1JcFpvNk5YUVgubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D",
+   "tested_v4": {
+    "wpm": 152,
+    "pitch_hz": 222.2,
+    "pitch_move_st": 13.4,
+    "noise_floor_db": -60.7,
+    "whisper_word_acc": 1.0,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "ch9J8IB6HKlEHQaWQFdk",
+   "name": "Surabhi - Warm Indian Female",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "narrative_story"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "A warm, natural, and friendly Indian female voice with conversational delivery, and an approachable tone. Well suited for advertisements, social media reels, lifestyle and wellness content, food and beauty brand videos, storytelling, and corporate promotions,",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/d8ec3fc0da3b47f8a44c54382882bc5c/voices/ch9J8IB6HKlEHQaWQFdk/2d8dcb36-fc10-48b5-a192-e4829fc7bf74.mp3",
+   "tested_v4": {
+    "wpm": 140,
+    "pitch_hz": 250.0,
+    "pitch_move_st": 11.2,
+    "noise_floor_db": -70.0,
+    "whisper_word_acc": 0.933,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "wLS2vT7uPEfBcdQ1zys2",
+   "name": "Reet – Authentic Reel Storyteller",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "formal"
+   ],
+   "description": "Reet carries a warm, unhurried wisdom that makes stories feel genuine and deeply personal. Her calm, conversational tone is built for authentic social storytelling, personal narrative voiceovers, story time content, creator-led videos, and episodic social series. A natural fit for lifestyle creators, personal brand builders, Instagram storytellers, YouTube essayists, and social media content teams looking for a voice that feels real, relatable, and impossible to scroll past.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/wLS2vT7uPEfBcdQ1zys2/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJlZDliMDVlNjMyNGM0NTc2ODU0OTAzNTJlOWExZWM5MCIsImZpbGVuYW1lIjoiZ1dDdUkwV0lUNWJhTjExS3JJM3kubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D",
+   "tested_v4": {
+    "wpm": 145,
+    "pitch_hz": 246.2,
+    "pitch_move_st": 11.6,
+    "noise_floor_db": -87.2,
+    "whisper_word_acc": 0.933,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "EKTy9yXGjtpPEKGRXAro",
+   "name": "Mohi - Friendly & Inspiring",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "classy"
+   ],
+   "description": "A female voice in her 40s, originally from India and fluent in English, with a warm, articulate delivery and a natural Indian accent shaped by years of living in the United States.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/9c5f3f03fec9413e9b2fc62c6a2dc4ad/voices/EKTy9yXGjtpPEKGRXAro/PpHZZ6EGpp0E4XK2YzVb.mp3",
+   "tested_v4": {
+    "wpm": 140,
+    "pitch_hz": 238.8,
+    "pitch_move_st": 9.8,
+    "noise_floor_db": -85.6,
+    "whisper_word_acc": 0.933,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "MmPHG1mdGooNGcN8MSWn",
+   "name": "Koyal - Relatable Lifestyle Creator",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "upbeat"
+   ],
+   "description": "Natural, Helpful, and genuine, sounding like a friend who actually tried the product before recommending it. Built for product reviews, unboxings, comparison videos, shopping hauls, seasonal gift guides, and lifestyle recommendation content across categories. A strong fit for Reels, Shorts, and for D2C brands, beauty and tech companies, and retailers seeking authentic creator collaborations.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/MmPHG1mdGooNGcN8MSWn/8FcOD2VelvwcEzfOBO48.mp3",
+   "tested_v4": {
+    "wpm": 144,
+    "pitch_hz": 262.3,
+    "pitch_move_st": 9.8,
+    "noise_floor_db": -86.8,
+    "whisper_word_acc": 0.933,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "cxZPyttGhK9KagxwrmGm",
+   "name": "Rajaa",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Natural, warm, human everyday tone.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/a73e71c0c1be43de9a9714efc8d3e771/voices/cxZPyttGhK9KagxwrmGm/trhwqYHkiKj3ws0e2h97.mp3",
+   "tested_v4": {
+    "wpm": 139,
+    "pitch_hz": 219.2,
+    "pitch_move_st": 12.1,
+    "noise_floor_db": -78.6,
+    "whisper_word_acc": 0.933,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "roYauZ4bOLAKvVZTPLre",
+   "name": "Lena - Engaging and Relatable Mom",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "canadian",
+   "locale": "en-CA",
+   "language": "en",
+   "category": "high_quality",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "Mom venting at the end of a long day—warm, honest, a bit tired but still funny. Perfect for POVs, storytime rants, parenting and relationship content, life problems, mental load, burnout and busy-mom product videos.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/cqzUDhVyMFb7IVDYvD0aldVKQM82/voices/roYauZ4bOLAKvVZTPLre/7C6DN763DTC04rzjLqer.mp3",
+   "tested_v4": {
+    "wpm": 151,
+    "pitch_hz": 228.6,
+    "pitch_move_st": 11.8,
+    "noise_floor_db": -66.3,
+    "whisper_word_acc": 1.0,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "Gvx1qZk9R4BUiBfsNPBU",
+   "name": "Jessica",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "new york",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "Natural, warm voice with a hint of New York/Asian-American accent. Perfect for content where authenticity and relatability matter more than studio polish. She sounds like the friend you go to for honest advice — grounded, real, and genuinely engaged.\n\nBest for:\n- Personal essays and storytelling\n- Lifestyle and wellness content \n- Advice/coaching scripts\n- Authentic testimonials and reviews\n- Social media storytelling \n- Conversational e-learning\n- Podcast narration",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/b598355580884404ac4cf90db3192e24/voices/Gvx1qZk9R4BUiBfsNPBU/qzk7Glwik1yA0tRrGNX0.mp3",
+   "tested_v4": {
+    "wpm": 137,
+    "pitch_hz": 238.8,
+    "pitch_move_st": 10.5,
+    "noise_floor_db": -86.7,
+    "whisper_word_acc": 0.933,
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "eleven_id": "XjT5NSKOVi3WBj2iOeuP",
+   "name": "Sharanya - Warm, Natural & Expressive",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "A warm, natural and expressive female voice with a calm, trustworthy quality. Ideal for narration, wellness, mindfulness, educational content, documentaries, audiobooks, e-learning, and brand storytelling. Clear and conversational, with the ability to sound reassuring, engaging, and emotionally authentic.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/b2c94088067e40f3b35daba133eecd96/voices/XjT5NSKOVi3WBj2iOeuP/SqLlChCC6y7FHa0XJOFl.mp3"
+  },
+  {
+   "eleven_id": "OmnyxAi91Avr5GJGeDui",
+   "name": "Kahani G - Motherly Calm Guiding Agent",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "high_quality",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "App setup walkthroughs, account activation, first-time user flows and step-by-step help for banking, healthcare and insurance — in a warm, mature Indian English delivery. Unhurried and patient, she explains forms, KYC and product features the way a trusted older relative would, steadying nervous and first-time users at every step.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/OmnyxAi91Avr5GJGeDui/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJlZDliMDVlNjMyNGM0NTc2ODU0OTAzNTJlOWExZWM5MCIsImZpbGVuYW1lIjoiekJpME9TSVNmdTJjUFBwa3cyNngubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D"
+  },
+  {
+   "eleven_id": "kyu5ji11Ocj3MIcc9vdQ",
+   "name": "Jesse - Conversational & Relatable Male",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "high_quality",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "A warm, natural American male voice built for conversation - podcasting hosting, phone systems, and voice agents. Clear articulation, relaxed pacing, and genuine emotional range that makes dialogue feel human.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/kyu5ji11Ocj3MIcc9vdQ/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI5YjZjODc0YjJjMDg0YjY3YjgxYTc0ZjkyN2U2YzJhZSIsImZpbGVuYW1lIjoiWHp2d05yTWJ0TXRlQlFQVzlxUHcubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D"
+  },
+  {
+   "eleven_id": "tfsEebr1nWcNraaptkk3",
+   "name": "Willem - Casual British Conversational",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Friendly, natural British male voice with a subtle Welsh lilt. Casual and conversational, great for explainers, podcasts, social content, and AI agents or assistants.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/tfsEebr1nWcNraaptkk3/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiMTkwZTM5MzZiMWE0NWNlOWE5NjkyODI4NGEwMTIxOCIsImZpbGVuYW1lIjoiTEZOdFVUZ1htY29hS0o4N3RkaWQubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D"
+  },
+  {
+   "eleven_id": "gPwRuuANmRuxTOH9IZ9d",
+   "name": "Rence - Conversational, Real natural",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Male 40s, Casual mildly deep voice, social media, persuasive smart. Neutral studio quality, use in v2 mode for impeccable performance.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/5b220ce2eb7d4df28cb2129158c1777b/voices/gPwRuuANmRuxTOH9IZ9d/MMzcODbiDylxhbrIGDVy.mp3"
+  },
+  {
+   "eleven_id": "aIu5oHglU5AHNc2x0AZu",
+   "name": "Jane Hackett",
+   "gender": "female",
+   "age": "old",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "Female conversational voice.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/aIu5oHglU5AHNc2x0AZu/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiRGxPODh2bjdWck1VdzBzaHF4U3N5a2dIYmRaMiIsImZpbGVuYW1lIjoiODE5ZDBhZTYtNDc0MC00ZWRjLTljNzItOTFjODc4Yzg4NjE5Lm1wMyIsInRpbWVzdGFtcCI6MTc5MTgwMjgwMDAwMDAwMH0%3D"
+  },
+  {
+   "eleven_id": "q1Hhtkt94vkD6q7p50hW",
+   "name": "Alese Johnston - Southern and Composed",
+   "gender": "female",
+   "age": "old",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Professional southern female. Soft.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/MPuHqbywtYaSidBgYkLWAXnKeh52/voices/q1Hhtkt94vkD6q7p50hW/a45ee0b6-3ea4-4ad8-842a-d49af85ba7db.mp3"
+  },
+  {
+   "eleven_id": "g12yXXabMWeFoLMzxPrF",
+   "name": "Julie - Warm, Mature",
+   "gender": "female",
+   "age": "old",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "narrative_story"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "A mature, warm, and soft voice with a calm, reflective, and intimate delivery. Compassionate and gentle, with a soothing presence.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/g12yXXabMWeFoLMzxPrF/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJiMTcwMDI1ZDM2OTI0MTNmOWIyYjQ2ZGVjMjc1ZTc1NCIsImZpbGVuYW1lIjoiYmExYzc1ZWItNzJkNC00N2VkLThjNDUtZjEyMzM1ZWNhYTAxLm1wMyIsInRpbWVzdGFtcCI6MTc5MTgwMjgwMDAwMDAwMH0%3D"
+  },
+  {
+   "eleven_id": "xIzR6egd3S3LJZbVW0c1",
+   "name": "Nana Margaret - Little Old Lady",
+   "gender": "female",
+   "age": "old",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "Authentic, warm, elderly female for seamless performance, realistic phrasing. Perfect for high-volume content creators, including: RPGs, Audiobook Narration, Interactive Fiction, Animation, Storytelling, or Creative Media. Natural American/Canadian accent. Voice recorded at a high-resolution 48kHz/24-bit in a zero-reverb studio environment. Professionally engineered to ensure an exceptionally clean, uniform broadcast noise floor and level-matched for loudness.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/57a2397e6d10405cb8985e6d0d1e0d6e/voices/xIzR6egd3S3LJZbVW0c1/zOwbdO8clIeJIc6Iu6XR.mp3"
+  },
+  {
+   "eleven_id": "wGcFBfKz5yUQqhqr0mVy",
+   "name": "Maria Moody - Grandmotherly Storykeeper",
+   "gender": "female",
+   "age": "old",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "narrative_story"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "As an octogenarian, her voice carries the grace of long living: patience in the pauses, wisdom in the restraint, and kindness that never feels rehearsed. It sounds like someone who has listened more than she has spoken—and speaks now only what matters. This voice is ideal for storytelling, letters, family history, spiritual reflection, children’s narration, and intimate long-form listening. It evokes safety, belonging, and remembrance—like sitting close while a beloved grandmother reads.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/0933a199cad04cb18ac7e32b9e8476a2/voices/wGcFBfKz5yUQqhqr0mVy/hmDeilAcXODFxnSV2olx.mp3"
+  },
+  {
+   "eleven_id": "hGQkZQUA5RiOXIw7P9iO",
+   "name": "Kiora - Authentic, Natural Conversation",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "neutral"
+   ],
+   "description": "A friendly, relatable female American voice with a natural, neutral tone. Easy to listen to, warm, and conversational, which is perfect for your Social Media, ads, and everyday creator content. Sounds genuine and human, not overproduced or salesy. Great for calm and friendly storytelling, educational videos, lifestyle content, and brand voices that want to feel approachable and authentic.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/HRG7lClWPRZyxdqKiNVhD80kRxw1/voices/hGQkZQUA5RiOXIw7P9iO/ozTIlXGukiT3f9DDMG4v.mp3"
+  },
+  {
+   "eleven_id": "xekOLH8WVV1ek3PfzMty",
+   "name": "Lia - Warm & Conversational",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Warm, real, and easy to listen to. A conversational voice built for social, ads, explainers, and storytelling — the kind people actually want to keep listening to.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/xekOLH8WVV1ek3PfzMty/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJkZTYxOTBmMzZmN2Q0YWVmODEwYzBiMWY0MWI1MWNlMSIsImZpbGVuYW1lIjoiR21RYjJ4MGE5aVEyNjZBalpzbGIubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D"
+  },
+  {
+   "eleven_id": "X03mvPuTfprif8QBAVeJ",
+   "name": "Christina - Natural and Conversational",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "high_quality",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Easy to listen to with a friendly, real vibe. I'd love to chat with you!",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/X03mvPuTfprif8QBAVeJ/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJlMTU2M2IzYjY1MDQ0NjY1YTEwNDlkZGYwYzExNGViNyIsImZpbGVuYW1lIjoiWFlkTWhRbHN5WEZBOUJwSW1rMGoubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D"
+  },
+  {
+   "eleven_id": "NOpBlnGInO9m6vDvFkFC",
+   "name": "Spuds Oxley - Grandpa",
+   "gender": "male",
+   "age": "old",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "high_quality",
+   "use_cases": [
+    "narrative_story"
+   ],
+   "descriptives": [
+    "gentle"
+   ],
+   "description": "A friendly Southern grandpa who knows how to enthrall his audience with tall tales and fun adventures! A warm, friendly, stylized baritone voice that is great for these categories: characters, educational, advertisement, social media, conversational, and entertainment.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/64971298bfc24086b69026970a21f1f9/voices/NOpBlnGInO9m6vDvFkFC/M4xySW4rr1SbAKKwMAtI.mp3"
+  },
+  {
+   "eleven_id": "2DwyWvJJS5LeWSltZbS6",
+   "name": "Dan - Deep and Authentic Storyteller",
+   "gender": "male",
+   "age": "old",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "Deep English/British voice, perfect for audio books and story telling content creation.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1ae125d6c2f74efdb532cb80f46c540d/voices/2DwyWvJJS5LeWSltZbS6/uKHQMwb3duV6aos5kOmT.mp3"
+  },
+  {
+   "eleven_id": "GwgxNQwmgtBTVysWUO5t",
+   "name": "Jim - Calm & Friendly",
+   "gender": "male",
+   "age": "old",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Deeper, older American male voice.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/56ecd26c94a7491fa39b108a2f0b9985/voices/GwgxNQwmgtBTVysWUO5t/p76g03qNgMi5f9wTll2a.mp3"
+  },
+  {
+   "eleven_id": "iqEaNvdaIKBcqsKZm3PO",
+   "name": "See Beyond",
+   "gender": "male",
+   "age": "old",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "informative_educational"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "A natural, authentic voice with a warm, genuine, and conversational delivery.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/iqEaNvdaIKBcqsKZm3PO/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIwODNkNTI3NDYxOTM0MWNiYmY4Y2Y4NGZhMzE2NjM3ZCIsImZpbGVuYW1lIjoiMDcwYWNmOWMtM2RhNi00ZmI1LWI5Y2YtODcyY2FlYWM3ZjMzLm1wMyIsInRpbWVzdGFtcCI6MTc5MTgwMjgwMDAwMDAwMH0%3D"
+  },
+  {
+   "eleven_id": "jjI3e2ZXta36RT1UNm4L",
+   "name": "Phapa - Conversational and wise",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Latin American male voice.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/IrepQeNZjwOtabIEcF1qXvHFsEq2/voices/jjI3e2ZXta36RT1UNm4L/ff284483-b612-4cd7-8e10-6d492fb5c42f.mp3"
+  },
+  {
+   "eleven_id": "W2LTmCl31keJS62WvEkw",
+   "name": "Drew Land - Conversational & Reflective",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "An adult male voice with a conversational, thoughtful delivery and natural pacing. Approachable and expressive, well suited to podcasts, reflective storytelling, educational content, and everyday mindfulness. A personal tone that feels like someone talking with you, with room for humor and emphasis.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/03c4443cca5c41958321a582e70cf9de/voices/W2LTmCl31keJS62WvEkw/GV61qvI8wiVKGcRSJ7Lo.mp3"
+  },
+  {
+   "eleven_id": "4eWqVt1QzpboJmpjxDfe",
+   "name": "Leona G - Lifestyle Reels Creator",
+   "gender": "female",
+   "age": "young",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "upbeat"
+   ],
+   "description": "Natural, expressive, and built for the kind of content people actually watch twice. Leona G has the easy charm of a creator who never sounds like she's trying — her British delivery is warm, observational, and effortlessly engaging. Built for lifestyle reels, day-in-life vlogs, brand collaborations, social media ads, and creator platforms where the voice itself is the personality that keeps people coming back.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/4eWqVt1QzpboJmpjxDfe/9Zdm0UcKLPS60mSHtVoK.mp3"
+  },
+  {
+   "eleven_id": "qZNXGnBF6neuAzxagOkO",
+   "name": "Ivy - Natural, Faceless Content",
+   "gender": "female",
+   "age": "young",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "A 28-year-old British female with a voice perfect for faceless videos. Try me for Social Media voiceovers and UGC narration.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/qZNXGnBF6neuAzxagOkO/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJmNGJkMjI3ZjQ0NjM0NzdkOTIyMGI1YTJmYzZkOTczZCIsImZpbGVuYW1lIjoiS05xQ0t0d2EyeGNtSE0zaWVxVHgubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D"
+  },
+  {
+   "eleven_id": "poylg979ASDig8oTbLuu",
+   "name": "Kate - British Social Media",
+   "gender": "female",
+   "age": "young",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "pleasant"
+   ],
+   "description": "A young, engaging British female voice, great for social media and advertising. Natural, relatable and trustworthy, with a clear tone to drive attention and convert. Perfect for social media, UGC characters, product promotions and brand storytelling — built for creators, marketers and businesses who want content that is authentically well-mannered.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/606dac0729064b39b80e8df1ce37c681/voices/poylg979ASDig8oTbLuu/vg0Ah9BqieVttZZ0KQy1.mp3"
+  },
+  {
+   "eleven_id": "jqcCZkN6Knx8BJ5TBdYR",
+   "name": "Zara - The Warm, Real-World Conversationalist",
+   "gender": "female",
+   "age": "young",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "high_quality",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "Zara is a female voice, 20s–30s, blends warmth, clarity, and confident expression. Ideal for creators and brands who want their content to feel real, relatable, and human. Trained across multiple formats including storytelling, ads, social media, tutorials, and casual dialogue, Zara adapts seamlessly to your tone. Whether guiding, selling, or narrating, Zara builds trust, relatability, and connection from the very first word. Friendly, grounded, expressive - ready to elevate your content.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/XKwEw9ihVRMYSZkGwKydUfpES0B3/voices/jqcCZkN6Knx8BJ5TBdYR/JKHbp9CMKBoqcDFfzWIf.mp3"
+  },
+  {
+   "eleven_id": "ZTLBC2emTrxYTdCF99Kb",
+   "name": "Rozie - Calm, Guiding and Meditative",
+   "gender": "female",
+   "age": "young",
+   "accent": "filipino",
+   "locale": "en-PH",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "narrative_story"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "A calm, thoughtful, and emotionally expressive Filipina voice with a soft, nurturing tone. Perfect for storytelling, reflective narratives, and personal experiences. Carries a gentle sincerity that draws in listeners, making it ideal for motherhood content, life journeys, and relatable real-life storytelling. Smooth, clear, and easy to connect with.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/ctpkpzR4KjcLIzZxFu9vjDXrQ572/voices/ZTLBC2emTrxYTdCF99Kb/25344711-cfe4-482c-ad1f-e4779613033b.mp3"
+  },
+  {
+   "eleven_id": "ejPLQUbY3Lzq8Cz7XU64",
+   "name": "Mia",
+   "gender": "female",
+   "age": "young",
+   "accent": "filipino",
+   "locale": "en-PH",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "Filipina female voice. Great for Social Media.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/ejPLQUbY3Lzq8Cz7XU64/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI2NWQyYzIyNzE5MTk0NmMzODU3NDVjZDQ0OGYzZGZhOSIsImZpbGVuYW1lIjoiZjFmMzVhNzMtNTc2YS00NjVmLTg0ZmMtZmU4OGI3MjY0YjRlLm1wMyIsInRpbWVzdGFtcCI6MTc5MTgwMjgwMDAwMDAwMH0%3D"
+  },
+  {
+   "eleven_id": "oVXQ3H21hRI9OtM4YH5K",
+   "name": "Freya - Conversational, approachable",
+   "gender": "female",
+   "age": "young",
+   "accent": "swedish",
+   "locale": "en-US",
+   "language": "en",
+   "category": "high_quality",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "upbeat"
+   ],
+   "description": "Female voice with a husky husky tone and a mid to low pitch. Natural delivery with a unique European accent.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1da06ea679a54975ad96a2221fe6530d/voices/oVXQ3H21hRI9OtM4YH5K/dBZ8hKVDFbJknBu4Oenu.mp3"
+  },
+  {
+   "eleven_id": "ZghUpjl7YBiyT1L4X9B7",
+   "name": "Alessandra Grey - Bright, Warm & Real",
+   "gender": "female",
+   "age": "young",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "high_quality",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "upbeat"
+   ],
+   "description": "A bright, friendly female voice that sits squarely in the sweet spot between polished and genuinely conversational — energetic without overshooting, confident without sounding performed. Grounded and relatable, she's a natural fit for lifestyle and wellness brands, consumer retail, and any content series or branded podcast that needs an upbeat, trustworthy presence in the 25–40 female range.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/84bfa28459634f8fb30ca6e5a8643fd4/voices/ZghUpjl7YBiyT1L4X9B7/UsSa5ZB7zwKQ4bXiBXk1.mp3"
+  },
+  {
+   "eleven_id": "aPS7uh3HYtOcVW1TGy2d",
+   "name": "Florence - Conversational & Friendly",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "british",
+   "locale": "en-GB",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "30- 45-year-old British female, conversational, friendly, warm, and casual.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ccf3539b968d49b7853e5e2c8d4e1725/voices/aPS7uh3HYtOcVW1TGy2d/a1d0b008-6a8f-4688-90c9-a32fad7a76ed.mp3"
+  },
+  {
+   "eleven_id": "0S6xG2aDSxyTDcYrV1oo",
+   "name": "Utkarsh - Viral UGC Content Creator",
+   "gender": "male",
+   "age": "young",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "high_quality",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "upbeat"
+   ],
+   "description": "Energetic, relatable, and engaging, with the natural delivery of a social media creator sharing things he genuinely enjoys. Perfect for food content, easy recipes, restaurant discoveries, lifestyle videos, product recommendations, daily vlogs, and casual storytelling. A strong fit for Reels, Shorts, branded content, and creators looking for a friendly, conversational voice that keeps audiences interested.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/0S6xG2aDSxyTDcYrV1oo/9HizH1iKlYEC4hgSbVVP.mp3"
+  },
+  {
+   "eleven_id": "n6s9neToPvz9BdxvNsfD",
+   "name": "Kaanha - Real & Relatable Friend",
+   "gender": "male",
+   "age": "young",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Casual, expressive, and completely unscripted-sounding — Kaanha talks the way an actual friend would, not a narrator playing one. His natural delivery reacts, banters, and shifts tone the way real conversations do, never staying flat. Built for character voiceover, game NPCs, buddy-app companions, and interactive fiction. Ideal for game studios, companion apps, and interactive storytelling platforms needing a friend character.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/n6s9neToPvz9BdxvNsfD/UqNwS8Zdfsfi9yX5YzTm.mp3"
+  },
+  {
+   "eleven_id": "Cjxf7lo0ZVGyj0CtWa8q",
+   "name": "Benne - Young South Indian Companion",
+   "gender": "male",
+   "age": "young",
+   "accent": "indian",
+   "locale": "en-IN",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "modulated"
+   ],
+   "description": "Casual, modulated, and genuinely relaxed — Benne talks like an actual south indian person in a real conversation, never landing flat or overly formal. His grounded, conversational delivery suits everyday dialogue, explainers, and relatable brand content. Built for conversational voice agents, casual narration, and brand voiceovers. Ideal for platforms, brands, and creators producing casual, conversational audio content.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/Cjxf7lo0ZVGyj0CtWa8q/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJlZDliMDVlNjMyNGM0NTc2ODU0OTAzNTJlOWExZWM5MCIsImZpbGVuYW1lIjoiOFhGVkdYdjlUaEUzTGYwSG9MM2gubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D"
+  },
+  {
+   "eleven_id": "wUocr5fvMuNKbK5NxA8O",
+   "name": "Ayo Jeje - Narrative social media",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "nigerian",
+   "locale": "en-NG",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "narrative_story"
+   ],
+   "descriptives": [
+    "neutral"
+   ],
+   "description": "Male Nigerian voice in his early 30s, with a natural Nigerian English accent. Warm, confident, conversational, and articulate, with a relaxed but energetic delivery. Authentic and expressive, with clear pronunciation and a modern storytelling tone.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/a9e2c22af6884ba6b1b677b451bc6287/voices/wUocr5fvMuNKbK5NxA8O/d171d6eb-18b5-40d0-b6ea-6b5d240cb63f.mp3"
+  },
+  {
+   "eleven_id": "qRRCpZ9846Z3NiCRzdQ5",
+   "name": "Olamide",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "nigerian",
+   "locale": "en-NG",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "A clear, masculine voice with a Yoruba-English accent. Friendly, approachable, and expressive. Ideal for conversational assistants and engaging storytelling.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/284eb86096a6447cb66c8b7e1bf0cdd7/voices/qRRCpZ9846Z3NiCRzdQ5/b9b6c5e0-eec4-4559-91c8-ddebbced0ac9.mp3"
+  },
+  {
+   "eleven_id": "uiGZfz78AsprKkmRuTfp",
+   "name": "Kelechi - African",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "nigerian",
+   "locale": "en-NG",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "A Middle-aged African in his 30s.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/8eac9b4a7407406caf95b40d87530bf1/voices/uiGZfz78AsprKkmRuTfp/0c66fd4b-9a97-46ec-944b-e7cb627149cd.mp3"
+  },
+  {
+   "eleven_id": "RwGCfIzuc2tIJySQj0fD",
+   "name": "Ezra - Confident & Engaging Conversationalist",
+   "gender": "male",
+   "age": "young",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "Ezra is a male voice, 20s–30s, with clarity and confident expression. Ideal for creators and brands who want their content to feel real, relatable, and human. Trained across multiple formats, including storytelling, ads, social media, tutorials, and casual dialogue, Ezra adapts seamlessly to your tone. Whether guiding, selling, or narrating, Ezra builds trust, relatability, and connection from the very first word. Friendly, grounded, expressive - ready to elevate your content",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/u7Eid7eUnqPIUgLLpKlk7WwRQNO2/voices/RwGCfIzuc2tIJySQj0fD/FUUqfnmcW3RUTvx0O8L2.mp3"
+  },
+  {
+   "eleven_id": "kbENFcahpz8cfQz0Kd0l",
+   "name": "Gxl - Calm & Conversational",
+   "gender": "male",
+   "age": "young",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Warm, friendly male voice with a natural, conversational style. Clear, sincere, approachable, and relaxed, great for dialogue, explainers, social media.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/3d47b91253ed4334ba84b44951488ab1/voices/kbENFcahpz8cfQz0Kd0l/8ab6f060-d25b-4620-a685-58d3e6c6c2ee.mp3"
+  },
+  {
+   "eleven_id": "mAjhLFPpPxY2b9Ibi7fD",
+   "name": "Jazzo - Relaxed, Natural & Conversational",
+   "gender": "male",
+   "age": "young",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "calm"
+   ],
+   "description": "Jazzo is a smooth American male voice with a calm, low-key energy. Jazzo is built for straightforward storytelling and natural dialogue, offering a relatable and grounded tone that feels like a real conversation rather than a performance.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/user_7101kgbyktj8frbvj44xmzcs7dkt/voices/mAjhLFPpPxY2b9Ibi7fD/7A3IKhdyrJtio2g5JVi0.mp3"
+  },
+  {
+   "eleven_id": "0b0iqagmTWiLn7v15IEs",
+   "name": "Wayne - Aussie Accent Male",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "australian",
+   "locale": "en-AU",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "A conversational male voice with a moderately strong Australian accent, ideal for social media, voice assistants, and casual characters.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/7330ffe2b11c449884f973baf2314531/voices/0b0iqagmTWiLn7v15IEs/6rTZfvpXEQ2ifcDuezbL.mp3"
+  },
+  {
+   "eleven_id": "CbQryPGe1i0tLYfqq2b3",
+   "name": "Freddy Brown",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "australian",
+   "locale": "en-AU",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "A warm and personable Australian male voice with an easygoing charm. Naturally humorous with a relaxed conversational style that feels like talking to a good mate down the surf or the pub. Ideal for brands seeking authenticity, narration that feels grounded, and characters that require humour, heart, and genuine human warmth.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/user/MwQyHP7RsRcex20Z1QewxwwiRdu1/voices/CbQryPGe1i0tLYfqq2b3/ackPnwyE7ikn7oL7aIS5.mp3"
+  },
+  {
+   "eleven_id": "At3GWS0JVOaxoI8KPYt2",
+   "name": "Rick - Classic, Natural Aussie",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "australian",
+   "locale": "en-AU",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "Classic, natural Aussie. Conversational, organic, and down to earth. Good for storytelling, narrations, and marketing.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/At3GWS0JVOaxoI8KPYt2/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIwNTkyYWE3NjNiM2M0ZjM2OWYzMWYxYWY2NThjNmU5OCIsImZpbGVuYW1lIjoiYlU3eUpaMHB0ZEtvMmlkQkYwbG8ubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D"
+  },
+  {
+   "eleven_id": "Ar8jLkWUAlsgRPuobD2u",
+   "name": "Ben - Deep, Warm, Conversational",
+   "gender": "male",
+   "age": "middle_aged",
+   "accent": "american",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "conversational"
+   ],
+   "descriptives": [
+    "casual"
+   ],
+   "description": "Deep, easygoing American male in his 30s — right between trusted narrator and the guy next door. Rich low end, neutral accent, and a natural conversational delivery that sounds like a person, not a script. Ideal for explainers, ads, tutorials, YouTube, and brand storytelling.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/453a7582055e400798eca26cc99c8040/voices/Ar8jLkWUAlsgRPuobD2u/iwdnes3ElNG8ixqN2EQg.mp3"
+  },
+  {
+   "eleven_id": "FGLJyeekUzxl8M3CTG9M",
+   "name": "Laura – Excited, Warm, and Clear",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "spanish",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "A warm, caring bilingual Latina voice with a calm, motivating tone. Natural in English and Spanish. Ideal for TikTok videos, affirmations, meditations, storytelling, business ads, training content, and social media. Soft, expressive, and emotionally engaging for creators who want a friendly and inspiring sound.",
+   "preview_url": "https://storage.googleapis.com/eleven-public-prod/database/workspace/8258346fd15d4f6cac3620289e094b10/voices/FGLJyeekUzxl8M3CTG9M/paw4kGU0kQR1ykU0Om0W.mp3"
+  },
+  {
+   "eleven_id": "sKrDeTXD0FyYGqT1J5c0",
+   "name": "Sindy",
+   "gender": "female",
+   "age": "middle_aged",
+   "accent": "spanish",
+   "locale": "en-US",
+   "language": "en",
+   "category": "professional",
+   "use_cases": [
+    "social_media"
+   ],
+   "descriptives": [
+    "confident"
+   ],
+   "description": "A natural Latina-Canadian voice.",
+   "preview_url": "https://api.us.elevenlabs.io/v1/voices/sKrDeTXD0FyYGqT1J5c0/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIwOTEwOGIxNTRiYmY0MzA1OTQ1ODA2NWI0MDU0MTExNSIsImZpbGVuYW1lIjoiNzRaVEZ1S0NRaXJMR2hNNVF3aHUubXAzIiwidGltZXN0YW1wIjoxNzkxODAyODAwMDAwMDAwfQ%3D%3D"
+  }
+ ]
+}

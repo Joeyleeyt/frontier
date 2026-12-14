@@ -1,0 +1,372 @@
+{
+ "_template": "intel.inspect_punch",
+ "_slots": {
+  "paragraph": "The Cambridge Five was a spy ring in the United Kingdom that passed information to the Soviet Union during the Second World War and the Cold War and was active from the 1930s until at least the early 1950s.[1] None of the known members were ever prosecuted for spying.[2]",
+  "place": "assets/places/london_night.jpg",
+  "profile": "assets/intel/people/ring_burgess.jpg",
+  "frontal": "assets/intel/people/ring_maclean.jpg",
+  "eyes": "assets/intel/people/ring_philby.jpg",
+  "mask": "assets/intel/people/blunt_withheld.png",
+  "label": "the fifth?"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.0,
+ "duration": 4.0,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/places/london_night.jpg",
+   "max": 2400
+  },
+  "profile": {
+   "src": "../build/tone/48b68ffafc13d458.png",
+   "max": 1800
+  },
+  "frontal": {
+   "src": "../build/tone/93ffd54bf0c9b7ec.png",
+   "max": 1800
+  },
+  "eyes": {
+   "src": "../build/tone/e7269d5d41a508ac.png",
+   "max": 1800
+  },
+  "mask": {
+   "src": "../assets/intel/people/blunt_withheld.png",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "wad_finish",
+   "id": "wad",
+   "t": 0.0,
+   "dur": 4.0,
+   "pose_fps": 15,
+   "scan": 0.035
+  },
+  {
+   "skill": "dark_collage_board",
+   "id": "col",
+   "t": 0.0,
+   "dur": 4.0,
+   "out": 4.0,
+   "text": "The Cambridge Five was a spy ring in the United Kingdom that passed information to the Soviet Union during the Second World War and the Cold War and was active from the 1930s until at least the early 1950s.[1] None of the known members were ever prosecuted for spying.[2]",
+   "small_text": "The Cambridge Five was a spy ring in the United Kingdom that passed information to the Soviet Union during the Second World War and the Cold War and was active from the 1930s until at least the early 1950s.[1] None of the known members were ever prosecuted for spying.[2]",
+   "text_t0": 0.0,
+   "text_cps": 6000,
+   "text_stagger": 0,
+   "small_blocks": [
+    {
+     "at": [
+      0.0,
+      0.84
+     ],
+     "width": 0.5,
+     "t0": 0.0,
+     "cps": 6000,
+     "stagger": 0
+    },
+    {
+     "at": [
+      0.62,
+      0.0
+     ],
+     "width": 0.4,
+     "t0": 0.0,
+     "max_lines": 4,
+     "cps": 6000,
+     "stagger": 0
+    }
+   ]
+  },
+  {
+   "skill": "silhouette_unknown_card",
+   "id": "card",
+   "t": 0.0,
+   "slot": "hero",
+   "out": 4.0,
+   "fill": "#6E0919",
+   "fill_lo": "#4C0611"
+  },
+  {
+   "skill": "torn_photo_piece",
+   "id": "p_profile",
+   "t": 0.0,
+   "dur": 0.01,
+   "slot": "profile",
+   "photo": "profile",
+   "reveal": "none",
+   "amp": {
+    "t": 3,
+    "r": 10,
+    "b": 4,
+    "l": 8
+   },
+   "rim": "trl",
+   "seed": 4,
+   "out": 4.0
+  },
+  {
+   "skill": "torn_photo_piece",
+   "id": "p_mask",
+   "t": 0.0,
+   "dur": 0.01,
+   "slot": "mask",
+   "photo": "mask",
+   "reveal": "none",
+   "amp": {
+    "t": 3,
+    "r": 3,
+    "b": 8,
+    "l": 3
+   },
+   "rim": "b",
+   "seed": 5,
+   "out": 4.0
+  },
+  {
+   "skill": "torn_photo_piece",
+   "id": "p_eyes",
+   "t": 0.0,
+   "dur": 0.01,
+   "slot": "eyes",
+   "photo": "eyes",
+   "reveal": "none",
+   "amp": {
+    "t": 3,
+    "r": 12,
+    "b": 4,
+    "l": 0
+   },
+   "rim": "trb",
+   "seed": 6,
+   "out": 4.0
+  },
+  {
+   "skill": "torn_photo_piece",
+   "id": "p_frontal",
+   "t": 0.0,
+   "dur": 0.01,
+   "slot": "frontal",
+   "photo": "frontal",
+   "reveal": "none",
+   "amp": {
+    "t": 9,
+    "r": 7,
+    "b": 6,
+    "l": 4
+   },
+   "rim": "trbl",
+   "seed": 7,
+   "out": 4.0
+  },
+  {
+   "skill": "neon_loop_label",
+   "id": "neon",
+   "t": 0.0,
+   "card": "card",
+   "label": "the fifth?",
+   "draw": 0.01,
+   "label_t0": 0.0,
+   "label_dur": 0.2,
+   "seed": 2,
+   "loop": {
+    "tilt": -18,
+    "wobble": 0.075
+   },
+   "out": 4.0,
+   "core": "#E7E324",
+   "glow": "#7F7D14",
+   "glow2": "#D0CC20"
+  },
+  {
+   "skill": "punch_beat_series",
+   "id": "punch",
+   "t": 0.5,
+   "dur": 2.0,
+   "world": "collage",
+   "interval": 0.5,
+   "shots": [
+    {
+     "target": "p_eyes",
+     "zoom": 2.69,
+     "roll": 11,
+     "at": [
+      0.5,
+      0.4
+     ],
+     "entry": [
+      0.0,
+      -0.098
+     ]
+    },
+    {
+     "target": "p_profile",
+     "zoom": 2.27,
+     "roll": 0,
+     "at": [
+      0.5,
+      0.5
+     ],
+     "entry": [
+      0.12,
+      0.0
+     ]
+    },
+    {
+     "target": "p_frontal",
+     "zoom": 2.9,
+     "roll": 0,
+     "at": [
+      0.45,
+      0.5
+     ],
+     "entry": [
+      0.05,
+      0.1
+     ]
+    },
+    {
+     "target": "card",
+     "zoom": 2.4,
+     "roll": 0,
+     "at": [
+      0.5,
+      0.45
+     ],
+     "entry": [
+      -0.06,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "camera_decay_ramp",
+   "id": "ret",
+   "t": 2.5,
+   "dur": 1.5,
+   "target": "card",
+   "aim": [
+    0,
+    0
+   ],
+   "at": [
+    0.495,
+    0.508
+   ],
+   "zoom": 1.65,
+   "entry": [
+    0.26,
+    0.0
+   ],
+   "tau": 0.155,
+   "exit": {
+    "t0": 3.3,
+    "zoom": -0.2,
+    "du": 0.0,
+    "dv": 0.0,
+    "pow": 2.5
+   },
+   "blur": {
+    "t0": 2.5,
+    "t1": 2.63,
+    "n": 7,
+    "span": 0.04
+   }
+  },
+  {
+   "skill": "whip_blur_exit",
+   "id": "whip",
+   "t": 3.53,
+   "dur": 0.46,
+   "n": 8,
+   "span": 0.09
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 4.0,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 4.0,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 3300,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 2,
+   "op": 0.4,
+   "grade": {
+    "b": 0.5,
+    "c": 1.05,
+    "s": 0.4
+   },
+   "tags": [
+    "plate"
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "dof": {
+  "strength": 0
+ },
+ "post": {},
+ "ic": {
+  "decode": [
+   "profile",
+   "frontal",
+   "eyes",
+   "mask"
+  ]
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_c",
+  "lib",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.inspect_punch (python3 -m xedit.library.expand spec intel.inspect_punch OUT.json); paths relative to this file"
+}

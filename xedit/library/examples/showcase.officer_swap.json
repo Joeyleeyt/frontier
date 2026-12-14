@@ -1,0 +1,278 @@
+{
+ "_template": "showcase.officer_swap",
+ "_slots": {
+  "facts": [
+   "Found in a disused warehouse",
+   "near King's Cross, London.",
+   "Died 28 January 1943."
+  ],
+  "name_lines": [
+   "Major",
+   "William",
+   "Martin"
+  ],
+  "tag": "ROYAL MARINES",
+  "document": "assets/docs/idcard.png",
+  "label": "another officer",
+  "place": "assets/places/london_night.jpg"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 6.8,
+ "duration": 6.8,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "document": {
+   "src": "../assets/docs/idcard.png",
+   "max": 1400
+  },
+  "place": {
+   "src": "../assets/places/london_night.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 6.8,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 6.8,
+   "amp": 0.55,
+   "fade": 0.15
+  },
+  {
+   "skill": "sc_silhouette_card",
+   "id": "card",
+   "t": 0.0,
+   "dur": 6.8,
+   "wpos": [
+    -330,
+    -40
+   ],
+   "w": 440,
+   "h": 520,
+   "color": "#8C0E17"
+  },
+  {
+   "skill": "sc_type_lines",
+   "id": "facts",
+   "t": 0.2,
+   "lines": [
+    "Found in a disused warehouse",
+    "near King's Cross, London.",
+    "Died 28 January 1943."
+   ],
+   "wpos": [
+    40,
+    -300
+   ],
+   "size": 34,
+   "color": "#979287",
+   "cps": 44,
+   "gap": 1.5,
+   "font": "Courier Prime",
+   "until": 2.5
+  },
+  {
+   "skill": "sc_neon_loop",
+   "id": "loop",
+   "t": 0.9,
+   "dur": 0.65,
+   "wpos": [
+    -330,
+    -84
+   ],
+   "rx": 92,
+   "ry": 124,
+   "off_at": 2.0
+  },
+  {
+   "skill": "sc_card_swap",
+   "id": "swap",
+   "t": 2.2,
+   "dur": 0.45,
+   "old_tag": "sc_card",
+   "clear_tags": [
+    "note",
+    "typed",
+    "neon",
+    "fx"
+   ],
+   "clear_fade": 0.35,
+   "layer": {
+    "kind": "procedural",
+    "gen": "sc_silhouette",
+    "variant": "officer",
+    "color": "#E4DCCB",
+    "ink": "#0E0D0C",
+    "trim": "#A8874E",
+    "w": 440,
+    "h": 520,
+    "x": -330,
+    "y": -40,
+    "z": 1,
+    "anchor": [
+     0.5,
+     0.5
+    ],
+    "order": 0,
+    "shadow": {
+     "blur": 16,
+     "dx": 0,
+     "dy": 8,
+     "alpha": 0.5
+    },
+    "tags": [
+     "card",
+     "officer"
+    ]
+   }
+  },
+  {
+   "skill": "stack_name_cascade",
+   "id": "name",
+   "t": 2.8,
+   "lines": [
+    "Major",
+    "William",
+    "Martin"
+   ],
+   "font": "EB Garamond",
+   "color": "#E9E1CF",
+   "glow": "#F0EADD",
+   "size": 120,
+   "pos": [
+    0.47,
+    0.1
+   ],
+   "indent": [
+    0,
+    36,
+    80
+   ],
+   "z": 0.9
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "tag",
+   "t": 3.3,
+   "text": "ROYAL MARINES",
+   "pos": [
+    0.47,
+    0.7
+   ],
+   "size": 32,
+   "box": 0.55,
+   "until": 4.8
+  },
+  {
+   "skill": "glow_card_slide",
+   "id": "doc",
+   "t": 3.9,
+   "dur": 2.9,
+   "photo": "document",
+   "to": [
+    0.77,
+    0.71
+   ],
+   "w_frac": 0.3,
+   "rot_to": -4,
+   "rot_from": -24,
+   "exit_at": 2.3,
+   "exit_dur": 0.4,
+   "z": 0.85,
+   "glow_alpha": 1.0,
+   "border_color": "#E9E1CF"
+  },
+  {
+   "skill": "sc_neon_text",
+   "id": "label",
+   "t": 5.0,
+   "text": "another officer",
+   "pos": [
+    0.3,
+    0.855
+   ],
+   "z": 0.85,
+   "size": 84,
+   "rot": -4,
+   "per": 0.04,
+   "off_at": 6.3,
+   "color": "#F8F7BD",
+   "glow": "#ADAA1B"
+  }
+ ],
+ "layers": [
+  {
+   "id": "page",
+   "kind": "image",
+   "src": "place",
+   "fit": "cover",
+   "z": 1,
+   "at": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "plate"
+   ],
+   "grade": {
+    "b": 0.5,
+    "c": 1.0,
+    "s": 0.4
+   },
+   "blur": 5,
+   "in": 0.0,
+   "out": 6.8,
+   "order": -1,
+   "dof": false
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "lib",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.officer_swap (python3 -m xedit.library.expand spec showcase.officer_swap OUT.json); paths relative to this file"
+}

@@ -1,0 +1,285 @@
+{
+ "_template": "showcase.occluder_to_map",
+ "_slots": {
+  "place_a": "assets/places/night_sea.jpg",
+  "occluder": "assets/props/boat_bow.png",
+  "map": "assets/places/huelva_plan.jpg",
+  "label": "HUELVA, SPAIN"
+ },
+ "_options": {
+  "route_u0": 0.93,
+  "route_v0": 0.95,
+  "route_u1": 0.69,
+  "route_v1": 0.88
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.2,
+ "duration": 4.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place_a": {
+   "src": "../assets/places/night_sea.jpg",
+   "max": 2400
+  },
+  "occluder": {
+   "src": "../build/crops/917e86f92cff176f.png",
+   "max": 1400
+  },
+  "map": {
+   "src": "../assets/places/huelva_plan.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.2,
+   "vignette": 0.5,
+   "grain": 18,
+   "chroma_px": 2.0
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene",
+   "t": 0.0,
+   "dur": 1.4,
+   "plate": "place_a",
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02,
+   "pivot": [
+    0.52,
+    0.56
+   ],
+   "dust": 6
+  },
+  {
+   "skill": "sc_occluder_reveal",
+   "id": "reveal",
+   "t": 1.0,
+   "dur": 0.8,
+   "occluder": "occluder",
+   "oz": 0.45,
+   "oh": 1.6,
+   "dx": 1900,
+   "feather": 120,
+   "next": [
+    {
+     "id": "map",
+     "kind": "image",
+     "src": "map",
+     "w": 2208,
+     "z": 1,
+     "at": [
+      0.5,
+      0.5
+     ],
+     "anchor": [
+      0.5652173913043479,
+      0.8238152173913044
+     ],
+     "dof": false,
+     "order": 0,
+     "grade": "sc_paper",
+     "shadow": {
+      "blur": 40,
+      "dx": 20,
+      "dy": 30,
+      "alpha": 0.6
+     },
+     "tags": [
+      "map",
+      "node"
+     ]
+    },
+    {
+     "id": "route",
+     "kind": "path",
+     "pts": [
+      [
+       2053.44,
+       2911.7157134925037
+      ],
+      [
+       1876.8,
+       2794.2254303164905
+      ],
+      [
+       1700.16,
+       2805.4636313159353
+      ],
+      [
+       1523.52,
+       2697.1682398667404
+      ]
+     ],
+     "w": 2208,
+     "h": 3064.9639089394777,
+     "z": 1,
+     "at": [
+      0.5,
+      0.5
+     ],
+     "anchor": [
+      0.5652173913043479,
+      0.8238152173913044
+     ],
+     "stroke": "#B3121E",
+     "lw": 11,
+     "marker": true,
+     "rough": 0.8,
+     "in": 2.0,
+     "draw": {
+      "t0": 2.0,
+      "dur": 0.6,
+      "ease": "inOutSine"
+     },
+     "dof": false,
+     "order": 0.2,
+     "tags": [
+      "fx"
+     ]
+    },
+    {
+     "id": "x1",
+     "kind": "path",
+     "pts": [
+      [
+       1489.52,
+       2663.1682398667404
+      ],
+      [
+       1557.52,
+       2731.1682398667404
+      ]
+     ],
+     "w": 2208,
+     "h": 3064.9639089394777,
+     "z": 1,
+     "at": [
+      0.5,
+      0.5
+     ],
+     "anchor": [
+      0.5652173913043479,
+      0.8238152173913044
+     ],
+     "stroke": "#B3121E",
+     "lw": 9,
+     "marker": true,
+     "rough": 0.8,
+     "in": 2.65,
+     "draw": {
+      "t0": 2.65,
+      "dur": 0.12,
+      "ease": "inOutSine"
+     },
+     "dof": false,
+     "order": 0.2,
+     "tags": [
+      "fx"
+     ]
+    },
+    {
+     "id": "x2",
+     "kind": "path",
+     "pts": [
+      [
+       1489.52,
+       2731.1682398667404
+      ],
+      [
+       1557.52,
+       2663.1682398667404
+      ]
+     ],
+     "w": 2208,
+     "h": 3064.9639089394777,
+     "z": 1,
+     "at": [
+      0.5,
+      0.5
+     ],
+     "anchor": [
+      0.5652173913043479,
+      0.8238152173913044
+     ],
+     "stroke": "#B3121E",
+     "lw": 9,
+     "marker": true,
+     "rough": 0.8,
+     "in": 2.8,
+     "draw": {
+      "t0": 2.8,
+      "dur": 0.12,
+      "ease": "inOutSine"
+     },
+     "dof": false,
+     "order": 0.2,
+     "tags": [
+      "fx"
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "label",
+   "t": 2.2,
+   "text": "HUELVA, SPAIN",
+   "pos": [
+    0.06,
+    0.1
+   ],
+   "size": 36,
+   "box": 0.6,
+   "until": 4.2
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "post": {
+  "bloom": 0.14,
+  "vignette": 0.36,
+  "grain": 0.05
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.occluder_to_map (python3 -m xedit.library.expand spec showcase.occluder_to_map OUT.json); paths relative to this file"
+}

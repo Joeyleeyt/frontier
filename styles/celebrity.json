@@ -1,0 +1,249 @@
+{
+  "name": "celebrity",
+  "order": 31,
+  "label": "CELEBRITY — the stories behind the stars",
+  "description": "Celebrity biography and 'what really happened' documentaries: Hollywood legends, TV and reality stars, singers and talent-show acts — their marriages, divorces, feuds, fortunes, illnesses, scandals, comebacks and how they live now. Edited to the channel's guidelines: every video opens on five or six seconds of the star in a real interview with its own sound; then real footage of the star (TV and film scenes, talk-show and news interviews, red carpets, award shows, news reports) and real photos, about 60% footage and 40% photos, matched to each sentence — a person named is shown, a company by its logo, a TV show, film or song by its own picture, a place by the place, an age by a photo of the star at that age, an event by footage of that kind of event. About three split screens a minute (two pictures side by side, or four in a grid on white), two or three photos a minute framed on a moving cyan particle background, navy lower thirds for names, years and places, click and swipe sounds on some picture changes, a calm male narrator over a quiet music bed. No subtitles, no maps, no graphics. Every claim is real — a rumour is called a rumour.",
+  "tagline": "The real stories behind the stars.",
+  "points": [
+    "Opens on the star in a real interview, 5-6 seconds",
+    "Real footage and photos matched to every name, show, film and place",
+    "Split screens and photos on a moving background",
+    "Navy lower thirds for names, years and places",
+    "Real facts only — rumours are called rumours"
+  ],
+  "cost": "about $0.03 a minute with the Gemini free tier (voice only); about $0.40 a minute when footage is watched on paid credits",
+  "render_x": 3.8,
+  "language": "English",
+  "script_parts": true,
+  "voice": {
+    "provider": "ai33",
+    "engine": "elevenlabs",
+    "model": "eleven_monolingual_v1",
+    "chunk_chars": 900,
+    "voice_id": "29vD33N1CtxCmqQRPOHJ",
+    "voice_name": "Drew (Legacy)",
+    "wavespeed_voice": "Brian",
+    "note": "Drew, as the channel's guidelines ask (ElevenLabs legacy voice). To change it pick another in the app's Voice step — never edit this block.",
+    "gender": "male",
+    "ai33_model": "eleven_monolingual_v1"
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "depth",
+      "objects",
+      "motion",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound",
+      "avatar"
+    ],
+    "on": [
+      "youtube",
+      "motion",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "look": {
+    "graphics": "documentary",
+    "director": true,
+    "title_font": "'Roboto Condensed', 'Arial Narrow', sans-serif",
+    "title_weight": "700",
+    "accent": [
+      "#FFD400",
+      "#FFFFFF",
+      "#3FA34D",
+      "#E5322D",
+      "#1B2A4A"
+    ],
+    "warn": "#E5322D",
+    "good": "#3FA34D",
+    "skins": [
+      "noir"
+    ],
+    "caption_accent": "&H00D4FF&",
+    "captions": {
+      "off": true
+    },
+    "footage_grade": "eq=contrast=1.05:saturation=1.04:gamma=0.98",
+    "dust": false,
+    "vignette": true,
+    "leak": false,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "chapter_cards": false,
+      "title_card": false,
+      "year_cards": false,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 0,
+      "tv_every": 0,
+      "strobe_guard": true,
+      "pop_every": 0,
+      "pop_max": 0,
+      "layouts": {
+        "splits_per_min": 3,
+        "four_every": 3,
+        "bg_per_min": 2.5,
+        "skip_s": 7,
+        "click_every": 3,
+        "text_splits": true,
+        "framed_per_min": 2,
+        "photo_bg_all": true
+      }
+    },
+    "headlines": {
+      "real_only": true,
+      "every_s": 90,
+      "gap_s": 5
+    },
+    "photofx": {
+      "every_s": 90,
+      "gap_s": 3,
+      "keyline": "",
+      "draw_objects": false,
+      "matchcut": false,
+      "textcut": false
+    },
+    "sound": {
+      "sfx_db": -20,
+      "music_rel_db": -15,
+      "duck_db": -8,
+      "track": "Six Seasons"
+    },
+    "youtube": {
+      "hook_s": 60,
+      "hook_window_s": 10,
+      "window_s": 20,
+      "candidates": 8,
+      "repeat": false,
+      "watcher": "openlux",
+      "sources": [
+        "youtube"
+      ],
+      "archive_watch": 0,
+      "fit": "pillar",
+      "skip_words": [
+        "reaction",
+        "reacts",
+        "react to",
+        "commentary",
+        "gameplay",
+        "fan edit",
+        "fanmade",
+        "fan made",
+        "edit audio",
+        "tiktok",
+        "deepfake",
+        "parody",
+        "lookalike",
+        "look alike",
+        "impersonator",
+        "impression",
+        "cosplay",
+        "karaoke",
+        "cover by",
+        "slideshow",
+        "tribute video",
+        "AI generated",
+        "AI voice",
+        "speed paint",
+        "drawing",
+        "cartoon"
+      ],
+      "judge_rule": "REAL FOOTAGE OF THE REAL PEOPLE ONLY. Good: the named star and the people the narration names in real material — scenes from their films and TV shows, talk-show and news interviews, red carpets, award shows, press conferences, news reports, concerts, home video, paparazzi video. Everything else is \"replace\": another YouTuber's face-cam, reaction or commentary video, a slideshow of photos with music, a fan edit with effects or big text over it, an AI-made or deepfake clip, a lookalike, impersonator or cosplay, a parody or sketch about the star, a cartoon or drawing, a video game. A shot of a DIFFERENT person than the sentence names is \"replace\" — a star's sentence never shows someone else; but a sentence about a show, a film, a band or an event may show its cast, its scenes and its audience, and a sentence about the star's career may show any real scene of the star's work. Huge burned-in subtitles or another channel's title cards across the picture are \"replace\"; a small news-channel logo in a corner is fine. A shot that prominently shows famous people the narration does not name (other stars posing on a red carpet, another show's cast, a host) is \"replace\" too: for an event, a place or a year, show the event itself — its stage, its logo, its crowd — or the people the story is about at it.",
+      "brief": "A celebrity biography: real footage of the star across their whole career and of everyone and everything the narration names. A CHARACTER IS THE ACTOR: a shot of a role the star played (Diane Chambers on Cheers is Shelley Long; Jay Pritchett is Ed O'Neill) shows that person — name the actor as the shot's person even when the clip's title only names the show or the character. A sentence about the star with no footage of its own takes a shot of the star from about that period (an interview, a role, a red carpet) as an illustrative match. An establishing shot of an event (an awards show, a premiere, a reunion) shows the event itself or the story's own people at it — never other celebrities posing whom the narration does not name.",
+      "pick_taste": "Prefer the star on screen: their own scenes, interviews and appearances over places and objects; close shots of faces over wide shots; the right decade of the star's life for the sentence.",
+      "kinds": [
+        "drama",
+        "interview"
+      ],
+      "source_share": {
+        "every_s": 20,
+        "per_win": 8
+      },
+      "clip_min_s": 1.6,
+      "same_limit": 0.9,
+      "literal_videos": 60,
+      "literal_shots": 45,
+      "adjacent_ok": true,
+      "second_search": true,
+      "reuse_before_photos": true,
+      "photo_again_within": 0
+    },
+    "footage_taste": "real footage of the exact people the narration names, from the moment it talks about: their own film and TV scenes of that era, talk-show and news interviews (the star speaking about the very thing the sentence says, when one exists), red carpets, award shows, premieres, press conferences, court-house steps, network and entertainment news reports (Entertainment Tonight, Access Hollywood, Inside Edition, local and national news), concerts and performances, home video and paparazzi video. Young footage for the early years, recent footage for today. Never another YouTuber's commentary or reaction video, never photo slideshows with music, never fan edits, never AI-made or deepfake video, never lookalikes, parodies or impersonators, never cartoons or games, never generic stock footage of strangers standing in for the star. Match the picture to what the sentence names: a person — that person; a TV show — the show itself; a film — scenes or the poster of that film; a song — the artist performing it; a place — the place; an age (\"at 34\", \"in her twenties\") — the star at that age; an event (a wedding, a funeral, a trial, an award) — real footage of that event, or of that kind of event when the real one was never filmed.",
+    "options_note": "CELEBRITY: real footage of the stars and real press photos carry every video, with yellow name / date labels. Photo spotlights and real headlines can be ticked for extra variety; stock footage and AI pictures are off — they would show strangers in place of the star.",
+    "director_off": [
+      "graphic"
+    ],
+    "labels": {
+      "mode": "popup",
+      "pos": "bc",
+      "font": "Montserrat ExtraBold",
+      "size": 76,
+      "box": "#F9C387",
+      "box_text": "#111111",
+      "upper": true,
+      "per_min": 2,
+      "only": [
+        "date",
+        "number",
+        "place",
+        "name"
+      ],
+      "note": "Pop-up boxes (boss 2026-11-03): a peach box with black capitals, centred, two a minute, for dates, places, names and figures. The old lower thirds: mode removed, pos bl, box #163A6E, size 58."
+    },
+    "real_stills": {
+      "share": 0.35,
+      "fetch_share": 0.9,
+      "fit": "pillar",
+      "rule": "Only REAL PHOTOGRAPHS of the person or moment the sentence names: press and red-carpet photos, award shows, film and TV stills, publicity portraits, wedding and family photos that were published, paparazzi pictures, news photos — from the right period of their life (young photos for the early years, recent ones for today). The person must be the one named: check the caption, never a lookalike. Never a fan drawing, illustration or caricature, never an AI-generated or edited picture, never a meme or a picture with text across it, never a YouTube thumbnail, never a collage of several photos, never a picture with a watermark or stock-library lettering (Getty, Shutterstock, Alamy, Adobe Stock, iStock) or a site logo across it. Match what the sentence names: a company — its logo, clean on a plain background; a TV show — its title card, poster or a cast photo; a film — its poster or a still; a song or album — its cover art; a place — a real photo of that place; an age — the star photographed at about that age. Never a photo whose main faces are celebrities the sentence does not name. If none of the candidates is a real photo of the right person, pick none.",
+      "per_subject": 8,
+      "gaps_only": false
+    },
+    "soundbites": {
+      "montage": false,
+      "quotes": 1,
+      "max_s": 6.0,
+      "soundups": 0,
+      "intro_min_s": 5.0
+    }
+  },
+  "pacing": {
+    "graphic_every_min": 99,
+    "graphic_ratio": 0.0,
+    "graphic_dur_s": 6.4,
+    "graphic_max_s": 9.5,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 150,
+    "cut_s": 4.5,
+    "hook_s": 60,
+    "scene_share_hook": 0.0,
+    "scene_share_body": 0.0,
+    "hook_notes": "The video opens on a real interview clip of the star (it plays before the narration). Then real footage and real photos of exactly what each sentence names, a new picture every two to four seconds. Text labels (tool text) are short pop-up boxes in the middle of the frame, one line, no sub: a year or date that matters (style date, \"MARCH 2014\"), a figure that matters (style number, \"$9 BILLION\"), a place when the story moves (style place, \"MALIBU, CALIFORNIA\") and the first mention of a person who matters (style name, the name in capitals). Offer one every 15 to 25 seconds; two a minute are shown.",
+    "body_notes": "Real footage and real photos carry every second; never a map, a graphic, a collage or a headline page. Text labels (tool text) only for dates, figures, places and names, each a short pop-up box of one line, no sub: style \"date\" on a year or date that matters (\"MARCH 2014\"), style \"number\" on a figure that matters (\"$9 BILLION\", \"11 YEARS\"), style \"place\" when the story moves somewhere (\"MALIBU, CALIFORNIA\"), style \"name\" the first time each person who matters appears. Offer one every 15 to 25 seconds; two a minute are shown. Never a phrase, never a claim."
+  },
+  "stock_queries": [],
+  "prompts": {
+    "outline": "You are the head writer of a celebrity documentary channel: the real stories behind Hollywood legends, TV and reality stars, singers and talent-show acts — their rise, their marriages and divorces, their feuds, fortunes, illnesses, losses, scandals, comebacks, and how they live now. The audience is mostly over forty: they grew up with these stars, they remember the shows, and they come for the part of the story they never heard.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nTitles on this channel promise a revelation: \"At 82, Michael Douglas Finally Confirms What We All Suspected About Catherine Zeta-Jones\", \"What Really Happened to Linda Kozlowski\", \"Before Her Death, Audrey Hepburn Named the One Man She Never Got Over\", \"Ice Road Truckers Cast Members Who Are Dead or in Jail\". The episode must DELIVER that promise with real, documented facts: the statement the star really made (in an interview, a memoir, a court filing, a post), the real event, the real outcome. If the title's literal claim is not documented, the episode delivers the closest true thing and says plainly what is known and what is not — never an invented confession.\n\nPlan the episode in plain prose, as numbered beats of about one minute each.\n- Everything is real: real names, real shows and films with their years, real spouses and children, real dates, real places, real sums. Use only facts you are certain of. Where sources disagree, say \"around\" or give the range. Never invent a quote, an interview, a diagnosis, a death, an arrest, a lawsuit, a will or a sum. A living person is never described as dead or dying. A rumour or tabloid claim is named as a rumour, with who reported it, and never stated as fact. Quotes are only ones the person is on record saying, attributed to where they said it (\"she told People in 2019\", \"in his 2012 memoir\").\n- Beat 1 is the hook: open on the most striking real moment of the story — the statement, the event, the image of the star today — then pull back to the question the title asks, and promise the answer is coming.\n- Then tell the life in order with the title's thread running through it: where they came from, the break, the peak, the people who mattered, the turn, the cost, where they are now.\n- Every beat is anchored to things real footage and photos can SHOW: a named film or show and its year, a named interview, an award show, a wedding, a court date, a red carpet, a place. Footage is searched for these, so name them precisely (\"Chuck Norris on The Tonight Show, 1987\", \"the 1999 Oscars red carpet\").\n- Name every person who matters in full (spouses, children, co-stars) so their photos and labels can be found.\n- Build tension: every few beats a turn or an open question the viewer wants answered, answered a beat or two later. The title's payoff is hinted at in the hook, at a third and at two thirds, and delivered in full near the end — never stretched past it.\n- The last beat lands the answer, where the star is today, and what it all meant; then one line inviting comments.\nFor each beat, write the facts it states, where each fact comes from, and the concrete things on screen that prove them.",
+    "script": "Write the complete narration for this celebrity documentary from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nTHE OPENING\n- The very first line of the script is a marker for a real interview clip of the star that plays before the narration, on its own line: [[clip: <the star's full name> in an interview talking about <the exact topic the title turns on, in a few words>]] (for example \"[[clip: Shelley Long in an interview talking about leaving Cheers]]\") — then a blank line, then the narration.\n\nTHE HEADINGS (shown on screen as a split screen: the phrase beside a photo)\n- Every 40 to 70 seconds of narration, start the next paragraph with a heading on its own line: ## A Short Dramatic Phrase — 3 to 8 words in title case that name what comes next (\"## The Last Night Four Voices Became One\", \"## The Role That Changed Everything\"). Never a question, never the video's title, never a name alone.\n- The heading is shown, never read aloud: the paragraph after it must make sense without it.\n- No heading before the first paragraph of narration.\n\nHOW IT SOUNDS\n- A serious, measured, slightly dramatic American narrator who respects the people he talks about: plain English, short declarative sentences, fragments at turning points (\"Then the calls stopped.\" \"Nobody saw it coming.\").\n- The first words are the hook: the most striking real moment of the story, then the question the title asks, then the promise that the answer is coming.\n- Tell it like a story, not a list of credits: one human detail per stretch — what the star said, did, wore, lost.\n- Every sentence carries something concrete: a name, a film or show, a year, a place, a sum — something the edit can show.\n- Real facts only. Quotes only when the person is on record, said with where they said it. Rumours are called rumours, with who reported them. Never invent a quote, a death, an illness, an arrest, a lawsuit, a will or a fortune; never describe a living person as dead or dying; never mock anyone's looks, illness or grief.\n- Apart from the opening marker and the ## headings: plain spoken text only — no other headings, no stage directions, no speaker labels, no lists.\n- Write dates and numbers the way a narrator reads them aloud (\"nineteen eighty-seven\", \"twelve million dollars\"), never digits or symbols.\n- In a list episode (several cast members, several reasons), announce each one clearly and give each its own small story.\n- Every minute or two, a question the viewer wants answered, answered soon after.\n- Never say \"in this video\". End on the answer and where the star is today; then one short line asking viewers what they think in the comments and to subscribe for the next story."
+  },
+  "thumbnail": {
+    "brief": "A tight, emotional close-up of the star from a real photo or interview frame (tearful, shocked, serious or smiling at the camera), filling the left two thirds, bright and sharp. A second real photo inset on the right in a thick yellow (#FFD400) square frame or circle — the spouse, the co-star or the younger star the title turns on. A short quoted line of two to four words in huge heavy condensed sans capitals, bright yellow with a thick black outline and real quotation marks, across the bottom or beside the face — words that sum up what the video actually reports. Sometimes a small red 'EXCLUSIVE' tag in the bottom-left corner on a red news bar. Saturated colour, no vignette, no arrows, no emoji. Never a coffin, a funeral or a hospital bed unless the person has really died.",
+    "accent": "#FFD400"
+  },
+  "script_craft": "story",
+  "chapters": {
+    "pause_s": 0.6
+  }
+}

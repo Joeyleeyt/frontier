@@ -1,0 +1,59 @@
+{
+ "id": "espionage_void",
+ "status": "ok",
+ "kind": "reflearn-seed",
+ "version": "1.0-reflearn",
+ "niche_tags": [
+  "spy",
+  "agent",
+  "double",
+  "betrayal",
+  "fbi",
+  "kgb",
+  "cia",
+  "mole",
+  "secret",
+  "traitor",
+  "cold_war",
+  "intelligence",
+  "case"
+ ],
+ "fits": [
+  "espionage",
+  "true_crime",
+  "crime_org",
+  "mystery",
+  "politics"
+ ],
+ "avoid": [
+  "playful",
+  "upbeat",
+  "nature",
+  "sports",
+  "gaming",
+  "history_old"
+ ],
+ "tones": [
+  "tense",
+  "serious"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "Void",
+ "reference": "ViPPR \u2014 How the FBI Caught America's Greatest Traitor (4eLVEJbaFHY)",
+ "video": "4eLVEJbaFHY",
+ "views": 1660000,
+ "ratio": 20.0,
+ "first_title": "The FBI Agent Who Spied for Moscow for 22 Years",
+ "titles": [
+  "the-fbi-agent-who-spied-for-moscow-for-22-years"
+ ],
+ "written": "2026-10-04",
+ "learned_by": "hand run wf_ba84536f-74a (autostyle2/build/v21/fbi)",
+ "note": "",
+ "genre": "espionage",
+ "channel_key": "fd915df8863f"
+}

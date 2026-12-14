@@ -1,0 +1,346 @@
+{
+ "name": "copy_ageless",
+ "js": "kit.js",
+ "label": "AGELESS (copied)",
+ "fonts": [
+  [
+   "AG Mono",
+   "CourierPrime-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "AG Type",
+   "SpecialElite.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "AG Cond",
+   "Oswald-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "AG Script",
+   "Caveat.ttf",
+   "400 700",
+   "normal"
+  ],
+  [
+   "AG Serif",
+   "Lora.ttf",
+   "400 700",
+   "normal"
+  ],
+  [
+   "AG Label",
+   "BebasNeue.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "AG Ghost",
+   "ArchivoBlack.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "AG GeoB",
+   "Montserrat-ExtraBold.ttf",
+   "800",
+   "normal"
+  ],
+  [
+   "AG Geo",
+   "Poppins-Medium.ttf",
+   "500",
+   "normal"
+  ],
+  [
+   "AG GeoL",
+   "Poppins-Regular.ttf",
+   "300 400",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#0A0808",
+  "ink": "#EDEBE9",
+  "accent": "#E02124",
+  "accent2": "#BF0026",
+  "accent3": "#F3EFE8",
+  "good": "#F0F0F0",
+  "bad": "#C02030",
+  "muted": "#83817C"
+ },
+ "types": {
+  "chapter_title": 5.5,
+  "quote_card": 6.5,
+  "keyword_caption": 4.8,
+  "paper_grid_collage": 5.0,
+  "timeline_bar": 5.0,
+  "label_chip_split": 4.2,
+  "wave_line_ground": 4.5,
+  "blur_fill_band": 4.5,
+  "bullet_list": 5.0,
+  "red_number_tiles": 6.0,
+  "numbered_tile_carousel": 8.2,
+  "chapter": 4.0
+ },
+ "min_s": {
+  "chapter_title": 2.8,
+  "quote_card": 3.5,
+  "keyword_caption": 2.6,
+  "paper_grid_collage": 2.4,
+  "timeline_bar": 2.4,
+  "label_chip_split": 2.0,
+  "wave_line_ground": 1.6,
+  "blur_fill_band": 1.6,
+  "bullet_list": 2.8,
+  "red_number_tiles": 3.2,
+  "numbered_tile_carousel": 5.0,
+  "chapter": 2.5
+ },
+ "photo_types": [
+  "quote_card",
+  "timeline_bar",
+  "paper_grid_collage"
+ ],
+ "frame_types": [
+  "paper_grid_collage",
+  "wave_line_ground",
+  "blur_fill_band",
+  "bullet_list",
+  "label_chip_split"
+ ],
+ "grounds": {
+  "keyword_caption": [
+   0.0,
+   0.45,
+   0.85
+  ],
+  "label_chip_split": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "wave_line_ground": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "blur_fill_band": [
+   40.0,
+   0.85,
+   1.0
+  ],
+  "bullet_list": [
+   30.0,
+   0.6,
+   1.0
+  ],
+  "paper_grid_collage": [
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "sounds": {
+  "chapter_title": [
+   [
+    0.1,
+    "typekey",
+    -14.0
+   ],
+   [
+    0.35,
+    "typekey",
+    -15.0
+   ],
+   [
+    0.6,
+    "typekey",
+    -15.0
+   ],
+   [
+    0.85,
+    "whoosh",
+    -16.0
+   ]
+  ],
+  "quote_card": [
+   [
+    0.15,
+    "whoosh",
+    -18.0
+   ],
+   [
+    0.8,
+    "typekey",
+    -16.0
+   ],
+   [
+    1.1,
+    "typekey",
+    -17.0
+   ]
+  ],
+  "keyword_caption": [
+   [
+    0.2,
+    "whoosh",
+    -18.0
+   ],
+   [
+    0.75,
+    "typekey",
+    -15.0
+   ],
+   [
+    1.0,
+    "typekey",
+    -16.0
+   ],
+   [
+    1.3,
+    "typekey",
+    -16.0
+   ]
+  ],
+  "paper_grid_collage": [
+   [
+    0.0,
+    "whoosh",
+    -14.0
+   ],
+   [
+    1.2,
+    "paper",
+    -12.0
+   ]
+  ],
+  "timeline_bar": [
+   [
+    0.1,
+    "clock_tick",
+    -14.0
+   ],
+   [
+    0.5,
+    "clock_tick",
+    -15.0
+   ],
+   [
+    1.15,
+    "pop",
+    -12.0
+   ]
+  ],
+  "label_chip_split": [
+   [
+    0.13,
+    "pop",
+    -14.0
+   ],
+   [
+    0.85,
+    "pop",
+    -15.0
+   ]
+  ],
+  "bullet_list": [
+   [
+    0.45,
+    "pop",
+    -15.0
+   ],
+   [
+    0.85,
+    "pop",
+    -15.0
+   ],
+   [
+    1.25,
+    "pop",
+    -15.0
+   ]
+  ],
+  "red_number_tiles": [
+   [
+    0.2,
+    "pop",
+    -12.0
+   ],
+   [
+    0.7,
+    "pop",
+    -12.0
+   ],
+   [
+    1.2,
+    "pop",
+    -12.0
+   ]
+  ],
+  "numbered_tile_carousel": [
+   [
+    0.0,
+    "whoosh",
+    -12.0
+   ],
+   [
+    1.6,
+    "riser",
+    -18.0
+   ],
+   [
+    -1.4,
+    "whoosh",
+    -12.0
+   ]
+  ],
+  "chapter": [
+   [
+    0.1,
+    "typekey",
+    -14.0
+   ],
+   [
+    0.35,
+    "typekey",
+    -15.0
+   ],
+   [
+    0.6,
+    "typekey",
+    -15.0
+   ],
+   [
+    0.85,
+    "whoosh",
+    -16.0
+   ]
+  ]
+ },
+ "prompt": "- graphic — a AGELESS (copied) scene: a voice-led longevity listicle cut on literal footage, broken up by red-and-black typewriter template cards (typewriter chapter titles, serif quote cards with a cut-out, typed keyword lines with a red script box, graph-paper photo pairs, a paper year ruler, versus chips over the clip, red recap tiles), and every odd-shaped clip set on a black wave-line ground or a blur-fill band. One of:\n  {\"tool\": \"graphic\", \"cue\": 6, \"words\": \"...\", \"type\": \"chapter_title\", \"number\": \"1\", \"title\": \"Two Meals\", \"subtitle\": \"No Snacks, Ever\"}\n  {\"tool\": \"graphic\", \"cue\": 8, \"words\": \"...\", \"type\": \"quote_card\", \"quote\": \"Exercise is king, nutrition is queen. Put them together and you've got a kingdom.\", \"who\": \"Jack LaLanne, fitness pioneer\", \"subject\": \"Jack LaLanne\", \"query\": \"Jack LaLanne portrait\"}\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"...\", \"type\": \"keyword_caption\", \"keyword\": \"Discipline\", \"line\": \"beats motivation.\"}\n  {\"tool\": \"graphic\", \"cue\": 12, \"words\": \"...\", \"type\": \"paper_grid_collage\", \"subject\": \"Jack LaLanne\", \"query\": \"Jack LaLanne 1950s television show\", \"second_at\": 1.2}\n  {\"tool\": \"graphic\", \"cue\": 15, \"words\": \"...\", \"type\": \"timeline_bar\", \"year\": \"1936\", \"from\": \"1932\", \"label\": \"First gym in Oakland\", \"subject\": \"Jack LaLanne\", \"query\": \"young Jack LaLanne 1930s\"}\n  {\"tool\": \"graphic\", \"cue\": 18, \"words\": \"...\", \"type\": \"label_chip_split\", \"left\": \"Fad diets\", \"right\": \"Daily training\"}\n  {\"tool\": \"graphic\", \"cue\": 20, \"words\": \"...\", \"type\": \"wave_line_ground\", \"aspect\": \"4:3\"}\n  {\"tool\": \"graphic\", \"cue\": 23, \"words\": \"...\", \"type\": \"blur_fill_band\", \"band\": \"wide\"}\n  {\"tool\": \"graphic\", \"cue\": 26, \"words\": \"...\", \"type\": \"bullet_list\", \"layout\": \"blur\", \"items\": [\"Two hours of training every morning\", \"Two meals a day\", \"No sugar, no white flour\"]}\n  {\"tool\": \"graphic\", \"cue\": 40, \"words\": \"...\", \"type\": \"red_number_tiles\", \"items\": [\"Trains *two hours* every morning\", \"Eats only *two meals* a day\", \"Skips *sugar* entirely\"]}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"...\", \"type\": \"numbered_tile_carousel\", \"items\": [\"Egg whites\", \"Raw vegetables\", \"Fresh fruit\", \"Fish\", \"Water\"]}\nRules: the ENGINE puts the chapter card on every numbered item (the script's \"## \" lines) — never plan chapter_title yourself. quote_card EVERY time the narration quotes the person's own words (\"she told People\", \"she has said\") — the channel's most frequent card, 2-4 in a 10-minute video; it is used ONLY for words the narration quotes or reports as said or published by that real person (never invented text), with \"who\" = the real speaker; place it 1 s before the quote. keyword_caption: the hook line or a punch/thesis line of <= 8 words, \"keyword\" = its first word (goes in the red script box), \"line\" = the rest. paper_grid_collage for a two-sided comparison (photo 1 = the clip, photo 2 = the person; \"label_b\" optional text when no photo fits); label_chip_split for A vs B / before vs after (1-2 words per side) and the closing beat; timeline_bar on a spoken year (\"from\" = the year the ruler scrolls from).\nbullet_list on a sentence listing 2-4 items (\"layout\": \"panel\" + \"title\" for a photo-left panel); red_number_tiles exactly ONCE, in the last 90 seconds, as the closing recap (3 items when the narration names 3, else 2; each item 2-5 words, *word* marks the red keyword) — never mid-video; numbered_tile_carousel ALWAYS once in the hook, on the sentence that previews the list (3-6 items in list order, each the plain name of a thing that can be photographed on its own — \"Broccoli\", \"Blueberries\", \"Glass of water\", \"Olive oil\" — never a habit or a sentence: each card shows a real photo of it). wave_line_ground (\"aspect\": 4:3 / 9:16 / portrait / 1:1) and blur_fill_band (\"band\": wide / medium / tall) dress odd-shaped archive or vertical clips.\nAny card may carry \"enter\": \"glitch\" (second half of the video only). Never two of the same type in a row; about one card every 15-25 s, footage in between. All text in the narration's language.\nTruth rule: a scene that shows someone's words or a publication (a post, chat, quote, speech bubble, note, headline, document or page) carries ONLY words the narration itself quotes or reports as published, from the real account or outlet — never invented text, accounts, handles or figures, never slurs; when the narration quotes nothing, choose another type or leave the bubbles out.\nCredit rule: credit / source / courtesy fields name only the real source of the very clip or page on screen when the narration itself names it — otherwise leave the field out (never a platform, uploader or outlet you were not given).",
+ "learned": true,
+ "truth_fields": {
+  "quote_card": [
+   "quote",
+   "who"
+  ]
+ },
+ "blank_fields": {},
+ "cutout_types": [
+  "quote_card",
+  "timeline_bar"
+ ],
+ "item_photo_types": [
+  "numbered_tile_carousel"
+ ],
+ "engine_chapters": [
+  "chapter",
+  "chapter_title"
+ ]
+}

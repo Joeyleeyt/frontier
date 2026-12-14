@@ -1,0 +1,305 @@
+{
+ "_template": "gambit.document_stamp",
+ "_slots": {
+  "document": "assets/docs/usmc_record.jpg",
+  "stamp": "On record",
+  "tag": "USMC record, 1959"
+ },
+ "_options": {
+  "strip_y": 0.45
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 0.3,
+   "sound": "paper_whoosh",
+   "db": -14
+  },
+  {
+   "t": 1.1,
+   "sound": "marker",
+   "db": -16
+  },
+  {
+   "t": 1.98,
+   "sound": "stamp",
+   "db": -9
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "document": {
+   "src": "../build/gambit/2e93fbc6253a3c77__gambit.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fx_cut",
+   "t": 0.0,
+   "dur": 0.1,
+   "kind": "cut"
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "slide_blur",
+   "t": 0.3,
+   "dur": 0.14,
+   "kind": "blur",
+   "n": 5,
+   "span": 0.9
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "shake",
+   "t": 1.95,
+   "dur": 0.14,
+   "kind": "shake",
+   "amp": 10
+  },
+  {
+   "skill": "lib_gb_layers",
+   "id": "raw",
+   "t": 0.0,
+   "layers": [
+    {
+     "id": "paper",
+     "kind": "procedural",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.398,
+     "order": 0,
+     "dof": false,
+     "gen": "gb_paper",
+     "w": 1920,
+     "h": 1080,
+     "fit": "cover",
+     "x": 0,
+     "y": 0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ],
+     "seed": "paper"
+    },
+    {
+     "id": "page",
+     "kind": "image",
+     "z": 1,
+     "in": 0.3,
+     "out": 3.398,
+     "order": 10,
+     "dof": false,
+     "src": "document",
+     "h": 842,
+     "x": -268.8,
+     "y": 0.0,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dx": [
+       [
+        0.3,
+        1000
+       ],
+       [
+        0.75,
+        0,
+        "outCubic"
+       ]
+      ],
+      "rot": [
+       [
+        0.3,
+        6
+       ],
+       [
+        0.75,
+        -4,
+        "outCubic"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hilite",
+     "kind": "procedural",
+     "z": 1,
+     "in": 1.1,
+     "out": 3.398,
+     "order": 11,
+     "dof": false,
+     "gen": "gb_torn",
+     "color": "#0A14B8",
+     "w": 574.154748,
+     "h": 58,
+     "amp": 5,
+     "seed": 7,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "x": -268.8,
+     "y": -42.119999999999976,
+     "rot": -4,
+     "blend": "multiply",
+     "mask": {
+      "type": "wipe",
+      "dir": "right",
+      "t0": 1.1,
+      "dur": 0.45,
+      "ease": "outCubic",
+      "hard": true
+     }
+    },
+    {
+     "id": "stamp",
+     "kind": "procedural",
+     "z": 1,
+     "in": 1.85,
+     "out": 3.398,
+     "order": 30,
+     "dof": false,
+     "gen": "gb_stamp",
+     "text": "ON RECORD",
+     "color": "#B00020",
+     "w": 820,
+     "h": 200,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "x": 384.0,
+     "y": -108.0,
+     "rot": -7,
+     "shadow": {
+      "blur": 0,
+      "dx": 5,
+      "dy": 6,
+      "alpha": 0.7
+     },
+     "keys": {
+      "scale": [
+       [
+        1.85,
+        2.3
+       ],
+       [
+        1.9833,
+        1,
+        "outQuart"
+       ]
+      ],
+      "op": [
+       [
+        1.85,
+        0.3
+       ],
+       [
+        1.9167,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "tag",
+   "t": 2.2,
+   "dur": 1.2,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "USMC RECORD, 1959",
+   "u": 0.5,
+   "v": 0.62,
+   "cap_h": 0.036,
+   "font": "Courier Prime",
+   "box": true,
+   "box_keep": true,
+   "space": "world"
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0.0,
+   "y": 0.0,
+   "sx": 0.0,
+   "sy": 0.0,
+   "zoom": 1.0,
+   "d": 0,
+   "rot": 0,
+   "ease": "hold"
+  },
+  {
+   "t": 0.0001,
+   "dur": 3.3996,
+   "zmul": 1.068,
+   "ease": "linear"
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.document_stamp (python3 -m xedit.library.expand spec gambit.document_stamp OUT.json); paths relative to this file"
+}

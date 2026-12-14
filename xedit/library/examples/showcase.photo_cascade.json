@@ -1,0 +1,192 @@
+{
+ "_template": "showcase.photo_cascade",
+ "_slots": {
+  "cards": [
+   "assets/cards/sicily_a.png",
+   "assets/cards/sicily_b.png",
+   "assets/cards/sicily_c.png",
+   "assets/cards/sicily_d.png",
+   "assets/cards/sicily_e.png",
+   "assets/cards/sicily_f.png"
+  ],
+  "caption": "10 JULY 1943 · SICILY"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.4,
+ "duration": 4.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "cards_0": {
+   "src": "../assets/cards/sicily_a.png",
+   "max": 1800
+  },
+  "cards_1": {
+   "src": "../assets/cards/sicily_b.png",
+   "max": 1800
+  },
+  "cards_2": {
+   "src": "../assets/cards/sicily_c.png",
+   "max": 1800
+  },
+  "cards_3": {
+   "src": "../assets/cards/sicily_d.png",
+   "max": 1800
+  },
+  "cards_4": {
+   "src": "../assets/cards/sicily_e.png",
+   "max": 1800
+  },
+  "cards_5": {
+   "src": "../assets/cards/sicily_f.png",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 4.4,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 4.4,
+   "amp": 0.3,
+   "fade": 0.15
+  },
+  {
+   "skill": "lib_photo_cascade",
+   "id": "wall",
+   "t": 0.0,
+   "dur": 4.4,
+   "cards": [
+    {
+     "src": "cards_0",
+     "t": 0.1,
+     "wpos": [
+      0,
+      0
+     ],
+     "w": 701.54,
+     "rot": -3,
+     "out": 4.4
+    },
+    {
+     "src": "cards_1",
+     "t": 0.6833333333333333,
+     "wpos": [
+      -700,
+      -320
+     ],
+     "w": 640,
+     "rot": 4,
+     "out": 4.4
+    },
+    {
+     "src": "cards_2",
+     "t": 1.2666666666666668,
+     "wpos": [
+      700,
+      320
+     ],
+     "w": 640,
+     "rot": -3,
+     "out": 4.4
+    },
+    {
+     "src": "cards_3",
+     "t": 1.8500000000000003,
+     "wpos": [
+      690,
+      -300
+     ],
+     "w": 640,
+     "rot": 5,
+     "out": 4.4
+    },
+    {
+     "src": "cards_4",
+     "t": 2.4333333333333336,
+     "wpos": [
+      -690,
+      330
+     ],
+     "w": 640,
+     "rot": -4,
+     "out": 4.4
+    },
+    {
+     "src": "cards_5",
+     "t": 3.0166666666666675,
+     "wpos": [
+      -20,
+      -390
+     ],
+     "w": 640,
+     "rot": -6,
+     "out": 4.4
+    }
+   ],
+   "z0": 1.3,
+   "z1": 0.9,
+   "ease": "outCubic",
+   "paper": "#979287"
+  },
+  {
+   "skill": "sc_type_tag",
+   "id": "cap",
+   "t": 2.8,
+   "text": "10 JULY 1943 · SICILY",
+   "pos": [
+    0.07,
+    0.92
+   ],
+   "size": 30,
+   "box": 0.65,
+   "until": 4.4
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "lib",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.photo_cascade (python3 -m xedit.library.expand spec showcase.photo_cascade OUT.json); paths relative to this file"
+}

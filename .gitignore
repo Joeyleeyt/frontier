@@ -1,0 +1,31 @@
+# Frontier — what never goes into the shared repo (2026-12-15)
+
+# ── secrets: API keys, tokens, cookies ── never in git, never in a commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+yt_cookies*.txt
+*cookies*.txt
+
+# ── what the app writes on each machine (videos, uploads, its own state)
+output/
+uploads/
+.frontier/
+preview/
+samples/
+youtube_used.json
+voice_picks.json
+
+# ── caches and leftovers
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+*.bak*
+.DS_Store
+Thumbs.db
+
+# ── too big for GitHub (over 40 MB): kept on the machines, not in git
+assets/brand/1965 Lotus 38 - Documentary sample.mp4

@@ -1,0 +1,277 @@
+{
+ "name": "gen_why_paris_almost_t_b8fb",
+ "js": "kit.js",
+ "label": "PURPLE DOSSIER CUT (learned)",
+ "fonts": [
+  [
+   "PD Hero",
+   "Oswald-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "PD Sans",
+   "Inter-SemiBold.ttf",
+   "600",
+   "normal"
+  ],
+  [
+   "PD Sans",
+   "Inter-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "PD Mono",
+   "CourierPrime.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "PD Mono",
+   "CourierPrime-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "PD Paper",
+   "PlayfairDisplay.ttf",
+   "400 900",
+   "normal"
+  ],
+  [
+   "PD Paper",
+   "PlayfairDisplay-Italic.ttf",
+   "400 900",
+   "italic"
+  ]
+ ],
+ "palette": {
+  "ground": "#1E1E24",
+  "ink": "#FFFFFF",
+  "accent": "#5C32A8",
+  "accent2": "#4B2896",
+  "muted": "#A56B42",
+  "paper": "#F4EDE1",
+  "terrain": "#EFEFEF",
+  "park": "#3B7A57",
+  "water": "#8EA6B8",
+  "street": "#D3D4D8"
+ },
+ "types": {
+  "title": 5.0,
+  "speaker_badge": 4.0,
+  "date_badge": 3.0,
+  "map_rise": 10.0,
+  "document_push": 7.0,
+  "number_callout": 3.0,
+  "petition_ledge": 6.0,
+  "structure_comp": 5.0
+ },
+ "min_s": {
+  "title": 3.2,
+  "speaker_badge": 2.6,
+  "date_badge": 2.0,
+  "map_rise": 6.0,
+  "document_push": 4.0,
+  "number_callout": 2.0,
+  "petition_ledge": 4.0,
+  "structure_comp": 3.6
+ },
+ "photo_types": [
+  "speaker_badge",
+  "document_push",
+  "petition_ledge"
+ ],
+ "frame_types": [
+  "speaker_badge",
+  "date_badge"
+ ],
+ "grounds": {
+  "speaker_badge": [
+   0.0,
+   1.0,
+   0.9
+  ],
+  "date_badge": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "number_callout": [
+   18.0,
+   0.5,
+   0.7
+  ],
+  "petition_ledge": [
+   8.0,
+   0.55,
+   0.6
+  ],
+  "document_push": [
+   24.0,
+   0.35,
+   0.5
+  ]
+ },
+ "sounds": {
+  "title": [
+   [
+    0.0,
+    "hum",
+    -20.0
+   ],
+   [
+    0.2,
+    "teletype",
+    -18.0
+   ],
+   [
+    0.5,
+    "sub_drop",
+    -16.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -16.0
+   ]
+  ],
+  "speaker_badge": [
+   [
+    0.0,
+    "whoosh",
+    -16.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -18.0
+   ]
+  ],
+  "date_badge": [
+   [
+    0.0,
+    "hum",
+    -16.0
+   ],
+   [
+    0.06,
+    "stamp",
+    -18.0
+   ]
+  ],
+  "map_rise": [
+   [
+    0.0,
+    "servo",
+    -20.0
+   ],
+   [
+    2.6,
+    "rumble",
+    -18.0
+   ],
+   [
+    5.0,
+    "ping",
+    -16.0
+   ]
+  ],
+  "document_push": [
+   [
+    0.0,
+    "paper",
+    -12.0
+   ],
+   [
+    -0.6,
+    "paper",
+    -20.0
+   ]
+  ],
+  "number_callout": [
+   [
+    0.0,
+    "stamp",
+    -10.0
+   ],
+   [
+    0.06,
+    "tap",
+    -18.0
+   ],
+   [
+    0.12,
+    "tap",
+    -18.0
+   ],
+   [
+    0.18,
+    "tap",
+    -18.0
+   ],
+   [
+    0.24,
+    "tap",
+    -18.0
+   ]
+  ],
+  "petition_ledge": [
+   [
+    0.0,
+    "paper",
+    -12.0
+   ],
+   [
+    0.35,
+    "scribble",
+    -18.0
+   ],
+   [
+    1.3,
+    "scribble",
+    -20.0
+   ],
+   [
+    2.3,
+    "scribble",
+    -22.0
+   ]
+  ],
+  "structure_comp": [
+   [
+    0.25,
+    "tap",
+    -16.0
+   ],
+   [
+    0.55,
+    "tap",
+    -16.0
+   ],
+   [
+    0.85,
+    "tap",
+    -16.0
+   ],
+   [
+    1.15,
+    "tap",
+    -16.0
+   ],
+   [
+    1.45,
+    "tap",
+    -16.0
+   ],
+   [
+    1.95,
+    "ping",
+    -18.0
+   ]
+  ]
+ },
+ "prompt": "- graphic — a PURPLE DOSSIER CUT (learned) scene: a French-dossier rhythm where real archive, documents and an isometric CAD city map are stitched by dark violet-barred badges that fix WHO speaks, WHEN we are and WHERE the iron physically rises — one device on screen at a time, hard cuts or short wipes only. One of:\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"In 1909 Paris was ready to take it down\", \"type\": \"title\", \"title\": \"Why Paris Almost Tore Down the Eiffel Tower\", \"kicker\": \"Dossier — Champ de Mars\", \"years\": \"1887 — 1909\", \"place\": \"Paris, France\"}\n  {\"tool\": \"graphic\", \"cue\": 4, \"words\": \"Gustave Eiffel answered his critics in the press\", \"type\": \"speaker_badge\", \"name\": \"Gustave Eiffel\", \"role\": \"Engineer · 1832–1923\", \"subject\": \"Gustave Eiffel\", \"query\": \"Gustave Eiffel portrait photograph 1888\"}\n  {\"tool\": \"graphic\", \"cue\": 2, \"words\": \"On the 28th of January 1887 the digging began\", \"type\": \"date_badge\", \"date\": \"28 Jan 1887\", \"place\": \"Champ de Mars, Paris\"}\n  {\"tool\": \"graphic\", \"cue\": 6, \"words\": \"its four feet planted on the Champ de Mars, facing the Seine\", \"type\": \"map_rise\", \"focus\": \"tower\", \"label\": \"Champ de Mars\", \"rotate\": 24}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"a furious letter appeared in Le Temps\", \"type\": \"document_push\", \"paper\": \"Le Temps\", \"date\": \"14 février 1887\", \"headline\": \"Les artistes contre la tour de M. Eiffel\", \"subject\": \"Le Temps 14 February 1887 artists' protest against the Eiffel Tower\", \"query\": \"Le Temps 14 février 1887 protestation des artistes contre la tour de M. Eiffel journal\"}\n  {\"tool\": \"graphic\", \"cue\": 8, \"words\": \"held together by two and a half million rivets\", \"type\": \"number_callout\", \"value\": \"2,500,000\", \"unit\": \"\", \"label\": \"rivets\"}\n  {\"tool\": \"graphic\", \"cue\": 5, \"words\": \"Garnier, Gounod and Maupassant all put their names to it\", \"type\": \"petition_ledge\", \"title\": \"Le Temps · 14.02.1887\", \"names\": [\"Charles Garnier\", \"Charles Gounod\", \"Guy de Maupassant\", \"Alexandre Dumas fils\", \"William Bouguereau\", \"Ernest Meissonier\", \"Leconte de Lisle\", \"Sully Prudhomme\", \"Victorien Sardou\", \"François Coppée\"], \"tally\": \"47 signatures\", \"subject\": \"Protest of the artists against the Eiffel Tower 1887\", \"query\": \"protestation des artistes contre la tour Eiffel 1887 Le Temps document\"}\n  {\"tool\": \"graphic\", \"cue\": 7, \"words\": \"twice as tall as anything ever built\", \"type\": \"structure_comp\", \"items\": [{\"name\": \"Arc de Triomphe\", \"h\": 50, \"shape\": \"arch\"}, {\"name\": \"Notre-Dame\", \"h\": 69, \"shape\": \"cathedral\"}, {\"name\": \"Panthéon\", \"h\": 83, \"shape\": \"dome\"}, {\"name\": \"Great Pyramid\", \"h\": 139, \"shape\": \"pyramid\"}, {\"name\": \"Washington Monument\", \"h\": 169, \"shape\": \"obelisk\"}, {\"name\": \"Eiffel Tower\", \"h\": 300, \"shape\": \"tower\"}], \"unit\": \"m\", \"hero\": 5}\nRules: cue 1 is the title (once, over the hook, on the first archive beat); chapters are marked ONLY by date_badge — one per time jump (1887 ground-breaking, 1889 opening, 1909 permit deadline, the reprieve), never twice in one shot.\nspeaker_badge every time a named person's words are quoted (name = full name, role = function + years); map_rise only when the narration says WHERE something physically stood (focus \"tower\" for the build, \"pavilions\" for the 1889 Exposition grounds, \"antenna\" for the 1909 wireless station that saved it), at most 3 per film, 8-13 s each.\ndocument_push and petition_ledge only for real printed sources (newspaper, protest letter, permit); number_callout for ONE hard figure (value = digits only, label = the noun: tonnes, metres, rivets, days); structure_comp once, for the height comparison (shape: tower, cathedral, arch, dome, obelisk, pyramid, spire, block).\nOn-screen text is only names, dates, places and numbers in the narration's language — never restate the sentence. Never the same type twice in a row, never two devices at once; aim for about one graphic every 2-3 shots (≈35% of runtime).",
+ "learned": true
+}

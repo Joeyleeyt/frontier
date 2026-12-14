@@ -1,0 +1,1410 @@
+[
+ {
+  "id": "faces.card_fan",
+  "family": "faces",
+  "title": "Card fan: three glowing photo cards with real portraits fly out from behind the person",
+  "use_when": "The people behind one person are named (the board, the backers, the allies, the accomplices): three glowing square cards with their real portraits rise from behind the subject and fan out while the subject sinks and the camera tilts up.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "the person the three stand behind (cut-out)"
+   },
+   "set": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the set behind: a real place or a neutral AI plate (night city, hall, street) — shown defocused"
+   },
+   "portraits": {
+    "type": "cutout_person",
+    "required": true,
+    "multiple": true,
+    "min": 3,
+    "max": 3,
+    "doc": "exactly 3 real portraits (cut-outs), in the order named: left card, right card, centre card"
+   }
+  },
+  "dur": [
+   2.9,
+   3.6
+  ],
+  "dur_default": 3.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "backlight_glow",
+     "id": "glow",
+     "t": 0.05,
+     "params": {
+      "color": "{brand:accent}",
+      "alpha": 0.42,
+      "at": [
+       0.5,
+       0.45
+      ],
+      "size": [
+       1.2,
+       1.1
+      ],
+      "fade": 0.5,
+      "until": "=t0+dur"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_in",
+     "t": 0,
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "zoom": 0.94,
+        "ease": "hold"
+       },
+       {
+        "t": 0.33,
+        "zoom": 1.0637,
+        "ease": "inOutSine"
+       }
+      ]
+     },
+     "dur": 0.33
+    },
+    {
+     "skill": "card_fan_reveal",
+     "id": "fan",
+     "t": 0.9,
+     "params": {
+      "portraits": [
+       "{slot:portraits.0}",
+       "{slot:portraits.1}",
+       "{slot:portraits.2}"
+      ],
+      "subject": "{slot:person}",
+      "colors": [
+       "{brand:accent2}",
+       "{brand:accent}",
+       "{brand:accent|mix:#FFC21A:0.6}"
+      ],
+      "until": "=t0+dur",
+      "exit_dx": 0
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "set",
+     "kind": "image",
+     "z": 2.2,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:set}",
+     "fit": "cover",
+     "at": [
+      0.5,
+      0.5
+     ],
+     "at_t": "=t0",
+     "blur": 3,
+     "scale": 1.0,
+     "opaque": true,
+     "filter": {
+      "bright": 0.78,
+      "sat": 0.92
+     },
+     "tags": [
+      "plate",
+      "bg"
+     ]
+    },
+    {
+     "id": "person",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0.6,
+     "dof": false,
+     "src": "{slot:person}",
+     "x": "=(0.5-0.5)*1920-((({slot:person.bbox.0}+{slot:person.bbox.2})/2)-0.5)*(({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)*{slot:person.aspect_img})",
+     "y": "=({slot:person.bottom}-0.5)*1080-({slot:person.bbox.3}-0.5)*({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)",
+     "w": "=(({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)*{slot:person.aspect_img})",
+     "h": "=({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)",
+     "tags": [
+      "subject"
+     ],
+     "shadow": {
+      "type": "drop",
+      "blur": 40,
+      "dx": 0,
+      "dy": 24,
+      "alpha": 0.55
+     }
+    }
+   ]
+  },
+  "spec": {
+   "post": {
+    "vignette": 0.55,
+    "bloom": 0.2,
+    "grain": 0.03
+   }
+  },
+  "example": {
+   "person": "assets/faces/holmes_2014.png",
+   "set": "assets/faces/set_night.jpg",
+   "portraits": [
+    "assets/faces/kissinger.png",
+    "assets/faces/mattis.png",
+    "assets/faces/shultz.png"
+   ]
+  },
+  "preview_t": [
+   0.5,
+   1.5,
+   2.2,
+   3.0
+  ],
+  "notes": "r15 2.17-4.7 s on the MEASURED card curves (skills_faces fanMeasured): the cards live on the reference's screen paths, inverse-projected through the skill's own camera (1.0637 → 0.8062 pull-back, 630 px tilt up), so they come from BEHIND the subject while she sinks out. Card colours = accent2 · accent · accent pulled to gold (the brand re-skins them). Study r15 §4: the fan answers 'who stood behind her'.",
+  "brand": [
+   "accent",
+   "accent2"
+  ],
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 4,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.046
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "1a33a895419d"
+ },
+ {
+  "id": "faces.whip_pair",
+  "family": "faces",
+  "title": "Whip pair: one person on the set, a fast whip pan to the next one standing a frame away",
+  "use_when": "Two people are named one after the other (partner and rival, before and after, the accused and the witness): the first stands on the defocused set under a coloured light, a fast sideways whip carries the camera to the second one on the same set.",
+  "slots": {
+   "person_a": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "the first person (cut-out)"
+   },
+   "person_b": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "the second person (cut-out)"
+   },
+   "set": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the set behind: a real place or a neutral AI plate (night city, hall, street) — shown defocused"
+   },
+   "name_a": {
+    "type": "text",
+    "required": false,
+    "max_chars": 22,
+    "doc": "optional: the first name, typed beside them"
+   },
+   "name_b": {
+    "type": "text",
+    "required": false,
+    "max_chars": 22,
+    "doc": "optional: the second name"
+   }
+  },
+  "dur": [
+   3.2,
+   5.0
+  ],
+  "dur_default": 4.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "backlight_glow",
+     "id": "glow",
+     "t": 0.05,
+     "params": {
+      "color": "{brand:accent}",
+      "alpha": 0.5,
+      "at": [
+       0.5,
+       0.44
+      ],
+      "size": [
+       1.2,
+       1.1
+      ],
+      "fade": 0.5,
+      "until": "=t0+dur"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_a",
+     "t": 0,
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur*0.48",
+        "x": 30,
+        "zoom": 1.05,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur*0.48"
+    },
+    {
+     "skill": "whip_pan",
+     "id": "whip",
+     "t": "=dur*0.48",
+     "params": {
+      "dx": -1500,
+      "ease": "inOutCubic"
+     },
+     "dur": 0.3
+    },
+    {
+     "skill": "camera_frame",
+     "id": "settle",
+     "t": "=dur*0.48+0.3",
+     "params": {
+      "zoom": 1.1,
+      "ease": "outSine"
+     },
+     "dur": "=dur*0.52-0.3"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "set",
+     "kind": "image",
+     "z": 2.2,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:set}",
+     "fit": "cover",
+     "at": [
+      0.3224431818181818,
+      0.5
+     ],
+     "at_t": "=t0",
+     "blur": 3,
+     "scale": 1.5,
+     "opaque": true,
+     "filter": {
+      "bright": 0.78,
+      "sat": 0.92
+     },
+     "tags": [
+      "plate",
+      "bg"
+     ]
+    },
+    {
+     "id": "subject",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0.6,
+     "dof": false,
+     "src": "{slot:person_a}",
+     "x": "=(0.6-0.5)*1920-((({slot:person_a.bbox.0}+{slot:person_a.bbox.2})/2)-0.5)*(({slot:person_a.h_frac}*1080/max(0.05, {slot:person_a.bbox.3}-{slot:person_a.bbox.1})/1.0)*{slot:person_a.aspect_img})",
+     "y": "=({slot:person_a.bottom}-0.5)*1080-({slot:person_a.bbox.3}-0.5)*({slot:person_a.h_frac}*1080/max(0.05, {slot:person_a.bbox.3}-{slot:person_a.bbox.1})/1.0)",
+     "w": "=(({slot:person_a.h_frac}*1080/max(0.05, {slot:person_a.bbox.3}-{slot:person_a.bbox.1})/1.0)*{slot:person_a.aspect_img})",
+     "h": "=({slot:person_a.h_frac}*1080/max(0.05, {slot:person_a.bbox.3}-{slot:person_a.bbox.1})/1.0)",
+     "tags": [
+      "subject"
+     ],
+     "shadow": {
+      "type": "drop",
+      "blur": 40,
+      "dx": 0,
+      "dy": 24,
+      "alpha": 0.55
+     }
+    },
+    {
+     "id": "subject_b",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0.6,
+     "dof": false,
+     "src": "{slot:person_b}",
+     "h": "=({slot:person_b.h_frac}*1080/max(0.05, {slot:person_b.bbox.3}-{slot:person_b.bbox.1})/1.05)",
+     "anchor": [
+      "=({slot:person_b.bbox.0}+{slot:person_b.bbox.2})/2",
+      "={slot:person_b.bbox.3}"
+     ],
+     "at": [
+      0.42,
+      "={slot:person_b.bottom}"
+     ],
+     "at_t": "=t0+dur*0.48+0.32",
+     "tags": [
+      "subject"
+     ],
+     "shadow": {
+      "type": "drop",
+      "blur": 40,
+      "dx": 0,
+      "dy": 24,
+      "alpha": 0.55
+     }
+    },
+    {
+     "$if": "name_a",
+     "then": {
+      "id": "name_a",
+      "kind": "text",
+      "z": 1,
+      "in": "=t0+0.35",
+      "out": "=t0+dur*0.48+0.05",
+      "order": 5,
+      "dof": false,
+      "text": "{slot:name_a}",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "size": "=max(46, min(112, ((0.6-(0.5*{slot:person_a.aspect}*{slot:person_a.h_frac}*0.5625)-0.03-0.06)*1920)/(0.56*max(1, len_name_a))))",
+      "color": "{brand:ink}",
+      "space": "screen",
+      "x": 115.19999999999999,
+      "y": 864.0,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left",
+      "caps": false,
+      "glow": {
+       "color": "{brand:accent|alpha:0.5}",
+       "px": 18,
+       "alpha": 0.45
+      },
+      "shadow": {
+       "color": "#000000",
+       "blur": 14,
+       "alpha": 0.7,
+       "dy": 3
+      },
+      "reveal": {
+       "mode": "letter_cascade",
+       "t0": "=t0+0.35",
+       "per": 0.045,
+       "blur": 10,
+       "scale": 1.06
+      },
+      "tags": [
+       "text"
+      ]
+     }
+    },
+    {
+     "$if": "name_b",
+     "then": {
+      "id": "name_b",
+      "kind": "text",
+      "z": 1,
+      "in": "=t0+dur*0.48+0.45",
+      "out": "=t0+dur",
+      "order": 5,
+      "dof": false,
+      "text": "{slot:name_b}",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "size": "=max(46, min(112, ((0.94-0.42-(0.5*{slot:person_b.aspect}*{slot:person_b.h_frac}*0.5625)-0.03)*1920)/(0.56*max(1, len_name_b))))",
+      "color": "{brand:ink}",
+      "space": "screen",
+      "x": 1804.8,
+      "y": 864.0,
+      "anchor": [
+       1,
+       0.5
+      ],
+      "align": "right",
+      "caps": false,
+      "glow": {
+       "color": "{brand:accent|alpha:0.5}",
+       "px": 18,
+       "alpha": 0.45
+      },
+      "shadow": {
+       "color": "#000000",
+       "blur": 14,
+       "alpha": 0.7,
+       "dy": 3
+      },
+      "reveal": {
+       "mode": "letter_cascade",
+       "t0": "=t0+dur*0.48+0.45",
+       "per": 0.045,
+       "blur": 10,
+       "scale": 1.06
+      },
+      "tags": [
+       "text"
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "post": {
+    "vignette": 0.55,
+    "bloom": 0.2,
+    "grain": 0.03
+   }
+  },
+  "example": {
+   "person_a": "assets/faces/holmes_2014.png",
+   "person_b": "assets/faces/mattis.png",
+   "set": "assets/faces/set_night.jpg",
+   "name_a": "Elizabeth Holmes",
+   "name_b": "James Mattis"
+  },
+  "preview_t": [
+   0.6,
+   1.8,
+   2.0,
+   2.4,
+   3.6
+  ],
+  "notes": "r15 4.73-5.45 s: whip_pan (0.3 s inOutCubic, the core motion-blurs it), the second person was placed through the camera at the whip's end (at_t) so he lands framed; the plate (z 2.2, 1.5x) is centred between them so neither side shows its edge. The light stays in screen space behind whoever is centred.",
+  "brand": [
+   "display_font",
+   "ink",
+   "accent"
+  ],
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 2,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.038
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "4c824d184d23"
+ },
+ {
+  "id": "faces.backlit_hero",
+  "family": "faces",
+  "title": "Backlit hero: the person rises in front of a colour-washed set, a big light behind, the camera pushes to the face, a glint",
+  "use_when": "The main person of the story appears (the founder, the accused, the winner): their cut-out rises in front of a defocused set washed in the accent colour, a big soft light behind them, the name builds beside them, a glint crosses the print.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "the person (cut-out, colour or B&W)"
+   },
+   "set": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the set behind: a real place or a neutral AI plate (night city, hall, street) — shown defocused"
+   },
+   "name": {
+    "type": "text",
+    "required": false,
+    "max_chars": 24,
+    "doc": "optional: the name, built letter by letter beside them"
+   },
+   "kicker": {
+    "type": "text",
+    "required": false,
+    "max_chars": 28,
+    "doc": "optional: one small line above the name ('FOUNDER · 2003')"
+   }
+  },
+  "dur": [
+   2.6,
+   4.4
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "backlight_glow",
+     "id": "glow",
+     "t": 0.1,
+     "params": {
+      "color": "{brand:accent}",
+      "alpha": 0.72,
+      "at": [
+       0.6,
+       0.4
+      ],
+      "size": [
+       1.15,
+       1.1
+      ],
+      "fade": 0.6,
+      "until": "=t0+dur"
+     }
+    },
+    {
+     "skill": "camera_frame",
+     "id": "push1",
+     "t": 0.15,
+     "params": {
+      "zoom": 1.12,
+      "y": -40,
+      "ease": "inOutSine"
+     },
+     "dur": 1.0
+    },
+    {
+     "skill": "camera_frame",
+     "id": "push2",
+     "t": 1.2,
+     "params": {
+      "zoom": 1.2,
+      "y": -60,
+      "ease": "linear"
+     },
+     "dur": "=dur-1.2"
+    },
+    {
+     "skill": "glint_sweep",
+     "id": "glint",
+     "t": "=dur-0.8",
+     "params": {
+      "like": "{slot:person}",
+      "src": "{slot:person}",
+      "color": "{brand:ink|lighten:0.6}",
+      "alpha": 0.32
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "set",
+     "kind": "image",
+     "z": 2.2,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:set}",
+     "fit": "cover",
+     "at": [
+      0.5,
+      0.5
+     ],
+     "at_t": "=t0",
+     "blur": 14,
+     "scale": 1.0,
+     "opaque": true,
+     "filter": {
+      "bright": 1.0,
+      "sat": 0.92
+     },
+     "tags": [
+      "plate",
+      "bg"
+     ]
+    },
+    {
+     "id": "set_tint",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0.05,
+     "dof": false,
+     "color": "{brand:accent}",
+     "blend": "color",
+     "alpha": 0.36,
+     "depth_of": "set",
+     "dz": -0.001,
+     "tags": [
+      "fx"
+     ]
+    },
+    {
+     "id": "set_tint_dim",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0.06,
+     "dof": false,
+     "color": "{brand:accent|darken:0.6}",
+     "blend": "multiply",
+     "alpha": 0.15,
+     "depth_of": "set",
+     "dz": -0.002,
+     "tags": [
+      "fx"
+     ]
+    },
+    {
+     "id": "person",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0.6,
+     "dof": false,
+     "src": "{slot:person}",
+     "x": "=(0.62-0.5)*1920-((({slot:person.bbox.0}+{slot:person.bbox.2})/2)-0.5)*(({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)*{slot:person.aspect_img})",
+     "y": "=({slot:person.bottom}-0.5)*1080-({slot:person.bbox.3}-0.5)*({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)",
+     "w": "=(({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)*{slot:person.aspect_img})",
+     "h": "=({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)",
+     "tags": [
+      "subject"
+     ],
+     "shadow": {
+      "type": "drop",
+      "blur": 40,
+      "dx": 0,
+      "dy": 24,
+      "alpha": 0.55
+     },
+     "fade_in": 0.12,
+     "keys": {
+      "dy": [
+       [
+        "=t0",
+        86
+       ],
+       [
+        "=t0+0.9",
+        0,
+        "outExpo"
+       ]
+      ]
+     }
+    },
+    {
+     "$if": "kicker",
+     "then": {
+      "id": "kicker",
+      "kind": "text",
+      "z": 1,
+      "in": "=t0+0.55",
+      "out": "=t0+dur",
+      "order": 5,
+      "dof": false,
+      "text": "{slot:kicker}",
+      "font": "{brand:text_font}",
+      "weight": 700,
+      "size": 30,
+      "color": "{brand:accent}",
+      "caps": true,
+      "space": "screen",
+      "x": 115.19999999999999,
+      "y": 745.1999999999999,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left",
+      "tracking": 4,
+      "reveal": {
+       "mode": "typewriter",
+       "t0": "=t0+0.55",
+       "per": 0.03,
+       "cursor": false
+      },
+      "tags": [
+       "text"
+      ]
+     }
+    },
+    {
+     "$if": "name",
+     "then": {
+      "id": "name",
+      "kind": "text",
+      "z": 1,
+      "in": "=t0+0.75",
+      "out": "=t0+dur",
+      "order": 5,
+      "dof": false,
+      "text": "{slot:name}",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "size": "=max(46, min(112, ((0.62-(0.5*{slot:person.aspect}*{slot:person.h_frac}*0.5625)-0.03-0.06)*1920)/(0.56*max(1, len_name))))",
+      "color": "{brand:ink}",
+      "space": "screen",
+      "x": 115.19999999999999,
+      "y": 842.4,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left",
+      "caps": false,
+      "glow": {
+       "color": "{brand:accent|alpha:0.5}",
+       "px": 18,
+       "alpha": 0.45
+      },
+      "shadow": {
+       "color": "#000000",
+       "blur": 14,
+       "alpha": 0.7,
+       "dy": 3
+      },
+      "reveal": {
+       "mode": "letter_cascade",
+       "t0": "=t0+0.75",
+       "per": 0.045,
+       "blur": 10,
+       "scale": 1.06
+      },
+      "tags": [
+       "text"
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "post": {
+    "vignette": 0.55,
+    "bloom": 0.2,
+    "grain": 0.03
+   }
+  },
+  "sfx": [
+   {
+    "t": 0.05,
+    "sound": "riser",
+    "db": -18
+   },
+   {
+    "t": 0.3,
+    "sound": "soft_impact",
+    "db": -14
+   }
+  ],
+  "example": {
+   "person": "assets/faces/holmes_2014.png",
+   "set": "assets/faces/set_night.jpg",
+   "name": "Elizabeth Holmes",
+   "kicker": "FOUNDER · 2003"
+  },
+  "preview_t": [
+   0.2,
+   1.0,
+   2.0,
+   3.0
+  ],
+  "notes": "r12 14.6-17.8 s without the living clip: the cut-out rises 8 % H with an exponential settle while fading in (cobra_subject_rise's curve), the set blurred 14 px and washed in the accent (color blend 42 % + multiply), backlight_glow at 72 %, two camera_frame pushes (1.12 → 1.2) that keep the face high, glint_sweep at the end.",
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.034
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "86134dd4fe49"
+ },
+ {
+  "id": "faces.bg_swap",
+  "family": "faces",
+  "title": "Backdrop swap: the person stays, the set behind them dissolves into another place",
+  "use_when": "Same person, new place or new chapter of their life (moved to Washington, ten years later, after the verdict): the person stays still while the defocused set behind them dissolves into the next one, tinted, and a small line names it.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "the person (cut-out)"
+   },
+   "set": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the set behind: a real place or a neutral AI plate (night city, hall, street) — shown defocused"
+   },
+   "set_b": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the next place (real photo or neutral plate), shown defocused"
+   },
+   "label": {
+    "type": "text",
+    "required": false,
+    "max_chars": 30,
+    "doc": "optional: the new place / time in small caps ('WASHINGTON, 2015')"
+   }
+  },
+  "dur": [
+   2.6,
+   4.2
+  ],
+  "dur_default": 3.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "backlight_glow",
+     "id": "glow",
+     "t": 0.05,
+     "params": {
+      "color": "{brand:accent}",
+      "alpha": 0.5,
+      "at": [
+       0.6,
+       0.42
+      ],
+      "size": [
+       1.2,
+       1.1
+      ],
+      "fade": 0.4,
+      "until": "=t0+dur"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_swap",
+     "t": 0,
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur",
+        "zoom": 1.07,
+        "y": -20,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "cobra_bg_dissolve",
+     "id": "swap",
+     "t": "=dur*0.4",
+     "params": {
+      "src": "{slot:set_b}",
+      "blur": 12,
+      "scale": 1.15,
+      "end_tags": [
+       "bg"
+      ],
+      "tint": {
+       "color": "{brand:accent}",
+       "alpha": 0.35,
+       "h": 0.5
+      },
+      "order": -0.9
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "set",
+     "kind": "image",
+     "z": 2.2,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:set}",
+     "fit": "cover",
+     "at": [
+      0.5,
+      0.5
+     ],
+     "at_t": "=t0",
+     "blur": 8,
+     "scale": 1.0,
+     "opaque": true,
+     "filter": {
+      "bright": 0.7,
+      "sat": 0.92
+     },
+     "tags": [
+      "plate",
+      "bg"
+     ]
+    },
+    {
+     "id": "person",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0.6,
+     "dof": false,
+     "src": "{slot:person}",
+     "x": "=(0.6-0.5)*1920-((({slot:person.bbox.0}+{slot:person.bbox.2})/2)-0.5)*(({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)*{slot:person.aspect_img})",
+     "y": "=({slot:person.bottom}-0.5)*1080-({slot:person.bbox.3}-0.5)*({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)",
+     "w": "=(({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)*{slot:person.aspect_img})",
+     "h": "=({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)",
+     "tags": [
+      "subject"
+     ],
+     "shadow": {
+      "type": "drop",
+      "blur": 40,
+      "dx": 0,
+      "dy": 24,
+      "alpha": 0.55
+     }
+    },
+    {
+     "$if": "label",
+     "then": {
+      "id": "label",
+      "kind": "text",
+      "z": 1,
+      "in": "=t0+dur*0.4+0.45",
+      "out": "=t0+dur",
+      "order": 5,
+      "dof": false,
+      "text": "{slot:label}",
+      "font": "{brand:text_font}",
+      "weight": 700,
+      "size": 34,
+      "color": "{brand:ink}",
+      "caps": true,
+      "space": "screen",
+      "x": 115.19999999999999,
+      "y": 907.1999999999999,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left",
+      "tracking": 5,
+      "shadow": {
+       "color": "#000000",
+       "blur": 10,
+       "alpha": 0.7,
+       "dy": 2
+      },
+      "reveal": {
+       "mode": "typewriter",
+       "t0": "=t0+dur*0.4+0.45",
+       "per": 0.035,
+       "cursor": false
+      },
+      "tags": [
+       "text"
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "post": {
+    "vignette": 0.55,
+    "bloom": 0.2,
+    "grain": 0.03
+   }
+  },
+  "sfx": [
+   {
+    "t": "=dur*0.4",
+    "sound": "shimmer_whoosh",
+    "db": -14
+   },
+   {
+    "t": "=dur*0.4+0.45",
+    "sound": "typewriter",
+    "db": -18
+   }
+  ],
+  "example": {
+   "person": "assets/faces/mattis.png",
+   "set": "assets/faces/set_night.jpg",
+   "set_b": "assets/places/london_night.jpg",
+   "label": "Washington, 2017"
+  },
+  "preview_t": [
+   0.4,
+   1.4,
+   2.2,
+   3.0
+  ],
+  "notes": "r12 14.95 s: cobra_bg_dissolve behind an unchanged subject (0.6 s cross-dissolve into a defocused plate, soft-light accent tint on the top half); the old set (tag bg) ends under it. The camera keeps creeping in.",
+  "brand": [
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 1,
+   "plate": 2,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.064
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "aa4025e18809"
+ },
+ {
+  "id": "faces.x_fan_whip",
+  "family": "faces",
+  "title": "r15: three cards fly out from behind the person → the world trucks away → whip to the next person",
+  "use_when": "One person and the three people behind them, then straight on to the next person of the story (the board, then the whistle-blower): the card fan, an accelerating truck that carries the cards out, a whip pan, the next person settles.",
+  "slots": {
+   "person": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "the first person (cut-out)"
+   },
+   "set": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the set behind: a real place or a neutral AI plate (night city, hall, street) — shown defocused"
+   },
+   "portraits": {
+    "type": "cutout_person",
+    "required": true,
+    "multiple": true,
+    "min": 3,
+    "max": 3,
+    "doc": "exactly 3 real portraits (cut-outs) for the cards"
+   },
+   "person_b": {
+    "type": "cutout_person",
+    "required": true,
+    "doc": "the next person, framed after the whip (cut-out)"
+   },
+   "name_b": {
+    "type": "text",
+    "required": false,
+    "max_chars": 22,
+    "doc": "optional: the next person's name, typed as they settle"
+   }
+  },
+  "dur": [
+   5.0,
+   6.2
+  ],
+  "dur_default": 5.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "backlight_glow",
+     "id": "glow",
+     "t": 0.05,
+     "params": {
+      "color": "{brand:accent}",
+      "alpha": 0.42,
+      "at": [
+       0.5,
+       0.45
+      ],
+      "size": [
+       1.2,
+       1.1
+      ],
+      "fade": 0.5,
+      "until": "=t0+dur"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_in",
+     "t": 0,
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "zoom": 0.94,
+        "ease": "hold"
+       },
+       {
+        "t": 0.33,
+        "zoom": 1.0637,
+        "ease": "inOutSine"
+       }
+      ]
+     },
+     "dur": 0.33
+    },
+    {
+     "skill": "card_fan_reveal",
+     "id": "fan",
+     "t": 0.9,
+     "params": {
+      "portraits": [
+       "{slot:portraits.0}",
+       "{slot:portraits.1}",
+       "{slot:portraits.2}"
+      ],
+      "subject": "{slot:person}",
+      "colors": [
+       "{brand:accent2}",
+       "{brand:accent}",
+       "{brand:accent|mix:#FFC21A:0.6}"
+      ],
+      "until": "=t0+3.75+0.32",
+      "exit_dx": -700
+     }
+    },
+    {
+     "skill": "whip_pan",
+     "id": "whip",
+     "t": 3.75,
+     "params": {
+      "dx": -1300,
+      "ease": "outCubic"
+     },
+     "dur": 0.3
+    },
+    {
+     "skill": "camera_frame",
+     "id": "settle",
+     "t": 4.05,
+     "params": {
+      "zoom": 0.85,
+      "ease": "linear"
+     },
+     "dur": "=dur-4.05"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "set",
+     "kind": "image",
+     "z": 2.2,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:set}",
+     "fit": "cover",
+     "at": [
+      0.36,
+      0.42
+     ],
+     "at_t": "=t0",
+     "blur": 3,
+     "scale": 1.6,
+     "opaque": true,
+     "filter": {
+      "bright": 0.78,
+      "sat": 0.92
+     },
+     "tags": [
+      "plate",
+      "bg"
+     ]
+    },
+    {
+     "id": "person",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0.6,
+     "dof": false,
+     "src": "{slot:person}",
+     "x": "=(0.5-0.5)*1920-((({slot:person.bbox.0}+{slot:person.bbox.2})/2)-0.5)*(({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)*{slot:person.aspect_img})",
+     "y": "=({slot:person.bottom}-0.5)*1080-({slot:person.bbox.3}-0.5)*({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)",
+     "w": "=(({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)*{slot:person.aspect_img})",
+     "h": "=({slot:person.h_frac}*1080/max(0.05, {slot:person.bbox.3}-{slot:person.bbox.1})/1.0)",
+     "tags": [
+      "subject"
+     ],
+     "shadow": {
+      "type": "drop",
+      "blur": 40,
+      "dx": 0,
+      "dy": 24,
+      "alpha": 0.55
+     }
+    },
+    {
+     "id": "subject_b",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+3.75-0.2",
+     "out": "=t0+dur",
+     "order": 0.6,
+     "dof": false,
+     "src": "{slot:person_b}",
+     "h": "=({slot:person_b.h_frac}*1080/max(0.05, {slot:person_b.bbox.3}-{slot:person_b.bbox.1})/0.81)",
+     "anchor": [
+      "=({slot:person_b.bbox.0}+{slot:person_b.bbox.2})/2",
+      "={slot:person_b.bbox.3}"
+     ],
+     "at": [
+      0.5,
+      "={slot:person_b.bottom}"
+     ],
+     "at_t": "=t0+3.75+0.45",
+     "tags": [
+      "subject"
+     ],
+     "shadow": {
+      "type": "drop",
+      "blur": 40,
+      "dx": 0,
+      "dy": 24,
+      "alpha": 0.55
+     }
+    },
+    {
+     "$if": "name_b",
+     "then": {
+      "id": "name_b",
+      "kind": "text",
+      "z": 1,
+      "in": "=t0+4.3",
+      "out": "=t0+dur",
+      "order": 5,
+      "dof": false,
+      "text": "{slot:name_b}",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "size": "=max(46, min(112, ((0.5-(0.5*{slot:person_b.aspect}*{slot:person_b.h_frac}*0.5625)-0.03-0.06)*1920)/(0.56*max(1, len_name_b))))",
+      "color": "{brand:ink}",
+      "space": "screen",
+      "x": 115.19999999999999,
+      "y": 864.0,
+      "anchor": [
+       0,
+       0.5
+      ],
+      "align": "left",
+      "caps": false,
+      "glow": {
+       "color": "{brand:accent|alpha:0.5}",
+       "px": 18,
+       "alpha": 0.45
+      },
+      "shadow": {
+       "color": "#000000",
+       "blur": 14,
+       "alpha": 0.7,
+       "dy": 3
+      },
+      "reveal": {
+       "mode": "letter_cascade",
+       "t0": "=t0+4.3",
+       "per": 0.045,
+       "blur": 10,
+       "scale": 1.06
+      },
+      "tags": [
+       "text"
+      ]
+     }
+    }
+   ]
+  },
+  "spec": {
+   "post": {
+    "vignette": 0.55,
+    "bloom": 0.2,
+    "grain": 0.03
+   }
+  },
+  "example": {
+   "person": "assets/faces/holmes_2014.png",
+   "set": "assets/faces/set_night.jpg",
+   "portraits": [
+    "assets/faces/kissinger.png",
+    "assets/faces/mattis.png",
+    "assets/faces/shultz.png"
+   ],
+   "person_b": "assets/people/mcdivitt.png",
+   "name_b": "James McDivitt"
+  },
+  "preview_t": [
+   0.6,
+   2.0,
+   3.4,
+   3.85,
+   4.6,
+   5.3
+  ],
+  "notes": "replicas/theranos/r15 1:1 minus its fades from/to black: fan at 0.9 s (r15 2.17), exit truck −700 px from fan+1.58 s (inCubic 1.27 s), whip −1300 px outCubic 0.3 s at fan+2.85 s, the next person placed through the camera at the whip's end and the camera keeps settling to 0.85.",
+  "brand": [
+   "display_font",
+   "ink",
+   "accent",
+   "accent2"
+  ],
+  "looks": [
+   "diorama"
+  ],
+  "needs": {
+   "cutout": 5,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.05
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "26cea99aa4d2"
+ }
+]

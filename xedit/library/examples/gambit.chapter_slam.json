@@ -1,0 +1,122 @@
+{
+ "_template": "gambit.chapter_slam",
+ "_slots": {
+  "number": "02",
+  "title": "THE MISSILES"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.6,
+ "duration": 2.6,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {},
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "paper_slam",
+   "t": 0.0,
+   "dur": 2.6,
+   "wrap": "paper_slam",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "number",
+   "t": 0.55,
+   "dur": 2.05,
+   "wrap": "digit_focus_in",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "02",
+   "cx": 0.5,
+   "cy": 0.39,
+   "height": 0.5,
+   "color": "#131216",
+   "blend": "source-over",
+   "order": 60
+  },
+  {
+   "skill": "lib_gb",
+   "id": "title",
+   "t": 1.15,
+   "dur": 1.45,
+   "wrap": "letter_pop_rise",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "THE MISSILES",
+   "cap_top": 0.68,
+   "cap_h": 0.13,
+   "color": "#E8E8E8",
+   "max_w": 0.84,
+   "order": 62
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.chapter_slam (python3 -m xedit.library.expand spec gambit.chapter_slam OUT.json); paths relative to this file"
+}

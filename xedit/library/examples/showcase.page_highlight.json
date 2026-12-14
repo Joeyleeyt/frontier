@@ -1,0 +1,289 @@
+{
+ "_template": "showcase.page_highlight",
+ "_slots": {
+  "title": "TELEGRAM",
+  "lines": [
+   "MINCEMEAT SWALLOWED",
+   "ROD, LINE AND SINKER"
+  ],
+  "person": "assets/people/churchill_v.png",
+  "tag": "RECONSTRUCTION"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.8,
+ "duration": 4.8,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/churchill_v.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_page_plane",
+   "id": "page",
+   "t": 0.0,
+   "dur": 4.8,
+   "page": {
+    "w": 1600,
+    "h": 1050,
+    "paper": "#DDD6C5",
+    "lines": [
+     {
+      "text": "TELEGRAM",
+      "font": "EB Garamond",
+      "weight": 500,
+      "size": 112,
+      "x": 800,
+      "y": 178,
+      "align": "center",
+      "tracking": 22,
+      "color": "#0E0D0C"
+     },
+     {
+      "text": "MINCEMEAT SWALLOWED",
+      "font": "Courier Prime",
+      "weight": 700,
+      "size": 84,
+      "x": 200,
+      "y": 548,
+      "color": "#0E0D0C"
+     },
+     {
+      "text": "ROD, LINE AND SINKER",
+      "font": "Courier Prime",
+      "weight": 700,
+      "size": 84,
+      "x": 200,
+      "y": 708,
+      "color": "#0E0D0C"
+     }
+    ],
+    "rules": [
+     {
+      "x": 300,
+      "y": 232,
+      "w": 1000,
+      "h": 3
+     }
+    ],
+    "strips": [
+     {
+      "x": 160,
+      "y": 468,
+      "w": 1280,
+      "h": 118,
+      "rot": -0.4
+     },
+     {
+      "x": 160,
+      "y": 628,
+      "w": 1280,
+      "h": 118,
+      "rot": 0.3
+     }
+    ],
+    "tag": {
+     "text": "RECONSTRUCTION",
+     "x": 1160,
+     "y": 985,
+     "size": 26
+    }
+   },
+   "highlights": [
+    {
+     "color": "#B3121E",
+     "alpha": 0.86,
+     "lead": 0.1,
+     "words": [
+      [
+       1,
+       1.2,
+       0.42
+      ],
+      [
+       2,
+       1.6199999999999999,
+       0.42
+      ],
+      [
+       3,
+       2.04,
+       0.42
+      ],
+      [
+       4,
+       2.46,
+       0.42
+      ],
+      [
+       5,
+       2.88,
+       0.42
+      ],
+      [
+       6,
+       3.3,
+       0.42
+      ]
+     ]
+    }
+   ],
+   "cam_x": [
+    [
+     0.0,
+     860
+    ],
+    [
+     1.6,
+     960,
+     "smooth"
+    ],
+    [
+     4.8,
+     1010,
+     "linear"
+    ]
+   ],
+   "cam_y": [
+    [
+     0.0,
+     330
+    ],
+    [
+     1.6,
+     600,
+     "smooth"
+    ],
+    [
+     4.8,
+     640,
+     "linear"
+    ]
+   ],
+   "cam_dist": [
+    [
+     0.0,
+     1500
+    ],
+    [
+     1.6,
+     1260,
+     "smooth"
+    ],
+    [
+     4.8,
+     1150,
+     "linear"
+    ]
+   ],
+   "cam_pitch": [
+    [
+     0.0,
+     21
+    ],
+    [
+     1.6,
+     13,
+     "smooth"
+    ],
+    [
+     4.8,
+     11,
+     "linear"
+    ]
+   ],
+   "cam_roll": [
+    [
+     0.0,
+     -3.5
+    ],
+    [
+     1.6,
+     -2.2,
+     "smooth"
+    ],
+    [
+     4.8,
+     -1.6,
+     "linear"
+    ]
+   ],
+   "cam_zoom": [
+    [
+     0.0,
+     0.95
+    ],
+    [
+     4.8,
+     1.0,
+     "linear"
+    ]
+   ],
+   "focus_y": 0.5,
+   "focus_band": 0.12,
+   "ground": [
+    "#601918",
+    "#2E0C0B"
+   ],
+   "order": 0.5
+  },
+  {
+   "skill": "rise_in_subject",
+   "id": "person",
+   "t": 0.8,
+   "dur": 0.7,
+   "subject": "person",
+   "x": 0.82,
+   "by": "height",
+   "h_frac": 0.6048,
+   "bottom": 1.03,
+   "from": 0.75,
+   "dim_others": 1,
+   "replace": false,
+   "space": "screen"
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.page_highlight (python3 -m xedit.library.expand spec showcase.page_highlight OUT.json); paths relative to this file"
+}

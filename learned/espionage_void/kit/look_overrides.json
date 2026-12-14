@@ -1,0 +1,141 @@
+{
+ "accent": [
+  "#F2EE1E",
+  "#D8232A"
+ ],
+ "caption_accent": "#F2EE1E",
+ "captions": {
+  "mode": "pop",
+  "font": "Inter",
+  "size": 48,
+  "upper": false,
+  "karaoke": false,
+  "outline": 0,
+  "shadow": 0.8,
+  "line_chars": 26,
+  "margin_v": 140
+ },
+ "fx": {
+  "frame": "full",
+  "grade": "cold_steel",
+  "push": "slow_in",
+  "treatments": [
+   {
+    "id": "punch_detail",
+    "rule": "reveal",
+    "max": 2,
+    "min_gap_s": 90.0
+   }
+  ],
+  "transitions": [
+   {
+    "id": "flash_white",
+    "at": "reveal",
+    "max": 3
+   },
+   {
+    "id": "glitch_slice",
+    "at": "time_jump",
+    "max": 2
+   }
+  ],
+  "finish": {
+   "vignette": "soft"
+  },
+  "palette": {
+   "bg": "#000000",
+   "ink": "#F4F4F4",
+   "accent": "#F2EE1E",
+   "accent2": "#D8232A"
+  },
+  "inks": {
+   "dark": "#000000",
+   "light": "#F4F4F4"
+  }
+ },
+ "textfx": {
+  "hero": "focus_pull",
+  "label": "focus_pull",
+  "placement": "centre_small",
+  "case": "sentence",
+  "glow": {
+   "family": "soft",
+   "strength": 0.6
+  },
+  "fonts": {
+   "head": "Inter",
+   "body": "Inter",
+   "cond": "Inter",
+   "serif": "Inter",
+   "mono": "Courier Prime",
+   "light": "Inter SemiBold",
+   "display": "Inter Black",
+   "stamp": "Special Elite",
+   "caption": "Inter"
+  },
+  "palette": {
+   "ink": "#F4F4F4",
+   "accent": "#F2EE1E",
+   "accent2": "#D8232A",
+   "glow": "#FFFFFF"
+  },
+  "frame": "full",
+  "density": {
+   "per_min": 3,
+   "phrase_every_s": 150
+  }
+ },
+ "maps": {
+  "look": "dark_globe",
+  "skin": "dark_globe",
+  "glow": {
+   "family": "halo",
+   "strength": 0.5
+  }
+ },
+ "photofx": {
+  "spot_ground": "fade",
+  "spot_cam": "push",
+  "entrance": "rise",
+  "label": "none",
+  "palette": {
+   "accent": "#F2EE1E"
+  },
+  "textcut_style": {
+   "id": "default",
+   "font": "Inter",
+   "weight": 800,
+   "accent": "#F2EE1E"
+  }
+ },
+ "headlines": {
+  "skin": "newsprint_dark",
+  "marker": "#F2EE1E"
+ },
+ "sound": {
+  "vibe": "tense_investigation",
+  "sfx_flavor": "cinematic_subtle",
+  "music_rel_db": -8.0,
+  "duck_db": -5.0
+ },
+ "threed": {
+  "preset": "documentary"
+ },
+ "cinema": {
+  "dark": true,
+  "year_cards": false,
+  "labels": false,
+  "chapter_cards": false,
+  "title_card": false
+ },
+ "pacing": {
+  "cut_s": 2.7,
+  "hook_s": 65,
+  "scene_share_hook": 0.45,
+  "scene_share_body": 0.18,
+  "graphic_every_min": 0.5,
+  "hook_notes": "Open on the reconstruction of the dead drop at the footbridge (3D grey mannequins or the real bridge), the date as a void 'year' scene, a quick flash-montage of the arrest, then the void collage (portrait -> emblem -> money) back to back as one camera move."
+ },
+ "kit_palette": false,
+ "kit_fonts": false
+}

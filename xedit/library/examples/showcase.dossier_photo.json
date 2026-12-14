@@ -1,0 +1,226 @@
+{
+ "_template": "showcase.dossier_photo",
+ "_slots": {
+  "photo": "assets/cards/alexander.jpg",
+  "name": "GENERAL ALEXANDER",
+  "facts": [
+   "Commander of the 18th Army Group",
+   "in North Africa, 1943.",
+   "Received the 'secret' letter",
+   "naming Greece as the target."
+  ],
+  "label": "the target",
+  "notes": [
+   "GREECE",
+   "LETTER"
+  ],
+  "place": "assets/places/desk_wood.jpg"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 5.6,
+ "duration": 5.6,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "photo": {
+   "src": "../assets/cards/alexander.jpg",
+   "max": 1800
+  },
+  "place": {
+   "src": "../assets/places/desk_wood.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 5.6,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 5.6,
+   "amp": 0.55,
+   "fade": 0.15
+  },
+  {
+   "skill": "sc_card_pin",
+   "id": "pin",
+   "t": 0.1,
+   "src": "photo",
+   "pos": [
+    0.27,
+    0.46
+   ],
+   "w": 470,
+   "rot": -3,
+   "border": 10,
+   "label": "GENERAL ALEXANDER",
+   "label_size": 28,
+   "until": 5.6
+  },
+  {
+   "skill": "sc_type_lines",
+   "id": "facts",
+   "t": 0.7,
+   "lines": [
+    "Commander of the 18th Army Group",
+    "in North Africa, 1943.",
+    "Received the 'secret' letter",
+    "naming Greece as the target."
+   ],
+   "wpos": [
+    120,
+    -290
+   ],
+   "size": 36,
+   "color": "#A39E91",
+   "cps": 44,
+   "gap": 1.5,
+   "font": "Courier Prime",
+   "until": 5.6
+  },
+  {
+   "skill": "sc_type_lines",
+   "id": "wall",
+   "t": 0.5,
+   "lines": [
+    "commander of the 18th army group",
+    "in north africa, 1943.",
+    "received the 'secret' letter",
+    "naming greece as the target.",
+    "commander of the 18th army group",
+    "in north africa, 1943.",
+    "received the 'secret' letter",
+    "naming greece as the target."
+   ],
+   "wpos": [
+    -980,
+    300
+   ],
+   "size": 20,
+   "color": "#4B4842",
+   "cps": 120,
+   "gap": 1.45,
+   "blur": 2.4,
+   "cursor": false,
+   "font": "Courier Prime",
+   "until": 5.6
+  },
+  {
+   "skill": "sc_neon_text",
+   "id": "label",
+   "t": 2.2,
+   "text": "the target",
+   "wpos": [
+    -330,
+    -410
+   ],
+   "size": 92,
+   "rot": -5,
+   "per": 0.05,
+   "off_at": 4.8999999999999995,
+   "color": "#F8F7BD",
+   "glow": "#ADAA1B"
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "note_0",
+   "t": 3.0,
+   "text": "GREECE",
+   "wpos": [
+    215,
+    165
+   ],
+   "w": 294,
+   "rot": -4,
+   "seed": 3,
+   "underline": false,
+   "until": 5.6
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "note_1",
+   "t": 3.6,
+   "text": "LETTER",
+   "wpos": [
+    545,
+    55
+   ],
+   "w": 294,
+   "rot": 5,
+   "seed": 5,
+   "underline": true,
+   "until": 5.6
+  }
+ ],
+ "layers": [
+  {
+   "id": "page",
+   "kind": "image",
+   "src": "place",
+   "fit": "cover",
+   "z": 1,
+   "at": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "plate"
+   ],
+   "grade": {
+    "b": 0.5,
+    "c": 1.0,
+    "s": 0.4
+   },
+   "blur": 5,
+   "in": 0.0,
+   "out": 5.6,
+   "order": -1,
+   "dof": false
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "lib",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.dossier_photo (python3 -m xedit.library.expand spec showcase.dossier_photo OUT.json); paths relative to this file"
+}

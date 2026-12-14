@@ -1,0 +1,250 @@
+{
+ "_template": "gambit.year_person",
+ "_slots": {
+  "year": "1961",
+  "person": "assets/gambit/people/khr_bust.png",
+  "name": "Nikita Khrushchev",
+  "role": "Soviet Premier"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 0.12,
+   "sound": "paper_slap",
+   "db": -13
+  },
+  {
+   "t": 0.55,
+   "sound": "big_boom",
+   "db": -9
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 3.8,
+ "duration": 3.8,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "person": {
+   "src": "../build/gambit/e545a19471e93ca9__gambit.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fx_cut",
+   "t": 0.0,
+   "dur": 0.1,
+   "kind": "cut"
+  },
+  {
+   "skill": "lib_gb",
+   "id": "banner",
+   "t": 0.1,
+   "dur": 3.7,
+   "wrap": "torn_paper_unroll",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "year",
+   "t": 0.2,
+   "dur": 3.6,
+   "wrap": "digit_focus_in",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "1961",
+   "cx": 0.385,
+   "height": 0.5
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "rise_blur",
+   "t": 0.62,
+   "dur": 0.14,
+   "kind": "blur",
+   "n": 5,
+   "span": 0.9
+  },
+  {
+   "skill": "lib_gb",
+   "id": "name",
+   "t": 0.75,
+   "dur": 3.05,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "NIKITA KHRUSHCHEV",
+   "u": 0.055,
+   "v": 0.885,
+   "cap_h": 0.04,
+   "box": true,
+   "box_keep": true,
+   "font": "Courier Prime",
+   "space": "world"
+  },
+  {
+   "skill": "lib_gb",
+   "id": "role",
+   "t": 1.55,
+   "dur": 2.25,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "Soviet Premier",
+   "u": 0.055,
+   "v": 0.94,
+   "cap_h": 0.026,
+   "weight": 400,
+   "box": true,
+   "box_keep": true,
+   "font": "Courier Prime",
+   "space": "world"
+  }
+ ],
+ "layers": [
+  {
+   "id": "paper",
+   "kind": "procedural",
+   "gen": "gb_paper",
+   "w": 1920,
+   "h": 1080,
+   "fit": "cover",
+   "x": 0,
+   "y": 0,
+   "z": 1,
+   "opaque": true,
+   "in": 0.0,
+   "out": 3.798,
+   "order": 0,
+   "tags": [
+    "plate"
+   ],
+   "dof": false,
+   "seed": "paper",
+   "colors": [
+    "#D5D5D5",
+    "#B7B7B7",
+    "#9C9C9C",
+    "#696969"
+   ]
+  },
+  {
+   "id": "figure",
+   "kind": "image",
+   "src": "person",
+   "h": 880,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "x": 570,
+   "y": 585,
+   "z": 1,
+   "in": 0.0,
+   "out": 3.798,
+   "order": 12,
+   "dof": false,
+   "tags": [
+    "subject"
+   ],
+   "keys": {
+    "dy": [
+     [
+      0.55,
+      560
+     ],
+     [
+      1.05,
+      0,
+      "outCubic"
+     ]
+    ]
+   }
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0.0,
+   "y": 0.0,
+   "sx": 0.0,
+   "sy": 0.0,
+   "zoom": 1.0,
+   "d": 0,
+   "rot": 0,
+   "ease": "hold"
+  },
+  {
+   "t": 0.0001,
+   "dur": 3.0,
+   "zmul": 1.05,
+   "ease": "linear"
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.year_person (python3 -m xedit.library.expand spec gambit.year_person OUT.json); paths relative to this file"
+}

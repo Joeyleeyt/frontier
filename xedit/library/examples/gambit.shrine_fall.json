@@ -1,0 +1,104 @@
+{
+ "_template": "gambit.shrine_fall",
+ "_slots": {
+  "person": "assets/gambit/people/khr_bust.png",
+  "prop_side": "assets/gambit/props/r12.png",
+  "tag": "Removed 1964"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "person": {
+   "src": "../build/gambit/4ed10d8f548bb97a__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "prop_side": {
+   "src": "../build/gambit/90cb8e4d4500bdb2__gambit.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "mirror_arsenal_spread",
+   "t": 0.0,
+   "dur": 3.4,
+   "wrap": "mirror_arsenal_spread",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "mode": "sink",
+   "sink_at": 0.9,
+   "exit_at": 1.7,
+   "subject": "person",
+   "tag": "REMOVED 1964",
+   "tag_at": 1.9,
+   "props": [
+    {
+     "src": "prop_side",
+     "w": 0.28,
+     "v": 0.63,
+     "nose": 0.12
+    }
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.shrine_fall (python3 -m xedit.library.expand spec gambit.shrine_fall OUT.json); paths relative to this file"
+}

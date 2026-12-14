@@ -1,0 +1,68 @@
+{
+ "id": "disaster_projected_film_gate_zpdy2fkhx4m",
+ "status": "auto",
+ "kind": "reflearn",
+ "version": "1.0-reflearn",
+ "genre": "disaster",
+ "niche_tags": [
+  "historical tragedy",
+  "italian history",
+  "dam disaster",
+  "survivor testimony"
+ ],
+ "fits": [
+  "disaster",
+  "history_modern"
+ ],
+ "avoid": [
+  "sports",
+  "gaming",
+  "internet",
+  "finance_scandal",
+  "tech",
+  "science"
+ ],
+ "tones": [
+  "tragedy",
+  "serious"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "projected film gate",
+ "reference": "The Wahine Disaster:                              Full Length Documentary (ZpdY2FkHX4M)",
+ "video": "ZpdY2FkHX4M",
+ "views": 1280141,
+ "ratio": 203.2,
+ "channel_hidden": true,
+ "channel_key": "210d139220f0",
+ "briefs": [
+  "75ea5d095bb8"
+ ],
+ "first_title": "The Vajont Dam Disaster: The Wave That Erased a Town",
+ "titles": [
+  "the-vajont-dam-disaster-the-wave-that-erased-a-town"
+ ],
+ "written": "2026-10-04 18:32",
+ "valid": {
+  "browser": true,
+  "kept": [
+   "gate_title",
+   "dateline_type",
+   "name_keyline",
+   "archive_drift",
+   "valley_trace",
+   "leak_chapter",
+   "grade_darken"
+  ],
+  "critique": {
+   "score": null,
+   "verdict": null,
+   "problems": null
+  }
+ },
+ "minutes": 14.25,
+ "usd": 0.0141
+}

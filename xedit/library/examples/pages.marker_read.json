@@ -1,0 +1,438 @@
+{
+ "_template": "pages.marker_read",
+ "_slots": {
+  "page": "assets/pages/ww2_milestone.jpg"
+ },
+ "_options": {
+  "marker": "yellow",
+  "look": "pg_white"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "page": {
+   "src": "../assets/pages/ww2_milestone.jpg",
+   "max": 4600
+  }
+ },
+ "timeline": [
+  {
+   "skill": "pg_look",
+   "id": "pg_look_0",
+   "t": 0.0,
+   "preset": "pg_white",
+   "dur": 0.05,
+   "vignette": 0.95,
+   "scan": {
+    "period": 14,
+    "amp": 0.026
+   }
+  },
+  {
+   "skill": "pg_ground",
+   "id": "pg_ground_1",
+   "t": 0.0,
+   "dur": 3.2
+  },
+  {
+   "skill": "screen_plane_3d",
+   "id": "plane",
+   "t": 0.0,
+   "dur": 3.2,
+   "surface": "plane",
+   "page": "page",
+   "persp": 1700,
+   "cam": [
+    [
+     0.0,
+     {
+      "at": "hl",
+      "fdx": 0.0,
+      "fdy": 0.2,
+      "fit": 0.78,
+      "rx": 7.0,
+      "ry": -9.0,
+      "rz": -1.5
+     }
+    ]
+   ],
+   "dof": {
+    "px": 6,
+    "band": 0.34,
+    "ramp": 0.32,
+    "far": 1,
+    "near": 0.72
+   },
+   "focus": "hl",
+   "drift": {
+    "zoom": 0.008
+   },
+   "shutter": 0.024
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_3",
+   "t": 0.0,
+   "dur": 0.6,
+   "surface": "plane",
+   "ease": "outCubic",
+   "at": "hl",
+   "fdx": 0.0,
+   "fdy": 0.0,
+   "fit": 0.78
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_4",
+   "t": 0.64,
+   "dur": 2.496,
+   "surface": "plane",
+   "ease": "linear",
+   "dx": 40,
+   "zmul": 1.04
+  },
+  {
+   "skill": "highlighter_swipe",
+   "id": "highlighter_swipe_5",
+   "t": 0.576,
+   "dur": 1.984,
+   "surface": "plane",
+   "page": "page",
+   "words": "hl",
+   "times": [],
+   "color": "#F5E914",
+   "edge": "clean",
+   "mode": "auto",
+   "lead": 0.1,
+   "pad_y": 0.14
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "pages"
+ ],
+ "pages": {
+  "page": {
+   "img": "page",
+   "w": 3200,
+   "h": 2500,
+   "theme": "light",
+   "boxes": {
+    "quote": [
+     698.0,
+     775.7,
+     1294.8,
+     85.7
+    ],
+    "hl": [
+     698.0,
+     1972.2,
+     1308.9,
+     85.7
+    ],
+    "hl2": [
+     698.0,
+     1723.8,
+     1247.5,
+     85.7
+    ],
+    "title": [
+     698.0,
+     612.0,
+     2270.0,
+     66.0
+    ],
+    "figure": [
+     2076.0,
+     744.0,
+     876.0,
+     1416.6
+    ],
+    "origin": [
+     698.0,
+     775.7,
+     1294.8,
+     85.7
+    ]
+   },
+   "words": {
+    "quote": [
+     [
+      1393.2,
+      775.7,
+      178.6,
+      40.0,
+      "Immediately"
+     ],
+     [
+      1578.2,
+      775.7,
+      149.5,
+      40.0,
+      "afterward,"
+     ],
+     [
+      1734.1,
+      775.7,
+      129.1,
+      40.0,
+      "Congress"
+     ],
+     [
+      1869.6,
+      775.7,
+      123.2,
+      40.0,
+      "declared"
+     ],
+     [
+      698.0,
+      821.4,
+      60.9,
+      40.0,
+      "war,"
+     ],
+     [
+      765.3,
+      821.4,
+      53.5,
+      40.0,
+      "and"
+     ],
+     [
+      825.2,
+      821.4,
+      47.1,
+      40.0,
+      "the"
+     ],
+     [
+      878.7,
+      821.4,
+      95.0,
+      40.0,
+      "United"
+     ],
+     [
+      980.1,
+      821.4,
+      87.2,
+      40.0,
+      "States"
+     ],
+     [
+      1073.7,
+      821.4,
+      110.5,
+      40.0,
+      "entered"
+     ],
+     [
+      1190.6,
+      821.4,
+      84.0,
+      40.0,
+      "World"
+     ],
+     [
+      1281.0,
+      821.4,
+      55.2,
+      40.0,
+      "War"
+     ],
+     [
+      1342.6,
+      821.4,
+      28.9,
+      40.0,
+      "II."
+     ]
+    ],
+    "hl": [
+     [
+      1237.8,
+      1972.2,
+      27.8,
+      40.0,
+      "At"
+     ],
+     [
+      1272.0,
+      1972.2,
+      15.9,
+      40.0,
+      "4"
+     ],
+     [
+      1294.3,
+      1972.2,
+      59.9,
+      40.0,
+      "p.m."
+     ],
+     [
+      1360.6,
+      1972.2,
+      54.8,
+      40.0,
+      "that"
+     ],
+     [
+      1421.8,
+      1972.2,
+      72.0,
+      40.0,
+      "same"
+     ],
+     [
+      1500.1,
+      1972.2,
+      139.4,
+      40.0,
+      "afternoon,"
+     ],
+     [
+      1645.8,
+      1972.2,
+      128.0,
+      40.0,
+      "President"
+     ],
+     [
+      1780.2,
+      1972.2,
+      131.7,
+      40.0,
+      "Roosevelt"
+     ],
+     [
+      1918.3,
+      1972.2,
+      88.6,
+      40.0,
+      "signed"
+     ],
+     [
+      698.0,
+      2017.9,
+      44.1,
+      40.0,
+      "the"
+     ],
+     [
+      748.5,
+      2017.9,
+      152.1,
+      40.0,
+      "declaration"
+     ],
+     [
+      906.9,
+      2017.9,
+      26.7,
+      40.0,
+      "of"
+     ],
+     [
+      940.0,
+      2017.9,
+      56.1,
+      40.0,
+      "war."
+     ]
+    ],
+    "hl2": [
+     [
+      1540.9,
+      1723.8,
+      29.8,
+      40.0,
+      "\"a"
+     ],
+     [
+      1577.0,
+      1723.8,
+      59.7,
+      40.0,
+      "date"
+     ],
+     [
+      1643.1,
+      1723.8,
+      80.3,
+      40.0,
+      "which"
+     ],
+     [
+      1729.8,
+      1723.8,
+      47.2,
+      40.0,
+      "will"
+     ],
+     [
+      1783.3,
+      1723.8,
+      46.8,
+      40.0,
+      "live"
+     ],
+     [
+      1836.4,
+      1723.8,
+      25.4,
+      40.0,
+      "in"
+     ],
+     [
+      1868.2,
+      1723.8,
+      77.2,
+      40.0,
+      "world"
+     ],
+     [
+      698.0,
+      1769.4,
+      110.0,
+      40.0,
+      "history.\""
+     ]
+    ]
+   },
+   "chars": {},
+   "lines": {}
+  }
+ },
+ "_about": "example spec of library template pages.marker_read (expand + pages_prep.attach); paths relative to this file"
+}

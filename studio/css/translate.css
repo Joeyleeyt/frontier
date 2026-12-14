@@ -1,0 +1,177 @@
+/* ════════════════════════════════════════════════════════════════════════════════════════════════
+   FRONTIER STUDIO · translate.css — Translate a channel (pages/translate.js). The workspace itself reuses
+   channels.css (chx-*); these are the start page, the setup progress, the data sources and the first-video card.
+   Uses base.css tokens and components only.
+   ════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* ── the start page ──────────────────────────────────────────────────────────────────────────── */
+.trx-start{ display:flex; flex-direction:column; gap:18px; padding:20px; margin-bottom:18px; border-color:var(--line-2); }
+.trx-link{ font-size:15px; height:46px; }
+.trx-start-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding-top:14px; border-top:1px solid var(--line-1); }
+.trx-eta{ display:inline-flex; align-items:center; gap:5px; font-size:12px; }
+.trx-src-chip{ display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border-radius:var(--r-full); font-size:13px;
+  background:var(--bg-2); border:1px solid var(--line-2); color:var(--text-2); transition:border-color var(--dur-1) var(--ease-std); }
+.trx-src-chip:hover{ border-color:var(--line-3); color:var(--text-1); }
+.trx-src-chip.ok > svg{ color:var(--ok); }
+.trx-src-chip.warn{ border-color:rgba(245,196,81,.35); background:var(--warn-soft); color:var(--text-1); }
+.trx-src-chip.warn > svg{ color:var(--warn); }
+.trx-src-chip b{ color:var(--text-1); font-weight:600; }
+.trx-how{ list-style:none; margin:0 0 28px; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.trx-how li{ display:flex; flex-direction:column; gap:4px; padding:14px; border-radius:var(--r-md); background:var(--bg-1); border:1px solid var(--line-1); }
+.trx-how b{ font-size:13px; font-weight:600; }
+.trx-how small{ color:var(--text-3); font-size:12px; line-height:17px; }
+.trx-how-n{ width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font:500 11px/1 var(--font-mono);
+  background:var(--accent-soft); color:var(--accent); margin-bottom:4px; }
+.trx-also{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:26px; }
+.trx-also-i{ display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border-radius:var(--r-md); color:inherit; text-decoration:none;
+  border:1px dashed var(--line-2); transition:border-color var(--dur-1) var(--ease-std),background-color var(--dur-1) var(--ease-std); }
+.trx-also-i:hover{ border-color:var(--accent-line); background:var(--bg-1); }
+.trx-also-i > svg{ flex:none; margin-top:1px; color:var(--text-3); }
+.trx-also-i:hover > svg{ color:var(--accent); }
+.trx-also-i span{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.trx-also-i b{ font-size:13px; font-weight:600; }
+.trx-also-i small{ font-size:12px; line-height:17px; color:var(--text-3); }
+.trx-pair{ flex:none; display:inline-flex; align-items:center; gap:6px; color:var(--text-3); }
+.trx-pair .chn-ph{ width:40px; height:40px; }
+.trx-pair.big .chx-ph{ width:50px; height:50px; }
+.trx-card .chn-txt small{ display:flex; align-items:center; gap:6px; }
+
+/* ── the data sources window ─────────────────────────────────────────────────────────────────── */
+.trx-srcs{ display:flex; flex-direction:column; gap:12px; }
+.trx-srcard{ display:flex; flex-direction:column; gap:12px; padding:16px; }
+.trx-srcard.on{ border-color:rgba(61,214,140,.35); }
+.trx-srcard.muted{ opacity:.85; }
+.trx-srcard > header{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.trx-srcard > header > div{ display:flex; flex-direction:column; min-width:0; }
+.trx-srcard > header small{ font-size:12px; line-height:17px; }
+.trx-way{ display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:var(--r-md); background:var(--bg-1); border:1px solid var(--line-1); }
+.trx-way p{ font-size:13px; line-height:19px; margin:0; }
+.trx-cmd{ display:flex; align-items:center; gap:8px; min-width:0; }
+.trx-cmd code{ flex:1; min-width:0; overflow-x:auto; white-space:nowrap; font:12px/18px var(--font-mono); padding:7px 10px; border-radius:6px;
+  background:var(--bg-0); border:1px solid var(--line-2); color:var(--text-1); }
+.trx-watch{ display:flex; align-items:center; gap:6px; font-size:13px; margin:2px 0 0; }
+
+/* ── the setup's progress ────────────────────────────────────────────────────────────────────── */
+.trx-setup:empty{ display:none; }
+.trx-setup{ margin-bottom:18px; }
+.trx-setup-card{ display:flex; flex-direction:column; gap:12px; padding:16px 18px; }
+.trx-setup-card.run{ border-color:rgba(106,168,255,.30); background:linear-gradient(180deg,var(--run-soft),transparent 70%),var(--bg-2); }
+.trx-setup-card.ok{ border-color:rgba(61,214,140,.30); }
+.trx-setup-card.err{ border-color:rgba(255,99,105,.35); }
+.trx-setup-head{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; }
+.trx-setup-card.ok .trx-setup-head > svg{ color:var(--ok); }
+.trx-setup-card.err .trx-setup-head > svg{ color:var(--err); }
+.trx-setup-head b{ font-size:15px; font-weight:600; }
+.trx-setup-steps{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.trx-setup-steps li{ display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:var(--r-full); font-size:12px;
+  background:var(--bg-1); border:1px solid var(--line-1); color:var(--text-3); }
+.trx-setup-steps li .spinner{ width:11px; height:11px; }
+.trx-setup-steps li .dot{ width:6px; height:6px; border-radius:50%; background:var(--text-off); }
+.trx-setup-steps li.running{ color:var(--text-1); border-color:rgba(106,168,255,.35); }
+.trx-setup-steps li.done{ color:var(--text-2); }
+.trx-setup-steps li.done svg{ color:var(--ok); }
+.trx-setup-steps li.error{ color:var(--err); border-color:rgba(255,99,105,.35); }
+.trx-setup-line{ font-size:13px; margin:0; }
+
+/* ── their channel: how their videos are made ────────────────────────────────────────────────── */
+.trx-bars{ display:flex; flex-direction:column; gap:8px; }
+.trx-bar{ display:grid; grid-template-columns:130px minmax(0,1fr) 40px; grid-template-rows:auto auto; align-items:center; gap:2px 10px; font-size:13px; }
+.trx-bar-k{ color:var(--text-2); }
+.trx-bar-t{ height:8px; border-radius:4px; background:var(--bg-4); overflow:hidden; }
+.trx-bar-t i{ display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,var(--accent),var(--accent-hover)); }
+.trx-bar .mono{ color:var(--text-3); font-size:12px; text-align:right; }
+.trx-bar small{ grid-column:1 / -1; font-size:12px; line-height:16px; }
+
+/* ── your style ──────────────────────────────────────────────────────────────────────────────── */
+.trx-base{ display:flex; align-items:center; gap:12px; padding:10px; border-radius:var(--r-md); background:var(--bg-1); border:1px solid var(--line-1); }
+.trx-base img{ width:112px; aspect-ratio:16/9; object-fit:cover; border-radius:6px; flex:none; background:var(--bg-3); }
+.trx-base > div{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.trx-base b{ font-size:15px; font-weight:600; }
+.trx-base .subtle{ font-size:12px; }
+.trx-base .link{ display:inline-flex; align-items:center; gap:4px; font-size:13px; }
+.trx-alts{ display:flex; flex-direction:column; gap:8px; }
+.trx-alt{ display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:var(--r-md); background:var(--bg-1); border:1px solid var(--line-1); }
+.trx-alt img{ width:80px; aspect-ratio:16/9; object-fit:cover; border-radius:6px; flex:none; background:var(--bg-3); }
+.trx-alt > div{ display:flex; flex-direction:column; min-width:0; }
+.trx-alt small{ font-size:12px; line-height:17px; }
+.trx-narr, .trx-writing{ display:flex; flex-direction:column; gap:10px; padding:16px; }
+.trx-voice-now{ gap:12px; }
+.trx-craft summary{ cursor:pointer; color:var(--text-2); font-size:13px; }
+.trx-craft textarea{ margin-top:8px; }
+/* ✨ AI Style (the default look) and Copy their style */
+.trx-ai-ic{ flex:none; display:grid; place-items:center; width:112px; aspect-ratio:16/9; border-radius:6px; color:var(--accent);
+  background:radial-gradient(120% 140% at 30% 20%, rgba(255,178,36,.22), rgba(255,178,36,.04) 60%, transparent), var(--bg-3); }
+.trx-alt .trx-ai-ic{ width:80px; }
+.trx-base.trx-ai{ border-color:var(--accent-line); }
+.chx-pane-body > .card.trx-copy{ flex-direction:row; align-items:center; gap:14px; padding:16px; }   /* beats .chx-pane-body > .card's column */
+.trx-copy-ic{ flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:var(--r-md); background:var(--bg-3); color:var(--accent); }
+.trx-copy > div{ display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; }
+.trx-copy b{ font-size:15px; font-weight:600; }
+.trx-copy p{ font-size:13px; line-height:19px; }
+.trx-copy > .btn{ flex:none; }
+
+/* ── name & picture ──────────────────────────────────────────────────────────────────────────── */
+.trx-pics, .trx-banner{ display:flex; flex-direction:column; gap:12px; padding:16px; }
+.trx-pic-row{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; color:var(--text-3); }
+.trx-pic{ margin:0; display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px; border-radius:var(--r-lg); background:var(--bg-1); border:1px solid var(--line-1); }
+.trx-pic img{ width:120px; height:120px; border-radius:50%; object-fit:cover; background:var(--bg-3); }
+.trx-pic.theirs{ opacity:.75; }
+.trx-pic.theirs img{ filter:grayscale(.3); }
+.trx-pic.on{ border-color:var(--accent-line); box-shadow:var(--accent-glow); }
+.trx-pic figcaption{ display:flex; align-items:center; gap:6px; font-size:12px; }
+
+/* ── first videos ────────────────────────────────────────────────────────────────────────────── */
+.trx-hero{ display:flex; flex-direction:column; gap:12px; padding:20px; border-color:var(--accent-line);
+  background:radial-gradient(120% 140% at 0% 0%,var(--accent-soft),transparent 55%),var(--bg-2); }
+.trx-hero .overline{ display:inline-flex; align-items:center; gap:6px; color:var(--accent); }
+.trx-hero-t{ display:flex; flex-direction:column; gap:3px; }
+.trx-hero-t b{ font-size:21px; line-height:28px; font-weight:600; letter-spacing:-.01em; }
+.trx-hero-t small{ font-size:13px; }
+.trx-hero .chx-based img{ width:132px; }
+.trx-hero-act{ gap:10px; }
+.trx-where{ height:30px; }
+.trx-where button{ display:inline-flex; align-items:center; gap:5px; }
+.trx-where button[disabled]{ opacity:.45; cursor:not-allowed; }
+.trx-check{ display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--text-2); cursor:pointer; }
+.trx-check input{ accent-color:var(--accent); }
+
+/* ── narrower screens ─────────────────────────────────────────────────────────────────────────── */
+@media (max-width:1099.98px){
+  .trx-how{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:759.98px){
+  .trx-how, .trx-also{ grid-template-columns:minmax(0,1fr); }
+  .trx-bar{ grid-template-columns:100px minmax(0,1fr) 36px; }
+  .trx-start-foot .btn.lg{ width:100%; }
+  .trx-hero-act .btn.lg{ width:100%; }
+  .chx-pane-body > .card.trx-copy{ flex-wrap:wrap; }
+  .trx-copy > .btn{ width:100%; }
+}
+
+/* AI Avatars → Channels points here for every channel without a presenter */
+.chn-trx{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:-14px 0 24px; font-size:13px; }
+.chn-trx svg{ color:var(--text-3); }
+
+/* Make your own style → a whole channel instead (makestyle.js) */
+.mk-trx{ display:flex; align-items:center; gap:12px; margin:-8px 0 24px; padding:12px 16px; border-radius:var(--r-md);
+  color:inherit; text-decoration:none; border:1px dashed var(--line-2); transition:border-color var(--dur-1) var(--ease-std),background-color var(--dur-1) var(--ease-std); }
+.mk-trx:hover{ border-color:var(--accent-line); background:var(--bg-1); }
+.mk-trx > svg{ flex:none; color:var(--accent); }
+.mk-trx > svg:last-child{ color:var(--text-3); }
+.mk-trx span{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.mk-trx b{ font-size:13px; font-weight:600; }
+.mk-trx small{ font-size:12px; line-height:17px; color:var(--text-3); }
+
+/* the daily video: the upload stays with a person */
+.trx-manual{ display:flex; align-items:flex-start; gap:8px; font-size:13px; line-height:19px; }
+.trx-manual > svg{ flex:none; margin-top:3px; color:var(--ok); }
+.trx-desk{ margin-top:4px; }
+.trx-desk .sw-label{ font-size:13px; color:var(--text-1); }
+
+/* ── their own look, copied 1:1 (the Style Copier's copies of their videos) ─────────────────────── */
+.trx-theirs .trx-crow img{ width:88px; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:var(--r-xs); }
+.trx-crow.on{ border-color:var(--accent-line); background:color-mix(in srgb, var(--bg-2) 88%, #FFB224); }
+.trx-crow.run b{ color:var(--text-1); }
+.trx-crow > div{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.trx-cprog{ margin-top:4px; max-width:260px; }
+.trx-copied img{ width:96px; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:var(--r-xs); }

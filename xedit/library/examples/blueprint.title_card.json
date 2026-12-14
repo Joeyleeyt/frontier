@@ -1,0 +1,158 @@
+{
+ "_template": "blueprint.title_card",
+ "_slots": {
+  "title": [
+   "CHERNOBYL"
+  ],
+  "kicker": "26 APRIL 1986 - 01:23"
+ },
+ "_options": {
+  "accent": "trefoil"
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {},
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 3.6,
+   "panels": [
+    "BP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    3.3000000000000003,
+    0.3
+   ]
+  },
+  {
+   "skill": "blueprint_ground",
+   "id": "ground_bp",
+   "t": 0.0,
+   "dur": 3.6,
+   "panel": "BP",
+   "cell": 60
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "panel": "BP",
+   "kind": "bp",
+   "keys": [
+    {
+     "t": 0,
+     "x": 480,
+     "y": 270,
+     "z": 1.0
+    },
+    {
+     "t": 3.6,
+     "x": 480,
+     "y": 270,
+     "z": 1.06,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "skill": "bp_title",
+   "id": "title",
+   "t": 0.2,
+   "dur": 3.4,
+   "panel": "BP",
+   "lines": [
+    "CHERNOBYL"
+   ],
+   "x": 480,
+   "y": 200,
+   "size": 230,
+   "max_w": 840,
+   "shines": [
+    1.0,
+    2.6
+   ]
+  },
+  {
+   "skill": "bp_typed",
+   "id": "kicker",
+   "t": 1.3,
+   "dur": 2.1,
+   "panel": "BP",
+   "text": "26 APRIL 1986 - 01:23",
+   "x": 480,
+   "y": 330,
+   "align": "center",
+   "size": 26
+  },
+  {
+   "skill": "bp_hero",
+   "id": "acc",
+   "t": 0.8,
+   "dur": 2.8,
+   "panel": "BP",
+   "kind": "trefoil",
+   "x": 480,
+   "by": 512,
+   "size": 150,
+   "rise_dur": 0.6,
+   "space": "screen",
+   "spin": 0.9
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.title_card (python3 -m xedit.library.expand spec blueprint.title_card OUT.json); paths relative to this file"
+}

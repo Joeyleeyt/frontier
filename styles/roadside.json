@@ -1,0 +1,277 @@
+{
+  "name": "roadside",
+  "order": 35,
+  "label": "NOSTALGIA — forgotten America, chapter by chapter",
+  "description": "Nostalgia countdowns about everyday American life from the 1930s to the 1980s: diners, truck stops, roadside food, kitchens, shops, cars and the habits of the time, told by a warm, deep-voiced American storyteller. The video opens on a timeline of years scrolling to the year the story starts, with a vintage black-and-white emblem of the subject popping up above it. Every item opens on a chapter card: \"Chapter 25\" in gold serif in a dark box, the item's name typed onto a torn cream paper strip, on black paper. Inside an item: real archival film and photographs of the era plus modern close-ups, the photos pushing in and pulling out slowly; some shots slide past in rounded frames over light grid paper; a caramel plate in the lower left names a place, a date or a person; a green pill drops in with a price; the key figure sits in a black box in the centre of a photo.",
+  "tagline": "Forgotten America, told chapter by chapter.",
+  "points": [
+    "Timeline opening with a vintage emblem",
+    "Chapter cards on torn paper",
+    "Archival film and photos that push in and out",
+    "Lower-left plates, price pills, centre figures",
+    "Shots that slide by on grid paper"
+  ],
+  "script_craft": "teaching",
+  "script_parts": true,
+  "cost": "about $0.15–0.50 a minute (voice, a picture per item, footage watching)",
+  "render_x": 3.8,
+  "language": "English",
+  "voice": {
+    "provider": "ai33",
+    "engine": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "chunk_chars": 900,
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian — Deep, Resonant, Comforting",
+    "wavespeed_voice": "Brian",
+    "note": "A deep, warm American storyteller, close to the reference channel's narrator. Change it in the app's Voice step, not here.",
+    "gender": "male"
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "depth",
+      "objects",
+      "motion",
+      "vox",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound",
+      "avatar"
+    ],
+    "on": [
+      "youtube",
+      "motion",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "pacing": {
+    "graphic_every_min": 1.0,
+    "graphic_ratio": 0.12,
+    "graphic_dur_s": 6.4,
+    "graphic_max_s": 9.0,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 140,
+    "cut_s": 3.0,
+    "hook_s": 20,
+    "scene_share_hook": 0.35,
+    "scene_share_body": 0.35,
+    "scene_share_local": true,
+    "hook_notes": "The opening card is placed by the engine (never add one). The hook is real footage and real photographs of the era cut every 2 to 4 seconds; at most one text label (a place or a year on the words that name it). No maps, no collage, no headlines.",
+    "body_notes": "Each item opens on its own chapter card (the engine places it; never add one yourself). Inside an item: real footage and real photographs. About one text label a minute: the place, the year, the brand or the person the narration names. Every price the narration says (\"twenty cents\", \"a quarter\") is a \"price\" graphic: value and prefix in figures (\"0.20\", \"$\"), unit in two or three words (\"per slice\"). The one most striking figure of the whole video (a price or not) is a \"number\" graphic instead: the value and a short unit line such as \"plus a tip\". Never both for the same figure. No maps, no collage, no headlines, no charts, no timelines, no quotes.",
+    "same_tool_penalty": 0.6,
+    "short_redraft": false
+  },
+  "stock_queries": [],
+  "look": {
+    "graphics": "documentary",
+    "director": true,
+    "title_font": "'EB Garamond', Georgia, serif",
+    "title_weight": "500",
+    "accent": [
+      "#C9A24A",
+      "#FFFFFF",
+      "#1F5E3A",
+      "#B5874A",
+      "#2E86AB"
+    ],
+    "warn": "#B5874A",
+    "good": "#1F5E3A",
+    "skins": [
+      "noir"
+    ],
+    "caption_accent": "&HD02F7B&",
+    "captions": {
+      "off": true,
+      "font": "Roboto Condensed",
+      "size": 46,
+      "upper": false,
+      "karaoke": false,
+      "outline": 0.5,
+      "shadow": 0.6,
+      "line_chars": 48
+    },
+    "labels": {
+      "mode": "popup",
+      "per_min": 1.5,
+      "only": [
+        "phrase",
+        "date",
+        "place",
+        "name",
+        "number"
+      ],
+      "font": "DM Serif Display",
+      "size": 70,
+      "bold": false,
+      "box": "#B5874A",
+      "box_text": "#FFFFFF",
+      "upper": false,
+      "pad_x": 42,
+      "box_h": 120,
+      "pos": "bc",
+      "left": 64,
+      "y": 900,
+      "radius": 16,
+      "enter": "slide",
+      "kinds": {
+        "number": {
+          "font": "Montserrat ExtraBold",
+          "size": 74,
+          "bold": false,
+          "box": "#1F5E3A",
+          "box_text": "#F7F1CF",
+          "upper": true,
+          "pad_x": 46,
+          "box_h": 110,
+          "left": 64,
+          "y": 136,
+          "radius": 55,
+          "enter": "drop",
+          "sub": "under",
+          "sub_font": "Roboto Condensed",
+          "sub_size": 60,
+          "sub_text": "#FFFFFF"
+        }
+      },
+      "prefer": [
+        "number"
+      ]
+    },
+    "docgfx": {
+      "serif": "'Playfair Display'",
+      "number_skin": "box",
+      "skip": [
+        "pivot",
+        "question",
+        "dateline",
+        "social",
+        "chart",
+        "timeline",
+        "quote",
+        "card",
+        "step"
+      ],
+      "price_card": true
+    },
+    "footage_grade": "eq=contrast=1.04:saturation=1.05:gamma=1.0",
+    "dust": false,
+    "vignette": false,
+    "leak": false,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "frame": "slide",
+      "frame_all": false,
+      "chapter_cards": true,
+      "title_card": false,
+      "year_cards": false,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 0,
+      "tv_every": 0,
+      "strobe_guard": true,
+      "pop_every": 0,
+      "pop_max": 0,
+      "ground": "",
+      "frame_every": 6,
+      "chapter_layout": "ribbon",
+      "chapter_count": "down",
+      "chapter_word": "Chapter",
+      "chapter_box": "",
+      "chapter_dish_prompt": "A bright, professional, full-colour photograph of {item}, one item of the list \"{list}\". If the item is a dish or a food, a close, appetising food photograph from a 45-degree angle on a period American table setting. Otherwise show the object or the setup itself as the item describes it, clearly and close, filling most of the frame, in a real American home. Warm natural light, sharp focus, rich true colours. No people, no hands, no text, no labels, no logos, no watermark.",
+      "chapter_kicker": "title",
+      "chapter_dish": false,
+      "opener": true,
+      "chapter_items": "number"
+    },
+    "maps": {
+      "skin": "engraved_atlas",
+      "every_s": 900,
+      "gap_s": 5,
+      "zoom": false,
+      "fx": false
+    },
+    "headlines": {
+      "marker": "#F2A08C",
+      "real_only": true,
+      "every_s": 900,
+      "gap_s": 4
+    },
+    "photofx": {
+      "table": false,
+      "strip": false,
+      "every_s": 900,
+      "gap_s": 3,
+      "keyline": "",
+      "draw_objects": true,
+      "matchcut": false,
+      "textcut": false,
+      "spare_stills": false,
+      "table_look": ""
+    },
+    "sound": {
+      "sfx_db": -20,
+      "music_rel_db": -14,
+      "duck_db": -8,
+      "credit": "\"{title}\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+      "note": "Music: five Kevin MacLeod lounge-jazz tracks (CC BY 4.0) in assets/music/vintage/ on the server — Lobby Time, George Street Shuffle, Bossa Antigua, Smooth Lovin, Easy Lemon; one per video, credited in the description.",
+      "track": [
+        "Lobby Time",
+        "George Street Shuffle",
+        "Bossa Antigua",
+        "Smooth Lovin",
+        "Easy Lemon"
+      ]
+    },
+    "youtube": {
+      "hook_s": 60,
+      "hook_window_s": 20,
+      "window_s": 30,
+      "candidates": 3,
+      "repeat": false,
+      "watcher": "gemini",
+      "sources": [
+        "youtube",
+        "archive"
+      ],
+      "fill_any": true,
+      "photo_again_within": 25
+    },
+    "gapfill": {
+      "photos": true,
+      "photos_max": 30,
+      "photos_per_subject": 3,
+      "time_s": 600,
+      "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11."
+    },
+    "footage_taste": "real archival film of American life from the 1930s to the 1980s — home movies, TV commercials, newsreels and industrial films of diners, truck stops, highways, kitchens, families at the table, grocery stores — for about half the shots; modern high-definition close-ups of the exact thing the narration names (the dish being cooked, the object being used, the truck on the road) for the other half. Never a presenter or host talking to camera, never a channel's logo, watermark or text on screen, never AI-made 'vintage' footage, never feature films or TV dramas.",
+    "options_note": "NOSTALGIA: a timeline opening, a torn-paper chapter card for every item, archival film and photos that push in and out, lower-left plates, price pills and centre figures. The title's number sets how many items.",
+    "still_suffix": " A bright, realistic, professional photograph of exactly what the sentence describes, in a real American home, kitchen, diner or street: warm natural light, sharp focus, rich true colours. If the sentence is about a dish, a close appetising food photograph. No text, no watermark, no logo, no illustration.",
+    "zoom": "alternate",
+    "real_stills": {
+      "rule": "Real photographs of American life from the 1930s to the 1980s that match the sentence: diners, truck stops, roadside signs, kitchens, waitresses, cooks, plates of food, cars and trucks, shops. Or a clear modern photo of the dish or object itself. Never a photo with a watermark or big text over it.",
+      "between_film": false
+    }
+  },
+  "prompts": {
+    "outline": "You are the head writer of a warm, nostalgic American channel about everyday life in the 1950s, 60s, 70s and 80s — diners, truck stops, roadside food, kitchens, shops, cars and the habits, brands and prices of the time. Every episode is a countdown list.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nHow many items: the number in the title (\"40 Forgotten Fondue Recipes\" = 40). Without a number in the title: one item for about every 100 seconds of the length.\n\nPlan the episode in plain prose, labelled BEAT 1, BEAT 2 and so on.\n- BEAT 1 is the hook (about 40-60 seconds before the first item): paint the era the title lives in — a concrete scene of the time (a Saturday-night party, a kitchen on a weeknight, a diner counter), what was on the table and why it mattered, then why these things vanished, and a promise of what the list brings back. A typical scene is framed as one (\"Picture a living room in 1974...\"); never invent a named real person or a quote.\n- Then one beat per item, in countdown order: the first item is the highest number, the last is number one. Save the best-loved or most surprising item for number one, a strong one in the middle.\n- For every item plan: its NAME (2-7 words, what people really called it); when and where it was popular and why (a brand, a cookbook, a TV ad, a new appliance, money being tight, a party fashion); what it is and how it was made in plain words with real numbers (oven temperature, minutes, cans and cups); one honest, vivid detail — how it tasted, what it cost then, who brought it, what happened at the table; why it faded away; and, where it fits, a line on making it today.\n- Everything true: real history, real brands and their real years, prices of the time rounded and said with \"about\", cooking that actually works. Where an origin is uncertain, say so.\n- The last beat closes after number one: why these foods still matter, a warm memory, then one line asking viewers to subscribe.\nFor each beat note what is on screen: the dish being made, the finished plate, the era's kitchens, parties, diners and ads.",
+    "script": "Write the complete narration for this nostalgia countdown from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nFORMAT — this matters to the edit\n- Before each item write one line holding only two hash signs and the item's name, e.g. \"## Cocktail Franks in the Fondue Pot\". Nothing else on that line: no number, no colon. The engine numbers it and draws its card.\n- The item's paragraph then OPENS by saying its number and name, as its own short sentences: \"Number forty. Cocktail franks in the fondue pot.\" Count down: the first item is the highest number, the last is \"Number one.\" Write the number in words.\n- The hook comes first, before the first \"##\" line. The closing words and the subscribe line come after the last item's paragraphs.\n- Everything else is plain spoken narration in paragraphs: no other headings, no lists, no stage directions, no speaker labels.\n\nHOW IT SOUNDS\n- A warm, friendly, middle-aged American storyteller — conversational, a little wry, fond of the era and of the people who cooked like this. Mostly short sentences, the occasional long one; a steady unhurried pace.\n- Each item, after its number and name: a sentence or two of when and why everyone made it, then what it is and how it was made with real numbers (\"three hundred and fifty degrees for about twenty-five minutes\"), then the detail that makes it memorable, then why it disappeared.\n- Real facts only. No invented people, quotes or statistics; a typical scene is introduced as one (\"Picture...\"). Prices of the time are rounded and said with \"about\".\n- Every sentence carries something the edit can show: a dish, an ingredient, a pan, a plate, a kitchen, a party, a diner, an ad.\n- Write numbers, prices and temperatures the way a narrator reads them aloud (\"about thirty-nine cents\", \"three hundred and fifty degrees\"), never digits or symbols.\n- Never say \"in this video\". End warmly, then one short line asking viewers to subscribe."
+  },
+  "thumbnail": {
+    "brief": "A bright, close photograph of the subject (a plate of diner food, a truck stop at dusk, a roadside sign) filling most of the frame, warm colour. Two to four words of headline in heavy white serif capitals with a dark outline, upper left, one word on a caramel box. No arrows, no circles, no shocked faces.",
+    "accent": "#B5874A"
+  },
+  "chapters": {
+    "pause_s": 1.0
+  }
+}

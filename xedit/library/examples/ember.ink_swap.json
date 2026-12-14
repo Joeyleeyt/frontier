@@ -1,0 +1,173 @@
+{
+ "_template": "ember.ink_swap",
+ "_slots": {
+  "place_a": "assets/places/courtroom.jpg",
+  "place_b": "assets/places/prison.jpg",
+  "caption": [
+   "The Verdict,",
+   "Death"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.2,
+ "duration": 4.2,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place_a": {
+   "src": "../assets/places/courtroom.jpg",
+   "max": 2400
+  },
+  "place_b": {
+   "src": "../assets/places/prison.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene_a",
+   "t": 0.0,
+   "dur": 1.7,
+   "plate": "place_a",
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "dust": 10
+  },
+  {
+   "skill": "ink_bleed_matte_transition",
+   "id": "ink_out",
+   "t": 0.95,
+   "dur": 1.0,
+   "mode": "out",
+   "origin": [
+    0.62,
+    0.64
+   ]
+  },
+  {
+   "skill": "sc_end",
+   "id": "end_ink",
+   "t": 1.3,
+   "dur": 0.002,
+   "tags": [
+    "ink_cover"
+   ]
+  },
+  {
+   "skill": "ink_bleed_matte_transition",
+   "id": "ink",
+   "t": 1.3,
+   "dur": 0.9,
+   "mode": "in",
+   "origin": [
+    0.62,
+    0.64
+   ],
+   "lag": 0.08,
+   "next": {
+    "id": "scene_b",
+    "plate": "place_b",
+    "frame": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "dur": 2.9000000000000004,
+    "push": 0.03,
+    "push_tau": 1.6,
+    "pivot": [
+     0.5,
+     0.45
+    ],
+    "dust": 12
+   }
+  },
+  {
+   "skill": "lib_caption",
+   "id": "cap",
+   "t": 2.5,
+   "lines": [
+    {
+     "text": "The Verdict,",
+     "cap": 0.052,
+     "weight": 500,
+     "color": "#E2E4E2"
+    },
+    {
+     "text": "Death",
+     "cap": 0.075,
+     "weight": 700,
+     "color": "#E2E4E2"
+    }
+   ],
+   "at": [
+    0.07,
+    0.17
+   ],
+   "align": "left",
+   "depth": "screen",
+   "ref_t": 3.4,
+   "scrim": 0.35
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "lib",
+  "showcase"
+ ],
+ "_about": "example spec of library template ember.ink_swap (python3 -m xedit.library.expand spec ember.ink_swap OUT.json); paths relative to this file"
+}

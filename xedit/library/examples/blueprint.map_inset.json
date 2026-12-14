@@ -1,0 +1,222 @@
+{
+ "_template": "blueprint.map_inset",
+ "_slots": {
+  "photo": "assets/blueprint/photos/pripyat_center.jpg",
+  "place": {
+   "name": "Pripyat",
+   "lat": 51.4061,
+   "lon": 30.0572
+  }
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.4,
+ "duration": 4.4,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {
+  "photo": {
+   "src": "../assets/blueprint/photos/pripyat_center.jpg",
+   "max": 1800
+  },
+  "m_ua_wide_relief": {
+   "src": "../assets/blueprint/maps/m_ua_wide_relief.png",
+   "max": 2400
+  },
+  "m_ua_wide_land": {
+   "src": "../assets/blueprint/maps/m_ua_wide_land.png",
+   "max": 2400
+  },
+  "m_ua_wide_bord": {
+   "src": "../assets/blueprint/maps/m_ua_wide_bord.png",
+   "max": 2400
+  },
+  "m_ua_wide_hi_ukr": {
+   "src": "../assets/blueprint/maps/m_ua_wide_hi_ukr.png",
+   "max": 2400
+  },
+  "m_ua_mid_relief": {
+   "src": "../assets/blueprint/maps/m_ua_mid_relief.png",
+   "max": 2400
+  },
+  "m_ua_mid_land": {
+   "src": "../assets/blueprint/maps/m_ua_mid_land.png",
+   "max": 2400
+  },
+  "m_ua_mid_bord": {
+   "src": "../assets/blueprint/maps/m_ua_mid_bord.png",
+   "max": 2400
+  },
+  "m_ua_mid_hi_ukr": {
+   "src": "../assets/blueprint/maps/m_ua_mid_hi_ukr.png",
+   "max": 2400
+  },
+  "m_ua_mid_hi_zone": {
+   "src": "../assets/blueprint/maps/m_ua_mid_hi_zone.png",
+   "max": 2400
+  },
+  "m_ua_zone_relief": {
+   "src": "../assets/blueprint/maps/m_ua_zone_relief.png",
+   "max": 2400
+  },
+  "m_ua_zone_land": {
+   "src": "../assets/blueprint/maps/m_ua_zone_land.png",
+   "max": 2400
+  },
+  "m_ua_zone_bord": {
+   "src": "../assets/blueprint/maps/m_ua_zone_bord.png",
+   "max": 2400
+  },
+  "m_ua_zone_hi_zone": {
+   "src": "../assets/blueprint/maps/m_ua_zone_hi_zone.png",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 4.4,
+   "panels": [
+    "MAP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    4.1000000000000005,
+    0.3
+   ]
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam_map",
+   "t": 0.0,
+   "panel": "MAP",
+   "kind": "map",
+   "keys": [
+    {
+     "t": 0,
+     "lon": 30.5572,
+     "lat": 51.2061,
+     "z": 7.8
+    },
+    {
+     "t": 4.4,
+     "z": 9.2,
+     "pin": {
+      "screen": [
+       400,
+       330
+      ],
+      "geo": [
+       30.0572,
+       51.4061
+      ]
+     },
+     "ease": "smoother"
+    }
+   ]
+  },
+  {
+   "skill": "bp_map",
+   "id": "map",
+   "t": 0.0,
+   "dur": 4.4,
+   "panel": "MAP",
+   "kit": "ukr",
+   "look": "grey",
+   "levels": [
+    "ua_mid|ukr",
+    "ua_zone|zone"
+   ],
+   "hi": [
+    [
+     0,
+     0
+    ]
+   ],
+   "dots": {
+    "pts": [
+     [
+      30.0572,
+      51.4061
+     ]
+    ],
+    "t": 0.6,
+    "per": 0.3
+   }
+  },
+  {
+   "skill": "photo_inset_leader",
+   "id": "inset",
+   "t": 1.0,
+   "dur": 3.2,
+   "panel": "MAP",
+   "pic": "photo",
+   "lon": 30.0572,
+   "lat": 51.4061,
+   "text": "PRIPYAT",
+   "dx": 215,
+   "dy": -96,
+   "w": 288,
+   "h": 170,
+   "rot": -3,
+   "enter": "right",
+   "tag_dx": -6,
+   "tag_dy": 0,
+   "tag_t": 0.12,
+   "ptr": 0.9,
+   "kb": 0.08
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.map_inset (python3 -m xedit.library.expand spec blueprint.map_inset OUT.json); paths relative to this file"
+}

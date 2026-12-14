@@ -1,0 +1,184 @@
+{
+ "_template": "intel.flight_map",
+ "_slots": {
+  "map": "assets/intel/maps/map_plate.jpg",
+  "highlight": "assets/intel/maps/map_hi.png",
+  "plane": "assets/intel/kit/plane.png",
+  "label": "on board",
+  "number": 115
+ },
+ "_options": {
+  "dest_u": 0.4767,
+  "dest_v": 0.4996
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "map": {
+   "src": "../assets/intel/maps/map_plate.jpg",
+   "max": 2400
+  },
+  "highlight": {
+   "src": "../assets/intel/maps/map_hi.png",
+   "max": 1400
+  },
+  "plane": {
+   "src": "../build/crops/637111fb81717182.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.5,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 3.6
+  },
+  {
+   "skill": "map_flight_path",
+   "id": "map",
+   "t": 0.0,
+   "dur": 3.6,
+   "plate": "map",
+   "fill": "highlight",
+   "plane": "plane",
+   "box": [
+    -43.948800000000034,
+    120.95042585717408,
+    3264,
+    2376.0646429351386
+   ],
+   "plane_w": 225,
+   "from": [
+    -1100,
+    -300
+   ],
+   "to": [
+    -270,
+    48
+   ],
+   "hot_at": [
+    -120,
+    120
+   ],
+   "creep": 8,
+   "trail": "#E7E324",
+   "hotspot": "#C8102E",
+   "end": 3.6
+  },
+  {
+   "skill": "map_pin_callout",
+   "id": "pin",
+   "t": 0.4,
+   "x": -120,
+   "y": 120,
+   "leg1": 76,
+   "leg2": 100
+  },
+  {
+   "skill": "lib_ix",
+   "id": "badge",
+   "t": 1.07,
+   "wrap": "neon_emblem_badge",
+   "fonts": {
+    "InterVar": "Courier Prime",
+    "Lora": "Courier Prime",
+    "Courier Prime": "Courier Prime",
+    "EB Garamond": "Courier Prime"
+   },
+   "x": 222,
+   "y": 179,
+   "r": 112,
+   "sx": 1.09,
+   "number": "115",
+   "number_font": "Anton",
+   "label": "ON BOARD",
+   "number_size": 130,
+   "label_size": 27,
+   "label_track": 0.06,
+   "label_dy": 1.02,
+   "stroke_px": 4.2,
+   "glow_px": 14,
+   "stroke": "#C8102E",
+   "order": 8,
+   "hold": 2.5300000000000002
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 3.6,
+   "x": 0,
+   "y": 0,
+   "zoom": 1,
+   "drift": [
+    -48,
+    0
+   ],
+   "entry": {
+    "dir": [
+     0,
+     1
+    ],
+    "dist": 450,
+    "T": 1.8,
+    "p": 2.16,
+    "fast": 0.25,
+    "tau_fast": 0.07
+   },
+   "whip_max": 200
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.6,
+   "dur": 0.0
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.flight_map (python3 -m xedit.library.expand spec intel.flight_map OUT.json); paths relative to this file"
+}

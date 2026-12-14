@@ -1,0 +1,77 @@
+{
+ "id": "sports_letterbox_caption_slam_7v_lw_8dslw",
+ "status": "auto",
+ "kind": "reflearn",
+ "version": "1.0-reflearn",
+ "niche_tags": [
+  "football",
+  "premier league",
+  "league title",
+  "stadium",
+  "match day"
+ ],
+ "fits": [
+  "sports"
+ ],
+ "avoid": [
+  "war",
+  "disaster",
+  "true_crime",
+  "regime",
+  "geopolitics",
+  "finance_scandal"
+ ],
+ "tones": [
+  "upbeat",
+  "nostalgic"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "Letterbox Caption Slam",
+ "reference": "How A Sunday League Hooligan TOOK OVER The Premier League (7v-lw_8DSlw)",
+ "video": "7v-lw_8DSlw",
+ "views": 2904866,
+ "ratio": 38.73,
+ "channel_hidden": true,
+ "first_title": "How Leicester City Won the Premier League at 5000-1",
+ "titles": [
+  "how-leicester-city-won-the-premier-league-at-5000-1"
+ ],
+ "written": "2026-10-04 17:30",
+ "valid": {
+  "browser": true,
+  "where": "RunPod rl1",
+  "kept": [
+   "title",
+   "stat_ribbon",
+   "age_pair",
+   "club_band",
+   "ledger_stamp",
+   "quote_word_fil",
+   "pulse_ring",
+   "huddle_card",
+   "letterbox_slam"
+  ],
+  "critique": {
+   "score": 4,
+   "verdict": "The kit has the reference's grammar (slams, wipes, yellow slabs, red rules) but its type is undersized and one scene leaves the bottom 40% of the frame empty, so it reads as small and cheap next to the reference's heavy, full-frame labels.",
+   "problems": [
+    "age_pair: the two panels stop at y=626, leaving the bottom ~450 px of the frame empty. The age slabs are small and float mid-panel. The reference fills the frame with the photo panels and sets bold yellow age slabs flush bottom-left on the photo.",
+    "title: the Anton stack ('LEICESTER CITY' / '5000-1') is far too small for a title card. The reference's type is massive and slams across the frame. Scale it up and let fitTo cap the width.",
+    "stat_ribbon: the 'TITLE ODDS, AUGUST 2015' label is about 36 px and reads as a footnote under the number. The reference's ribbon labels are heavy and legible at a glance.",
+    "quote_word_fil: the quote is about 48 px and the speaker bar about 28 px, so the line is cramped and hard to read over the footage. The reference's quote lines are large, bold and read clearly.",
+    "huddle_card: the name line under the label is 22 px muted grey on footage and is illegible. The main label is also undersized next to the reference's bold labels.",
+    "ledger_stamp: the place/date typewriter line is 18 px muted mono on dark footage and is effectively unreadable. The reference's archive lines are set large enough to read at a glance. Club_band's sub line (26 px) is also too small."
+   ]
+  }
+ },
+ "minutes": 13.4,
+ "usd": 0.0115,
+ "genre": "sports",
+ "channel_key": "76bc642650dd",
+ "briefs": [],
+ "retagged": "2026-10-04 v22 fix: genre = the title's first genre, fits tightened, genre-only tags dropped"
+}

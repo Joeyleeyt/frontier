@@ -1,0 +1,130 @@
+{
+ "_template": "cobra.place_card",
+ "_slots": {
+  "photo": "assets/cards/admiralty.jpg",
+  "place": "assets/places/london_night.jpg",
+  "person": "assets/people/churchill_bust.png",
+  "place_name": {
+   "name": "The Admiralty, London"
+  }
+ },
+ "_options": {
+  "side": "left",
+  "grade": "dusk_gold",
+  "particles": "dust"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.0,
+ "duration": 3.0,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "photo": {
+   "src": "../assets/cards/admiralty.jpg",
+   "max": 1800
+  },
+  "place": {
+   "src": "../assets/places/london_night.jpg",
+   "max": 2400
+  },
+  "person": {
+   "src": "../assets/people/churchill_bust.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.0,
+   "plate": "place",
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.27,
+   "grade": "dusk_gold",
+   "occluder": null,
+   "particles": "dust",
+   "n": 14,
+   "push": 0.04,
+   "drift": 8,
+   "fade_in": 0.25,
+   "plate_dof": 1.0
+  },
+  {
+   "skill": "glow_card_slide",
+   "id": "card",
+   "t": 0.25,
+   "photo": "photo",
+   "border_color": "#F2EAD8",
+   "glow": "#F3E3B5",
+   "exit_at": 2.3,
+   "exit_dur": 0.5,
+   "to": [
+    0.7,
+    0.57
+   ],
+   "w_frac": 0.255285,
+   "rot_to": -7,
+   "from": [
+    0.95,
+    1.35
+   ]
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "name",
+   "t": 1.2,
+   "dur": 1.5,
+   "text": "The Admiralty, London",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 50.0,
+   "pos": [
+    0.7,
+    0.1
+   ],
+   "exit": 0.2,
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.place_card (python3 -m xedit.library.expand spec cobra.place_card OUT.json); paths relative to this file"
+}

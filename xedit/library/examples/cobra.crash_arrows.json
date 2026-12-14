@@ -1,0 +1,147 @@
+{
+ "_template": "cobra.crash_arrows",
+ "_slots": {
+  "person": "assets/people/mcdivitt.png",
+  "place": "assets/places/main_street.jpg",
+  "stat": {
+   "value": -62,
+   "suffix": "%"
+  }
+ },
+ "_options": {
+  "side": "right",
+  "grade": "red_alert"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/mcdivitt.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/main_street.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 3.2,
+   "plate": "place",
+   "subject": null,
+   "grade": "red_alert",
+   "occluder": null,
+   "particles": null,
+   "push": 0.03,
+   "drift": 0,
+   "fade_in": 0.2,
+   "plate_dof": 1.0
+  },
+  {
+   "skill": "rise_in_subject",
+   "id": "rise",
+   "t": 0.15,
+   "dur": 0.6,
+   "subject": "person",
+   "x": 0.7,
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "dim_others": 1,
+   "replace": false
+  },
+  {
+   "skill": "crash_arrows_behind",
+   "id": "arrows",
+   "t": 0.55,
+   "until": 3.2,
+   "color": "#B93131"
+  }
+ ],
+ "layers": [
+  {
+   "kind": "text",
+   "id": "stat",
+   "text": "-62%",
+   "font": "EB Garamond",
+   "weight": 600,
+   "size": 320,
+   "color": "#F2EAD8",
+   "glow": {
+    "color": "#B11A1A",
+    "px": 28,
+    "alpha": 0.7
+   },
+   "shadow": 0.55,
+   "space": "screen",
+   "x": 576,
+   "y": 540,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "align": "center",
+   "dof": false,
+   "in": 0.7,
+   "out": 3.2,
+   "order": 2,
+   "tags": [
+    "text"
+   ],
+   "reveal": {
+    "mode": "count",
+    "t0": 0.75,
+    "dur": 1.1,
+    "from": 0,
+    "to": -62.0,
+    "prefix": "",
+    "suffix": "%",
+    "decimals": 0
+   }
+  }
+ ],
+ "post": {
+  "vignette": 0.5,
+  "bloom": 0.15,
+  "grain": 0.05
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "cobra2"
+ ],
+ "_about": "example spec of library template cobra.crash_arrows (python3 -m xedit.library.expand spec cobra.crash_arrows OUT.json); paths relative to this file"
+}

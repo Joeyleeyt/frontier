@@ -1,0 +1,205 @@
+{
+ "_template": "showcase.evidence_desk",
+ "_slots": {
+  "props": [
+   "assets/props/wallet.png",
+   "assets/props/tickets.png",
+   "assets/props/bill.png",
+   "assets/props/letter.png",
+   "assets/props/briefcase.png"
+  ],
+  "ground": "assets/places/desk_wood.jpg",
+  "highlight": "GREECE"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.8,
+ "duration": 4.8,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "props_0": {
+   "src": "../build/crops/ee5702b94e43e2eb.png",
+   "max": 1400
+  },
+  "props_1": {
+   "src": "../build/crops/094741334cdb10f5.png",
+   "max": 1400
+  },
+  "props_2": {
+   "src": "../build/crops/db8176dd496b6a9a.png",
+   "max": 1400
+  },
+  "props_3": {
+   "src": "../build/crops/933c685308b62dfc.png",
+   "max": 1400
+  },
+  "props_4": {
+   "src": "../build/crops/872b69a0cbcf3d36.png",
+   "max": 1400
+  },
+  "ground": {
+   "src": "../assets/places/desk_wood.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 4.8,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 4.8,
+   "amp": 0.35,
+   "fade": 0.15
+  },
+  {
+   "skill": "sc_flatlay",
+   "id": "desk",
+   "t": 0.0,
+   "dur": 4.8,
+   "ground": "ground",
+   "ground_z": 1.15,
+   "props": [
+    {
+     "src": "props_0",
+     "t": 0.35,
+     "pos": [
+      0.31,
+      0.44
+     ],
+     "w": 598.894080785576,
+     "rot": -8,
+     "z": 0.9
+    },
+    {
+     "src": "props_1",
+     "t": 0.9,
+     "pos": [
+      0.63,
+      0.3
+     ],
+     "w": 462.0190905146669,
+     "rot": 9,
+     "z": 0.9
+    },
+    {
+     "src": "props_2",
+     "t": 1.4500000000000002,
+     "pos": [
+      0.72,
+      0.64
+     ],
+     "w": 459.76093787967676,
+     "rot": -6,
+     "z": 0.9
+    },
+    {
+     "src": "props_3",
+     "t": 2.0,
+     "pos": [
+      0.41,
+      0.7
+     ],
+     "w": 413.6520276754364,
+     "rot": 5,
+     "z": 0.9
+    },
+    {
+     "src": "props_4",
+     "t": 2.5500000000000003,
+     "pos": [
+      0.84,
+      0.4
+     ],
+     "w": 384.93635837629057,
+     "rot": -9,
+     "z": 0.9
+    }
+   ],
+   "drift": [
+    230,
+    110
+   ],
+   "push": 0.012,
+   "order": -1
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "hl",
+   "t": 3.4,
+   "text": "GREECE",
+   "pos": [
+    0.36,
+    0.33
+   ],
+   "z": 0.9,
+   "w": 294,
+   "rot": -3,
+   "seed": 13,
+   "until": 4.8
+  },
+  {
+   "skill": "sc_neon_loop",
+   "id": "ring",
+   "t": 3.65,
+   "dur": 0.42,
+   "style": "marker",
+   "pos": [
+    0.36,
+    0.33
+   ],
+   "z": 0.9,
+   "rx": 161.70000000000002,
+   "ry": 70,
+   "turns": 1.12,
+   "seed": 21,
+   "color": "#B3121E",
+   "until": 4.8
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "lib",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.evidence_desk (python3 -m xedit.library.expand spec showcase.evidence_desk OUT.json); paths relative to this file"
+}

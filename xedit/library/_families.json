@@ -1,0 +1,323 @@
+{
+ "_about": "Per-family data read by expand.py. 'brand' = the family's DEFAULT brand (a video passes its own brand and every template re-skins to it). 'packs' = default XCOMP skill packs of the family (expand.py also auto-detects them from the skills a template uses). 'pack_deps' = packs that another pack needs in the same bundle. A new family is added here + as library/<family>.json (a list of templates).",
+ "brand_keys": [
+  "display_font",
+  "text_font",
+  "ink",
+  "accent",
+  "accent2",
+  "ground"
+ ],
+ "pack_deps": {
+  "showcase": [
+   "ember"
+  ],
+  "cobra2": [
+   "r06"
+  ],
+  "intel_d": [
+   "intel_c"
+  ]
+ },
+ "pack_order": [
+  "r06",
+  "cobra2",
+  "faces",
+  "gambit",
+  "intel_a",
+  "heads",
+  "intel_c",
+  "intel_d",
+  "ember",
+  "roster",
+  "pages",
+  "quad",
+  "r01",
+  "sam",
+  "lib",
+  "libgi",
+  "lib2",
+  "showcase"
+ ],
+ "default": {
+  "title": "default",
+  "brand": {
+   "display_font": "EB Garamond",
+   "text_font": "Inter",
+   "ink": "#F2EAD8",
+   "accent": "#F3E3B5",
+   "accent2": "#B3121E",
+   "ground": "#0E0D0C"
+  }
+ },
+ "cobra": {
+  "title": "COBRA 2.5D photo dioramas",
+  "about": "real cut-out people + painted/real plates in true depth, glow serif type, a camera that never stops (r06 / r12)",
+  "packs": [
+   "r06",
+   "cobra2"
+  ],
+  "brand": {
+   "display_font": "EB Garamond",
+   "text_font": "InterVar",
+   "ink": "#F2EAD8",
+   "accent": "#F3E3B5",
+   "accent2": "#B11A1A",
+   "ground": "#0E0D0C"
+  }
+ },
+ "ember": {
+  "title": "EMBER painted candle-lit history",
+  "about": "AI-painted candle-lit sets, real people toned amber, ink that judges, glowing Inter captions (r08)",
+  "packs": [
+   "ember"
+  ],
+  "brand": {
+   "display_font": "InterVar",
+   "text_font": "InterVar",
+   "ink": "#E2E4E2",
+   "accent": "#D47E31",
+   "accent2": "#C00010",
+   "ground": "#0D0C0C"
+  }
+ },
+ "showcase": {
+  "title": "SHOWCASE case-file / neon / page devices",
+  "about": "the devices of the 2-minute showcase film: crimson silhouette cards, neon hand, typed facts, evidence desk, page plane, case folder (r10 / r11 / r14)",
+  "packs": [
+   "r06",
+   "ember",
+   "showcase"
+  ],
+  "brand": {
+   "display_font": "EB Garamond",
+   "text_font": "Courier Prime",
+   "ink": "#E9E1CF",
+   "accent": "#B3121E",
+   "accent2": "#E7E324",
+   "ground": "#0E0D0C"
+  }
+ },
+ "shared_options": {
+  "grade": {
+   "values": [
+    "teal_past",
+    "dusk_gold",
+    "warm_film",
+    "cold_blue",
+    "red_alert",
+    "sepia_archive",
+    "night_blue",
+    "green_money",
+    "none"
+   ],
+   "default": "teal_past",
+   "doc": "colour world of the plate (an XCOMP grade preset)"
+  },
+  "side": {
+   "values": [
+    "left",
+    "right"
+   ],
+   "default": "left",
+   "doc": "which side the person stands on; the text takes the other"
+  },
+  "particles": {
+   "values": [
+    "none",
+    "dust",
+    "leaves",
+    "embers",
+    "snow",
+    "ash",
+    "paper"
+   ],
+   "default": "dust",
+   "doc": "drifting particles in front of / behind the person"
+  },
+  "grade_showcase": {
+   "values": [
+    "sc_ink",
+    "sc_night",
+    "sc_print",
+    "sc_paper",
+    "warm_film",
+    "night_blue",
+    "cold_blue",
+    "none"
+   ],
+   "default": "sc_ink",
+   "doc": "colour world of the photo (the showcase presets: sc_ink warm-dark paper, sc_night moonlit, sc_print archival B&W, sc_paper sepia paper)"
+  }
+ },
+ "gambit": {
+  "title": "GAMBIT power-politics paper collage",
+  "about": "blue stage / red board / Klein-blue torn paper, grayscale offset-print cut-outs, Anton + typewriter type, CRT grille, ANIMATED ON TWOS at 15 poses/s (r07)",
+  "packs": [
+   "gambit",
+   "libgi"
+  ],
+  "brand": {
+   "display_font": "Anton",
+   "text_font": "Courier Prime",
+   "ink": "#131216",
+   "accent": "#B00020",
+   "accent2": "#0A14B8",
+   "ground": "#9C9C9C"
+  }
+ },
+ "intel": {
+  "title": "INTEL createwadnan investigation files",
+  "about": "evidence boards, dossiers, flight-path maps, neon marker loops and typed case notes on charcoal pages, stepped at 15 poses/s with a vertical grille (r02 / r03 / r04 / r05 / r11)",
+  "packs": [
+   "intel_a",
+   "intel_c",
+   "libgi"
+  ],
+  "brand": {
+   "display_font": "Anton",
+   "text_font": "Courier Prime",
+   "ink": "#E9E9E6",
+   "accent": "#C8102E",
+   "accent2": "#E7E324",
+   "ground": "#101010"
+  }
+ },
+ "roster": {
+  "title": "ROSTER list documentary (r13 sam__vfx)",
+  "about": "a list of people as a dark-teal crowd (lit heads, red villain eyes), neon trend arrows, polaroid line-up with a lightning 'versus', the hero's real name, flipping UI cards, colour drain on the beat, a cork board walked by a red string, a red duotone with blood drips",
+  "packs": [
+   "roster"
+  ],
+  "brand": {
+   "display_font": "Bebas Neue",
+   "text_font": "Poppins",
+   "ink": "#E9E9E9",
+   "accent": "#E5141B",
+   "accent2": "#5BFF2A",
+   "ground": "#07090A"
+  }
+ },
+ "pages": {
+  "title": "PAGES page-commentary (r14 EditorHumaid / ww2_pages)",
+  "about": "real page captures on a tilted 3D plane: typed date, S-curve travel, round portrait reveal, word-locked markers, dry brush, red X / circle on documents, numbers counting in the page's glyphs, real photo cards, selection, X posts",
+  "packs": [
+   "pages"
+  ],
+  "brand": {
+   "display_font": "Lora",
+   "text_font": "Inter",
+   "ink": "#F2F2F2",
+   "accent": "#ED0C2A",
+   "accent2": "#F5E914",
+   "ground": "#050908"
+  }
+ },
+ "blueprint": {
+  "title": "BLUEPRINT full-screen blueprint explainer",
+  "about": "ultramarine blueprint grid, gold Anton titles, flat-vector heroes (plant / arch / tower / block / school / Ferris wheel), gold tags, big count-ups, waffle fills, dimension lines, white-framed photos with a ring + lens, icon rows, card stacks, grey / dark relief maps with highlighted regions and circle-iris / wipe transitions between the blueprint world and the map world (heyharzz / Pointshift, full-screen)",
+  "packs": [
+   "quad"
+  ],
+  "brand": {
+   "display_font": "Anton",
+   "text_font": "InterVar",
+   "ink": "#EEEFF4",
+   "accent": "#DDB03E",
+   "accent2": "#31A2AD",
+   "ground": "#1B178C"
+  }
+ },
+ "dossier": {
+  "title": "DOSSIER createwadnan portrait + evidence-desk teasers (r04 / r05)",
+  "about": "one real portrait carries many treatments: a mirror-tile reveal from a detail, cyan/red fracture strips, giant initials behind, a negative window, a red question box; real front pages fly in curled, get an ellipse + slash, a red flush and a dry-brush stroke; an evidence desk with labelled polaroids round a fixed central frame that strobes red, tears to the real person, floods into an ink map and empties; decoded closing lines — 15 poses/s on the WAD clock, vertical grille, film scratches",
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "brand": {
+   "display_font": "Bebas Neue",
+   "text_font": "InterVar",
+   "ink": "#F2F2F2",
+   "accent": "#C8102E",
+   "accent2": "#3EE0D0",
+   "ground": "#0B0B0B"
+  }
+ },
+ "gallery": {
+  "title": "GALLERY one-camera journey through painted worlds (r01 Its_Rudrooo)",
+  "about": "a camera that never cuts: dolly between defocused occluders, a number rising behind a landmark's roofline, a one-frame red hit flash, a portal pull-back through a gate, a scene-stack tilt down, a spinning occluder that carries the wipe, a world shrinking into a print on a gallery wall, a truck past prints with artefacts in front, a push into the last print, cuts hidden in light leaks; focus window + embers",
+  "packs": [
+   "r01"
+  ],
+  "brand": {
+   "display_font": "Anton",
+   "text_font": "Inter",
+   "ink": "#F4F4F4",
+   "accent": "#FF1E36",
+   "accent2": "#FFB347",
+   "ground": "#120406"
+  }
+ },
+ "meta": {
+  "title": "META business-documentary highlights (s01 sam__vfx)",
+  "about": "polaroids on a red cord, big colour cut-outs rising over graphics, the photo turning into a monitor image, a web card with the line overlaid, a 3D phone that flips to its screen, a glowing linear counter, a neon number that scrambles and locks, a money burst, VHS streaks, an analog glitch cut, Trajan words landing on the beat, an icon-flow diagram the camera trucks along",
+  "packs": [
+   "sam"
+  ],
+  "brand": {
+   "display_font": "Cinzel",
+   "text_font": "Poppins",
+   "ink": "#EDE8EB",
+   "accent": "#E5021B",
+   "accent2": "#21FF0D",
+   "ground": "#050505"
+  }
+ },
+ "casefile": {
+  "title": "CASEFILE declassified case-file teaser (r10 createwadnan)",
+  "about": "a manila case folder rises as the title card, the evidence photo is pulled out of its pocket, red paint bleeds down it, a red dot seals it, facts type in one typewriter face, footage arrives inside period media-player windows on a desktop wallpaper — 15 poses/s on the WAD clock",
+  "packs": [
+   "intel_c"
+  ],
+  "brand": {
+   "display_font": "Special Elite",
+   "text_font": "Courier Prime",
+   "ink": "#E3DADC",
+   "accent": "#AF0005",
+   "accent2": "#2F6BD8",
+   "ground": "#2E2E30"
+  }
+ },
+ "faces": {
+  "title": "FACES cobra living photos, backlights and card fans (r12 / r15)",
+  "about": "cut-out people in front of a defocused plate with a coloured backlight, push-ins that land ON the faces, three glowing portrait cards that fan out from behind the subject, whip pans from one subject to the next on the same set",
+  "packs": [
+   "faces"
+  ],
+  "brand": {
+   "display_font": "EB Garamond",
+   "text_font": "InterVar",
+   "ink": "#F2EAD8",
+   "accent": "#FF2448",
+   "accent2": "#3FA9FF",
+   "ground": "#0E0D0C"
+  }
+ },
+ "heads": {
+  "title": "HEADS createwadnan r03 case-file triptych + the vanishing person",
+  "about": "context evidence board → a giant verdict word behind the portrait → the typed dossier; a person dissolving out of a print under a red marker loop (photo_vanish); grayscale prints, one red, 12-15 poses/s with the vertical grille",
+  "packs": [
+   "intel_a",
+   "heads"
+  ],
+  "brand": {
+   "display_font": "Anton",
+   "text_font": "Courier Prime",
+   "ink": "#E9E9E6",
+   "accent": "#C8102E",
+   "accent2": "#B3121E",
+   "ground": "#0E0D0C"
+  }
+ }
+}

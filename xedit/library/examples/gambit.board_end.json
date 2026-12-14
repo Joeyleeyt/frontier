@@ -1,0 +1,115 @@
+{
+ "_template": "gambit.board_end",
+ "_slots": {
+  "head_a": "assets/gambit/people/jfk_waist.png",
+  "head_b": "assets/gambit/people/khr_bust.png",
+  "title": "THE STANDOFF"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "head_a": {
+   "src": "../build/gambit/68d0dceae4ece9a1__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "head_b": {
+   "src": "../build/gambit/338ed6c42fdddf0c__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "pieces_left": {
+   "src": "../assets/gambit/kit/pieces_left.png",
+   "max": 1400
+  },
+  "pieces_right": {
+   "src": "../assets/gambit/kit/pieces_right.png",
+   "max": 1400
+  },
+  "pawn": {
+   "src": "../assets/gambit/kit/pawn.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "ending_board",
+   "t": 0.0,
+   "dur": 3.4,
+   "wrap": "ending_board",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "a": {
+    "face": "head_a",
+    "pawn": "pawn",
+    "face_h": 0.44
+   },
+   "b": {
+    "face": "head_b",
+    "pawn": "pawn",
+    "face_h": 0.44
+   },
+   "title": "THE STANDOFF",
+   "title_at": 0.5
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.board_end (python3 -m xedit.library.expand spec gambit.board_end OUT.json); paths relative to this file"
+}

@@ -1,0 +1,184 @@
+{
+ "_template": "intel.org_chart",
+ "_slots": {
+  "members": [
+   "assets/intel/people/ring_philby.jpg",
+   "assets/intel/people/ring_burgess.jpg",
+   "assets/intel/people/ring_maclean.jpg"
+  ],
+  "labels": [
+   "philby",
+   "burgess",
+   "maclean"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.9,
+ "duration": 2.9,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "members_0": {
+   "src": "../build/tone/5864514dc88dc25f.png",
+   "max": 1800
+  },
+  "members_1": {
+   "src": "../build/tone/660b0b8ea06e36a0.png",
+   "max": 1800
+  },
+  "members_2": {
+   "src": "../build/tone/dacb86585e5e1d20.png",
+   "max": 1800
+  },
+  "paper": {
+   "src": "../assets/intel/kit/rust_dark.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "wad_finish",
+   "id": "wad",
+   "t": 0.0,
+   "dur": 2.9,
+   "pose_fps": 15,
+   "scan": 0.035
+  },
+  {
+   "skill": "lib_ix",
+   "id": "net",
+   "t": 0.0,
+   "dur": 2.9,
+   "wrap": "neon_network_board",
+   "fonts": {
+    "InterVar": "Courier Prime",
+    "Lora": "Courier Prime",
+    "Courier Prime": "Courier Prime",
+    "EB Garamond": "Courier Prime"
+   },
+   "world": "tree",
+   "paper": "paper",
+   "layout": "tree",
+   "core": "#C8102E",
+   "glow": "#D64C62",
+   "card_fill": "#640817",
+   "nodes": [
+    {
+     "id": "top",
+     "kind": "card",
+     "rect": [
+      0.425,
+      0.06,
+      0.575,
+      0.31
+     ]
+    },
+    {
+     "id": "m0",
+     "kind": "photo",
+     "photo": "members_0",
+     "label": "PHILBY",
+     "rect": [
+      0.15,
+      0.56,
+      0.29000000000000004,
+      0.805
+     ],
+     "rot": 1.0
+    },
+    {
+     "id": "m1",
+     "kind": "photo",
+     "photo": "members_1",
+     "label": "BURGESS",
+     "rect": [
+      0.43,
+      0.56,
+      0.5700000000000001,
+      0.805
+     ],
+     "rot": -0.8
+    },
+    {
+     "id": "m2",
+     "kind": "photo",
+     "photo": "members_2",
+     "label": "MACLEAN",
+     "rect": [
+      0.71,
+      0.56,
+      0.8500000000000001,
+      0.805
+     ],
+     "rot": 0.9
+    }
+   ],
+   "edges": [
+    {
+     "a": "top",
+     "b": "m0",
+     "at": 0.0,
+     "dur": 0.55
+    },
+    {
+     "a": "top",
+     "b": "m1",
+     "at": 0.12,
+     "dur": 0.55
+    },
+    {
+     "a": "top",
+     "b": "m2",
+     "at": 0.24,
+     "dur": 0.55
+    }
+   ]
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 2.9,
+   "dur": 0.0
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "dof": {
+  "strength": 0
+ },
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_c",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.org_chart (python3 -m xedit.library.expand spec intel.org_chart OUT.json); paths relative to this file"
+}

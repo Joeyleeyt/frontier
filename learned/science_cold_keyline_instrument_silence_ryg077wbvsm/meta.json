@@ -1,0 +1,81 @@
+{
+ "id": "science_cold_keyline_instrument_silence_ryg077wbvsm",
+ "status": "auto",
+ "kind": "reflearn",
+ "version": "1.1-reflearn",
+ "genre": "science",
+ "niche_tags": [
+  "radio astronomy",
+  "seti",
+  "signal analysis",
+  "1970s science"
+ ],
+ "fits": [
+  "science",
+  "space",
+  "mystery"
+ ],
+ "avoid": [
+  "sports",
+  "gaming",
+  "internet",
+  "disaster",
+  "business",
+  "culture"
+ ],
+ "tones": [
+  "curious",
+  "serious"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "Cold Keyline Instrument Silence",
+ "reference": "The Great Silence (ryg077wBvsM)",
+ "video": "ryg077wBvsM",
+ "views": 11853912,
+ "ratio": 1.72,
+ "channel_hidden": true,
+ "channel_key": "111ed7ff67f5",
+ "briefs": [
+  "e1fa8cc288bf"
+ ],
+ "first_title": "The Wow! Signal: 72 Seconds From Deep Space",
+ "titles": [
+  "the-wow-signal-72-seconds-from-deep-space"
+ ],
+ "written": "2026-10-04 18:53",
+ "valid": {
+  "browser": true,
+  "kept": [
+   "silencecard",
+   "title",
+   "floatframe",
+   "wave_trace",
+   "countdown",
+   "printcall",
+   "subjectid",
+   "dimline"
+  ],
+  "critique": {
+   "score": 4,
+   "verdict": "The kit has the reference's hairline-instrument technique and a cold palette, but most of its type is too small and too dim to read at 1920 wide, so the frames look empty and unfinished next to the reference's bold, legible captions.",
+   "problems": [
+    "countdown: the readout is about 48px and the SECONDS unit is about 20px in #888 on near-black, so the frame reads as an empty dark void with a tiny number and a faint tick scale. The reference's on-screen labels are large and confident, so the number should dominate the frame.",
+    "printcall: the red bracket defaults to a 56px mark, so it is barely visible on the scan, and the code and 2-line label are small (32px and 26px), so the 'circled code' beat does not land. The reference's labels are large boxed type that reads at a glance.",
+    "wave_trace: the value label (1420 MHZ) is 26px and the character row under the trace is 18px #888, so the data reads as texture rather than fact. The reference puts its key value in large, high-contrast type.",
+    "floatframe (with photo): the caption at 24px plus a 20px italic line in #A0A0A0 is illegible at normal viewing size, and it sits too close to the bottom edge of the frame. The reference's captions are bigger and placed with clear margin.",
+    "dimline (with photo): the HYDROGEN LINE note is 24px in #888 and the value label sits over the grey photo at low contrast, so the measurement is hard to read. The reference's labels stay legible over imagery.",
+    "silencecard and title: the sub-lines (DELAWARE, OHIO and the chapter sub) are about 28-36px in dim #888 grey with wide tracking, so they nearly disappear. The title itself is 56px, which is small for a 1920 frame, so the chapter reads weakly."
+   ],
+   "after": {
+    "score": 5,
+    "verdict": "The dark palette, tracked bold caps and lower-third captions echo the reference's cinematic documentary look, but many elements are too small or faint to read (the countdown, wave labels, dimline text), the printcall caption crowds the cropped figure and runs off the frame edge, and the overall fini"
+   }
+  }
+ },
+ "minutes": 18.08,
+ "usd": 0.0102
+}

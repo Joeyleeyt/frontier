@@ -1,0 +1,295 @@
+{
+ "_template": "gambit.tv_stage",
+ "_slots": {
+  "frames": [
+   "assets/gambit/frames/f_01.jpg",
+   "assets/gambit/frames/f_02.jpg",
+   "assets/gambit/frames/f_03.jpg",
+   "assets/gambit/frames/f_04.jpg",
+   "assets/gambit/frames/f_05.jpg",
+   "assets/gambit/frames/f_06.jpg",
+   "assets/gambit/frames/f_07.jpg",
+   "assets/gambit/frames/f_08.jpg",
+   "assets/gambit/frames/f_09.jpg",
+   "assets/gambit/frames/f_10.jpg",
+   "assets/gambit/frames/f_11.jpg",
+   "assets/gambit/frames/f_12.jpg",
+   "assets/gambit/frames/f_13.jpg",
+   "assets/gambit/frames/f_14.jpg",
+   "assets/gambit/frames/f_15.jpg",
+   "assets/gambit/frames/f_16.jpg",
+   "assets/gambit/frames/f_17.jpg",
+   "assets/gambit/frames/f_18.jpg",
+   "assets/gambit/frames/f_19.jpg",
+   "assets/gambit/frames/f_20.jpg",
+   "assets/gambit/frames/f_21.jpg",
+   "assets/gambit/frames/f_22.jpg",
+   "assets/gambit/frames/f_23.jpg",
+   "assets/gambit/frames/f_24.jpg",
+   "assets/gambit/frames/f_25.jpg",
+   "assets/gambit/frames/f_26.jpg",
+   "assets/gambit/frames/f_27.jpg",
+   "assets/gambit/frames/f_28.jpg",
+   "assets/gambit/frames/f_29.jpg",
+   "assets/gambit/frames/f_30.jpg",
+   "assets/gambit/frames/f_31.jpg",
+   "assets/gambit/frames/f_32.jpg",
+   "assets/gambit/frames/f_33.jpg"
+  ],
+  "stamp": "QUARANTINE"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.6,
+ "duration": 2.6,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "frames_0": {
+   "src": "../assets/gambit/frames/f_01.jpg",
+   "max": 1800
+  },
+  "frames_1": {
+   "src": "../assets/gambit/frames/f_02.jpg",
+   "max": 1800
+  },
+  "frames_2": {
+   "src": "../assets/gambit/frames/f_03.jpg",
+   "max": 1800
+  },
+  "frames_3": {
+   "src": "../assets/gambit/frames/f_04.jpg",
+   "max": 1800
+  },
+  "frames_4": {
+   "src": "../assets/gambit/frames/f_05.jpg",
+   "max": 1800
+  },
+  "frames_5": {
+   "src": "../assets/gambit/frames/f_06.jpg",
+   "max": 1800
+  },
+  "frames_6": {
+   "src": "../assets/gambit/frames/f_07.jpg",
+   "max": 1800
+  },
+  "frames_7": {
+   "src": "../assets/gambit/frames/f_08.jpg",
+   "max": 1800
+  },
+  "frames_8": {
+   "src": "../assets/gambit/frames/f_09.jpg",
+   "max": 1800
+  },
+  "frames_9": {
+   "src": "../assets/gambit/frames/f_10.jpg",
+   "max": 1800
+  },
+  "frames_10": {
+   "src": "../assets/gambit/frames/f_11.jpg",
+   "max": 1800
+  },
+  "frames_11": {
+   "src": "../assets/gambit/frames/f_12.jpg",
+   "max": 1800
+  },
+  "frames_12": {
+   "src": "../assets/gambit/frames/f_13.jpg",
+   "max": 1800
+  },
+  "frames_13": {
+   "src": "../assets/gambit/frames/f_14.jpg",
+   "max": 1800
+  },
+  "frames_14": {
+   "src": "../assets/gambit/frames/f_15.jpg",
+   "max": 1800
+  },
+  "frames_15": {
+   "src": "../assets/gambit/frames/f_16.jpg",
+   "max": 1800
+  },
+  "frames_16": {
+   "src": "../assets/gambit/frames/f_17.jpg",
+   "max": 1800
+  },
+  "frames_17": {
+   "src": "../assets/gambit/frames/f_18.jpg",
+   "max": 1800
+  },
+  "frames_18": {
+   "src": "../assets/gambit/frames/f_19.jpg",
+   "max": 1800
+  },
+  "frames_19": {
+   "src": "../assets/gambit/frames/f_20.jpg",
+   "max": 1800
+  },
+  "frames_20": {
+   "src": "../assets/gambit/frames/f_21.jpg",
+   "max": 1800
+  },
+  "frames_21": {
+   "src": "../assets/gambit/frames/f_22.jpg",
+   "max": 1800
+  },
+  "frames_22": {
+   "src": "../assets/gambit/frames/f_23.jpg",
+   "max": 1800
+  },
+  "frames_23": {
+   "src": "../assets/gambit/frames/f_24.jpg",
+   "max": 1800
+  },
+  "frames_24": {
+   "src": "../assets/gambit/frames/f_25.jpg",
+   "max": 1800
+  },
+  "frames_25": {
+   "src": "../assets/gambit/frames/f_26.jpg",
+   "max": 1800
+  },
+  "frames_26": {
+   "src": "../assets/gambit/frames/f_27.jpg",
+   "max": 1800
+  },
+  "frames_27": {
+   "src": "../assets/gambit/frames/f_28.jpg",
+   "max": 1800
+  },
+  "frames_28": {
+   "src": "../assets/gambit/frames/f_29.jpg",
+   "max": 1800
+  },
+  "frames_29": {
+   "src": "../assets/gambit/frames/f_30.jpg",
+   "max": 1800
+  },
+  "frames_30": {
+   "src": "../assets/gambit/frames/f_31.jpg",
+   "max": 1800
+  },
+  "frames_31": {
+   "src": "../assets/gambit/frames/f_32.jpg",
+   "max": 1800
+  },
+  "frames_32": {
+   "src": "../assets/gambit/frames/f_33.jpg",
+   "max": 1800
+  },
+  "tv": {
+   "src": "../assets/gambit/kit/tv.png",
+   "max": 1400
+  },
+  "mic": {
+   "src": "../assets/gambit/kit/mic.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "tv_broadcast",
+   "t": 0.0,
+   "dur": 2.6,
+   "wrap": "tv_broadcast",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "frames": [
+    "frames_0",
+    "frames_1",
+    "frames_2",
+    "frames_3",
+    "frames_4",
+    "frames_5",
+    "frames_6",
+    "frames_7",
+    "frames_8",
+    "frames_9",
+    "frames_10",
+    "frames_11",
+    "frames_12",
+    "frames_13",
+    "frames_14",
+    "frames_15",
+    "frames_16",
+    "frames_17",
+    "frames_18",
+    "frames_19",
+    "frames_20",
+    "frames_21",
+    "frames_22",
+    "frames_23",
+    "frames_24",
+    "frames_25",
+    "frames_26",
+    "frames_27",
+    "frames_28",
+    "frames_29",
+    "frames_30",
+    "frames_31",
+    "frames_32"
+   ],
+   "stamp": "QUARANTINE",
+   "stamp_at": 1.1,
+   "stamp_pos": [
+    0.5,
+    0.835
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.tv_stage (python3 -m xedit.library.expand spec gambit.tv_stage OUT.json); paths relative to this file"
+}

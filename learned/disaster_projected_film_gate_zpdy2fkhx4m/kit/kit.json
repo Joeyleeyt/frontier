@@ -1,0 +1,249 @@
+{
+ "name": "gen_the_vajont_dam_dis_f644",
+ "js": "kit.js",
+ "label": "PROJECTED FILM GATE (learned)",
+ "fonts": [
+  [
+   "VJ Serif",
+   "DMSerifDisplay.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "VJ Name",
+   "Lora.ttf",
+   "400 700",
+   "normal"
+  ],
+  [
+   "VJ Label",
+   "BarlowCondensed-SemiBold.ttf",
+   "600",
+   "normal"
+  ],
+  [
+   "VJ Type",
+   "CourierPrime.ttf",
+   "400",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#0F0B08",
+  "ink": "#F3E7CF",
+  "accent": "#D9A441",
+  "accent2": "#B5472E",
+  "muted": "#8C7B65",
+  "paper": "#E8D9B5",
+  "river": "#5E6E76",
+  "cold": "#5D6B78"
+ },
+ "types": {
+  "gate_title": 7.5,
+  "dateline_type": 6.0,
+  "name_keyline": 6.0,
+  "archive_drift": 8.0,
+  "valley_trace": 9.0,
+  "leak_chapter": 4.0,
+  "grade_darken": 10.0
+ },
+ "min_s": {
+  "gate_title": 4.5,
+  "dateline_type": 3.6,
+  "name_keyline": 3.0,
+  "archive_drift": 4.0,
+  "valley_trace": 5.5,
+  "leak_chapter": 2.6,
+  "grade_darken": 6.0
+ },
+ "photo_types": [
+  "gate_title",
+  "dateline_type",
+  "archive_drift",
+  "grade_darken",
+  "name_keyline"
+ ],
+ "frame_types": [
+  "name_keyline"
+ ],
+ "grounds": {
+  "gate_title": [
+   2.0,
+   0.7,
+   0.8
+  ],
+  "dateline_type": [
+   4.0,
+   0.7,
+   0.75
+  ],
+  "name_keyline": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "archive_drift": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "grade_darken": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "valley_trace": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "leak_chapter": [
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "sounds": {
+  "gate_title": [
+   [
+    0.0,
+    "hum",
+    -20.0
+   ],
+   [
+    0.2,
+    "crackle",
+    -24.0
+   ],
+   [
+    1.5,
+    "click",
+    -12.0
+   ],
+   [
+    1.82,
+    "click",
+    -16.0
+   ],
+   [
+    2.15,
+    "click",
+    -18.0
+   ],
+   [
+    -1.4,
+    "whoosh_out",
+    -24.0
+   ]
+  ],
+  "dateline_type": [
+   [
+    0.4,
+    "typekey",
+    -16.0
+   ],
+   [
+    0.72,
+    "typekey",
+    -18.0
+   ],
+   [
+    1.05,
+    "typekey",
+    -16.0
+   ],
+   [
+    1.38,
+    "typekey",
+    -18.0
+   ],
+   [
+    2.35,
+    "typekey",
+    -15.0
+   ],
+   [
+    2.7,
+    "typekey",
+    -17.0
+   ],
+   [
+    3.05,
+    "tap",
+    -20.0
+   ]
+  ],
+  "name_keyline": [
+   [
+    0.3,
+    "paper",
+    -24.0
+   ]
+  ],
+  "archive_drift": [
+   [
+    0.0,
+    "crackle",
+    -26.0
+   ],
+   [
+    1.0,
+    "paper",
+    -28.0
+   ]
+  ],
+  "valley_trace": [
+   [
+    0.0,
+    "paper",
+    -16.0
+   ],
+   [
+    0.6,
+    "scribble",
+    -20.0
+   ],
+   [
+    2.6,
+    "scribble",
+    -22.0
+   ],
+   [
+    -0.8,
+    "paper",
+    -24.0
+   ]
+  ],
+  "leak_chapter": [
+   [
+    0.0,
+    "film_burn",
+    -14.0
+   ],
+   [
+    0.05,
+    "hit",
+    -20.0
+   ],
+   [
+    0.45,
+    "crackle",
+    -24.0
+   ]
+  ],
+  "grade_darken": [
+   [
+    0.0,
+    "crackle",
+    -26.0
+   ],
+   [
+    2.0,
+    "hum",
+    -28.0
+   ]
+  ]
+ },
+ "prompt": "- graphic — a PROJECTED FILM GATE (learned) scene: a warm 16mm projection where real photographs and footage sit inside a rounded film gate with dust, halation and flicker, and sparse document-like type names only facts (a name, a place, a date, a time, a number). One of:\n  {\"tool\": \"graphic\", \"cue\": 0, \"words\": \"In the autumn of 1963\", \"type\": \"gate_title\", \"title\": \"Vajont\", \"span\": \"1957 – 1963\", \"subject\": \"Vajont Valley\", \"query\": \"Vajont valley dam 1960 historical photograph\", \"warmth\": 1.0}\n  {\"tool\": \"graphic\", \"cue\": 4, \"words\": \"work on the dam began\", \"type\": \"leak_chapter\", \"year\": \"1957\", \"place\": \"Vajont Valley\", \"warmth\": 1.0}\n  {\"tool\": \"graphic\", \"cue\": 6, \"words\": \"the village above the new lake\", \"type\": \"archive_drift\", \"caption\": \"Erto e Casso\", \"subject\": \"Erto e Casso\", \"query\": \"Erto e Casso village 1960 historical photograph\", \"warmth\": 0.9}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"the engineer who designed it\", \"type\": \"name_keyline\", \"name\": \"Carlo Semenza\", \"role\": \"Dam designer, SADE\", \"subject\": \"Carlo Semenza\", \"query\": \"Carlo Semenza engineer Vajont dam\", \"warmth\": 0.9}\n  {\"tool\": \"graphic\", \"cue\": 15, \"words\": \"the wave went over the dam and down the gorge\", \"type\": \"valley_trace\", \"stops\": [{\"label\": \"Monte Toc\", \"x\": 0.62, \"y\": 0.74}, {\"label\": \"Vajont Dam\", \"x\": 0.42, \"y\": 0.42}, {\"label\": \"Longarone\", \"x\": 0.16, \"y\": 0.5}], \"marks\": [{\"label\": \"Erto e Casso\", \"x\": 0.84, \"y\": 0.32}], \"river\": {\"label\": \"Piave\", \"x\": 0.1}, \"lake\": {\"from\": [0.44, 0.44], \"to\": [0.8, 0.46]}, \"warmth\": 0.5}\n  {\"tool\": \"graphic\", \"cue\": 27, \"words\": \"that night in Longarone\", \"type\": \"dateline_type\", \"lines\": [\"Longarone, Italy\", \"9 October 1963 · 22:39\"], \"subject\": \"Vajont Dam\", \"query\": \"Vajont dam 1963 photograph\", \"warmth\": 0.3}\n  {\"tool\": \"graphic\", \"cue\": 28, \"words\": \"and then the valley went dark\", \"type\": \"grade_darken\", \"subject\": \"Longarone\", \"query\": \"Longarone town before 1963 historical photograph\", \"warmth\": 0.3, \"to_warmth\": 0.0}\nRules: gate_title exactly once, as the cold open (cue 0), over a real photograph of the valley; leak_chapter opens every chapter turn (a single year + one place) and nowhere else, 3-5 per film.\n\"warmth\" on every scene is the chapter's grade: 1.0 in the first chapter, about 0.1 less each chapter (0.9, 0.8 ...), down to 0.3 on 9 October 1963; never jump more than 0.15 between neighbouring scenes.\narchive_drift for real stills of the valley, the dam, the towns and the people (one subject per scene, never the same photo twice); caption is the place or person, add a year only when the photo's year is known. name_keyline once per person (Carlo Semenza, Tina Merlin — journalist, L'Unità) on their first appearance, only when that person is the one on screen.\nvalley_trace once per geography stage (the reservoir under Monte Toc; the wave's path to Longarone); x/y are 0-1 on the map, west to east and north to south. dateline_type exactly once, just before the landslide (Longarone, 9 October 1963, 22:39), followed directly by grade_darken; grade_darken at most twice.\nNever two of the same type in a row. Text is 1-6 words per field, names, places, dates, times and numbers only, never retyping the narration, always in the narration's language.",
+ "learned": true
+}

@@ -1,0 +1,184 @@
+{
+ "_template": "showcase.case_folder",
+ "_slots": {
+  "cards": [
+   "assets/places/mortuary.jpg",
+   "assets/docs/idcard.png",
+   "assets/props/tickets.png",
+   "assets/cards/seraph.jpg",
+   "assets/docs/telegram.png",
+   "assets/cards/sicily_b.png"
+  ],
+  "desk": "assets/places/desk_wood.jpg",
+  "label": "FILE No. 001",
+  "label2": "THE MAN WHO NEVER WAS",
+  "stamp": "MADE WITH FRONTIER"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 7.4,
+ "duration": 7.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "cards_0": {
+   "src": "../assets/places/mortuary.jpg",
+   "max": 1800
+  },
+  "cards_1": {
+   "src": "../assets/docs/idcard.png",
+   "max": 1800
+  },
+  "cards_2": {
+   "src": "../assets/props/tickets.png",
+   "max": 1800
+  },
+  "cards_3": {
+   "src": "../assets/cards/seraph.jpg",
+   "max": 1800
+  },
+  "cards_4": {
+   "src": "../assets/docs/telegram.png",
+   "max": 1800
+  },
+  "cards_5": {
+   "src": "../assets/cards/sicily_b.png",
+   "max": 1800
+  },
+  "desk": {
+   "src": "../assets/places/desk_wood.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_case_folder",
+   "id": "file",
+   "t": 0.0,
+   "dur": 7.4,
+   "desk": "desk",
+   "fw": 860,
+   "fh": 600,
+   "wpos": [
+    140,
+    30
+   ],
+   "cards": [
+    {
+     "src": "cards_0",
+     "t": 0.8,
+     "w": 401.48474441751824,
+     "rot": -6,
+     "off": [
+      -200,
+      -120
+     ]
+    },
+    {
+     "src": "cards_1",
+     "t": 1.02,
+     "w": 378.42832874931554,
+     "rot": 5,
+     "off": [
+      150,
+      -150
+     ]
+    },
+    {
+     "src": "cards_2",
+     "t": 1.24,
+     "w": 330.0136360819049,
+     "rot": -3,
+     "off": [
+      -60,
+      40
+     ]
+    },
+    {
+     "src": "cards_3",
+     "t": 1.46,
+     "w": 354.69846348694546,
+     "rot": 8,
+     "off": [
+      230,
+      90
+     ]
+    },
+    {
+     "src": "cards_4",
+     "t": 1.6800000000000002,
+     "w": 360.5495805017668,
+     "rot": -5,
+     "off": [
+      -230,
+      140
+     ]
+    },
+    {
+     "src": "cards_5",
+     "t": 1.9000000000000001,
+     "w": 338.72112423053863,
+     "rot": 4,
+     "off": [
+      120,
+      -60
+     ]
+    }
+   ],
+   "close_at": 2.52,
+   "close_dur": 0.55,
+   "label": "FILE No. 001",
+   "label2": "THE MAN WHO NEVER WAS",
+   "label_at": 3.12,
+   "stamp": "MADE WITH FRONTIER",
+   "stamp_at": 4.0,
+   "stamp_w": 640,
+   "stamp_rot": -7,
+   "stamp_color": "#B3121E",
+   "recenter_at": 2.52,
+   "recenter": [
+    140,
+    30
+   ],
+   "iris_at": 5.4,
+   "iris_dur": 1.9
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.case_folder (python3 -m xedit.library.expand spec showcase.case_folder OUT.json); paths relative to this file"
+}

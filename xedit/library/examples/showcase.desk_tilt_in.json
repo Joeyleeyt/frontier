@@ -1,0 +1,175 @@
+{
+ "_template": "showcase.desk_tilt_in",
+ "_slots": {
+  "place": "assets/places/london_night.jpg",
+  "props": [
+   "assets/props/wallet.png",
+   "assets/props/tickets.png",
+   "assets/props/letter.png",
+   "assets/props/briefcase.png"
+  ],
+  "ground": "assets/places/desk_wood.jpg"
+ },
+ "_options": {
+  "grade": "dusk_gold"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 5.4,
+ "duration": 5.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/london_night.jpg",
+   "max": 2400
+  },
+  "props_0": {
+   "src": "../build/crops/ee5702b94e43e2eb.png",
+   "max": 1400
+  },
+  "props_1": {
+   "src": "../build/crops/094741334cdb10f5.png",
+   "max": 1400
+  },
+  "props_2": {
+   "src": "../build/crops/933c685308b62dfc.png",
+   "max": 1400
+  },
+  "props_3": {
+   "src": "../build/crops/872b69a0cbcf3d36.png",
+   "max": 1400
+  },
+  "ground": {
+   "src": "../assets/places/desk_wood.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 5.4,
+   "fps": 15
+  },
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 1.8,
+   "plate": "place",
+   "by": "height",
+   "subject": null,
+   "subject_x": 0.5,
+   "grade": "dusk_gold",
+   "occluder": null,
+   "particles": null,
+   "push": 0.04,
+   "drift": 0,
+   "fade_in": 0.2,
+   "plate_dof": 0.9
+  },
+  {
+   "skill": "sc_flatlay",
+   "id": "desk",
+   "t": 1.2,
+   "dur": 4.2,
+   "ground": "ground",
+   "ground_z": 1.15,
+   "tilt_in": {
+    "t": 1.2,
+    "dur": 0.5
+   },
+   "props": [
+    {
+     "src": "props_0",
+     "t": 1.95,
+     "pos": [
+      0.31,
+      0.44
+     ],
+     "w": 598.894080785576,
+     "rot": -8,
+     "z": 0.9
+    },
+    {
+     "src": "props_1",
+     "t": 2.5,
+     "pos": [
+      0.63,
+      0.3
+     ],
+     "w": 462.0190905146669,
+     "rot": 9,
+     "z": 0.9
+    },
+    {
+     "src": "props_2",
+     "t": 3.05,
+     "pos": [
+      0.72,
+      0.64
+     ],
+     "w": 413.6520276754364,
+     "rot": -6,
+     "z": 0.9
+    },
+    {
+     "src": "props_3",
+     "t": 3.6,
+     "pos": [
+      0.41,
+      0.7
+     ],
+     "w": 384.93635837629057,
+     "rot": 5,
+     "z": 0.9
+    }
+   ],
+   "drift": [
+    230,
+    110
+   ],
+   "push": 0.012,
+   "order": 0.5
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "ember",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.desk_tilt_in (python3 -m xedit.library.expand spec showcase.desk_tilt_in OUT.json); paths relative to this file"
+}

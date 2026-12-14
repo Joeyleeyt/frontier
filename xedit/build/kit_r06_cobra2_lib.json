@@ -1,0 +1,126 @@
+{
+ "name": "xedit_r06_cobra2_lib",
+ "js": "xcomp_r06_cobra2_lib.js",
+ "label": "XCOMP 2.5D documentary compositor",
+ "palette": {
+  "ink": "#F2EAD8",
+  "gold": "#F3E3B5",
+  "glow": "#FFE7A8",
+  "paper": "#ECEBE6",
+  "accent": "#B11A1A",
+  "scan": "#3CFF7A"
+ },
+ "types": {
+  "comp": 27.0
+ },
+ "fonts": [
+  [
+   "EB Garamond",
+   "EB-Garamond.ttf",
+   "400 800",
+   "normal"
+  ],
+  [
+   "EB Garamond",
+   "EB-Garamond-Italic.ttf",
+   "400 800",
+   "italic"
+  ],
+  [
+   "Cinzel",
+   "Cinzel.ttf",
+   "400 900",
+   "normal"
+  ],
+  [
+   "Playfair Display",
+   "PlayfairDisplay.ttf",
+   "400 900",
+   "normal"
+  ],
+  [
+   "DM Serif Display",
+   "DMSerifDisplay.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "Lora",
+   "Lora.ttf",
+   "400 700",
+   "normal"
+  ],
+  [
+   "Inter",
+   "Inter-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "Oswald",
+   "Oswald-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "Courier Prime",
+   "CourierPrime.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "Special Elite",
+   "SpecialElite.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "Anton",
+   "Anton-Regular.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "Courier Prime",
+   "CourierPrime-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "InterVar",
+   "InterVar.ttf",
+   "100 900",
+   "normal"
+  ],
+  [
+   "Bebas Neue",
+   "BebasNeue.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "Patrick Hand",
+   "PatrickHand.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "Poppins",
+   "Poppins-SemiBold.ttf",
+   "600",
+   "normal"
+  ],
+  [
+   "Poppins",
+   "Poppins-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "Poppins",
+   "Poppins-ExtraBold.ttf",
+   "800",
+   "normal"
+  ]
+ ]
+}

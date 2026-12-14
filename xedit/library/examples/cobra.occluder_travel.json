@@ -1,0 +1,147 @@
+{
+ "_template": "cobra.occluder_travel",
+ "_slots": {
+  "person": "assets/people/marina_june.png",
+  "place_a": "assets/places/mist_park.jpg",
+  "place_b": "assets/places/main_street.jpg",
+  "occluder": "assets/props/tree_fg.png",
+  "person_b": "assets/people/oswald_minsk.png",
+  "title": "Dallas, 1962"
+ },
+ "_options": {
+  "grade_a": "teal_past",
+  "grade_b": "warm_film",
+  "particles": "leaves"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.2,
+ "duration": 4.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/marina_june.png",
+   "max": 1800,
+   "person": true
+  },
+  "place_a": {
+   "src": "../assets/places/mist_park.jpg",
+   "max": 2400
+  },
+  "place_b": {
+   "src": "../assets/places/main_street.jpg",
+   "max": 2400
+  },
+  "occluder": {
+   "src": "../build/crops/96bae6b390d0598c.png",
+   "max": 1400
+  },
+  "person_b": {
+   "src": "../assets/people/oswald_minsk.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 4.2,
+   "plate": "place_a",
+   "by": "height",
+   "h_frac": 0.84,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.38,
+   "grade": "teal_past",
+   "occluder": "occluder",
+   "occluder_side": "right",
+   "occluder_x": 0.89,
+   "occluder_h": 1.5,
+   "particles": "leaves",
+   "n": 18,
+   "push": 0.035,
+   "drift": 14,
+   "fade_in": 0.25,
+   "plate_dof": 0.9
+  },
+  {
+   "skill": "occluder_pan",
+   "id": "pan",
+   "t": 1.512,
+   "dur": 0.75,
+   "occluder": "existing",
+   "settle": 2.688,
+   "next": {
+    "plate": "place_b",
+    "grade": "warm_film",
+    "occluder": null,
+    "occluder_side": "left",
+    "particles": "leaves",
+    "n": 14,
+    "plate_dof": 0.6,
+    "push": 0.03,
+    "drift": 10,
+    "subject": "person_b",
+    "subject_x": 0.3,
+    "by": "height",
+    "h_frac": 0.8,
+    "bottom": 1.03
+   }
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "title",
+   "t": 2.512,
+   "dur": 1.488,
+   "text": "Dallas, 1962",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "size": 125.0,
+   "pos": [
+    0.7,
+    0.62
+   ],
+   "word_gap": 0.35,
+   "exit": 0.25,
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.occluder_travel (python3 -m xedit.library.expand spec cobra.occluder_travel OUT.json); paths relative to this file"
+}

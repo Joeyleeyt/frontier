@@ -1,0 +1,105 @@
+{
+ "_template": "gambit.escalation",
+ "_slots": {
+  "person": "assets/gambit/people/jfk_waist.png",
+  "levels": [
+   "DEFCON 4",
+   "DEFCON 3",
+   "DEFCON 2"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "person": {
+   "src": "../build/gambit/406e704cee5c0825__gambit.png",
+   "max": 1800,
+   "person": true
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "gb_escalation_meter",
+   "t": 0.0,
+   "dur": 3.4,
+   "wrap": "gb_escalation_meter",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "subject": "person",
+   "levels": [
+    [
+     "DEFCON 4",
+     0.6
+    ],
+    [
+     "DEFCON 3",
+     0.37
+    ],
+    [
+     "DEFCON 2",
+     0.13999999999999996
+    ]
+   ],
+   "grow_dur": 1.87
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.escalation (python3 -m xedit.library.expand spec gambit.escalation OUT.json); paths relative to this file"
+}

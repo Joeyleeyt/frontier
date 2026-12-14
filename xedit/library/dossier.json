@@ -1,0 +1,8942 @@
+[
+ {
+  "id": "dossier.detail_reveal",
+  "family": "dossier",
+  "title": "Reveal from a detail: out of a blurred close-up up to the face, glitch cut closer",
+  "use_when": "Opening on a person (cold open, first mention): the camera rushes out of a radially blurred close-up of a detail of his real portrait (medal, collar, hands) up to the face, glitches and punches in closer; optional typed name.",
+  "slots": {
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "face": true,
+    "face_crop": {
+     "aspect": 0.8,
+     "h": 3.4,
+     "dy": 0.8
+    },
+    "doc": "a real portrait photograph of the person (head and shoulders or more); the library cuts a 4:5 frame round the face, prints it grey and makes the split-tone and negative copies",
+    "variants": {
+     "grey": {
+      "stops": [
+       [
+        0.0,
+        "#0C0C0C"
+       ],
+       [
+        1.0,
+        "#E8E8E8"
+       ]
+      ],
+      "fade": {
+       "left": 0.14,
+       "right": 0.2
+      }
+     }
+    }
+   },
+   "name": {
+    "type": "text",
+    "required": false,
+    "max_chars": 34,
+    "doc": "optional: the name (and years) typed small after the punch-in ('WŁADYSŁAW SIKORSKI · 1881-1943')"
+   }
+  },
+  "options": {
+   "detail": {
+    "values": [
+     "chest",
+     "collar",
+     "hands"
+    ],
+    "default": "chest",
+    "doc": "where the reveal starts on the photo"
+   }
+  },
+  "dur": [
+   2.2,
+   3.4
+  ],
+  "dur_default": 2.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+((dur)-0.4)"
+      ],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "mirror_tile_reveal",
+     "id": "reveal",
+     "t": "=(0)+(0)",
+     "params": {
+      "src": "{slot:portrait.grey}",
+      "box": "=[(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}), min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh}))), (max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}, max(1180, 648/{slot:portrait.fh})]",
+      "mirror": [],
+      "detail": "=[{slot:portrait.fu}+(0.18 if opt_detail=='chest' else (0.05 if opt_detail=='collar' else 0.0))*{slot:portrait.fw}, min(0.93, {slot:portrait.fv}+(1.55 if opt_detail=='chest' else (0.95 if opt_detail=='collar' else 2.4))*{slot:portrait.fh})]",
+      "zoom_from": 3.6,
+      "to": [
+       0,
+       30
+      ],
+      "zoom_to": 0.92,
+      "tau": 0.3,
+      "tau_pan": 0.42,
+      "out": "=t0+(0)+(dur)",
+      "order": 0
+     },
+     "dur": "=min(1.95, (dur)-0.62)"
+    },
+    {
+     "skill": "glitch_blocks",
+     "id": "gblocks",
+     "t": "=(0)+((dur)-0.4-0.22)",
+     "params": {
+      "times": [
+       "=t0+(0)+((dur)-0.4-0.2)",
+       "=t0+(0)+((dur)-0.4-0.1333)",
+       "=t0+(0)+((dur)-0.4-0.0667)"
+      ],
+      "area": [
+       0.3,
+       0.12,
+       0.62,
+       0.55
+      ],
+      "seed": 7
+     },
+     "dur": 0.2
+    },
+    {
+     "skill": "glitch_cut",
+     "id": "gcut",
+     "t": "=(0)+((dur)-0.4)",
+     "params": {
+      "frames": 4,
+      "seed": 3
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_reveal",
+     "t": "=(0)+(min(1.95, (dur)-0.62))",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 30,
+        "zoom": 0.92,
+        "ease": "linear"
+       },
+       {
+        "t": "=((dur)-0.4)-(min(1.95, (dur)-0.62))-0.002",
+        "x": 8,
+        "y": 30,
+        "zoom": 0.94,
+        "ease": "linear"
+       },
+       {
+        "t": "=((dur)-0.4)-(min(1.95, (dur)-0.62))+0.1333",
+        "x": -140,
+        "y": -50,
+        "zoom": 1.2,
+        "ease": "hold"
+       }
+      ],
+      "creep": {
+       "zoom": 0.03,
+       "x": 10
+      }
+     },
+     "dur": "=(dur)-(min(1.95, (dur)-0.62))"
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "name",
+     "t": "=(0)+(min(1.05, min(1.95, (dur)-0.62)*0.6))",
+     "params": {
+      "lines": [
+       "{slot:name.upper}"
+      ],
+      "at": [
+       0.135,
+       0.741
+      ],
+      "align": "left",
+      "font": "{brand:text_font}",
+      "size": 46,
+      "color": "{brand:ink}",
+      "cps": 26,
+      "out": "=t0+(0)+(dur)",
+      "order": 12
+     },
+     "when": "name"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "portrait_fill",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": -0.05,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=0.35*((-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2)",
+     "y": 0,
+     "w": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))",
+     "h": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))/{slot:portrait.aspect}",
+     "blur": 30,
+     "filter": {
+      "bright": 0.42,
+      "contrast": 0.9
+     },
+     "tags": [
+      "plate",
+      "fill"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0)",
+    "sound": "whoosh_deep",
+    "db": -12
+   },
+   {
+    "t": "=(0)+((dur)-0.4)",
+    "sound": "boom",
+    "db": -12
+   }
+  ],
+  "example": {
+   "portrait": "assets/dossier/sikorski_portrait.jpg",
+   "name": "WŁADYSŁAW SIKORSKI · 1881-1943"
+  },
+  "example_options": {
+   "detail": "chest"
+  },
+  "preview_t": [
+   0.2,
+   1.2,
+   2.45
+  ],
+  "notes": "r04 A (0-2.07 s): mirror_tile_reveal (log zoom 3.6 → 0.92, tau 0.3 / pan 0.42, radial blur from the zoom speed), mirrored copies only past the photo's left / right edge (a frontal portrait is never flipped itself), glitch_blocks ×3 then a 4-frame glitch_cut to ×1.2 on the face. Study r04 §6.2: open inside an extreme detail and pull out. Sound: airy whoosh decaying over 1.3 s, 0.3-0.4 s of silence, then the drop on the cut.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "text_font",
+   "ink"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "3713949ecba2"
+ },
+ {
+  "id": "dossier.fracture_hook",
+  "family": "dossier",
+  "title": "Fracture hook: the face splits into jumping split-tone strips, giant letters behind, the question in a red box",
+  "use_when": "The contested person / the hook question (Accident or sabotage? Who betrayed him?): his real portrait fractures into jumping cyan/red strips, his initials or the year pop huge behind, a negative window opens over the eyes, the question lands word by word.",
+  "slots": {
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "face": true,
+    "face_crop": {
+     "aspect": 0.8,
+     "h": 3.4,
+     "dy": 0.8
+    },
+    "doc": "a real portrait photograph of the person (head and shoulders or more); the library cuts a 4:5 frame round the face, prints it grey and makes the split-tone and negative copies",
+    "variants": {
+     "grey": {
+      "stops": [
+       [
+        0.0,
+        "#0C0C0C"
+       ],
+       [
+        1.0,
+        "#E8E8E8"
+       ]
+      ],
+      "fade": {
+       "left": 0.14,
+       "right": 0.2
+      }
+     },
+     "cyan": {
+      "stops": [
+       [
+        0,
+        "{brand:accent2|darken:0.83}"
+       ],
+       [
+        1,
+        "{brand:accent2}"
+       ]
+      ]
+     },
+     "red": {
+      "stops": [
+       [
+        0,
+        "{brand:accent|darken:0.8}"
+       ],
+       [
+        1,
+        "{brand:accent|lighten:0.15}"
+       ]
+      ]
+     },
+     "neg": {
+      "stops": [
+       [
+        0,
+        "{brand:accent2|lighten:0.86}"
+       ],
+       [
+        0.93,
+        "#0E1618"
+       ],
+       [
+        1,
+        "#0E1618"
+       ]
+      ]
+     }
+    }
+   },
+   "hook": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 3,
+    "max_chars": 10,
+    "doc": "the question, 1-3 words, one per hit ('Accident', 'or', 'Sabotage?')"
+   },
+   "letters": {
+    "type": "text",
+    "required": false,
+    "max_chars": 5,
+    "doc": "optional: initials / a year / a code name popping huge behind ('1943', 'JFK')"
+   }
+  },
+  "dur": [
+   2.6,
+   4.2
+  ],
+  "dur_default": 3.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "portrait_fracture",
+     "id": "frac",
+     "t": "=(0)+(0.25)",
+     "params": {
+      "cyan": "{slot:portrait.cyan}",
+      "red": "{slot:portrait.red}",
+      "box": "=[(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}), min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh}))), (max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}, max(1180, 648/{slot:portrait.fh})]",
+      "strips": [
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(-0.468)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(-0.8)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.274)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(-0.385)*{slot:portrait.fh})]",
+        "at": 0.0,
+        "scale": 1.18,
+        "split": 0.48
+       },
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(0.133)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(-0.513)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.627)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(-0.161)*{slot:portrait.fh})]",
+        "at": 0.0,
+        "scale": 1.12,
+        "split": 0.5,
+        "left": "red"
+       },
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(-0.221)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(0.126)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.451)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(0.382)*{slot:portrait.fh})]",
+        "at": 0.8667,
+        "scale": 1.2,
+        "split": 0.55,
+        "left": "red"
+       },
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(-0.362)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(0.382)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.557)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(0.798)*{slot:portrait.fh})]",
+        "at": 0.8667,
+        "scale": 1.12,
+        "split": 0.42
+       },
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(-0.645)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(-0.225)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(-0.362)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(0.288)*{slot:portrait.fh})]",
+        "at": 0.9333,
+        "scale": 1.25,
+        "split": 0.5,
+        "left": "red"
+       }
+      ],
+      "out": "=t0+(0)+(dur)",
+      "seed": 3
+     },
+     "dur": "=(dur)-0.25"
+    },
+    {
+     "skill": "giant_letters_behind",
+     "id": "letters",
+     "t": "=(0)+(0.65)",
+     "params": {
+      "text": "{slot:letters.upper}",
+      "font": "{brand:display_font}",
+      "x0": 0.575,
+      "x1": 0.94,
+      "cy": 0.5,
+      "cap": 0.56,
+      "xscale": 0.62,
+      "color": "{brand:ink|darken:0.35}",
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=(dur)-0.65",
+     "when": "letters"
+    },
+    {
+     "skill": "negative_window",
+     "id": "negw",
+     "t": "=(0)+(0.72)",
+     "params": {
+      "neg": "{slot:portrait.neg}",
+      "box": "=[(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}), min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh}))), (max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}, max(1180, 648/{slot:portrait.fh})]",
+      "r": "=[max(0.0,{slot:portrait.fu}+(-0.398)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(-0.385)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.309)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(0.318)*{slot:portrait.fh})]",
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=(dur)-0.72"
+    },
+    {
+     "skill": "word_label_box",
+     "id": "label",
+     "t": "=(0)+(1.0)",
+     "params": {
+      "words": "{slot:hook}",
+      "times": {
+       "$map": "hook",
+       "each": "=t0+(0)+1.08+i*clamp(((dur)-1.95)/max(1,len_hook), 0.3, 0.62)"
+      },
+      "x": "=min(0.53, 0.95-({slot:hook.joined.n}*0.0185+0.03))",
+      "y": 0.505,
+      "font": "{brand:text_font}",
+      "cap_h": 0.042,
+      "color": "{brand:ink}",
+      "box": "{brand:accent}",
+      "glow": "{brand:accent|lighten:0.25}",
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=(dur)-1.0"
+    },
+    {
+     "skill": "glitch_blocks",
+     "id": "gblocks_b",
+     "t": "=(0)+((dur)-0.78)",
+     "params": {
+      "area": [
+       0.3,
+       0.12,
+       0.62,
+       0.55
+      ],
+      "seed": 11
+     },
+     "dur": 0.2,
+     "when": "=(dur)>=3.6"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_frac",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": "=(dur)-0.3",
+        "x": "=21*(dur)",
+        "zoom": "=1+0.012*(dur)",
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur)-0.01",
+        "y": -150,
+        "ease": "inCubic"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "whip_blur_exit",
+     "id": "whip",
+     "t": "=(0)+((dur)-0.3)",
+     "params": {
+      "n": 6,
+      "span": 0.05,
+      "dir": [
+       0,
+       1
+      ],
+      "smear_px": 26,
+      "smear_from": 0.134
+     },
+     "dur": 0.3
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "portrait_fill",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": -0.05,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=0.35*((-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2)",
+     "y": 0,
+     "w": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))",
+     "h": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))/{slot:portrait.aspect}",
+     "blur": 30,
+     "filter": {
+      "bright": 0.42,
+      "contrast": 0.9
+     },
+     "tags": [
+      "plate",
+      "fill"
+     ]
+    },
+    {
+     "id": "portrait_print",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.0,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2",
+     "y": "=min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh})))+(max(1180, 648/{slot:portrait.fh}))/2",
+     "w": "=(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}",
+     "h": "=max(1180, 648/{slot:portrait.fh})",
+     "tags": [
+      "plate",
+      "photo",
+      "portrait"
+     ]
+    },
+    {
+     "id": "dim_frac",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.5,
+     "dof": false,
+     "color": "#000000",
+     "alpha": 0.32,
+     "keys": {
+      "op": [
+       [
+        "=t0+(0)+(0.2)",
+        0
+       ],
+       [
+        "=t0+(0)+(0.45)",
+        1,
+        "smooth"
+       ]
+      ]
+     },
+     "tags": [
+      "fx"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.25)",
+    "sound": "boom",
+    "db": -10
+   }
+  ],
+  "example": {
+   "portrait": "assets/dossier/sikorski_portrait.jpg",
+   "hook": [
+    "Accident",
+    "or",
+    "Sabotage?"
+   ],
+   "letters": "1943"
+  },
+  "preview_t": [
+   0.5,
+   1.5,
+   2.6
+  ],
+  "notes": "r04 B (2.07-5.07 s): portrait_fracture (5 strips measured on the reel, now in FACE units so any portrait works; waves at 0 / 0.87 / 0.93 s, new offsets every 2-4 frames), giant_letters_behind (Bebas-like condensed, screen blend, one letter per pose, one flicker), negative_window over the eye band (grey, grey, negative, grey, off, negative), word_label_box words on the hits, the base print dimmed 32 %, accelerating exit down + whip_blur_exit. Study r04 §6.1/6.3: few assets, many treatments; the question word by word on hits, giant initials as texture.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "c731d7e5a441"
+ },
+ {
+  "id": "dossier.front_page",
+  "family": "dossier",
+  "title": "Front page: a real page tumbles in curled, lands, glitch punch-in on the headline, red marker",
+  "use_when": "The moment the news broke / the official record: a real front page tumbles in curled over the dimmed photo of the person or place and lands, a clipping slides under it, a glitch cut punches in on the headline and a red marker circles it.",
+  "slots": {
+   "page": {
+    "type": "document",
+    "required": true,
+    "doc": "a REAL newspaper front page / printed page (scan or photo of the sheet, any aspect) that carries the news of the beat"
+   },
+   "place": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real photograph behind the page: the person or the place of the story (shown dimmed, desaturated)"
+   },
+   "clip": {
+    "type": "document",
+    "required": false,
+    "doc": "optional: a second real clipping that slides in under the page's corner"
+   }
+  },
+  "options": {
+   "head_u": {
+    "type": "number",
+    "min": 0.1,
+    "max": 0.9,
+    "default": 0.5,
+    "doc": "the headline's centre on the page: x (0-1)"
+   },
+   "head_v": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.9,
+    "default": 0.2,
+    "doc": "the headline's centre on the page: y (0-1, front pages ~0.12-0.3)"
+   },
+   "head_w": {
+    "type": "number",
+    "min": 0.2,
+    "max": 1.0,
+    "default": 0.75,
+    "doc": "the headline's width (fraction of the page width)"
+   },
+   "head_h": {
+    "type": "number",
+    "min": 0.04,
+    "max": 0.4,
+    "default": 0.12,
+    "doc": "the headline's height (fraction of the page height)"
+   },
+   "slash": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "the marker's stroke continues as a slash across the headline's key word"
+   }
+  },
+  "dur": [
+   2.8,
+   4.4
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+(1.4)"
+      ],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "newspaper_fly_in",
+     "id": "page",
+     "t": "=(0)+(0.42)",
+     "params": {
+      "page": "{slot:page}",
+      "land": [
+       0,
+       0,
+       "=min(1272, 980*{slot:page.aspect})"
+      ],
+      "from": [
+       -1180,
+       -760
+      ],
+      "rot_from": -40,
+      "rot_ease": "inCubic",
+      "scale_from": 0.8,
+      "curl_from": 0.92,
+      "curl_pow": 0.8,
+      "radius": 0.11,
+      "clip": "{slot:clip}",
+      "clip_rect": [
+       "=(min(1272, 980*{slot:page.aspect}))/2-110",
+       "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})/2-150",
+       400
+      ],
+      "clip_rot": -6,
+      "clip_from": [
+       170,
+       120
+      ],
+      "dim_to": 0.7,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 0.64
+    },
+    {
+     "skill": "glitch_cut",
+     "id": "gcut_page",
+     "t": "=(0)+(1.4)",
+     "params": {
+      "frames": 4,
+      "streak": true,
+      "seed": 8
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_page",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 140,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": 0.4,
+        "y": 12,
+        "ease": "outCubic"
+       },
+       {
+        "t": 1.398,
+        "x": 34,
+        "y": -8,
+        "zoom": 1.05,
+        "ease": "linear"
+       },
+       {
+        "t": 1.5332999999999999,
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))-0.12*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))",
+        "zoom": "=clamp(0.55*1920/((min(1272, 980*{slot:page.aspect}))*opt_head_w), 1.3, 2.6)",
+        "ease": "hold"
+       },
+       {
+        "t": "=dur",
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))+0.14*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))-10",
+        "zoom": "=1.08*clamp(0.55*1920/((min(1272, 980*{slot:page.aspect}))*opt_head_w), 1.3, 2.6)",
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "marker_ellipse_slash",
+     "id": "mark",
+     "t": "=(0)+(1.65)",
+     "params": {
+      "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))",
+      "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))",
+      "rx": "=0.56*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+      "ry": "=max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)",
+      "tilt": -2,
+      "slash": {
+       "$if": "=opt_slash=='yes'",
+       "then": [
+        [
+         "=0.28*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=0.16*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ],
+        [
+         "=0.1*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=0.76*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ]
+       ],
+       "else": [
+        [
+         "=0.34*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=-0.78*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ],
+        [
+         "=0.35*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=-0.76*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ]
+       ]
+      },
+      "color": "{brand:accent}",
+      "px": 6,
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "bg_page",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.4,
+     "dof": false,
+     "src": "{slot:place}",
+     "x": 0,
+     "y": 0,
+     "fit": "cover",
+     "filter": {
+      "sat": 0.15,
+      "contrast": 1.05,
+      "bright": 0.85
+     },
+     "tags": [
+      "plate",
+      "photo"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:page}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(1.06)",
+    "sound": "paper_slap",
+    "db": -14
+   }
+  ],
+  "example": {
+   "page": "assets/dossier/kurier_polski_1943.jpg",
+   "place": "assets/dossier/sikorski_gibraltar.jpg",
+   "clip": "assets/dossier/pdw_obituary_1943.jpg"
+  },
+  "example_options": {
+   "head_u": 0.336,
+   "head_v": 0.33,
+   "head_w": 0.4,
+   "head_h": 0.13,
+   "slash": "yes"
+  },
+  "preview_t": [
+   0.75,
+   1.3,
+   2.4
+  ],
+  "notes": "r04 C (5.07-6.67 s): newspaper_fly_in (from the top-left, rolled one and a half turns, rotation −40° inCubic, curl (1-p)^0.8, lands with a 1 % settle, the photo dims to 70 %), the clipping slides in at 60 %, glitch_cut with a streak, punch-in on the headline (zoom from its width), marker_ellipse_slash (1 o'clock start, wobble, overshoot, slash). The headline's place is an option (front pages: top 12-30 %). Study r04 §6.5: documents arrive physically, then get annotated.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "9affa0df6415"
+ },
+ {
+  "id": "dossier.page_stain",
+  "family": "dossier",
+  "title": "Stain the page: marker ellipse + slash, red flush, dry-brush red stroke on a real headline",
+  "use_when": "The violent turn written on a document (killed, crashed, executed): punched in on a real page's headline, a red marker ellipse circles it and slashes the key word, the newsprint flushes red with the type still black, a dry-brush red stroke sweeps across.",
+  "slots": {
+   "page": {
+    "type": "document",
+    "required": true,
+    "doc": "a REAL newspaper front page / printed page (scan or photo of the sheet, any aspect) that carries the news of the beat"
+   },
+   "place": {
+    "type": "photo",
+    "required": false,
+    "doc": "optional: a real photograph beside the page (dimmed); the desk plate otherwise",
+    "default": "assets/dossier/kit/desk_walnut.jpg"
+   }
+  },
+  "options": {
+   "head_u": {
+    "type": "number",
+    "min": 0.1,
+    "max": 0.9,
+    "default": 0.5,
+    "doc": "the headline's centre on the page: x (0-1)"
+   },
+   "head_v": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.9,
+    "default": 0.2,
+    "doc": "the headline's centre on the page: y (0-1, front pages ~0.12-0.3)"
+   },
+   "head_w": {
+    "type": "number",
+    "min": 0.2,
+    "max": 1.0,
+    "default": 0.75,
+    "doc": "the headline's width (fraction of the page width)"
+   },
+   "head_h": {
+    "type": "number",
+    "min": 0.04,
+    "max": 0.4,
+    "default": 0.12,
+    "doc": "the headline's height (fraction of the page height)"
+   },
+   "slash": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "the marker's stroke continues as a slash across the headline's key word"
+   }
+  },
+  "dur": [
+   2.4,
+   3.8
+  ],
+  "dur_default": 2.9,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+(0)"
+      ],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_stain",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))-0.22*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))+6",
+        "zoom": "=clamp(1920/(1.8*((min(1272, 980*{slot:page.aspect}))*opt_head_w)), 1.6, 2.6)",
+        "ease": "hold"
+       },
+       {
+        "t": 0.8,
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))+0.04*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))-0.04*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})",
+        "zoom": "=0.64*clamp(1920/(1.8*((min(1272, 980*{slot:page.aspect}))*opt_head_w)), 1.6, 2.6)",
+        "ease": "smooth"
+       }
+      ],
+      "creep": {
+       "zoom": 0.02,
+       "x": 30
+      }
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "marker_ellipse_slash",
+     "id": "mark2",
+     "t": "=(0)+(0.2)",
+     "params": {
+      "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))",
+      "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))",
+      "rx": "=0.56*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+      "ry": "=max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)",
+      "tilt": -2,
+      "slash": {
+       "$if": "=opt_slash=='yes'",
+       "then": [
+        [
+         "=0.28*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=0.16*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ],
+        [
+         "=0.1*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=0.76*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ]
+       ],
+       "else": [
+        [
+         "=0.34*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=-0.78*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ],
+        [
+         "=0.35*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=-0.76*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ]
+       ]
+      },
+      "color": "{brand:accent}",
+      "px": 6,
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "red_flush",
+     "id": "flush",
+     "t": "=(0)+(1.0)",
+     "params": {
+      "rect": [
+       0,
+       0,
+       "=min(1272, 980*{slot:page.aspect})",
+       "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})"
+      ],
+      "amount": 0.42,
+      "color": "{brand:accent|lighten:0.12}",
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 0.2
+    },
+    {
+     "skill": "brush_stroke_wipe",
+     "id": "brush",
+     "t": "=(0)+(1.333)",
+     "params": {
+      "rect": [
+       "=0.03*(min(1272, 980*{slot:page.aspect}))",
+       "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))+0.06*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})",
+       "=1.18*(min(1272, 980*{slot:page.aspect}))",
+       "=max(300, 0.45*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect}))"
+      ],
+      "page": [
+       0,
+       0,
+       "=min(1272, 980*{slot:page.aspect})",
+       "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})"
+      ],
+      "color": "{brand:accent|darken:0.04}",
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 0.1333
+    },
+    {
+     "skill": "glitch_cut",
+     "id": "gcut_in",
+     "t": "=(0)+(0)",
+     "params": {
+      "frames": 4,
+      "seed": 5
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "bg_stain",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.4,
+     "dof": false,
+     "src": "{slot:place}",
+     "x": 0,
+     "y": 0,
+     "fit": "cover",
+     "filter": {
+      "sat": 0.15,
+      "contrast": 1.05,
+      "bright": 0.8
+     },
+     "tags": [
+      "plate",
+      "photo"
+     ]
+    },
+    {
+     "id": "dim_stain",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.45,
+     "dof": false,
+     "color": "#000000",
+     "alpha": 0.55,
+     "tags": [
+      "fx"
+     ]
+    },
+    {
+     "id": "page_flat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:page}",
+     "x": 0,
+     "y": 0,
+     "w": "=min(1272, 980*{slot:page.aspect})",
+     "h": "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})",
+     "shadow": {
+      "dx": 8,
+      "dy": 18,
+      "blur": 26,
+      "alpha": 0.55
+     },
+     "tags": [
+      "doc",
+      "page"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [],
+  "example": {
+   "page": "assets/dossier/kurier_polski_1943.jpg",
+   "place": "assets/dossier/sikorski_gibraltar.jpg"
+  },
+  "example_options": {
+   "head_u": 0.336,
+   "head_v": 0.33,
+   "head_w": 0.4,
+   "head_h": 0.13,
+   "slash": "yes"
+  },
+  "preview_t": [
+   0.45,
+   1.15,
+   2.3
+  ],
+  "notes": "r04 D (6.67-9.07 s): enters on a glitch cut already ×2.2 on the headline's left, S-curve pan right while pulling back to ×1.4, marker ellipse + slash 6 frames in, SILENCE 0.3 s, red_flush (multiply 0 → 0.42 in 6 frames), brush_stroke_wipe (dry brush, 4 frames, multiplied on the page, half strength beside it). Study r04 §6.4: cut the sound 0.3-0.4 s before the red flush.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "090dd5c60339"
+ },
+ {
+  "id": "dossier.decode_line",
+  "family": "dossier",
+  "title": "Decoded line: red rows scramble and lock, the key phrase resolves and glows on a dark duotone photo",
+  "use_when": "The closing line of a mystery or a classified fact (sabotage was never proven / the file is still sealed): rows of red text cycle random glyphs and lock into words over a dark red duotone of a real photo; the key row resolves first and glows.",
+  "slots": {
+   "plate": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real photograph of the place / event (shown as a near-black red duotone under the text)",
+    "variants": {
+     "dark": {
+      "stops": [
+       [
+        0,
+        "{brand:accent|darken:0.9}"
+       ],
+       [
+        1,
+        "{brand:accent|darken:0.42}"
+       ]
+      ]
+     }
+    }
+   },
+   "key": {
+    "type": "text",
+    "required": true,
+    "max_chars": 30,
+    "doc": "the key phrase that resolves first and glows ('sabotage was never proven')"
+   },
+   "above": {
+    "type": "text_lines",
+    "required": false,
+    "min": 0,
+    "max": 2,
+    "max_chars": 34,
+    "doc": "optional: 0-2 documented context lines above the key row (≤ 34 characters each)",
+    "split": "none"
+   },
+   "below": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 3,
+    "max_chars": 34,
+    "doc": "1-3 documented context lines below the key row (≤ 34 characters each)",
+    "split": "none"
+   }
+  },
+  "dur": [
+   3.0,
+   5.0
+  ],
+  "dur_default": 4.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+(0)"
+      ],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "decode_text_field",
+     "id": "dec",
+     "t": "=(0)+(0)",
+     "params": {
+      "rows": {
+       "$cat": [
+        {
+         "$map": "above",
+         "each": "{item}"
+        },
+        [
+         "{slot:key}"
+        ],
+        {
+         "$map": "below",
+         "each": "{item}"
+        }
+       ]
+      },
+      "key": "=len_above",
+      "offsets": {
+       "$cat": [
+        {
+         "$map": "above",
+         "each": "=(1-len({item})*0.0219)/2"
+        },
+        [
+         0
+        ],
+        {
+         "$map": "below",
+         "each": "=(1-len({item})*0.0219)/2"
+        }
+       ]
+      },
+      "plate": "{slot:plate.dark}",
+      "plate_bright": 0.8,
+      "color": "{brand:accent}",
+      "key_color": "{brand:accent|lighten:0.25}",
+      "glow": "{brand:accent|darken:0.72}",
+      "font": "{brand:text_font}",
+      "row_alpha": [
+       0.72,
+       0.95
+      ],
+      "bloom": 14,
+      "cap": 0.05,
+      "pitch": 0.12,
+      "cy": "=0.5-(len_below-len_above)*0.06",
+      "resolve": "=min(3.6, (dur)-0.7)",
+      "key_delay": 0.15,
+      "fade_in": "=min(0.7, (dur)*0.2)",
+      "zoom": 1.15,
+      "rows_lock": 0.68,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": []
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.3)",
+    "sound": "digital_blips",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(0.15+0.5*min(3.6, (dur)-0.7))",
+    "sound": "soft_ticks",
+    "db": -20
+   },
+   {
+    "t": "=(0)+(0.15+min(3.6, (dur)-0.7))",
+    "sound": "impact",
+    "db": -12
+   }
+  ],
+  "example": {
+   "plate": "assets/dossier/crash_site_1943.jpg",
+   "key": "sabotage was never proven",
+   "above": [
+    "a Liberator left Gibraltar",
+    "with General Sikorski on board"
+   ],
+   "below": [
+    "it crashed sixteen seconds later",
+    "the controls had jammed"
+   ]
+  },
+  "preview_t": [
+   0.8,
+   2.2,
+   3.85
+  ],
+  "notes": "r04 E (9.07-14.4 s): decode_text_field on the NAC photo of the crash site as a red-black duotone (never on plain black), rows centred and ≤ 34 characters so they stay inside the frame while the field zooms ×1.25, the key row locks fully at key_delay + resolve, context rows lock 68 %. Study r04 §6.7: end on an unresolved decoded line, not a title. Decode only documented statements (r05 §1). Sound: data chirps ~10/s + a high tone over a drone, a hit when the key row locks.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "text_font",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "42fce596bbb0"
+ },
+ {
+  "id": "dossier.evidence_desk",
+  "family": "dossier",
+  "title": "Evidence desk: mid-whip glide onto labelled prints round a framed print that strobes red",
+  "use_when": "Opening an investigation / who they are, what they did, where: the film starts mid-whip and glides over an evidence desk onto three labelled real prints (BUDAPEST 1944 / THEIR PRISON / HIS PASSES) round a central framed print that strobes red.",
+  "slots": {
+   "cards": {
+    "type": "photo",
+    "required": true,
+    "doc": "three real photographs for the labelled prints round the frame (place, prison, document…)",
+    "multiple": true,
+    "min": 3,
+    "max": 3
+   },
+   "labels": {
+    "type": "text_lines",
+    "required": true,
+    "min": 3,
+    "max": 3,
+    "max_chars": 16,
+    "doc": "the three labels, blunt plural nouns in caps ('BUDAPEST 1944', 'THEIR PRISON', 'HIS PASSES')",
+    "split": "none"
+   },
+   "print": {
+    "type": "photo",
+    "required": true,
+    "doc": "the print in the central frame: the place / event the story starts from (it strobes red)"
+   },
+   "desk": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "a desk / table plate seen from above (the library ships a walnut desk)",
+    "default": "assets/dossier/kit/desk_walnut.jpg"
+   },
+   "mat": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/cutting_mat.png",
+    "doc": "the green cutting mat"
+   },
+   "pen": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/pen.png",
+    "doc": "a fountain pen"
+   },
+   "glasses": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/glasses.png",
+    "doc": "round glasses"
+   },
+   "stamp": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/stamp.png",
+    "doc": "a rubber stamp"
+   },
+   "doc": {
+    "type": "document",
+    "required": false,
+    "doc": "optional: a real document lying under the prints (a passport, a pass, a letter)"
+   }
+  },
+  "options": {
+   "strobe": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "the framed print flashes red / tinted / plain in irregular one-pose steps (target marked)"
+   }
+  },
+  "dur": [
+   3.0,
+   4.6
+  ],
+  "dur_default": 3.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [],
+      "vignette": 0.55,
+      "vig_r": 0.45,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.4,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "polaroid_drop",
+     "id": "card",
+     "t": "=(0)+(0)",
+     "params": {
+      "src": "{item}",
+      "label": "{slot:labels.@i}",
+      "at": [
+       "=-20+[-673, 575, 540][i]",
+       "=-120+[-314, -444, 100][i]"
+      ],
+      "w": "=[600, 650, 640][i]",
+      "h": "=[680, 486, 540][i]",
+      "rot": "=[-6, 6, -3][i]",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "bottom": 0.27,
+      "drop": 0.0,
+      "out": "=t0+(0)+(dur)",
+      "order": "=4+i*0.1"
+     },
+     "for_each": "cards"
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame",
+     "t": "=(0)+(0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "entry_whip_blur",
+     "id": "whipin",
+     "t": "=(0)+(0)",
+     "params": {
+      "dir": [
+       0.39,
+       0.92
+      ],
+      "px": 80,
+      "tau": 0.15
+     },
+     "dur": 0.5
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_desk",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 521.5,
+        "y": 903.0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": 0.2,
+        "x": 409.5,
+        "y": 633.0,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 0.84,
+        "x": 136.7,
+        "y": 217.7,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 1.68,
+        "x": -9.8,
+        "y": 41.900000000000006,
+        "zoom": 1.0,
+        "ease": "outQuad"
+       },
+       {
+        "t": 3.36,
+        "x": -20.0,
+        "y": -118.6,
+        "zoom": 1.0,
+        "ease": "outQuad"
+       }
+      ],
+      "creep": {
+       "zoom": 0.012,
+       "x": 4
+      }
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "photo_red_strobe",
+     "id": "strobe",
+     "t": "=(0)+(1.0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "pattern": [
+       "red",
+       "red",
+       "tint",
+       "red",
+       "tint",
+       "photo",
+       "photo",
+       "photo",
+       "red",
+       "red",
+       "photo",
+       "red",
+       "photo",
+       "tint",
+       "red",
+       "red",
+       "red",
+       "photo",
+       "red"
+      ],
+      "step": 0.0667,
+      "red": "{brand:accent|lighten:0.15}"
+     },
+     "when": "=opt_strobe=='yes'"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "desk",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:desk}",
+     "x": 100,
+     "y": 330,
+     "w": 4400,
+     "h": "=4400/{slot:desk.aspect}",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "mat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 1,
+     "dof": false,
+     "src": "{slot:mat}",
+     "x": 60,
+     "y": -330,
+     "w": 1150,
+     "h": "=1150/{slot:mat.aspect}",
+     "rot": 4,
+     "shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 14,
+      "alpha": 0.45
+     },
+     "tags": [
+      "card"
+     ]
+    },
+    {
+     "id": "doc",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 2,
+     "dof": false,
+     "src": "{slot:doc}",
+     "x": -430,
+     "y": 110,
+     "w": 1150,
+     "h": "=1150/{slot:doc.aspect}",
+     "rot": -3,
+     "filter": {
+      "sat": 0.35,
+      "sepia": 0.25,
+      "bright": 0.92
+     },
+     "shadow": {
+      "dx": 0,
+      "dy": 8,
+      "blur": 16,
+      "alpha": 0.55
+     },
+     "tags": [
+      "doc"
+     ]
+    },
+    {
+     "id": "glasses",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:glasses}",
+     "x": -620,
+     "y": 280,
+     "w": 430,
+     "h": "=430/{slot:glasses.aspect}",
+     "rot": -14,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "pen",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:pen}",
+     "x": -140,
+     "y": 320,
+     "w": 110,
+     "h": "=110/{slot:pen.aspect}",
+     "rot": -58,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "stamp",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:stamp}",
+     "x": 180,
+     "y": -550,
+     "w": 150,
+     "h": "=150/{slot:stamp.aspect}",
+     "rot": 20,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "grade",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    },
+    {
+     "id": "string0_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -232.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string0_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -233.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 192.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 191.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string2_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       118.0,
+       -87.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 192.0,
+     "y": 157.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string2_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       118.0,
+       -87.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 191.0,
+     "y": 156.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "print",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 7.3,
+     "dof": false,
+     "src": "{slot:print}",
+     "x": -20,
+     "y": -120,
+     "w": 347.2,
+     "h": 477.2,
+     "focus": [
+      0.6,
+      0.5
+     ],
+     "filter": {
+      "gray": 0.6,
+      "sepia": 0.3,
+      "contrast": 1.05
+     },
+     "tags": [
+      "photo"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:cards}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(1.0)",
+    "sound": "riser",
+    "db": -16
+   },
+   {
+    "t": "=(0)+(1.0)",
+    "sound": "tick",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(1.53)",
+    "sound": "tick",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(2.0)",
+    "sound": "tick",
+    "db": -18
+   }
+  ],
+  "example": {
+   "cards": [
+    "assets/dossier/budapest_1944_queue.jpg",
+    "assets/dossier/lubyanka_1961.jpg",
+    "assets/dossier/schutzpass_1944.jpg"
+   ],
+   "labels": [
+    "BUDAPEST 1944",
+    "THEIR PRISON",
+    "HIS PASSES"
+   ],
+   "print": "assets/dossier/budapest_1944_tank.jpg",
+   "doc": "assets/dossier/wallenberg_passport.jpg"
+  },
+  "example_options": {
+   "strobe": "yes"
+  },
+  "preview_t": [
+   0.3,
+   1.25,
+   3.3
+  ],
+  "notes": "r05 A (0-3.47 s): entry_whip_blur (starts mid-whip, smear decays), the reel's tracked glide (translation only, decelerating over 3.36 s onto the frame), polaroid_drop cards with Bebas-style labels (plural nouns, r05 §6.5), photo_frame_mat = the protagonist's slot (r05 §6.2), red strings from its corners, real document under the cards, kit props (pen, glasses, stamp, cutting mat), photo_red_strobe with the reel's measured pattern, a warm multiply grade (the reel's whites ~150). Sound: a riser from the strobe that stops dead at the next cut (r05 §6.3).",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "64f644534e8c"
+ },
+ {
+  "id": "dossier.tear_to_face",
+  "family": "dossier",
+  "title": "Tear to the face: the framed print is torn away onto the real portrait, S-curve pan",
+  "use_when": "Revealing who was really behind it / the person the place leads to: punched in on a labelled print and a frame on the desk, the frame's context print is torn away from the right onto the person's real portrait while the camera pans onto him.",
+  "slots": {
+   "cards": {
+    "type": "photo",
+    "required": true,
+    "doc": "one real photograph for the labelled print beside the frame",
+    "multiple": true,
+    "min": 1,
+    "max": 1
+   },
+   "labels": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 1,
+    "max_chars": 16,
+    "doc": "its label ('BUDAPEST 1944')",
+    "split": "none"
+   },
+   "print": {
+    "type": "photo",
+    "required": true,
+    "doc": "the context print in the frame that is torn away (a place / event photo)"
+   },
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "doc": "the person's real portrait revealed under it",
+    "face": true
+   },
+   "desk": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "a desk / table plate seen from above (the library ships a walnut desk)",
+    "default": "assets/dossier/kit/desk_walnut.jpg"
+   },
+   "mat": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/cutting_mat.png",
+    "doc": "the green cutting mat"
+   },
+   "pen": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/pen.png",
+    "doc": "a fountain pen"
+   },
+   "glasses": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/glasses.png",
+    "doc": "round glasses"
+   },
+   "stamp": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/stamp.png",
+    "doc": "a rubber stamp"
+   }
+  },
+  "dur": [
+   2.6,
+   4.0
+  ],
+  "dur_default": 3.4,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+(0)"
+      ],
+      "vignette": 0.55,
+      "vig_r": 0.45,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.4,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "polaroid_drop",
+     "id": "card",
+     "t": "=(0)+(0)",
+     "params": {
+      "src": "{item}",
+      "label": "{slot:labels.@i}",
+      "at": [
+       "=-20+[-673, 575, 540][i]",
+       "=-120+[-314, -444, 100][i]"
+      ],
+      "w": "=[600, 650, 640][i]",
+      "h": "=[680, 486, 540][i]",
+      "rot": "=[-6, 6, -3][i]",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "bottom": 0.27,
+      "drop": 0.0,
+      "out": "=t0+(0)+(dur)",
+      "order": "=4+i*0.1"
+     },
+     "for_each": "cards",
+     "when_each": "=i<1"
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame_t",
+     "t": "=(0)+(0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "tear_reveal_swap",
+     "id": "tear",
+     "t": "=(0)+(0.0667)",
+     "params": {
+      "dir": "rtl",
+      "ease": "outCubic",
+      "jag": 4.5,
+      "over": "{slot:print}",
+      "under": "{slot:portrait}",
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "over_focus": [
+       0.62,
+       0.5
+      ],
+      "under_focus": "=[{slot:portrait.fu}, min(0.8, {slot:portrait.fv}+0.08)]",
+      "order": 7.4,
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": 0.8667
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_tear",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -468,
+        "y": -122,
+        "zoom": 1.85,
+        "ease": "hold"
+       },
+       {
+        "t": 0.62,
+        "x": -355,
+        "y": -124,
+        "zoom": 1.855,
+        "ease": "inQuad"
+       },
+       {
+        "t": "=min(3.0, (dur)-0.2)",
+        "x": -93,
+        "y": -128,
+        "zoom": 1.87,
+        "ease": "outCubic"
+       }
+      ],
+      "creep": {
+       "x": 6
+      }
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "desk",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:desk}",
+     "x": 100,
+     "y": 330,
+     "w": 4400,
+     "h": "=4400/{slot:desk.aspect}",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "mat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 1,
+     "dof": false,
+     "src": "{slot:mat}",
+     "x": 60,
+     "y": -330,
+     "w": 1150,
+     "h": "=1150/{slot:mat.aspect}",
+     "rot": 4,
+     "shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 14,
+      "alpha": 0.45
+     },
+     "tags": [
+      "card"
+     ]
+    },
+    {
+     "id": "glasses",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:glasses}",
+     "x": -620,
+     "y": 280,
+     "w": 430,
+     "h": "=430/{slot:glasses.aspect}",
+     "rot": -14,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "pen",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:pen}",
+     "x": -140,
+     "y": 320,
+     "w": 110,
+     "h": "=110/{slot:pen.aspect}",
+     "rot": -58,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "stamp",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:stamp}",
+     "x": 180,
+     "y": -550,
+     "w": 150,
+     "h": "=150/{slot:stamp.aspect}",
+     "rot": 20,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "grade",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    },
+    {
+     "id": "string0_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -232.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string0_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -233.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 192.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 191.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:cards}",
+      "{slot:print}",
+      "{slot:portrait}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.067)",
+    "sound": "paper_tear",
+    "db": -12
+   },
+   {
+    "t": "=(0)+(0.62)",
+    "sound": "whoosh",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(min(2.2, (dur)-0.6))",
+    "sound": "shutter",
+    "db": -20
+   }
+  ],
+  "example": {
+   "cards": [
+    "assets/dossier/budapest_1944_queue.jpg"
+   ],
+   "labels": [
+    "BUDAPEST 1944"
+   ],
+   "print": "assets/dossier/budapest_1944_tank.jpg",
+   "portrait": "assets/dossier/wallenberg_portrait.jpg"
+  },
+  "preview_t": [
+   0.25,
+   0.75,
+   3.2
+  ],
+  "notes": "r05 B (3.47-7.07 s): a hard cut to ×1.85 on BUDAPEST 1944 + the frame, tear_reveal_swap dir rtl outCubic 26 frames (the last strip lingers at the left, yellowed scraps stay top right), the S-curve pan ease-in 0.6 s / ease-out 2.4 s (r05 skills). Sound: the riser before it stops dead into near-silence on the tear (r05 §6.3), two tape rips.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "a74247cd8850"
+ },
+ {
+  "id": "dossier.ink_map",
+  "family": "dossier",
+  "title": "Ink map: black ink bursts from under the frame and IS the map, a red route draws",
+  "use_when": "From the people / evidence to the geography (taken to Moscow, flown to Japan): on the wide desk black ink bursts from under the framed portrait and swallows the desk; inside it is a dark map; a red route draws to the destination.",
+  "slots": {
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "doc": "the person's real portrait in the frame",
+    "face": true
+   },
+   "map": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "a DARK map of the region (light borders on near-black, no labels needed); the route's start sits under the frame"
+   },
+   "cards": {
+    "type": "photo",
+    "required": false,
+    "doc": "optional: up to three real photographs for labelled prints round the frame",
+    "multiple": true,
+    "min": 0,
+    "max": 3
+   },
+   "labels": {
+    "type": "text_lines",
+    "required": false,
+    "min": 0,
+    "max": 3,
+    "max_chars": 16,
+    "doc": "optional: their labels",
+    "split": "none"
+   },
+   "desk": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "a desk / table plate seen from above (the library ships a walnut desk)",
+    "default": "assets/dossier/kit/desk_walnut.jpg"
+   },
+   "mat": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/cutting_mat.png",
+    "doc": "the green cutting mat"
+   },
+   "pen": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/pen.png",
+    "doc": "a fountain pen"
+   },
+   "glasses": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/glasses.png",
+    "doc": "round glasses"
+   },
+   "stamp": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/stamp.png",
+    "doc": "a rubber stamp"
+   }
+  },
+  "options": {
+   "u0": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.42,
+    "doc": "the route's start on the map (x fraction) — it lands under the frame"
+   },
+   "v0": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.64,
+    "doc": "the route's start (y fraction)"
+   },
+   "u1": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.67,
+    "doc": "the destination (x fraction)"
+   },
+   "v1": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.42,
+    "doc": "the destination (y fraction)"
+   },
+   "map_w": {
+    "type": "number",
+    "min": 1600,
+    "max": 4000,
+    "default": 2516,
+    "doc": "the map's width in world px (scale)"
+   }
+  },
+  "dur": [
+   2.6,
+   4.2
+  ],
+  "dur_default": 3.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+(0)"
+      ],
+      "vignette": 0.55,
+      "vig_r": 0.45,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.4,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "polaroid_drop",
+     "id": "card",
+     "t": "=(0)+(0)",
+     "params": {
+      "src": "{item}",
+      "label": "{slot:labels.@i}",
+      "at": [
+       "=-20+[-673, 575, 540][i]",
+       "=-120+[-314, -444, 100][i]"
+      ],
+      "w": "=[600, 650, 640][i]",
+      "h": "=[680, 486, 540][i]",
+      "rot": "=[-6, 6, -3][i]",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "bottom": 0.27,
+      "drop": 0.0,
+      "out": "=t0+(0)+(dur)",
+      "order": "=4+i*0.1"
+     },
+     "for_each": "cards"
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame_i",
+     "t": "=(0)+(0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_ink",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -20,
+        "y": -120,
+        "zoom": 0.74,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur",
+        "zoom": 0.8288,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "ink_morph_map",
+     "id": "ink",
+     "t": "=(0)+(0.45)",
+     "params": {
+      "map": "{slot:map}",
+      "box": [
+       "=(-20-(opt_u0-0.5)*opt_map_w)",
+       "=(-120-(opt_v0-0.5)*(opt_map_w/{slot:map.aspect}))",
+       "=opt_map_w",
+       "=(opt_map_w/{slot:map.aspect})"
+      ],
+      "center": [
+       -20,
+       -60
+      ],
+      "r": 0.5,
+      "splat": 0.72,
+      "spikes": 0,
+      "drops": 18,
+      "halo": 0.7,
+      "map_bright": 1.0,
+      "lobe": [
+       0.2,
+       0.05
+      ],
+      "bristle": {
+       "n": 1500,
+       "clusters": 90,
+       "len": [
+        40,
+        260
+       ],
+       "w": [
+        1.4,
+        5.0
+       ],
+       "alpha": [
+        0.4,
+        0.95
+       ],
+       "color": "#080604"
+      },
+      "cam": {
+       "$range": "=int((dur)*30)+3",
+       "each": "=[t0+(0)+i/30, -20, -120, 0.74*(1+0.12*min(1, i/30/(dur)))]"
+      },
+      "order": 6.1,
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "desk",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:desk}",
+     "x": 100,
+     "y": 330,
+     "w": 4400,
+     "h": "=4400/{slot:desk.aspect}",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "mat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 1,
+     "dof": false,
+     "src": "{slot:mat}",
+     "x": 60,
+     "y": -330,
+     "w": 1150,
+     "h": "=1150/{slot:mat.aspect}",
+     "rot": 4,
+     "shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 14,
+      "alpha": 0.45
+     },
+     "tags": [
+      "card"
+     ]
+    },
+    {
+     "id": "glasses",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:glasses}",
+     "x": -620,
+     "y": 280,
+     "w": 430,
+     "h": "=430/{slot:glasses.aspect}",
+     "rot": -14,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "pen",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:pen}",
+     "x": -140,
+     "y": 320,
+     "w": 110,
+     "h": "=110/{slot:pen.aspect}",
+     "rot": -58,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "stamp",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:stamp}",
+     "x": 180,
+     "y": -550,
+     "w": 150,
+     "h": "=150/{slot:stamp.aspect}",
+     "rot": 20,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "grade",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    },
+    {
+     "id": "route_glow",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(1.0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.2,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       "=((opt_u1-opt_u0)*opt_map_w)",
+       "=((opt_v1-opt_v0)*(opt_map_w/{slot:map.aspect}))"
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -20,
+     "y": -120,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.2|alpha:0.35}",
+     "lw": 10,
+     "keys": {
+      "progress": [
+       [
+        "=t0+(0)+(1.0)",
+        0
+       ],
+       [
+        "=t0+(0)+(1.8)",
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     "tags": [
+      "map",
+      "fx"
+     ]
+    },
+    {
+     "id": "route",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(1.0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.25,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       "=((opt_u1-opt_u0)*opt_map_w)",
+       "=((opt_v1-opt_v0)*(opt_map_w/{slot:map.aspect}))"
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -20,
+     "y": -120,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.2}",
+     "lw": 3.4,
+     "keys": {
+      "progress": [
+       [
+        "=t0+(0)+(1.0)",
+        0
+       ],
+       [
+        "=t0+(0)+(1.8)",
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     "tags": [
+      "map",
+      "fx"
+     ]
+    },
+    {
+     "id": "route_dot",
+     "kind": "circle",
+     "z": 1,
+     "in": "=t0+(0)+(1.75)",
+     "out": "=t0+(0)+(dur)",
+     "order": 6.3,
+     "dof": false,
+     "x": "=-20+((opt_u1-opt_u0)*opt_map_w)",
+     "y": "=-120+((opt_v1-opt_v0)*(opt_map_w/{slot:map.aspect}))",
+     "w": 16,
+     "h": 16,
+     "fill": "{brand:accent|lighten:0.2}",
+     "tags": [
+      "map"
+     ]
+    },
+    {
+     "id": "in_frame",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 7.3,
+     "dof": false,
+     "src": "{slot:portrait}",
+     "x": -20,
+     "y": -120,
+     "w": 347.2,
+     "h": 477.2,
+     "focus": "=[{slot:portrait.fu}, min(0.8, {slot:portrait.fv}+0.08)]",
+     "filter": {
+      "gray": 0.4,
+      "sepia": 0.25,
+      "contrast": 1.06
+     },
+     "tags": [
+      "photo"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:cards}",
+      "{slot:map}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.45)",
+    "sound": "boom",
+    "db": -8
+   },
+   {
+    "t": "=(0)+(1.0)",
+    "sound": "marker",
+    "db": -16
+   },
+   {
+    "t": "=(0)+(1.75)",
+    "sound": "shutter",
+    "db": -18
+   }
+  ],
+  "example": {
+   "portrait": "assets/dossier/wallenberg_portrait.jpg",
+   "map": "assets/dossier/map_europe_dark.jpg",
+   "cards": [
+    "assets/dossier/budapest_1944_queue.jpg",
+    "assets/dossier/lubyanka_1961.jpg",
+    "assets/dossier/schutzpass_1944.jpg"
+   ],
+   "labels": [
+    "BUDAPEST 1944",
+    "THEIR PRISON",
+    "HIS PASSES"
+   ]
+  },
+  "example_options": {
+   "u0": 0.4195,
+   "v0": 0.6372,
+   "u1": 0.6706,
+   "v1": 0.423,
+   "map_w": 2516
+  },
+  "preview_t": [
+   0.3,
+   0.9,
+   2.6
+  ],
+  "notes": "r05 C (7.07-10.2 s): punch-out to the wide desk (×0.74), ink_morph_map splats at 72 % of its area on one pose, grows over ~10 frames, creeps; bristle = 1500 clustered radial hairs + drops, halo; a WORLD layer glued to the view (cam list = the template's own camera) so the frame stays on top (r05 §6.4: the ink IS the map). The route draws 0.8 s inOutSine, a dot pops at the destination. Sound: sub-boom peaking on the splat, liquid swoosh, marker on the route, shutter tick on the dot.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.03
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "8455f9fe257f"
+ },
+ {
+  "id": "dossier.vanish_decode",
+  "family": "dossier",
+  "title": "Vanish + decode: the portrait tints red and breaks up out of its frame, the closing words decode inside it",
+  "use_when": "His fate / disappeared / never came back / erased: on a dark map the person's real portrait in its frame tints red and breaks up, the frame stays as an empty window, the closing words decode stacked inside it while the camera pushes in.",
+  "slots": {
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "doc": "the person's real portrait",
+    "face": true
+   },
+   "map": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the dark map or place under the frame (it shows through the empty window)"
+   },
+   "words": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 4,
+    "max_chars": 7,
+    "doc": "the closing words stacked in the frame, 2-4 short documented words ('HE', 'NEVER', 'CAME', 'BACK')"
+   }
+  },
+  "dur": [
+   3.0,
+   5.0
+  ],
+  "dur_default": 3.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+(0)"
+      ],
+      "vignette": 0.5,
+      "vig_r": 0.45,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.2,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame_v",
+     "t": "=(0)+(0)",
+     "params": {
+      "rect": [
+       0,
+       0,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(0)+(dur)"
+     }
+    },
+    {
+     "skill": "empty_frame_vanish",
+     "id": "vanish",
+     "t": "=(0)+(0.6)",
+     "params": {
+      "tint_dur": 0.1,
+      "src": "{slot:portrait}",
+      "rect": [
+       0,
+       0,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "focus": "=[{slot:portrait.fu}, min(0.8, {slot:portrait.fv}+0.08)]",
+      "tint": "{brand:accent|darken:0.1}",
+      "order": 7.4
+     },
+     "dur": 0.47
+    },
+    {
+     "skill": "decode_text_field",
+     "id": "dec_stack",
+     "t": "=(0)+(1.1)",
+     "params": {
+      "rows": [
+       "x"
+      ],
+      "order": 7.6,
+      "out": "=t0+(0)+(dur)",
+      "stack": {
+       "rect": [
+        0,
+        0,
+        343.2,
+        473.2
+       ],
+       "lines": "{slot:words.upper}",
+       "font": "{brand:display_font}",
+       "weight": 500,
+       "leading": 0.92,
+       "fill": 0.95,
+       "lock_times": {
+        "$map": "words",
+        "each": "=[0.13, 1.1, 1.55, 0.7][i]*clamp(((dur)-1.6)/2.2, 0.45, 1.2)"
+       },
+       "jitter": 4,
+       "squeeze": 0.72,
+       "color": "{brand:accent|lighten:0.1}",
+       "bloom": 12,
+       "bloom_color": "{brand:accent|lighten:0.25}",
+       "interior": "{brand:accent|darken:0.85|alpha:0.55}"
+      }
+     },
+     "dur": "=(dur)-1.1"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_van",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 0.9,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur",
+        "zoom": 1.45,
+        "ease": "outCubic"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "map_ground",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:map}",
+     "x": 0,
+     "y": 0,
+     "w": "=max(2300, 1300*{slot:map.aspect})",
+     "h": "=max(2300, 1300*{slot:map.aspect})/{slot:map.aspect}",
+     "filter": {
+      "bright": 0.85
+     },
+     "tags": [
+      "plate",
+      "map"
+     ]
+    },
+    {
+     "id": "portrait_hold",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(0.62)",
+     "order": 7.3,
+     "dof": false,
+     "src": "{slot:portrait}",
+     "x": 0,
+     "y": 0,
+     "w": 347.2,
+     "h": 477.2,
+     "focus": "=[{slot:portrait.fu}, min(0.8, {slot:portrait.fv}+0.08)]",
+     "filter": {
+      "gray": 0.4,
+      "sepia": 0.25,
+      "contrast": 1.06
+     },
+     "tags": [
+      "photo"
+     ]
+    },
+    {
+     "id": "grade_v",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:portrait}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0.6)",
+    "sound": "reverse_whoosh",
+    "db": -14
+   },
+   {
+    "t": "=(0)+(1.1)",
+    "sound": "digital_blips",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(1.1+1.6*clamp(((dur)-1.6)/2.2, 0.45, 1.2))",
+    "sound": "impact",
+    "db": -12
+   }
+  ],
+  "example": {
+   "portrait": "assets/dossier/wallenberg_portrait.jpg",
+   "map": "assets/dossier/map_europe_dark.jpg",
+   "words": [
+    "HE",
+    "NEVER",
+    "CAME",
+    "BACK"
+   ]
+  },
+  "preview_t": [
+   0.3,
+   0.85,
+   3.6
+  ],
+  "notes": "r05 D (10.2-15 s): empty_frame_vanish (red tint 0.1 s, then a noise-threshold break-up, not an even fade), decode_text_field `stack` in the window (condensed caps squeezed to 0.72, lock times of the reel scaled to the length), an ease-out push-in (r05: 17 % → 35 % of the width). Study r05 §6.6: end on decoded text inside the empty frame; decode only documented statements (§1). Sound: low swell + reverse on the vanish, decode ticks only while letters scramble, an impact on the last lock.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.03
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "388d40f6e3ac"
+ },
+ {
+  "id": "dossier.glitch_reframe",
+  "family": "dossier",
+  "title": "Glitch reframe: slivers tremble, a 4-frame corrupted-file cut snaps to the face",
+  "use_when": "A second beat on the same real photograph (the man in the crowd, the face on the document): the grey print creeps, slivers of it jump sideways with colour fringes, a 4-frame glitch cut snaps to a close framing on the face.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real photograph with the person in it (the library prints it grey; the punch-in lands on the detected face)",
+    "face": true,
+    "variants": {
+     "grey": "grey_print"
+    }
+   }
+  },
+  "dur": [
+   1.6,
+   2.6
+  ],
+  "dur_default": 2.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+((dur)*0.55)"
+      ],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "glitch_blocks",
+     "id": "gblocks_r",
+     "t": "=(0)+((dur)*0.55-0.22)",
+     "params": {
+      "times": [
+       "=t0+(0)+((dur)*0.55-0.2)",
+       "=t0+(0)+((dur)*0.55-0.1333)",
+       "=t0+(0)+((dur)*0.55-0.0667)"
+      ],
+      "area": [
+       0.25,
+       0.15,
+       0.75,
+       0.6
+      ],
+      "seed": 5
+     },
+     "dur": 0.2
+    },
+    {
+     "skill": "glitch_cut",
+     "id": "gcut_r",
+     "t": "=(0)+((dur)*0.55)",
+     "params": {
+      "frames": 4,
+      "seed": 9
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_gr",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.04,
+        "ease": "hold"
+       },
+       {
+        "t": "=(dur)*0.55-0.002",
+        "x": 14,
+        "zoom": 1.08,
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur)*0.55+0.1333",
+        "x": "=((({slot:photo.fu})-0.5)*(max(2074, 1167*{slot:photo.aspect})))",
+        "y": "=((({slot:photo.fv})-0.5)*((max(2074, 1167*{slot:photo.aspect}))/{slot:photo.aspect}))+30",
+        "zoom": 1.7,
+        "ease": "hold"
+       }
+      ],
+      "creep": {
+       "zoom": 0.03,
+       "x": 12
+      }
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "photo_gr",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:photo.grey}",
+     "x": 0,
+     "y": 0,
+     "w": "=max(2074, 1167*{slot:photo.aspect})",
+     "h": "=((max(2074, 1167*{slot:photo.aspect}))/{slot:photo.aspect})",
+     "tags": [
+      "plate",
+      "photo"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [
+   {
+    "t": "=(0)+((dur)*0.55)",
+    "sound": "impact",
+    "db": -16
+   }
+  ],
+  "example": {
+   "photo": "assets/dossier/sikorski_gibraltar.jpg"
+  },
+  "preview_t": [
+   0.4,
+   0.95,
+   1.8
+  ],
+  "notes": "r04 1.6-2.12 s: glitch_blocks (slivers + cyan / orange fringes, one pose each, three bursts) then glitch_cut (mosaic band, dot screen, chroma smear, dark blocks). Study r04 §6.6: glitch cuts reframe ONE asset; whip cuts change assets.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "6f661fbee352"
+ },
+ {
+  "id": "dossier.year_behind",
+  "family": "dossier",
+  "title": "Year behind: huge grey digits pop beside the face, a red caption types",
+  "use_when": "A date on a person (the year it happened, the year he took power): beside his real grey portrait the year pops on huge in grey condensed digits one per pose, a short red caption types under it.",
+  "slots": {
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "face": true,
+    "face_crop": {
+     "aspect": 0.8,
+     "h": 3.4,
+     "dy": 0.8
+    },
+    "doc": "a real portrait photograph of the person (head and shoulders or more); the library cuts a 4:5 frame round the face, prints it grey and makes the split-tone and negative copies",
+    "variants": {
+     "grey": {
+      "stops": [
+       [
+        0.0,
+        "#0C0C0C"
+       ],
+       [
+        1.0,
+        "#E8E8E8"
+       ]
+      ],
+      "fade": {
+       "left": 0.14,
+       "right": 0.2
+      }
+     }
+    }
+   },
+   "year": {
+    "type": "text",
+    "required": true,
+    "max_chars": 5,
+    "doc": "the year / date as digits ('1943')"
+   },
+   "caption": {
+    "type": "text",
+    "required": false,
+    "max_chars": 22,
+    "doc": "optional: what happened, typed small ('GIBRALTAR · 4 JULY')"
+   }
+  },
+  "dur": [
+   2.2,
+   3.6
+  ],
+  "dur_default": 2.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "giant_letters_behind",
+     "id": "year",
+     "t": "=(0)+(0.35)",
+     "params": {
+      "text": "{slot:year.upper}",
+      "font": "{brand:display_font}",
+      "x0": 0.575,
+      "x1": 0.94,
+      "cy": 0.48,
+      "cap": 0.56,
+      "xscale": 0.62,
+      "color": "{brand:ink|darken:0.35}",
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=(dur)-0.35"
+    },
+    {
+     "skill": "typed_fact_lines",
+     "id": "cap",
+     "t": "=(0)+(1.0)",
+     "params": {
+      "lines": [
+       "{slot:caption.upper}"
+      ],
+      "at": [
+       0.585,
+       0.8
+      ],
+      "align": "left",
+      "font": "{brand:text_font}",
+      "size": 54,
+      "color": "{brand:accent|lighten:0.2}",
+      "cps": 24,
+      "out": "=t0+(0)+(dur)",
+      "order": 12
+     },
+     "when": "caption"
+    },
+    {
+     "skill": "glitch_blocks",
+     "id": "gb_y",
+     "t": "=(0)+((dur)-0.5)",
+     "params": {
+      "area": [
+       0.25,
+       0.15,
+       0.6,
+       0.6
+      ],
+      "seed": 13
+     },
+     "dur": 0.2
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_y",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur",
+        "x": 24,
+        "y": -6,
+        "zoom": 1.05,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "portrait_fill",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": -0.05,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=0.35*((-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2)",
+     "y": 0,
+     "w": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))",
+     "h": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))/{slot:portrait.aspect}",
+     "blur": 30,
+     "filter": {
+      "bright": 0.42,
+      "contrast": 0.9
+     },
+     "tags": [
+      "plate",
+      "fill"
+     ]
+    },
+    {
+     "id": "portrait_print",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.0,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2",
+     "y": "=min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh})))+(max(1180, 648/{slot:portrait.fh}))/2",
+     "w": "=(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}",
+     "h": "=max(1180, 648/{slot:portrait.fh})",
+     "tags": [
+      "plate",
+      "photo",
+      "portrait"
+     ]
+    },
+    {
+     "id": "dim_y",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.5,
+     "dof": false,
+     "color": "#000000",
+     "alpha": 0.2,
+     "tags": [
+      "fx"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [],
+  "example": {
+   "portrait": "assets/dossier/sikorski_portrait.jpg",
+   "year": "1943",
+   "caption": "GIBRALTAR · 4 JULY"
+  },
+  "preview_t": [
+   0.4,
+   1.3,
+   2.6
+  ],
+  "notes": "r04 2.8 s: giant_letters_behind (screen blend, 60 %, one letter per pose in random order, one flicker) as the date beat; typed_fact_lines (r10: facts are typed, red = the event caption). Study r04 §6.3: the giant initials / year sit behind as texture.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "e35ad7b68f28"
+ },
+ {
+  "id": "dossier.question_box",
+  "family": "dossier",
+  "title": "Question box: the hook lands word by word in a red label beside a grey portrait",
+  "use_when": "A mystery question about a person without the full fracture (Why did he return? Who sent him?): over his creeping grey portrait the question opens in a red label box word by word on the hits, optional initials huge behind.",
+  "slots": {
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "face": true,
+    "face_crop": {
+     "aspect": 0.8,
+     "h": 3.4,
+     "dy": 0.8
+    },
+    "doc": "a real portrait photograph of the person (head and shoulders or more); the library cuts a 4:5 frame round the face, prints it grey and makes the split-tone and negative copies",
+    "variants": {
+     "grey": {
+      "stops": [
+       [
+        0.0,
+        "#0C0C0C"
+       ],
+       [
+        1.0,
+        "#E8E8E8"
+       ]
+      ],
+      "fade": {
+       "left": 0.14,
+       "right": 0.2
+      }
+     }
+    }
+   },
+   "hook": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 3,
+    "max_chars": 10,
+    "doc": "the question, 1-3 words, one per hit ('Who', 'Sent', 'Him?')"
+   },
+   "letters": {
+    "type": "text",
+    "required": false,
+    "max_chars": 5,
+    "doc": "optional: initials / a year behind"
+   }
+  },
+  "dur": [
+   2.0,
+   3.4
+  ],
+  "dur_default": 2.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "giant_letters_behind",
+     "id": "letters_q",
+     "t": "=(0)+(0.3)",
+     "params": {
+      "text": "{slot:letters.upper}",
+      "font": "{brand:display_font}",
+      "x0": 0.575,
+      "x1": 0.94,
+      "cy": 0.5,
+      "cap": 0.56,
+      "xscale": 0.62,
+      "color": "{brand:ink|darken:0.35}",
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=(dur)-0.3",
+     "when": "letters"
+    },
+    {
+     "skill": "word_label_box",
+     "id": "label_q",
+     "t": "=(0)+(0.55)",
+     "params": {
+      "words": "{slot:hook}",
+      "times": {
+       "$map": "hook",
+       "each": "=t0+(0)+0.62+i*clamp(((dur)-1.4)/max(1,len_hook), 0.3, 0.6)"
+      },
+      "x": "=min(0.53, 0.95-({slot:hook.joined.n}*0.0185+0.03))",
+      "y": 0.505,
+      "font": "{brand:text_font}",
+      "cap_h": 0.042,
+      "color": "{brand:ink}",
+      "box": "{brand:accent}",
+      "glow": "{brand:accent|lighten:0.25}",
+      "out": "=t0+(0)+(dur)"
+     },
+     "dur": "=(dur)-0.55"
+    },
+    {
+     "skill": "glitch_blocks",
+     "id": "gb_q",
+     "t": "=(0)+((dur)-0.45)",
+     "params": {
+      "area": [
+       0.3,
+       0.12,
+       0.62,
+       0.55
+      ],
+      "seed": 17
+     },
+     "dur": 0.2
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_q",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -10,
+        "y": 10,
+        "zoom": 1.03,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur",
+        "x": 26,
+        "y": 0,
+        "zoom": 1.08,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "portrait_fill",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": -0.05,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=0.35*((-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2)",
+     "y": 0,
+     "w": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))",
+     "h": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))/{slot:portrait.aspect}",
+     "blur": 30,
+     "filter": {
+      "bright": 0.42,
+      "contrast": 0.9
+     },
+     "tags": [
+      "plate",
+      "fill"
+     ]
+    },
+    {
+     "id": "portrait_print",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.0,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2",
+     "y": "=min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh})))+(max(1180, 648/{slot:portrait.fh}))/2",
+     "w": "=(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}",
+     "h": "=max(1180, 648/{slot:portrait.fh})",
+     "tags": [
+      "plate",
+      "photo",
+      "portrait"
+     ]
+    },
+    {
+     "id": "dim_q",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0.5,
+     "dof": false,
+     "color": "#000000",
+     "alpha": 0.22,
+     "tags": [
+      "fx"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {}
+  },
+  "sfx": [],
+  "example": {
+   "portrait": "assets/dossier/wallenberg_portrait.jpg",
+   "hook": [
+    "Who",
+    "Took",
+    "Him?"
+   ],
+   "letters": "RW"
+  },
+  "preview_t": [
+   0.45,
+   1.25,
+   2.4
+  ],
+  "notes": "r04 3.28-4.40 s without the fracture: word_label_box (a red sliver opens, words fade in from a 6 px blur on the hits, the box grows ease-out over 3 frames, pink-red glow) — the cheap hook variant (no split-tone copies).",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "e615031aab8a"
+ },
+ {
+  "id": "dossier.polaroid_labels",
+  "family": "dossier",
+  "title": "Labelled prints: two to four real photos drop on the desk one per beat with blunt labels",
+  "use_when": "Categorising evidence / a short list (who they are, their flag, their connections): two to four real photographs drop onto an evidence desk one per beat as warm polaroid prints with blunt condensed labels in their bottom margin.",
+  "slots": {
+   "photos": {
+    "type": "photo",
+    "required": true,
+    "doc": "2-4 real photographs, one per label",
+    "multiple": true,
+    "min": 2,
+    "max": 4
+   },
+   "labels": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 4,
+    "max_chars": 16,
+    "doc": "one label per photo, blunt plural nouns in caps ('SMUGGLERS', 'THEIR FLAG', 'THEIR CONNECTION')",
+    "split": "none"
+   },
+   "desk": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "a desk / table plate seen from above (the library ships a walnut desk)",
+    "default": "assets/dossier/kit/desk_walnut.jpg"
+   }
+  },
+  "dur": [
+   2.6,
+   4.2
+  ],
+  "dur_default": 3.2,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [],
+      "vignette": 0.5,
+      "vig_r": 0.45,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.3,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "polaroid_drop",
+     "id": "pol",
+     "t": "=(0)+(0.1+i*clamp((dur-1.2)/4, 0.32, 0.55))",
+     "params": {
+      "src": "{item}",
+      "label": "{slot:labels.@i}",
+      "at": "=[[[-360,0],[360,10]],[[-600,-10],[0,30],[600,-20]],[[-700,-30],[-235,30],[235,-35],[700,25]]][n-2][i]",
+      "w": "=[620,560,470][n-2]",
+      "h": "=[720,650,550][n-2]",
+      "rot": "=[-5,4,-3,5][i]",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "bottom": 0.27,
+      "drop": 0.24,
+      "out": "=t0+(0)+(dur)",
+      "order": "=4+i*0.1"
+     },
+     "for_each": "photos"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_pol",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -70,
+        "y": 20,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur",
+        "x": 60,
+        "y": -10,
+        "zoom": 1.045,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "desk_p",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:desk}",
+     "x": 0,
+     "y": 0,
+     "w": 3800,
+     "h": "=3800/{slot:desk.aspect}",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "grade_p",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:photos}"
+     ]
+    }
+   }
+  },
+  "sfx": [],
+  "example": {
+   "photos": [
+    "assets/dossier/budapest_1944_queue.jpg",
+    "assets/dossier/lubyanka_1961.jpg",
+    "assets/dossier/schutzpass_1944.jpg"
+   ],
+   "labels": [
+    "BUDAPEST 1944",
+    "THEIR PRISON",
+    "HIS PASSES"
+   ]
+  },
+  "preview_t": [
+   0.5,
+   1.4,
+   3.0
+  ],
+  "notes": "r05 labels (§6.5: blunt plural nouns in bold condensed caps) with polaroid_drop drop 0.24 (scale 1.15 → 1 with a small bounce, a paper whoosh) one per beat, a slow glide (r05 §6.1: camera moves replace edits).",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "0b262ba8ad3c"
+ },
+ {
+  "id": "dossier.x_r04_teaser",
+  "family": "dossier",
+  "title": "r04 teaser: detail reveal → fracture + year + question → front page flies in → marked, flushed, brushed",
+  "use_when": "A whole cold open on one contested person (8-10 s): reveal from a detail of his portrait, the face fractures with the year behind and the question, a whip to the real front page that announced it, the headline marked, flushed red and brushed.",
+  "slots": {
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "face": true,
+    "face_crop": {
+     "aspect": 0.8,
+     "h": 3.4,
+     "dy": 0.8
+    },
+    "doc": "a real portrait photograph of the person (head and shoulders or more); the library cuts a 4:5 frame round the face, prints it grey and makes the split-tone and negative copies",
+    "variants": {
+     "grey": {
+      "stops": [
+       [
+        0.0,
+        "#0C0C0C"
+       ],
+       [
+        1.0,
+        "#E8E8E8"
+       ]
+      ],
+      "fade": {
+       "left": 0.14,
+       "right": 0.2
+      }
+     },
+     "cyan": {
+      "stops": [
+       [
+        0,
+        "{brand:accent2|darken:0.83}"
+       ],
+       [
+        1,
+        "{brand:accent2}"
+       ]
+      ]
+     },
+     "red": {
+      "stops": [
+       [
+        0,
+        "{brand:accent|darken:0.8}"
+       ],
+       [
+        1,
+        "{brand:accent|lighten:0.15}"
+       ]
+      ]
+     },
+     "neg": {
+      "stops": [
+       [
+        0,
+        "{brand:accent2|lighten:0.86}"
+       ],
+       [
+        0.93,
+        "#0E1618"
+       ],
+       [
+        1,
+        "#0E1618"
+       ]
+      ]
+     }
+    }
+   },
+   "hook": {
+    "type": "text_lines",
+    "required": true,
+    "min": 1,
+    "max": 3,
+    "max_chars": 10,
+    "doc": "the question, 1-3 words ('Accident', 'or', 'Sabotage?')"
+   },
+   "letters": {
+    "type": "text",
+    "required": false,
+    "max_chars": 5,
+    "doc": "optional: initials / the year behind the face"
+   },
+   "page": {
+    "type": "document",
+    "required": true,
+    "doc": "a REAL newspaper front page / printed page (scan or photo of the sheet, any aspect) that carries the news of the beat"
+   },
+   "place": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real photograph behind the page: the person or the place of the story (shown dimmed, desaturated)"
+   },
+   "clip": {
+    "type": "document",
+    "required": false,
+    "doc": "optional: a second real clipping under the page"
+   }
+  },
+  "options": {
+   "head_u": {
+    "type": "number",
+    "min": 0.1,
+    "max": 0.9,
+    "default": 0.5,
+    "doc": "the headline's centre on the page: x (0-1)"
+   },
+   "head_v": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.9,
+    "default": 0.2,
+    "doc": "the headline's centre on the page: y (0-1, front pages ~0.12-0.3)"
+   },
+   "head_w": {
+    "type": "number",
+    "min": 0.2,
+    "max": 1.0,
+    "default": 0.75,
+    "doc": "the headline's width (fraction of the page width)"
+   },
+   "head_h": {
+    "type": "number",
+    "min": 0.04,
+    "max": 0.4,
+    "default": 0.12,
+    "doc": "the headline's height (fraction of the page height)"
+   },
+   "slash": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "the marker's stroke continues as a slash across the headline's key word"
+   },
+   "detail": {
+    "values": [
+     "chest",
+     "collar",
+     "hands"
+    ],
+    "default": "chest",
+    "doc": "where the reveal starts on the photo"
+   }
+  },
+  "dur": [
+   7.6,
+   10.0
+  ],
+  "dur_default": 8.6,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+((dur*0.22)-0.4)",
+       "=t0+(dur*0.53)+(1.4)",
+       "=t0+(dur*0.70)+(0)"
+      ],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "mirror_tile_reveal",
+     "id": "reveal",
+     "t": "=(0)+(0)",
+     "params": {
+      "src": "{slot:portrait.grey}",
+      "box": "=[(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}), min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh}))), (max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}, max(1180, 648/{slot:portrait.fh})]",
+      "mirror": [],
+      "detail": "=[{slot:portrait.fu}+(0.18 if opt_detail=='chest' else (0.05 if opt_detail=='collar' else 0.0))*{slot:portrait.fw}, min(0.93, {slot:portrait.fv}+(1.55 if opt_detail=='chest' else (0.95 if opt_detail=='collar' else 2.4))*{slot:portrait.fh})]",
+      "zoom_from": 3.6,
+      "to": [
+       0,
+       30
+      ],
+      "zoom_to": 0.92,
+      "tau": 0.3,
+      "tau_pan": 0.42,
+      "out": "=t0+(0)+(dur*0.22)",
+      "order": 0
+     },
+     "dur": "=min(1.95, (dur*0.22)-0.62)"
+    },
+    {
+     "skill": "glitch_blocks",
+     "id": "gblocks",
+     "t": "=(0)+((dur*0.22)-0.4-0.22)",
+     "params": {
+      "times": [
+       "=t0+(0)+((dur*0.22)-0.4-0.2)",
+       "=t0+(0)+((dur*0.22)-0.4-0.1333)",
+       "=t0+(0)+((dur*0.22)-0.4-0.0667)"
+      ],
+      "area": [
+       0.3,
+       0.12,
+       0.62,
+       0.55
+      ],
+      "seed": 7
+     },
+     "dur": 0.2
+    },
+    {
+     "skill": "glitch_cut",
+     "id": "gcut",
+     "t": "=(0)+((dur*0.22)-0.4)",
+     "params": {
+      "frames": 4,
+      "seed": 3
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_reveal",
+     "t": "=(0)+(min(1.95, (dur*0.22)-0.62))",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 30,
+        "zoom": 0.92,
+        "ease": "linear"
+       },
+       {
+        "t": "=((dur*0.22)-0.4)-(min(1.95, (dur*0.22)-0.62))-0.002",
+        "x": 8,
+        "y": 30,
+        "zoom": 0.94,
+        "ease": "linear"
+       },
+       {
+        "t": "=((dur*0.22)-0.4)-(min(1.95, (dur*0.22)-0.62))+0.1333",
+        "x": -140,
+        "y": -50,
+        "zoom": 1.2,
+        "ease": "hold"
+       }
+      ],
+      "creep": {
+       "zoom": 0.03,
+       "x": 10
+      }
+     },
+     "dur": "=(dur*0.22)-(min(1.95, (dur*0.22)-0.62))"
+    },
+    {
+     "skill": "portrait_fracture",
+     "id": "frac",
+     "t": "=(dur*0.22)+(0.25)",
+     "params": {
+      "cyan": "{slot:portrait.cyan}",
+      "red": "{slot:portrait.red}",
+      "box": "=[(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}), min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh}))), (max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}, max(1180, 648/{slot:portrait.fh})]",
+      "strips": [
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(-0.468)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(-0.8)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.274)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(-0.385)*{slot:portrait.fh})]",
+        "at": 0.0,
+        "scale": 1.18,
+        "split": 0.48
+       },
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(0.133)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(-0.513)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.627)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(-0.161)*{slot:portrait.fh})]",
+        "at": 0.0,
+        "scale": 1.12,
+        "split": 0.5,
+        "left": "red"
+       },
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(-0.221)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(0.126)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.451)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(0.382)*{slot:portrait.fh})]",
+        "at": 0.8667,
+        "scale": 1.2,
+        "split": 0.55,
+        "left": "red"
+       },
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(-0.362)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(0.382)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.557)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(0.798)*{slot:portrait.fh})]",
+        "at": 0.8667,
+        "scale": 1.12,
+        "split": 0.42
+       },
+       {
+        "r": "=[max(0.0,{slot:portrait.fu}+(-0.645)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(-0.225)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(-0.362)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(0.288)*{slot:portrait.fh})]",
+        "at": 0.9333,
+        "scale": 1.25,
+        "split": 0.5,
+        "left": "red"
+       }
+      ],
+      "out": "=t0+(dur*0.22)+(dur*0.31)",
+      "seed": 3
+     },
+     "dur": "=(dur*0.31)-0.25"
+    },
+    {
+     "skill": "giant_letters_behind",
+     "id": "letters",
+     "t": "=(dur*0.22)+(0.65)",
+     "params": {
+      "text": "{slot:letters.upper}",
+      "font": "{brand:display_font}",
+      "x0": 0.575,
+      "x1": 0.94,
+      "cy": 0.5,
+      "cap": 0.56,
+      "xscale": 0.62,
+      "color": "{brand:ink|darken:0.35}",
+      "out": "=t0+(dur*0.22)+(dur*0.31)"
+     },
+     "dur": "=(dur*0.31)-0.65",
+     "when": "letters"
+    },
+    {
+     "skill": "negative_window",
+     "id": "negw",
+     "t": "=(dur*0.22)+(0.72)",
+     "params": {
+      "neg": "{slot:portrait.neg}",
+      "box": "=[(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}), min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh}))), (max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}, max(1180, 648/{slot:portrait.fh})]",
+      "r": "=[max(0.0,{slot:portrait.fu}+(-0.398)*{slot:portrait.fw}), max(0.0,{slot:portrait.fv}+(-0.385)*{slot:portrait.fh}), min(1.0,{slot:portrait.fu}+(0.309)*{slot:portrait.fw}), min(1.0,{slot:portrait.fv}+(0.318)*{slot:portrait.fh})]",
+      "out": "=t0+(dur*0.22)+(dur*0.31)"
+     },
+     "dur": "=(dur*0.31)-0.72"
+    },
+    {
+     "skill": "word_label_box",
+     "id": "label",
+     "t": "=(dur*0.22)+(1.0)",
+     "params": {
+      "words": "{slot:hook}",
+      "times": {
+       "$map": "hook",
+       "each": "=t0+(dur*0.22)+1.08+i*clamp(((dur*0.31)-1.95)/max(1,len_hook), 0.3, 0.62)"
+      },
+      "x": "=min(0.53, 0.95-({slot:hook.joined.n}*0.0185+0.03))",
+      "y": 0.505,
+      "font": "{brand:text_font}",
+      "cap_h": 0.042,
+      "color": "{brand:ink}",
+      "box": "{brand:accent}",
+      "glow": "{brand:accent|lighten:0.25}",
+      "out": "=t0+(dur*0.22)+(dur*0.31)"
+     },
+     "dur": "=(dur*0.31)-1.0"
+    },
+    {
+     "skill": "glitch_blocks",
+     "id": "gblocks_b",
+     "t": "=(dur*0.22)+((dur*0.31)-0.78)",
+     "params": {
+      "area": [
+       0.3,
+       0.12,
+       0.62,
+       0.55
+      ],
+      "seed": 11
+     },
+     "dur": 0.2,
+     "when": "=(dur*0.31)>=3.6"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_frac",
+     "t": "=(dur*0.22)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": "=(dur*0.31)-0.3",
+        "x": "=21*(dur*0.31)",
+        "zoom": "=1+0.012*(dur*0.31)",
+        "ease": "linear"
+       },
+       {
+        "t": "=(dur*0.31)-0.01",
+        "y": -150,
+        "ease": "inCubic"
+       }
+      ]
+     },
+     "dur": "=dur*0.31"
+    },
+    {
+     "skill": "whip_blur_exit",
+     "id": "whip",
+     "t": "=(dur*0.22)+((dur*0.31)-0.3)",
+     "params": {
+      "n": 6,
+      "span": 0.05,
+      "dir": [
+       0,
+       1
+      ],
+      "smear_px": 26,
+      "smear_from": 0.134
+     },
+     "dur": 0.3
+    },
+    {
+     "skill": "newspaper_fly_in",
+     "id": "page",
+     "t": "=(dur*0.53)+(0.42)",
+     "params": {
+      "page": "{slot:page}",
+      "land": [
+       0,
+       0,
+       "=min(1272, 980*{slot:page.aspect})"
+      ],
+      "from": [
+       -1180,
+       -760
+      ],
+      "rot_from": -40,
+      "rot_ease": "inCubic",
+      "scale_from": 0.8,
+      "curl_from": 0.92,
+      "curl_pow": 0.8,
+      "radius": 0.11,
+      "clip": "{slot:clip}",
+      "clip_rect": [
+       "=(min(1272, 980*{slot:page.aspect}))/2-110",
+       "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})/2-150",
+       400
+      ],
+      "clip_rot": -6,
+      "clip_from": [
+       170,
+       120
+      ],
+      "dim_to": 0.7,
+      "out": "=t0+(dur*0.53)+(dur*0.17)"
+     },
+     "dur": 0.64
+    },
+    {
+     "skill": "glitch_cut",
+     "id": "gcut_page",
+     "t": "=(dur*0.53)+(1.4)",
+     "params": {
+      "frames": 4,
+      "streak": true,
+      "seed": 8
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_page",
+     "t": "=(dur*0.53)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 140,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": 0.4,
+        "y": 12,
+        "ease": "outCubic"
+       },
+       {
+        "t": 1.398,
+        "x": 34,
+        "y": -8,
+        "zoom": 1.05,
+        "ease": "linear"
+       },
+       {
+        "t": 1.5332999999999999,
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))-0.12*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))",
+        "zoom": "=clamp(0.55*1920/((min(1272, 980*{slot:page.aspect}))*opt_head_w), 1.3, 2.6)",
+        "ease": "hold"
+       },
+       {
+        "t": "=dur*0.17",
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))+0.14*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))-10",
+        "zoom": "=1.08*clamp(0.55*1920/((min(1272, 980*{slot:page.aspect}))*opt_head_w), 1.3, 2.6)",
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=dur*0.17"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_stain",
+     "t": "=(dur*0.70)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))-0.22*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))+6",
+        "zoom": "=clamp(1920/(1.8*((min(1272, 980*{slot:page.aspect}))*opt_head_w)), 1.6, 2.6)",
+        "ease": "hold"
+       },
+       {
+        "t": 0.8,
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))+0.04*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))-0.04*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})",
+        "zoom": "=0.64*clamp(1920/(1.8*((min(1272, 980*{slot:page.aspect}))*opt_head_w)), 1.6, 2.6)",
+        "ease": "smooth"
+       }
+      ],
+      "creep": {
+       "zoom": 0.02,
+       "x": 30
+      }
+     },
+     "dur": "=dur*0.30"
+    },
+    {
+     "skill": "marker_ellipse_slash",
+     "id": "mark2",
+     "t": "=(dur*0.70)+(0.2)",
+     "params": {
+      "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))",
+      "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))",
+      "rx": "=0.56*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+      "ry": "=max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)",
+      "tilt": -2,
+      "slash": {
+       "$if": "=opt_slash=='yes'",
+       "then": [
+        [
+         "=0.28*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=0.16*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ],
+        [
+         "=0.1*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=0.76*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ]
+       ],
+       "else": [
+        [
+         "=0.34*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=-0.78*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ],
+        [
+         "=0.35*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=-0.76*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ]
+       ]
+      },
+      "color": "{brand:accent}",
+      "px": 6,
+      "out": "=t0+(dur*0.70)+(dur*0.30)"
+     }
+    },
+    {
+     "skill": "red_flush",
+     "id": "flush",
+     "t": "=(dur*0.70)+(1.0)",
+     "params": {
+      "rect": [
+       0,
+       0,
+       "=min(1272, 980*{slot:page.aspect})",
+       "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})"
+      ],
+      "amount": 0.42,
+      "color": "{brand:accent|lighten:0.12}",
+      "out": "=t0+(dur*0.70)+(dur*0.30)"
+     },
+     "dur": 0.2
+    },
+    {
+     "skill": "brush_stroke_wipe",
+     "id": "brush",
+     "t": "=(dur*0.70)+(1.333)",
+     "params": {
+      "rect": [
+       "=0.03*(min(1272, 980*{slot:page.aspect}))",
+       "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))+0.06*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})",
+       "=1.18*(min(1272, 980*{slot:page.aspect}))",
+       "=max(300, 0.45*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect}))"
+      ],
+      "page": [
+       0,
+       0,
+       "=min(1272, 980*{slot:page.aspect})",
+       "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})"
+      ],
+      "color": "{brand:accent|darken:0.04}",
+      "out": "=t0+(dur*0.70)+(dur*0.30)"
+     },
+     "dur": 0.1333
+    },
+    {
+     "skill": "glitch_cut",
+     "id": "gcut_in",
+     "t": "=(dur*0.70)+(0)",
+     "params": {
+      "frames": 4,
+      "seed": 5
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "portrait_fill",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.22)",
+     "order": -0.05,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=0.35*((-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2)",
+     "y": 0,
+     "w": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))",
+     "h": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))/{slot:portrait.aspect}",
+     "blur": 30,
+     "filter": {
+      "bright": 0.42,
+      "contrast": 0.9
+     },
+     "tags": [
+      "plate",
+      "fill"
+     ]
+    },
+    {
+     "id": "portrait_fill",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.22)+(0)",
+     "out": "=t0+(dur*0.22)+(dur*0.31)",
+     "order": -0.05,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=0.35*((-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2)",
+     "y": 0,
+     "w": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))",
+     "h": "=max(2500, 1.25*((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}))/{slot:portrait.aspect}",
+     "blur": 30,
+     "filter": {
+      "bright": 0.42,
+      "contrast": 0.9
+     },
+     "tags": [
+      "plate",
+      "fill"
+     ]
+    },
+    {
+     "id": "portrait_print",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.22)+(0)",
+     "out": "=t0+(dur*0.22)+(dur*0.31)",
+     "order": 0.0,
+     "dof": false,
+     "src": "{slot:portrait.grey}",
+     "x": "=(-192-{slot:portrait.fu}*(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})+((max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect})/2",
+     "y": "=min(-575, -43.2-{slot:portrait.fv}*(max(1180, 648/{slot:portrait.fh})))+(max(1180, 648/{slot:portrait.fh}))/2",
+     "w": "=(max(1180, 648/{slot:portrait.fh}))*{slot:portrait.aspect}",
+     "h": "=max(1180, 648/{slot:portrait.fh})",
+     "tags": [
+      "plate",
+      "photo",
+      "portrait"
+     ]
+    },
+    {
+     "id": "dim_frac",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(dur*0.22)+(0)",
+     "out": "=t0+(dur*0.22)+(dur*0.31)",
+     "order": 0.5,
+     "dof": false,
+     "color": "#000000",
+     "alpha": 0.32,
+     "keys": {
+      "op": [
+       [
+        "=t0+(dur*0.22)+(0.2)",
+        0
+       ],
+       [
+        "=t0+(dur*0.22)+(0.45)",
+        1,
+        "smooth"
+       ]
+      ]
+     },
+     "tags": [
+      "fx"
+     ]
+    },
+    {
+     "id": "bg_page",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.53)+(0)",
+     "out": "=t0+(dur*0.53)+(dur*0.17)",
+     "order": 0.4,
+     "dof": false,
+     "src": "{slot:place}",
+     "x": 0,
+     "y": 0,
+     "fit": "cover",
+     "filter": {
+      "sat": 0.15,
+      "contrast": 1.05,
+      "bright": 0.85
+     },
+     "tags": [
+      "plate",
+      "photo"
+     ]
+    },
+    {
+     "id": "bg_stain",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.70)+(0)",
+     "out": "=t0+(dur*0.70)+(dur*0.30)",
+     "order": 0.4,
+     "dof": false,
+     "src": "{slot:place}",
+     "x": 0,
+     "y": 0,
+     "fit": "cover",
+     "filter": {
+      "sat": 0.15,
+      "contrast": 1.05,
+      "bright": 0.8
+     },
+     "tags": [
+      "plate",
+      "photo"
+     ]
+    },
+    {
+     "id": "dim_stain",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(dur*0.70)+(0)",
+     "out": "=t0+(dur*0.70)+(dur*0.30)",
+     "order": 0.45,
+     "dof": false,
+     "color": "#000000",
+     "alpha": 0.55,
+     "tags": [
+      "fx"
+     ]
+    },
+    {
+     "id": "page_flat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.70)+(0)",
+     "out": "=t0+(dur*0.70)+(dur*0.30)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:page}",
+     "x": 0,
+     "y": 0,
+     "w": "=min(1272, 980*{slot:page.aspect})",
+     "h": "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})",
+     "shadow": {
+      "dx": 8,
+      "dy": 18,
+      "blur": 26,
+      "alpha": 0.55
+     },
+     "tags": [
+      "doc",
+      "page"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:page}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(0)",
+    "sound": "whoosh_deep",
+    "db": -12
+   },
+   {
+    "t": "=(0)+((dur*0.22)-0.4)",
+    "sound": "boom",
+    "db": -12
+   },
+   {
+    "t": "=(dur*0.22)+(0.25)",
+    "sound": "boom",
+    "db": -10
+   },
+   {
+    "t": "=(dur*0.53)+(1.06)",
+    "sound": "paper_slap",
+    "db": -14
+   }
+  ],
+  "example": {
+   "portrait": "assets/dossier/sikorski_portrait.jpg",
+   "hook": [
+    "Accident",
+    "or",
+    "Sabotage?"
+   ],
+   "letters": "1943",
+   "page": "assets/dossier/kurier_polski_1943.jpg",
+   "place": "assets/dossier/sikorski_gibraltar.jpg",
+   "clip": "assets/dossier/pdw_obituary_1943.jpg"
+  },
+  "example_options": {
+   "head_u": 0.336,
+   "head_v": 0.33,
+   "head_w": 0.4,
+   "head_h": 0.13,
+   "slash": "yes",
+   "detail": "chest"
+  },
+  "preview_t": [
+   0.6,
+   3.0,
+   5.2,
+   7.5
+  ],
+  "notes": "replicas/r04_sikorski 1:1 without the decode ending (use dossier.decode_line after it): A 22 % · B 31 % · C 17 % · D 30 % of the length, one wad clock with a cut at every section seam (the cadence restarts), the whip exit of B carries into the fly-in. Study r04 §6.1-6.6.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "text_font",
+   "ink",
+   "accent",
+   "accent2"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "28a2e535bd40"
+ },
+ {
+  "id": "dossier.x_r05_teaser",
+  "family": "dossier",
+  "title": "r05 teaser: evidence desk + strobe → tear to the face → ink map + route → vanish + decoded words",
+  "use_when": "A whole cold open on a disappeared / erased person (12-14 s, one desk): labelled prints round a strobing framed print, torn onto his face, ink floods the desk into a map with his route, he vanishes from the frame, closing words decode in it.",
+  "slots": {
+   "cards": {
+    "type": "photo",
+    "required": true,
+    "doc": "three real photographs for the labelled prints round the frame",
+    "multiple": true,
+    "min": 3,
+    "max": 3
+   },
+   "labels": {
+    "type": "text_lines",
+    "required": true,
+    "min": 3,
+    "max": 3,
+    "max_chars": 16,
+    "doc": "the three labels ('BUDAPEST 1944', 'THEIR PRISON', 'HIS PASSES')",
+    "split": "none"
+   },
+   "print": {
+    "type": "photo",
+    "required": true,
+    "doc": "the context print in the frame (strobes red, then torn away)"
+   },
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "doc": "the person's real portrait",
+    "face": true
+   },
+   "map": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "a DARK map of the region (the route's start sits under the frame)"
+   },
+   "words": {
+    "type": "text_lines",
+    "required": true,
+    "min": 2,
+    "max": 4,
+    "max_chars": 7,
+    "doc": "the closing words stacked in the frame ('HE', 'NEVER', 'CAME', 'BACK')"
+   },
+   "desk": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "a desk / table plate seen from above (the library ships a walnut desk)",
+    "default": "assets/dossier/kit/desk_walnut.jpg"
+   },
+   "mat": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/cutting_mat.png",
+    "doc": "the green cutting mat"
+   },
+   "pen": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/pen.png",
+    "doc": "a fountain pen"
+   },
+   "glasses": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/glasses.png",
+    "doc": "round glasses"
+   },
+   "stamp": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/stamp.png",
+    "doc": "a rubber stamp"
+   },
+   "doc": {
+    "type": "document",
+    "required": false,
+    "doc": "optional: a real document lying under the prints (a passport, a pass, a letter)"
+   }
+  },
+  "options": {
+   "strobe": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "the framed print strobes red"
+   },
+   "u0": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.42,
+    "doc": "route start x on the map"
+   },
+   "v0": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.64,
+    "doc": "route start y"
+   },
+   "u1": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.67,
+    "doc": "destination x"
+   },
+   "v1": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.42,
+    "doc": "destination y"
+   },
+   "map_w": {
+    "type": "number",
+    "min": 1600,
+    "max": 4000,
+    "default": 2516,
+    "doc": "the map's width in world px"
+   }
+  },
+  "dur": [
+   11.5,
+   14.0
+  ],
+  "dur_default": 13.0,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(dur*0.27)+(0)",
+       "=t0+(dur*0.54)+(0)"
+      ],
+      "vignette": 0.55,
+      "vig_r": 0.45,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.4,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "polaroid_drop",
+     "id": "card",
+     "t": "=(0)+(0)",
+     "params": {
+      "src": "{item}",
+      "label": "{slot:labels.@i}",
+      "at": [
+       "=-20+[-673, 575, 540][i]",
+       "=-120+[-314, -444, 100][i]"
+      ],
+      "w": "=[600, 650, 640][i]",
+      "h": "=[680, 486, 540][i]",
+      "rot": "=[-6, 6, -3][i]",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "bottom": 0.27,
+      "drop": 0.0,
+      "out": "=t0+(0)+(dur*0.27)",
+      "order": "=4+i*0.1"
+     },
+     "for_each": "cards"
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame",
+     "t": "=(0)+(0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(0)+(dur*0.27)"
+     }
+    },
+    {
+     "skill": "entry_whip_blur",
+     "id": "whipin",
+     "t": "=(0)+(0)",
+     "params": {
+      "dir": [
+       0.39,
+       0.92
+      ],
+      "px": 80,
+      "tau": 0.15
+     },
+     "dur": 0.5
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_desk",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 521.5,
+        "y": 903.0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": 0.2,
+        "x": 409.5,
+        "y": 633.0,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 0.84,
+        "x": 136.7,
+        "y": 217.7,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 1.68,
+        "x": -9.8,
+        "y": 41.900000000000006,
+        "zoom": 1.0,
+        "ease": "outQuad"
+       },
+       {
+        "t": 3.36,
+        "x": -20.0,
+        "y": -118.6,
+        "zoom": 1.0,
+        "ease": "outQuad"
+       }
+      ],
+      "creep": {
+       "zoom": 0.012,
+       "x": 4
+      }
+     },
+     "dur": "=dur*0.27"
+    },
+    {
+     "skill": "photo_red_strobe",
+     "id": "strobe",
+     "t": "=(0)+(1.0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "pattern": [
+       "red",
+       "red",
+       "tint",
+       "red",
+       "tint",
+       "photo",
+       "photo",
+       "photo",
+       "red",
+       "red",
+       "photo",
+       "red",
+       "photo",
+       "tint",
+       "red",
+       "red",
+       "red",
+       "photo",
+       "red"
+      ],
+      "step": 0.0667,
+      "red": "{brand:accent|lighten:0.15}"
+     },
+     "when": "=opt_strobe=='yes'"
+    },
+    {
+     "skill": "polaroid_drop",
+     "id": "card",
+     "t": "=(dur*0.27)+(0)",
+     "params": {
+      "src": "{item}",
+      "label": "{slot:labels.@i}",
+      "at": [
+       "=-20+[-673, 575, 540][i]",
+       "=-120+[-314, -444, 100][i]"
+      ],
+      "w": "=[600, 650, 640][i]",
+      "h": "=[680, 486, 540][i]",
+      "rot": "=[-6, 6, -3][i]",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "bottom": 0.27,
+      "drop": 0.0,
+      "out": "=t0+(dur*0.27)+(dur*0.27)",
+      "order": "=4+i*0.1"
+     },
+     "for_each": "cards",
+     "when_each": "=i<1"
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame_t",
+     "t": "=(dur*0.27)+(0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(dur*0.27)+(dur*0.27)"
+     }
+    },
+    {
+     "skill": "tear_reveal_swap",
+     "id": "tear",
+     "t": "=(dur*0.27)+(0.0667)",
+     "params": {
+      "dir": "rtl",
+      "ease": "outCubic",
+      "jag": 4.5,
+      "over": "{slot:print}",
+      "under": "{slot:portrait}",
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "over_focus": [
+       0.62,
+       0.5
+      ],
+      "under_focus": "=[{slot:portrait.fu}, min(0.8, {slot:portrait.fv}+0.08)]",
+      "order": 7.4,
+      "out": "=t0+(dur*0.27)+(dur*0.27)"
+     },
+     "dur": 0.8667
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_tear",
+     "t": "=(dur*0.27)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -468,
+        "y": -122,
+        "zoom": 1.85,
+        "ease": "hold"
+       },
+       {
+        "t": 0.62,
+        "x": -355,
+        "y": -124,
+        "zoom": 1.855,
+        "ease": "inQuad"
+       },
+       {
+        "t": "=min(3.0, (dur*0.27)-0.2)",
+        "x": -93,
+        "y": -128,
+        "zoom": 1.87,
+        "ease": "outCubic"
+       }
+      ],
+      "creep": {
+       "x": 6
+      }
+     },
+     "dur": "=dur*0.27"
+    },
+    {
+     "skill": "polaroid_drop",
+     "id": "card",
+     "t": "=(dur*0.54)+(0)",
+     "params": {
+      "src": "{item}",
+      "label": "{slot:labels.@i}",
+      "at": [
+       "=-20+[-673, 575, 540][i]",
+       "=-120+[-314, -444, 100][i]"
+      ],
+      "w": "=[600, 650, 640][i]",
+      "h": "=[680, 486, 540][i]",
+      "rot": "=[-6, 6, -3][i]",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "bottom": 0.27,
+      "drop": 0.0,
+      "out": "=t0+(dur*0.54)+(dur*0.22)",
+      "order": "=4+i*0.1"
+     },
+     "for_each": "cards"
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame_i",
+     "t": "=(dur*0.54)+(0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(dur*0.54)+(dur*0.22)"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_ink",
+     "t": "=(dur*0.54)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -20,
+        "y": -120,
+        "zoom": 0.74,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur*0.22",
+        "zoom": 0.8288,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur*0.22"
+    },
+    {
+     "skill": "ink_morph_map",
+     "id": "ink",
+     "t": "=(dur*0.54)+(0.45)",
+     "params": {
+      "map": "{slot:map}",
+      "box": [
+       "=(-20-(opt_u0-0.5)*opt_map_w)",
+       "=(-120-(opt_v0-0.5)*(opt_map_w/{slot:map.aspect}))",
+       "=opt_map_w",
+       "=(opt_map_w/{slot:map.aspect})"
+      ],
+      "center": [
+       -20,
+       -60
+      ],
+      "r": 0.5,
+      "splat": 0.72,
+      "spikes": 0,
+      "drops": 18,
+      "halo": 0.7,
+      "map_bright": 1.0,
+      "lobe": [
+       0.2,
+       0.05
+      ],
+      "bristle": {
+       "n": 1500,
+       "clusters": 90,
+       "len": [
+        40,
+        260
+       ],
+       "w": [
+        1.4,
+        5.0
+       ],
+       "alpha": [
+        0.4,
+        0.95
+       ],
+       "color": "#080604"
+      },
+      "cam": {
+       "$range": "=int((dur*0.22)*30)+3",
+       "each": "=[t0+(dur*0.54)+i/30, -20, -120, 0.74*(1+0.12*min(1, i/30/(dur*0.22)))]"
+      },
+      "order": 6.1,
+      "out": "=t0+(dur*0.54)+(dur*0.22)"
+     }
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame_v",
+     "t": "=(dur*0.76)+(0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(dur*0.76)+(dur*0.24)"
+     }
+    },
+    {
+     "skill": "empty_frame_vanish",
+     "id": "vanish",
+     "t": "=(dur*0.76)+(0.6)",
+     "params": {
+      "tint_dur": 0.1,
+      "src": "{slot:portrait}",
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "focus": "=[{slot:portrait.fu}, min(0.8, {slot:portrait.fv}+0.08)]",
+      "tint": "{brand:accent|darken:0.1}",
+      "order": 7.4
+     },
+     "dur": 0.47
+    },
+    {
+     "skill": "decode_text_field",
+     "id": "dec_stack",
+     "t": "=(dur*0.76)+(1.1)",
+     "params": {
+      "rows": [
+       "x"
+      ],
+      "order": 7.6,
+      "out": "=t0+(dur*0.76)+(dur*0.24)",
+      "stack": {
+       "rect": [
+        -20,
+        -120,
+        343.2,
+        473.2
+       ],
+       "lines": "{slot:words.upper}",
+       "font": "{brand:display_font}",
+       "weight": 500,
+       "leading": 0.92,
+       "fill": 0.95,
+       "lock_times": {
+        "$map": "words",
+        "each": "=[0.13, 1.1, 1.55, 0.7][i]*clamp(((dur*0.24)-1.6)/2.2, 0.45, 1.2)"
+       },
+       "jitter": 4,
+       "squeeze": 0.72,
+       "color": "{brand:accent|lighten:0.1}",
+       "bloom": 12,
+       "bloom_color": "{brand:accent|lighten:0.25}",
+       "interior": "{brand:accent|darken:0.85|alpha:0.55}"
+      }
+     },
+     "dur": "=(dur*0.24)-1.1"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_van",
+     "t": "=(dur*0.76)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -20,
+        "y": -120,
+        "zoom": 0.784,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur*0.24",
+        "zoom": 1.5,
+        "ease": "outCubic"
+       }
+      ]
+     },
+     "dur": "=dur*0.24"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "desk",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:desk}",
+     "x": 100,
+     "y": 330,
+     "w": 4400,
+     "h": "=4400/{slot:desk.aspect}",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "mat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 1,
+     "dof": false,
+     "src": "{slot:mat}",
+     "x": 60,
+     "y": -330,
+     "w": 1150,
+     "h": "=1150/{slot:mat.aspect}",
+     "rot": 4,
+     "shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 14,
+      "alpha": 0.45
+     },
+     "tags": [
+      "card"
+     ]
+    },
+    {
+     "id": "doc",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 2,
+     "dof": false,
+     "src": "{slot:doc}",
+     "x": -430,
+     "y": 110,
+     "w": 1150,
+     "h": "=1150/{slot:doc.aspect}",
+     "rot": -3,
+     "filter": {
+      "sat": 0.35,
+      "sepia": 0.25,
+      "bright": 0.92
+     },
+     "shadow": {
+      "dx": 0,
+      "dy": 8,
+      "blur": 16,
+      "alpha": 0.55
+     },
+     "tags": [
+      "doc"
+     ]
+    },
+    {
+     "id": "glasses",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:glasses}",
+     "x": -620,
+     "y": 280,
+     "w": 430,
+     "h": "=430/{slot:glasses.aspect}",
+     "rot": -14,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "pen",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:pen}",
+     "x": -140,
+     "y": 320,
+     "w": 110,
+     "h": "=110/{slot:pen.aspect}",
+     "rot": -58,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "stamp",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:stamp}",
+     "x": 180,
+     "y": -550,
+     "w": 150,
+     "h": "=150/{slot:stamp.aspect}",
+     "rot": 20,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "grade",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    },
+    {
+     "id": "string0_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -232.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string0_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -233.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 192.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 191.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string2_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       118.0,
+       -87.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 192.0,
+     "y": 157.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string2_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       118.0,
+       -87.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 191.0,
+     "y": 156.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "print",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.27)",
+     "order": 7.3,
+     "dof": false,
+     "src": "{slot:print}",
+     "x": -20,
+     "y": -120,
+     "w": 347.2,
+     "h": 477.2,
+     "focus": [
+      0.6,
+      0.5
+     ],
+     "filter": {
+      "gray": 0.6,
+      "sepia": 0.3,
+      "contrast": 1.05
+     },
+     "tags": [
+      "photo"
+     ]
+    },
+    {
+     "id": "desk",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:desk}",
+     "x": 100,
+     "y": 330,
+     "w": 4400,
+     "h": "=4400/{slot:desk.aspect}",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "mat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 1,
+     "dof": false,
+     "src": "{slot:mat}",
+     "x": 60,
+     "y": -330,
+     "w": 1150,
+     "h": "=1150/{slot:mat.aspect}",
+     "rot": 4,
+     "shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 14,
+      "alpha": 0.45
+     },
+     "tags": [
+      "card"
+     ]
+    },
+    {
+     "id": "glasses",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:glasses}",
+     "x": -620,
+     "y": 280,
+     "w": 430,
+     "h": "=430/{slot:glasses.aspect}",
+     "rot": -14,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "pen",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:pen}",
+     "x": -140,
+     "y": 320,
+     "w": 110,
+     "h": "=110/{slot:pen.aspect}",
+     "rot": -58,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "stamp",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:stamp}",
+     "x": 180,
+     "y": -550,
+     "w": 150,
+     "h": "=150/{slot:stamp.aspect}",
+     "rot": 20,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "grade",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    },
+    {
+     "id": "string0_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -232.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string0_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -233.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 192.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(dur*0.27)+(0)",
+     "out": "=t0+(dur*0.27)+(dur*0.27)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 191.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "desk",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(0)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:desk}",
+     "x": 100,
+     "y": 330,
+     "w": 4400,
+     "h": "=4400/{slot:desk.aspect}",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "mat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(0)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 1,
+     "dof": false,
+     "src": "{slot:mat}",
+     "x": 60,
+     "y": -330,
+     "w": 1150,
+     "h": "=1150/{slot:mat.aspect}",
+     "rot": 4,
+     "shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 14,
+      "alpha": 0.45
+     },
+     "tags": [
+      "card"
+     ]
+    },
+    {
+     "id": "glasses",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(0)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:glasses}",
+     "x": -620,
+     "y": 280,
+     "w": 430,
+     "h": "=430/{slot:glasses.aspect}",
+     "rot": -14,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "pen",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(0)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:pen}",
+     "x": -140,
+     "y": 320,
+     "w": 110,
+     "h": "=110/{slot:pen.aspect}",
+     "rot": -58,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "stamp",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(0)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:stamp}",
+     "x": 180,
+     "y": -550,
+     "w": 150,
+     "h": "=150/{slot:stamp.aspect}",
+     "rot": 20,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "grade",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(0)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    },
+    {
+     "id": "route_glow",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(1.0)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 6.2,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       "=((opt_u1-opt_u0)*opt_map_w)",
+       "=((opt_v1-opt_v0)*(opt_map_w/{slot:map.aspect}))"
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -20,
+     "y": -120,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.2|alpha:0.35}",
+     "lw": 10,
+     "keys": {
+      "progress": [
+       [
+        "=t0+(dur*0.54)+(1.0)",
+        0
+       ],
+       [
+        "=t0+(dur*0.54)+(1.8)",
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     "tags": [
+      "map",
+      "fx"
+     ]
+    },
+    {
+     "id": "route",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(1.0)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 6.25,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       "=((opt_u1-opt_u0)*opt_map_w)",
+       "=((opt_v1-opt_v0)*(opt_map_w/{slot:map.aspect}))"
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -20,
+     "y": -120,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.2}",
+     "lw": 3.4,
+     "keys": {
+      "progress": [
+       [
+        "=t0+(dur*0.54)+(1.0)",
+        0
+       ],
+       [
+        "=t0+(dur*0.54)+(1.8)",
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     "tags": [
+      "map",
+      "fx"
+     ]
+    },
+    {
+     "id": "route_dot",
+     "kind": "circle",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(1.75)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 6.3,
+     "dof": false,
+     "x": "=-20+((opt_u1-opt_u0)*opt_map_w)",
+     "y": "=-120+((opt_v1-opt_v0)*(opt_map_w/{slot:map.aspect}))",
+     "w": 16,
+     "h": 16,
+     "fill": "{brand:accent|lighten:0.2}",
+     "tags": [
+      "map"
+     ]
+    },
+    {
+     "id": "in_frame",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.54)+(0)",
+     "out": "=t0+(dur*0.54)+(dur*0.22)",
+     "order": 7.3,
+     "dof": false,
+     "src": "{slot:portrait}",
+     "x": -20,
+     "y": -120,
+     "w": 347.2,
+     "h": 477.2,
+     "focus": "=[{slot:portrait.fu}, min(0.8, {slot:portrait.fv}+0.08)]",
+     "filter": {
+      "gray": 0.4,
+      "sepia": 0.25,
+      "contrast": 1.06
+     },
+     "tags": [
+      "photo"
+     ]
+    },
+    {
+     "id": "map_ground",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.76)+(0)",
+     "out": "=t0+(dur*0.76)+(dur*0.24)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:map}",
+     "x": "=(-20-(opt_u0-0.5)*opt_map_w)",
+     "y": "=(-120-(opt_v0-0.5)*(opt_map_w/{slot:map.aspect}))",
+     "w": "=opt_map_w",
+     "h": "=(opt_map_w/{slot:map.aspect})",
+     "tags": [
+      "plate",
+      "map"
+     ]
+    },
+    {
+     "id": "portrait_hold",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.76)+(0)",
+     "out": "=t0+(dur*0.76)+(0.62)",
+     "order": 7.3,
+     "dof": false,
+     "src": "{slot:portrait}",
+     "x": -20,
+     "y": -120,
+     "w": 347.2,
+     "h": 477.2,
+     "focus": "=[{slot:portrait.fu}, min(0.8, {slot:portrait.fv}+0.08)]",
+     "filter": {
+      "gray": 0.4,
+      "sepia": 0.25,
+      "contrast": 1.06
+     },
+     "tags": [
+      "photo"
+     ]
+    },
+    {
+     "id": "grade_v",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(dur*0.76)+(0)",
+     "out": "=t0+(dur*0.76)+(dur*0.24)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:cards}",
+      "{slot:print}",
+      "{slot:portrait}",
+      "{slot:map}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(1.0)",
+    "sound": "riser",
+    "db": -16
+   },
+   {
+    "t": "=(0)+(1.0)",
+    "sound": "tick",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(1.53)",
+    "sound": "tick",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(2.0)",
+    "sound": "tick",
+    "db": -18
+   },
+   {
+    "t": "=(dur*0.27)+(0.067)",
+    "sound": "paper_tear",
+    "db": -12
+   },
+   {
+    "t": "=(dur*0.27)+(0.62)",
+    "sound": "whoosh",
+    "db": -18
+   },
+   {
+    "t": "=(dur*0.27)+(min(2.2, (dur*0.27)-0.6))",
+    "sound": "shutter",
+    "db": -20
+   },
+   {
+    "t": "=(dur*0.54)+(0.45)",
+    "sound": "boom",
+    "db": -8
+   },
+   {
+    "t": "=(dur*0.54)+(1.0)",
+    "sound": "marker",
+    "db": -16
+   },
+   {
+    "t": "=(dur*0.54)+(1.75)",
+    "sound": "shutter",
+    "db": -18
+   },
+   {
+    "t": "=(dur*0.76)+(0.6)",
+    "sound": "reverse_whoosh",
+    "db": -14
+   },
+   {
+    "t": "=(dur*0.76)+(1.1)",
+    "sound": "digital_blips",
+    "db": -18
+   },
+   {
+    "t": "=(dur*0.76)+(1.1+1.6*clamp(((dur*0.24)-1.6)/2.2, 0.45, 1.2))",
+    "sound": "impact",
+    "db": -12
+   }
+  ],
+  "example": {
+   "cards": [
+    "assets/dossier/budapest_1944_queue.jpg",
+    "assets/dossier/lubyanka_1961.jpg",
+    "assets/dossier/schutzpass_1944.jpg"
+   ],
+   "labels": [
+    "BUDAPEST 1944",
+    "THEIR PRISON",
+    "HIS PASSES"
+   ],
+   "print": "assets/dossier/budapest_1944_tank.jpg",
+   "portrait": "assets/dossier/wallenberg_portrait.jpg",
+   "map": "assets/dossier/map_europe_dark.jpg",
+   "words": [
+    "HE",
+    "NEVER",
+    "CAME",
+    "BACK"
+   ],
+   "doc": "assets/dossier/wallenberg_passport.jpg"
+  },
+  "example_options": {
+   "strobe": "yes",
+   "u0": 0.4195,
+   "v0": 0.6372,
+   "u1": 0.6706,
+   "v1": 0.423,
+   "map_w": 2516
+  },
+  "preview_t": [
+   1.5,
+   4.6,
+   8.2,
+   12.6
+  ],
+  "notes": "replicas/r05_wallenberg 1:1: A 27 % (glide + strobe) · B 27 % (punch-in ×1.85, tear rtl, S-curve pan) · C 22 % (punch-out ×0.74, ink map, route) · D 24 % (vanish, stacked decode, push-in), cuts at the seams on the wad clock. Study r05 §6.1-6.6: one space, a fixed central frame as the protagonist's slot, the ink IS the map, end on decoded words in the empty frame.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.03
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "165868cb8f97"
+ },
+ {
+  "id": "dossier.x_page_turn",
+  "family": "dossier",
+  "title": "Page turn: a real front page flies in and lands → glitch punch-in → marked, flushed, brushed",
+  "use_when": "A document beat that turns violent (the headline that announced the death): a real front page tumbles in curled over a dimmed photo, a glitch cut punches in on its headline, a red ellipse slashes it, the page flushes red, a brush sweeps.",
+  "slots": {
+   "page": {
+    "type": "document",
+    "required": true,
+    "doc": "a REAL newspaper front page / printed page (scan or photo of the sheet, any aspect) that carries the news of the beat"
+   },
+   "place": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real photograph behind the page: the person or the place of the story (shown dimmed, desaturated)"
+   },
+   "clip": {
+    "type": "document",
+    "required": false,
+    "doc": "optional: a second real clipping under the page"
+   }
+  },
+  "options": {
+   "head_u": {
+    "type": "number",
+    "min": 0.1,
+    "max": 0.9,
+    "default": 0.5,
+    "doc": "the headline's centre on the page: x (0-1)"
+   },
+   "head_v": {
+    "type": "number",
+    "min": 0.05,
+    "max": 0.9,
+    "default": 0.2,
+    "doc": "the headline's centre on the page: y (0-1, front pages ~0.12-0.3)"
+   },
+   "head_w": {
+    "type": "number",
+    "min": 0.2,
+    "max": 1.0,
+    "default": 0.75,
+    "doc": "the headline's width (fraction of the page width)"
+   },
+   "head_h": {
+    "type": "number",
+    "min": 0.04,
+    "max": 0.4,
+    "default": 0.12,
+    "doc": "the headline's height (fraction of the page height)"
+   },
+   "slash": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "the marker's stroke continues as a slash across the headline's key word"
+   }
+  },
+  "dur": [
+   5.0,
+   7.0
+  ],
+  "dur_default": 5.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(0)+(1.4)",
+       "=t0+(dur*0.55)+(0)"
+      ],
+      "vignette": 0.42,
+      "vig_r": 0.5,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.5,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "newspaper_fly_in",
+     "id": "page",
+     "t": "=(0)+(0.42)",
+     "params": {
+      "page": "{slot:page}",
+      "land": [
+       0,
+       0,
+       "=min(1272, 980*{slot:page.aspect})"
+      ],
+      "from": [
+       -1180,
+       -760
+      ],
+      "rot_from": -40,
+      "rot_ease": "inCubic",
+      "scale_from": 0.8,
+      "curl_from": 0.92,
+      "curl_pow": 0.8,
+      "radius": 0.11,
+      "clip": "{slot:clip}",
+      "clip_rect": [
+       "=(min(1272, 980*{slot:page.aspect}))/2-110",
+       "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})/2-150",
+       400
+      ],
+      "clip_rot": -6,
+      "clip_from": [
+       170,
+       120
+      ],
+      "dim_to": 0.7,
+      "out": "=t0+(0)+(dur*0.55)"
+     },
+     "dur": 0.64
+    },
+    {
+     "skill": "glitch_cut",
+     "id": "gcut_page",
+     "t": "=(0)+(1.4)",
+     "params": {
+      "frames": 4,
+      "streak": true,
+      "seed": 8
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_page",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 140,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": 0.4,
+        "y": 12,
+        "ease": "outCubic"
+       },
+       {
+        "t": 1.398,
+        "x": 34,
+        "y": -8,
+        "zoom": 1.05,
+        "ease": "linear"
+       },
+       {
+        "t": 1.5332999999999999,
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))-0.12*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))",
+        "zoom": "=clamp(0.55*1920/((min(1272, 980*{slot:page.aspect}))*opt_head_w), 1.3, 2.6)",
+        "ease": "hold"
+       },
+       {
+        "t": "=dur*0.55",
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))+0.14*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))-10",
+        "zoom": "=1.08*clamp(0.55*1920/((min(1272, 980*{slot:page.aspect}))*opt_head_w), 1.3, 2.6)",
+        "ease": "smooth"
+       }
+      ]
+     },
+     "dur": "=dur*0.55"
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_stain",
+     "t": "=(dur*0.55)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))-0.22*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))+6",
+        "zoom": "=clamp(1920/(1.8*((min(1272, 980*{slot:page.aspect}))*opt_head_w)), 1.6, 2.6)",
+        "ease": "hold"
+       },
+       {
+        "t": 0.8,
+        "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))+0.04*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+        "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))-0.04*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})",
+        "zoom": "=0.64*clamp(1920/(1.8*((min(1272, 980*{slot:page.aspect}))*opt_head_w)), 1.6, 2.6)",
+        "ease": "smooth"
+       }
+      ],
+      "creep": {
+       "zoom": 0.02,
+       "x": 30
+      }
+     },
+     "dur": "=dur*0.45"
+    },
+    {
+     "skill": "marker_ellipse_slash",
+     "id": "mark2",
+     "t": "=(dur*0.55)+(0.2)",
+     "params": {
+      "x": "=((min(1272, 980*{slot:page.aspect}))*(opt_head_u-0.5))",
+      "y": "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))",
+      "rx": "=0.56*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+      "ry": "=max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)",
+      "tilt": -2,
+      "slash": {
+       "$if": "=opt_slash=='yes'",
+       "then": [
+        [
+         "=0.28*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=0.16*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ],
+        [
+         "=0.1*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=0.76*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ]
+       ],
+       "else": [
+        [
+         "=0.34*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=-0.78*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ],
+        [
+         "=0.35*((min(1272, 980*{slot:page.aspect}))*opt_head_w)",
+         "=-0.76*max(46, 0.62*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*opt_head_h)"
+        ]
+       ]
+      },
+      "color": "{brand:accent}",
+      "px": 6,
+      "out": "=t0+(dur*0.55)+(dur*0.45)"
+     }
+    },
+    {
+     "skill": "red_flush",
+     "id": "flush",
+     "t": "=(dur*0.55)+(1.0)",
+     "params": {
+      "rect": [
+       0,
+       0,
+       "=min(1272, 980*{slot:page.aspect})",
+       "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})"
+      ],
+      "amount": 0.42,
+      "color": "{brand:accent|lighten:0.12}",
+      "out": "=t0+(dur*0.55)+(dur*0.45)"
+     },
+     "dur": 0.2
+    },
+    {
+     "skill": "brush_stroke_wipe",
+     "id": "brush",
+     "t": "=(dur*0.55)+(1.333)",
+     "params": {
+      "rect": [
+       "=0.03*(min(1272, 980*{slot:page.aspect}))",
+       "=(((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})*(opt_head_v-0.5))+0.06*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})",
+       "=1.18*(min(1272, 980*{slot:page.aspect}))",
+       "=max(300, 0.45*((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect}))"
+      ],
+      "page": [
+       0,
+       0,
+       "=min(1272, 980*{slot:page.aspect})",
+       "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})"
+      ],
+      "color": "{brand:accent|darken:0.04}",
+      "out": "=t0+(dur*0.55)+(dur*0.45)"
+     },
+     "dur": 0.1333
+    },
+    {
+     "skill": "glitch_cut",
+     "id": "gcut_in",
+     "t": "=(dur*0.55)+(0)",
+     "params": {
+      "frames": 4,
+      "seed": 5
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "bg_page",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 0.4,
+     "dof": false,
+     "src": "{slot:place}",
+     "x": 0,
+     "y": 0,
+     "fit": "cover",
+     "filter": {
+      "sat": 0.15,
+      "contrast": 1.05,
+      "bright": 0.85
+     },
+     "tags": [
+      "plate",
+      "photo"
+     ]
+    },
+    {
+     "id": "bg_stain",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 0.4,
+     "dof": false,
+     "src": "{slot:place}",
+     "x": 0,
+     "y": 0,
+     "fit": "cover",
+     "filter": {
+      "sat": 0.15,
+      "contrast": 1.05,
+      "bright": 0.8
+     },
+     "tags": [
+      "plate",
+      "photo"
+     ]
+    },
+    {
+     "id": "dim_stain",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 0.45,
+     "dof": false,
+     "color": "#000000",
+     "alpha": 0.55,
+     "tags": [
+      "fx"
+     ]
+    },
+    {
+     "id": "page_flat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:page}",
+     "x": 0,
+     "y": 0,
+     "w": "=min(1272, 980*{slot:page.aspect})",
+     "h": "=((min(1272, 980*{slot:page.aspect}))/{slot:page.aspect})",
+     "shadow": {
+      "dx": 8,
+      "dy": 18,
+      "blur": 26,
+      "alpha": 0.55
+     },
+     "tags": [
+      "doc",
+      "page"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:page}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(1.06)",
+    "sound": "paper_slap",
+    "db": -14
+   }
+  ],
+  "example": {
+   "page": "assets/dossier/kurier_polski_1943.jpg",
+   "place": "assets/dossier/sikorski_gibraltar.jpg",
+   "clip": "assets/dossier/pdw_obituary_1943.jpg"
+  },
+  "example_options": {
+   "head_u": 0.336,
+   "head_v": 0.33,
+   "head_w": 0.4,
+   "head_h": 0.13,
+   "slash": "yes"
+  },
+  "preview_t": [
+   0.8,
+   2.6,
+   4.6
+  ],
+  "notes": "r04 C + D (5.07-9.07 s): physical arrival, annotation, stain (r04 §6.5) on one page with a glitch cut between them.",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 0,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.0
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "44ac2fd8000c"
+ },
+ {
+  "id": "dossier.x_desk_to_map",
+  "family": "dossier",
+  "title": "Desk to map: glide onto the evidence, the framed print strobes → punch-out, ink floods the desk into a map",
+  "use_when": "From the evidence to the geography in one move (where he was taken): a glide over the desk onto labelled prints and a strobing framed print, then a punch-out: black ink bursts from under the frame and becomes a dark map with a red route.",
+  "slots": {
+   "cards": {
+    "type": "photo",
+    "required": true,
+    "doc": "three real photographs for the labelled prints round the frame",
+    "multiple": true,
+    "min": 3,
+    "max": 3
+   },
+   "labels": {
+    "type": "text_lines",
+    "required": true,
+    "min": 3,
+    "max": 3,
+    "max_chars": 16,
+    "doc": "the three labels",
+    "split": "none"
+   },
+   "print": {
+    "type": "photo",
+    "required": true,
+    "doc": "the print in the frame during the glide (strobes red)"
+   },
+   "portrait": {
+    "type": "photo",
+    "required": true,
+    "doc": "the person's real portrait in the frame when the ink comes",
+    "face": true
+   },
+   "map": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "a DARK map of the region (the route's start sits under the frame)"
+   },
+   "desk": {
+    "type": "place_photo",
+    "required": false,
+    "doc": "a desk / table plate seen from above (the library ships a walnut desk)",
+    "default": "assets/dossier/kit/desk_walnut.jpg"
+   },
+   "mat": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/cutting_mat.png",
+    "doc": "the green cutting mat"
+   },
+   "pen": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/pen.png",
+    "doc": "a fountain pen"
+   },
+   "glasses": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/glasses.png",
+    "doc": "round glasses"
+   },
+   "stamp": {
+    "type": "cutout_object",
+    "kit": true,
+    "default": "assets/dossier/kit/stamp.png",
+    "doc": "a rubber stamp"
+   },
+   "doc": {
+    "type": "document",
+    "required": false,
+    "doc": "optional: a real document lying under the prints (a passport, a pass, a letter)"
+   }
+  },
+  "options": {
+   "strobe": {
+    "values": [
+     "yes",
+     "no"
+    ],
+    "default": "yes",
+    "doc": "the framed print strobes red"
+   },
+   "u0": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.42,
+    "doc": "route start x on the map"
+   },
+   "v0": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.64,
+    "doc": "route start y"
+   },
+   "u1": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.67,
+    "doc": "destination x"
+   },
+   "v1": {
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.42,
+    "doc": "destination y"
+   },
+   "map_w": {
+    "type": "number",
+    "min": 1600,
+    "max": 4000,
+    "default": 2516,
+    "doc": "the map's width in world px"
+   }
+  },
+  "dur": [
+   6.0,
+   8.0
+  ],
+  "dur_default": 6.8,
+  "expand": {
+   "skills": [
+    {
+     "skill": "wad_finish",
+     "id": "wad",
+     "t": 0,
+     "params": {
+      "pose_fps": 15,
+      "scan": 0.045,
+      "grain_px": 2,
+      "grain_sd": 6.5,
+      "cuts": [
+       "=t0+(dur*0.55)+(0)"
+      ],
+      "vignette": 0.55,
+      "vig_r": 0.45,
+      "vig_soft": 0.62
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "film_scratches",
+     "id": "scratch",
+     "t": 0,
+     "params": {
+      "rate": 1.4,
+      "seed": 4
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "polaroid_drop",
+     "id": "card",
+     "t": "=(0)+(0)",
+     "params": {
+      "src": "{item}",
+      "label": "{slot:labels.@i}",
+      "at": [
+       "=-20+[-673, 575, 540][i]",
+       "=-120+[-314, -444, 100][i]"
+      ],
+      "w": "=[600, 650, 640][i]",
+      "h": "=[680, 486, 540][i]",
+      "rot": "=[-6, 6, -3][i]",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "bottom": 0.27,
+      "drop": 0.0,
+      "out": "=t0+(0)+(dur*0.55)",
+      "order": "=4+i*0.1"
+     },
+     "for_each": "cards"
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame",
+     "t": "=(0)+(0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(0)+(dur*0.55)"
+     }
+    },
+    {
+     "skill": "entry_whip_blur",
+     "id": "whipin",
+     "t": "=(0)+(0)",
+     "params": {
+      "dir": [
+       0.39,
+       0.92
+      ],
+      "px": 80,
+      "tau": 0.15
+     },
+     "dur": 0.5
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_desk",
+     "t": "=(0)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0.0,
+        "x": 521.5,
+        "y": 903.0,
+        "zoom": 1.0,
+        "ease": "hold"
+       },
+       {
+        "t": 0.2,
+        "x": 409.5,
+        "y": 633.0,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 0.84,
+        "x": 136.7,
+        "y": 217.7,
+        "zoom": 1.0,
+        "ease": "linear"
+       },
+       {
+        "t": 1.68,
+        "x": -9.8,
+        "y": 41.900000000000006,
+        "zoom": 1.0,
+        "ease": "outQuad"
+       },
+       {
+        "t": 3.36,
+        "x": -20.0,
+        "y": -118.6,
+        "zoom": 1.0,
+        "ease": "outQuad"
+       }
+      ],
+      "creep": {
+       "zoom": 0.012,
+       "x": 4
+      }
+     },
+     "dur": "=dur*0.55"
+    },
+    {
+     "skill": "photo_red_strobe",
+     "id": "strobe",
+     "t": "=(0)+(1.0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "pattern": [
+       "red",
+       "red",
+       "tint",
+       "red",
+       "tint",
+       "photo",
+       "photo",
+       "photo",
+       "red",
+       "red",
+       "photo",
+       "red",
+       "photo",
+       "tint",
+       "red",
+       "red",
+       "red",
+       "photo",
+       "red"
+      ],
+      "step": 0.0667,
+      "red": "{brand:accent|lighten:0.15}"
+     },
+     "when": "=opt_strobe=='yes'"
+    },
+    {
+     "skill": "polaroid_drop",
+     "id": "card",
+     "t": "=(dur*0.55)+(0)",
+     "params": {
+      "src": "{item}",
+      "label": "{slot:labels.@i}",
+      "at": [
+       "=-20+[-673, 575, 540][i]",
+       "=-120+[-314, -444, 100][i]"
+      ],
+      "w": "=[600, 650, 640][i]",
+      "h": "=[680, 486, 540][i]",
+      "rot": "=[-6, 6, -3][i]",
+      "font": "{brand:display_font}",
+      "weight": 700,
+      "bottom": 0.27,
+      "drop": 0.0,
+      "out": "=t0+(dur*0.55)+(dur*0.45)",
+      "order": "=4+i*0.1"
+     },
+     "for_each": "cards"
+    },
+    {
+     "skill": "photo_frame_mat",
+     "id": "frame_i",
+     "t": "=(dur*0.55)+(0)",
+     "params": {
+      "rect": [
+       -20,
+       -120,
+       440,
+       570
+      ],
+      "border": 0.11,
+      "mat": "#E4E4EC",
+      "order": 8,
+      "out": "=t0+(dur*0.55)+(dur*0.45)"
+     }
+    },
+    {
+     "skill": "lib2_cam",
+     "id": "cam_ink",
+     "t": "=(dur*0.55)+(0)",
+     "params": {
+      "keys": [
+       {
+        "t": 0,
+        "x": -20,
+        "y": -120,
+        "zoom": 0.74,
+        "ease": "hold"
+       },
+       {
+        "t": "=dur*0.45",
+        "zoom": 0.8288,
+        "ease": "linear"
+       }
+      ]
+     },
+     "dur": "=dur*0.45"
+    },
+    {
+     "skill": "ink_morph_map",
+     "id": "ink",
+     "t": "=(dur*0.55)+(0.45)",
+     "params": {
+      "map": "{slot:map}",
+      "box": [
+       "=(-20-(opt_u0-0.5)*opt_map_w)",
+       "=(-120-(opt_v0-0.5)*(opt_map_w/{slot:map.aspect}))",
+       "=opt_map_w",
+       "=(opt_map_w/{slot:map.aspect})"
+      ],
+      "center": [
+       -20,
+       -60
+      ],
+      "r": 0.5,
+      "splat": 0.72,
+      "spikes": 0,
+      "drops": 18,
+      "halo": 0.7,
+      "map_bright": 1.0,
+      "lobe": [
+       0.2,
+       0.05
+      ],
+      "bristle": {
+       "n": 1500,
+       "clusters": 90,
+       "len": [
+        40,
+        260
+       ],
+       "w": [
+        1.4,
+        5.0
+       ],
+       "alpha": [
+        0.4,
+        0.95
+       ],
+       "color": "#080604"
+      },
+      "cam": {
+       "$range": "=int((dur*0.45)*30)+3",
+       "each": "=[t0+(dur*0.55)+i/30, -20, -120, 0.74*(1+0.12*min(1, i/30/(dur*0.45)))]"
+      },
+      "order": 6.1,
+      "out": "=t0+(dur*0.55)+(dur*0.45)"
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "desk",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:desk}",
+     "x": 100,
+     "y": 330,
+     "w": 4400,
+     "h": "=4400/{slot:desk.aspect}",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "mat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 1,
+     "dof": false,
+     "src": "{slot:mat}",
+     "x": 60,
+     "y": -330,
+     "w": 1150,
+     "h": "=1150/{slot:mat.aspect}",
+     "rot": 4,
+     "shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 14,
+      "alpha": 0.45
+     },
+     "tags": [
+      "card"
+     ]
+    },
+    {
+     "id": "doc",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 2,
+     "dof": false,
+     "src": "{slot:doc}",
+     "x": -430,
+     "y": 110,
+     "w": 1150,
+     "h": "=1150/{slot:doc.aspect}",
+     "rot": -3,
+     "filter": {
+      "sat": 0.35,
+      "sepia": 0.25,
+      "bright": 0.92
+     },
+     "shadow": {
+      "dx": 0,
+      "dy": 8,
+      "blur": 16,
+      "alpha": 0.55
+     },
+     "tags": [
+      "doc"
+     ]
+    },
+    {
+     "id": "glasses",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:glasses}",
+     "x": -620,
+     "y": 280,
+     "w": 430,
+     "h": "=430/{slot:glasses.aspect}",
+     "rot": -14,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "pen",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:pen}",
+     "x": -140,
+     "y": 320,
+     "w": 110,
+     "h": "=110/{slot:pen.aspect}",
+     "rot": -58,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "stamp",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:stamp}",
+     "x": 180,
+     "y": -550,
+     "w": 150,
+     "h": "=150/{slot:stamp.aspect}",
+     "rot": 20,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "grade",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    },
+    {
+     "id": "string0_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -232.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string0_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       -208.0,
+       -193.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -233.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 192.0,
+     "y": -397.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string1_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       178.0,
+       -143.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 191.0,
+     "y": -398.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string2_0",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 6.0,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       118.0,
+       -87.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 192.0,
+     "y": 157.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|darken:0.1}",
+     "lw": 2.6,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "string2_1",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 6.01,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       118.0,
+       -87.0
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": 191.0,
+     "y": 156.0,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.35|alpha:0.7}",
+     "lw": 1.0,
+     "tags": [
+      "fx",
+      "string"
+     ]
+    },
+    {
+     "id": "print",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(0)+(0)",
+     "out": "=t0+(0)+(dur*0.55)",
+     "order": 7.3,
+     "dof": false,
+     "src": "{slot:print}",
+     "x": -20,
+     "y": -120,
+     "w": 347.2,
+     "h": 477.2,
+     "focus": [
+      0.6,
+      0.5
+     ],
+     "filter": {
+      "gray": 0.6,
+      "sepia": 0.3,
+      "contrast": 1.05
+     },
+     "tags": [
+      "photo"
+     ]
+    },
+    {
+     "id": "desk",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:desk}",
+     "x": 100,
+     "y": 330,
+     "w": 4400,
+     "h": "=4400/{slot:desk.aspect}",
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "mat",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 1,
+     "dof": false,
+     "src": "{slot:mat}",
+     "x": 60,
+     "y": -330,
+     "w": 1150,
+     "h": "=1150/{slot:mat.aspect}",
+     "rot": 4,
+     "shadow": {
+      "dx": 0,
+      "dy": 6,
+      "blur": 14,
+      "alpha": 0.45
+     },
+     "tags": [
+      "card"
+     ]
+    },
+    {
+     "id": "glasses",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:glasses}",
+     "x": -620,
+     "y": 280,
+     "w": 430,
+     "h": "=430/{slot:glasses.aspect}",
+     "rot": -14,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "pen",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:pen}",
+     "x": -140,
+     "y": 320,
+     "w": 110,
+     "h": "=110/{slot:pen.aspect}",
+     "rot": -58,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "stamp",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 5,
+     "dof": false,
+     "src": "{slot:stamp}",
+     "x": 180,
+     "y": -550,
+     "w": 150,
+     "h": "=150/{slot:stamp.aspect}",
+     "rot": 20,
+     "shadow": {
+      "dx": 4,
+      "dy": 8,
+      "blur": 12,
+      "alpha": 0.6
+     },
+     "tags": [
+      "prop"
+     ]
+    },
+    {
+     "id": "grade",
+     "kind": "fill",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 50,
+     "dof": false,
+     "color": "#9A928A",
+     "blend": "multiply",
+     "tags": [
+      "fx",
+      "grade"
+     ]
+    },
+    {
+     "id": "route_glow",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(1.0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 6.2,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       "=((opt_u1-opt_u0)*opt_map_w)",
+       "=((opt_v1-opt_v0)*(opt_map_w/{slot:map.aspect}))"
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -20,
+     "y": -120,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.2|alpha:0.35}",
+     "lw": 10,
+     "keys": {
+      "progress": [
+       [
+        "=t0+(dur*0.55)+(1.0)",
+        0
+       ],
+       [
+        "=t0+(dur*0.55)+(1.8)",
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     "tags": [
+      "map",
+      "fx"
+     ]
+    },
+    {
+     "id": "route",
+     "kind": "line",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(1.0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 6.25,
+     "dof": false,
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       "=((opt_u1-opt_u0)*opt_map_w)",
+       "=((opt_v1-opt_v0)*(opt_map_w/{slot:map.aspect}))"
+      ]
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "x": -20,
+     "y": -120,
+     "w": 4,
+     "h": 0,
+     "stroke": "{brand:accent|lighten:0.2}",
+     "lw": 3.4,
+     "keys": {
+      "progress": [
+       [
+        "=t0+(dur*0.55)+(1.0)",
+        0
+       ],
+       [
+        "=t0+(dur*0.55)+(1.8)",
+        1,
+        "inOutSine"
+       ]
+      ]
+     },
+     "tags": [
+      "map",
+      "fx"
+     ]
+    },
+    {
+     "id": "route_dot",
+     "kind": "circle",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(1.75)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 6.3,
+     "dof": false,
+     "x": "=-20+((opt_u1-opt_u0)*opt_map_w)",
+     "y": "=-120+((opt_v1-opt_v0)*(opt_map_w/{slot:map.aspect}))",
+     "w": 16,
+     "h": 16,
+     "fill": "{brand:accent|lighten:0.2}",
+     "tags": [
+      "map"
+     ]
+    },
+    {
+     "id": "in_frame",
+     "kind": "image",
+     "z": 1,
+     "in": "=t0+(dur*0.55)+(0)",
+     "out": "=t0+(dur*0.55)+(dur*0.45)",
+     "order": 7.3,
+     "dof": false,
+     "src": "{slot:portrait}",
+     "x": -20,
+     "y": -120,
+     "w": 347.2,
+     "h": 477.2,
+     "focus": "=[{slot:portrait.fu}, min(0.8, {slot:portrait.fv}+0.08)]",
+     "filter": {
+      "gray": 0.4,
+      "sepia": 0.25,
+      "contrast": 1.06
+     },
+     "tags": [
+      "photo"
+     ]
+    }
+   ]
+  },
+  "spec": {
+   "shutter": 1,
+   "motion_blur": false,
+   "out_exclusive": true,
+   "dof": {
+    "strength": 0
+   },
+   "post": {},
+   "wd": {
+    "decode": {
+     "$cat": [
+      "{slot:cards}",
+      "{slot:map}"
+     ]
+    }
+   }
+  },
+  "sfx": [
+   {
+    "t": "=(0)+(1.0)",
+    "sound": "riser",
+    "db": -16
+   },
+   {
+    "t": "=(0)+(1.0)",
+    "sound": "tick",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(1.53)",
+    "sound": "tick",
+    "db": -18
+   },
+   {
+    "t": "=(0)+(2.0)",
+    "sound": "tick",
+    "db": -18
+   },
+   {
+    "t": "=(dur*0.55)+(0.45)",
+    "sound": "boom",
+    "db": -8
+   },
+   {
+    "t": "=(dur*0.55)+(1.0)",
+    "sound": "marker",
+    "db": -16
+   },
+   {
+    "t": "=(dur*0.55)+(1.75)",
+    "sound": "shutter",
+    "db": -18
+   }
+  ],
+  "example": {
+   "cards": [
+    "assets/dossier/budapest_1944_queue.jpg",
+    "assets/dossier/lubyanka_1961.jpg",
+    "assets/dossier/schutzpass_1944.jpg"
+   ],
+   "labels": [
+    "BUDAPEST 1944",
+    "THEIR PRISON",
+    "HIS PASSES"
+   ],
+   "print": "assets/dossier/budapest_1944_tank.jpg",
+   "portrait": "assets/dossier/wallenberg_portrait.jpg",
+   "map": "assets/dossier/map_europe_dark.jpg",
+   "doc": "assets/dossier/wallenberg_passport.jpg"
+  },
+  "example_options": {
+   "strobe": "yes",
+   "u0": 0.4195,
+   "v0": 0.6372,
+   "u1": 0.6706,
+   "v1": 0.423,
+   "map_w": 2516
+  },
+  "preview_t": [
+   1.2,
+   3.4,
+   5.6
+  ],
+  "notes": "r05 A + C: punch out to the wide 0.56 s before the big transition (r05 skills), the ink IS the map (§6.4).",
+  "fonts": [],
+  "packs": [
+   "intel_c",
+   "intel_d"
+  ],
+  "looks": [
+   "dark-archival"
+  ],
+  "brand": [
+   "display_font",
+   "accent"
+  ],
+  "needs": {
+   "cutout": 0,
+   "plate": 1,
+   "page": 0,
+   "footage": 0,
+   "usd": 0.03
+  },
+  "cost_ms_per_frame": null,
+  "_sig": "e74c51fd12ee"
+ }
+]

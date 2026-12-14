@@ -1,0 +1,192 @@
+{
+ "_template": "ember.occluder_pan",
+ "_slots": {
+  "place_a": "assets/places/lab_bg.jpg",
+  "foreground": "assets/places/lab_fg.png",
+  "place_b": "assets/places/kitchen_bg.jpg",
+  "occluder": "assets/props/pillar.png",
+  "caption": [
+   "Secrets Leaking",
+   "To Moscow"
+  ],
+  "person": "assets/people/oppenheimer_groves.png"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.6,
+ "duration": 4.6,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place_a": {
+   "src": "../assets/places/lab_bg.jpg",
+   "max": 2400
+  },
+  "foreground": {
+   "src": "../assets/places/lab_fg.png",
+   "max": 1400
+  },
+  "place_b": {
+   "src": "../assets/places/kitchen_bg.jpg",
+   "max": 2400
+  },
+  "occluder": {
+   "src": "../build/tone/8520c6533feaabdd.png",
+   "max": 1400
+  },
+  "person": {
+   "src": "../build/tone/019678541f8f5aa5.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene_a",
+   "t": 0.0,
+   "dur": 1.1,
+   "plate": "place_a",
+   "strip": "foreground",
+   "strip_z": 0.9,
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02,
+   "people": [
+    {
+     "src": "person",
+     "x": 0.4,
+     "y": 1.03,
+     "h": 0.64,
+     "z": 0.95,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "shadow": 0.38,
+     "shadow_dx": 34,
+     "shadow_dy": 6,
+     "shadow_blur": 40,
+     "wrap": 0.2
+    }
+   ],
+   "dust": 10
+  },
+  {
+   "skill": "ember_occluder_pan",
+   "id": "pan",
+   "t": 1.0,
+   "dur": 3.6,
+   "occluder": "occluder",
+   "occluder_z": 0.7,
+   "occluder_h": 1.32,
+   "peak_at": 0.72,
+   "tail_tau": 0.75,
+   "next": {
+    "id": "scene_b",
+    "plate": "place_b",
+    "frame": [
+     0.5,
+     0.56,
+     1.08
+    ],
+    "dur": 3.5999999999999996,
+    "push": 0.014,
+    "push_tau": 2.0,
+    "pivot": [
+     0.505,
+     0.5
+    ],
+    "dust": 14,
+    "lights": [
+     {
+      "u": 0.5,
+      "v": 0.2,
+      "r": 0.15,
+      "alpha": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "skill": "ember_caption",
+   "id": "cap",
+   "t": 2.0,
+   "lines": [
+    {
+     "text": "Secrets Leaking",
+     "cap": 0.052,
+     "weight": 500,
+     "color": "#E2E4E2"
+    },
+    {
+     "text": "To Moscow",
+     "cap": 0.06666666666666667,
+     "weight": 700,
+     "color": "#E2E4E2"
+    }
+   ],
+   "at": [
+    0.13,
+    0.17
+   ],
+   "align": "left",
+   "ref_t": 4.3,
+   "scrim": 0.4
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.occluder_pan (python3 -m xedit.library.expand spec ember.occluder_pan OUT.json); paths relative to this file"
+}

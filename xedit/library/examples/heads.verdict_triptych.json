@@ -1,0 +1,519 @@
+{
+ "_template": "heads.verdict_triptych",
+ "_slots": {
+  "board_a": "assets/heads/board_prisoners.jpg",
+  "board_b": "assets/heads/board_canal.jpg",
+  "board_c": "assets/heads/board_butovo.jpg",
+  "board_b_gone": "assets/heads/board_canal_gone.jpg",
+  "place_word": "moscow",
+  "note_lines": [
+   "the Great Terror",
+   "1937–38:",
+   "681,692 shot",
+   "(NKVD records)"
+  ],
+  "board_text_a": "The Great Purge, or Great Terror, was a campaign of political repression in the Soviet Union. NKVD Order No. 00447 of 30 July 1937 set quotas of arrests and executions for every region. In 1937 and 1938, by the NKVD's own records, 681,692 people were shot.",
+  "board_text_b": "Nikolai Yezhov, head of the NKVD from 1936 to 1938, compiled the lists of names. Stalin's initials appear on 357 of them. Yezhov was arrested in April 1939, shot on 4 February 1940 and retouched out of an official photograph.",
+  "verdict_lines": [
+   "TER",
+   "ROR"
+  ],
+  "name": "Stalin",
+  "portrait": "assets/heads/portrait_stalin_horns.jpg",
+  "corner_a": "assets/heads/corner_gelya.jpg",
+  "corner_b": "assets/heads/corner_office.jpg",
+  "bio": "Joseph Vissarionovich Stalin (born Ioseb Jughashvili; December 18, 1878) was a Soviet revolutionary and politician who led the Soviet Union from 1924 until his death in 1953, ruling",
+  "fields": [
+   "Born: December 18, 1878, in Gori, now Georgia.",
+   "Family: Son of Besarion Jughashvili, a shoemaker; father of Yakov Dzhugashvili, who died in a German camp in 1943."
+  ],
+  "slate": "assets/heads/slate.jpg",
+  "folder_texture": "assets/heads/folder_tex.jpg"
+ },
+ "_options": {
+  "cut1": 0.3485,
+  "cut2": 0.6667,
+  "face_u": 0.705,
+  "face_v": 0.665
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 3.8001,
+   "sound": "shutter",
+   "db": -14
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 8.8,
+ "duration": 8.8,
+ "seed": 7,
+ "background": "#000",
+ "images": {
+  "board_a": {
+   "src": "../assets/heads/board_prisoners.jpg",
+   "max": 1800
+  },
+  "board_b": {
+   "src": "../assets/heads/board_canal.jpg",
+   "max": 1800
+  },
+  "board_c": {
+   "src": "../assets/heads/board_butovo.jpg",
+   "max": 1800
+  },
+  "board_b_gone": {
+   "src": "../assets/heads/board_canal_gone.jpg",
+   "max": 1800
+  },
+  "portrait": {
+   "src": "../assets/heads/portrait_stalin_horns.jpg",
+   "max": 1800
+  },
+  "corner_a": {
+   "src": "../assets/heads/corner_gelya.jpg",
+   "max": 1800
+  },
+  "corner_b": {
+   "src": "../assets/heads/corner_office.jpg",
+   "max": 1800
+  },
+  "slate": {
+   "src": "../assets/heads/slate.jpg",
+   "max": 2400
+  },
+  "folder_texture": {
+   "src": "../assets/heads/folder_tex.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "fps": 15,
+   "scan": 0.06,
+   "scan_period": 6,
+   "chroma_px": 3.5,
+   "vignette": 0.5,
+   "vignette_start": 0.42,
+   "soft_px": 3,
+   "until": 8.8
+  },
+  {
+   "skill": "evidence_collage_board",
+   "id": "board",
+   "t": 0.0,
+   "end": 3.0668,
+   "photos": [
+    "board_a",
+    "board_b",
+    "board_c"
+   ],
+   "texture": "slate",
+   "layout": [
+    {
+     "u": 0.39,
+     "v": 0.5,
+     "w": 0.33,
+     "h": 0.7,
+     "rot": -2,
+     "focus": [
+      0.62,
+      0.5
+     ]
+    },
+    {
+     "u": 0.68,
+     "v": 0.43,
+     "w": 0.36,
+     "h": 0.575,
+     "rot": 5,
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "u": 0.5,
+     "v": 0.65,
+     "w": 0.23,
+     "h": 0.42,
+     "rot": -3,
+     "focus": [
+      0.5,
+      0.55
+     ]
+    }
+   ],
+   "gradeCss": "saturate(0.42) sepia(0.15) contrast(1.05)",
+   "handwriting": "Babylonica",
+   "hand_color": "#BC2E39",
+   "blocks": [
+    {
+     "text": "The Great Purge, or Great Terror, was a campaign of political repression in the Soviet Union. NKVD Order No. 00447 of 30 July 1937 set quotas of arrests and executions for every region. In 1937 and 1938, by the NKVD's own records, 681,692 people were shot.",
+     "u": 0.66,
+     "v": 0.115,
+     "w": 0.27,
+     "size": 21,
+     "rot": 0
+    },
+    {
+     "text": "Nikolai Yezhov, head of the NKVD from 1936 to 1938, compiled the lists of names. Stalin's initials appear on 357 of them. Yezhov was arrested in April 1939, shot on 4 February 1940 and retouched out of an official photograph.",
+     "u": 0.13,
+     "v": 0.67,
+     "w": 0.25,
+     "size": 21,
+     "rot": 0
+    }
+   ],
+   "note": {
+    "u": 0.205,
+    "v": 0.275,
+    "w": 0.2,
+    "h": 0.37,
+    "rot": -2,
+    "lines": [
+     "the Great Terror",
+     "1937–38:",
+     "681,692 shot",
+     "(NKVD records)"
+    ]
+   },
+   "strip": {
+    "u": 0.73,
+    "v": 0.67,
+    "w": 0.29,
+    "h": 0.17,
+    "rot": -6,
+    "word": "moscow"
+   },
+   "script_t": 0.0667,
+   "script_dur": 0.8,
+   "note_t": 0.3333,
+   "pins_t": 0.8,
+   "links": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "skill": "photo_vanish",
+   "id": "vanish",
+   "t": 1.8668,
+   "target": "board_ph1",
+   "src": "board_b_gone",
+   "dur": 0.6667223200000001,
+   "end": 3.0668,
+   "circle": {
+    "u": 0.705,
+    "v": 0.665,
+    "rx": 0.088,
+    "ry": 0.15
+   },
+   "circle_t": 1.3334446400000002,
+   "circle_draw": 0.3333,
+   "color": "#BE3640"
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "camA",
+   "t": 0.0,
+   "dur": 3.0648,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.0,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    -8,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.38,
+    "entry_tau": 0.22,
+    "entry": 0.3,
+    "creep": 0.3,
+    "exit": 0.4,
+    "exit_ramp": 0.6,
+    "power": 3
+   },
+   "whip": true
+  },
+  {
+   "skill": "giant_word_poster",
+   "id": "poster",
+   "t": 3.0668,
+   "end": 5.86696,
+   "lines": [
+    "TER",
+    "ROR"
+   ],
+   "name": "STALIN     STALIN",
+   "portrait": "portrait",
+   "portrait_focus": [
+    0.5,
+    0.3
+   ],
+   "corners": [
+    "corner_a",
+    "corner_b"
+   ],
+   "polaroid_w": 0.275,
+   "polaroid_h": 0.6,
+   "polaroid_rot": 4,
+   "ribbon_h": 0.13,
+   "xscale": 1.52,
+   "tracking": 4,
+   "cap_h": 0.455,
+   "glow_alpha": 0.85,
+   "word_color": "#B92530",
+   "glow": "#B3121E"
+  },
+  {
+   "skill": "ember_particles",
+   "id": "embers2",
+   "t": 3.0668,
+   "until": 5.86696,
+   "n": 22,
+   "n_soft": 6,
+   "order": 51
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "camP1",
+   "t": 3.0668,
+   "dur": 0.7313,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.1,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    0,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.0,
+    "entry_tau": 0.3,
+    "entry": 1.0,
+    "creep": 0.0,
+    "exit": 0.0,
+    "exit_ramp": 0.1
+   },
+   "zoom_whip": false,
+   "whips": [
+    {
+     "t0": 0,
+     "t1": 0.6,
+     "kind": "zoom",
+     "gain": 1.5
+    }
+   ]
+  },
+  {
+   "skill": "ix_punch_in_cut",
+   "id": "camP2",
+   "t": 3.8001,
+   "dur": 2.0649,
+   "x": -518,
+   "y": 0,
+   "zoom": 2.0,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    0,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.85,
+    "entry_tau": 0.9,
+    "entry": 1.0,
+    "creep": 0,
+    "exit": 0,
+    "exit_ramp": 0.1
+   },
+   "zoom_whip": false,
+   "pans": [
+    {
+     "t0": 0.0,
+     "dur": 0.5,
+     "dx": 480,
+     "dy": 0,
+     "ease": "smooth"
+    },
+    {
+     "t0": 0.5,
+     "dur": 1.45,
+     "dx": 96,
+     "dy": 0,
+     "ease": "outQuad"
+    }
+   ],
+   "whips": [
+    {
+     "t0": 0.0,
+     "t1": 0.55
+    }
+   ],
+   "exit": {
+    "dir": [
+     0,
+     1
+    ],
+    "dist": 24,
+    "ramp": 0.2,
+    "power": 2
+   },
+   "whip_gain": 1.0
+  },
+  {
+   "skill": "ix_occluder_pan",
+   "id": "occ",
+   "t": 3.8668,
+   "dur": 0.4667,
+   "src": "corner_a",
+   "w": 2000,
+   "h": 1650,
+   "from": [
+    1500,
+    -820
+   ],
+   "to": [
+    -1450,
+    840
+   ]
+  },
+  {
+   "skill": "manila_folder_dossier",
+   "id": "folder",
+   "t": 5.867,
+   "slate": "slate",
+   "texture": "folder_texture",
+   "photo": "portrait",
+   "photo_focus": [
+    0.5,
+    0.3
+   ],
+   "bio": "Joseph Vissarionovich Stalin (born Ioseb Jughashvili; December 18, 1878) was a Soviet revolutionary and politician who led the Soviet Union from 1924 until his death in 1953, ruling",
+   "bio_cps": 60,
+   "bio_t": 0.0667,
+   "fields": [
+    "Born: December 18, 1878, in Gori, now Georgia.",
+    "Family: Son of Besarion Jughashvili, a shoemaker; father of Yakov Dzhugashvili, who died in a German camp in 1943."
+   ],
+   "fields_t": [
+    0.4667,
+    0.7333
+   ],
+   "fields_cps": 160,
+   "field_cols": 46,
+   "bio_color": "#B71E29"
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "camF1",
+   "t": 5.867,
+   "dur": 1.4645,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.05,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    0,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.0,
+    "entry_tau": 0.16,
+    "entry": 1.0,
+    "creep": 0,
+    "exit": 0,
+    "exit_ramp": 0.1
+   },
+   "zoom_whip": false,
+   "whips": [
+    {
+     "t0": 0,
+     "t1": 0.45,
+     "kind": "zoom",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "skill": "ix_punch_in_cut",
+   "id": "camF2",
+   "t": 7.3335,
+   "dur": 1.4665,
+   "x": -10,
+   "y": -215,
+   "zoom": 1.6,
+   "entry": {
+    "dir": [
+     -1,
+     0
+    ],
+    "dist": 140,
+    "tau": 0.3,
+    "fast": 0,
+    "tau_fast": 0.06
+   },
+   "drift": [
+    -6,
+    0
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {
+  "vignette": 0,
+  "grain": 0,
+  "bloom": 0
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "heads",
+  "lib"
+ ],
+ "_about": "example spec of library template heads.verdict_triptych (python3 -m xedit.library.expand spec heads.verdict_triptych OUT.json); paths relative to this file"
+}

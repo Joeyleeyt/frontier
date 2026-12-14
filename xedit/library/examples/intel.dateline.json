@@ -1,0 +1,243 @@
+{
+ "_template": "intel.dateline",
+ "_slots": {
+  "place": "assets/places/night_sea.jpg",
+  "date": "29 November 1987",
+  "where": "Over the Andaman Sea",
+  "time": "14:01 UTC"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.5,
+ "duration": 3.5,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "place": {
+   "src": "../assets/places/night_sea.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.6,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 3.5
+  },
+  {
+   "skill": "casefile_typewriter_title",
+   "id": "date",
+   "t": 0.35,
+   "text": "29 NOVEMBER 1987",
+   "x": -820,
+   "y": 150,
+   "cols": 18,
+   "size": 150,
+   "pitch": 1.1,
+   "font": "Anton",
+   "weight": 400,
+   "color": "#E9E9E6",
+   "glow": 0,
+   "cps": 14,
+   "click_every": 1,
+   "order": 34,
+   "end": 3.5
+  },
+  {
+   "skill": "casefile_typewriter_title",
+   "id": "where",
+   "t": 1.75,
+   "text": "Over the Andaman Sea",
+   "x": -816,
+   "y": 362,
+   "cols": 22,
+   "size": 62,
+   "pitch": 1.2,
+   "font": "Courier Prime",
+   "weight": 700,
+   "color": "#D64C62",
+   "glow": 0.45,
+   "glow_px": 6,
+   "cps": 26,
+   "click_every": 2,
+   "order": 34,
+   "end": 3.5
+  },
+  {
+   "skill": "casefile_typewriter_title",
+   "id": "clock",
+   "t": 0.9,
+   "text": "14:01 UTC",
+   "x": 560,
+   "y": -470,
+   "cols": 11,
+   "size": 44,
+   "pitch": 1.2,
+   "font": "Courier Prime",
+   "weight": 700,
+   "color": "#E9E9E6",
+   "glow": 0,
+   "cps": 14,
+   "click_every": 2,
+   "order": 34,
+   "end": 3.5
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 3.5,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.0,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    0,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.08,
+    "entry_tau": 0.25,
+    "entry": 0.1,
+    "creep": 0.9,
+    "exit": 0.0,
+    "exit_ramp": 0.1
+   }
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.5,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.5,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2300,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 1.5,
+   "op": 1,
+   "grade": {
+    "b": 0.85,
+    "c": 1.05,
+    "s": 0.8
+   },
+   "tags": [
+    "plate"
+   ]
+  },
+  {
+   "id": "band",
+   "kind": "rect",
+   "z": 1,
+   "in": 0.2,
+   "out": 3.5,
+   "order": 20,
+   "dof": false,
+   "w": 2400,
+   "h": 470,
+   "x": 0,
+   "y": 395,
+   "fill": "#050506",
+   "tags": [
+    "plate"
+   ],
+   "keys": {
+    "op": [
+     [
+      0.2,
+      0
+     ],
+     [
+      0.4,
+      0.72
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "kind": "rect",
+   "z": 1,
+   "in": 1.55,
+   "out": 3.5,
+   "order": 33,
+   "dof": false,
+   "w": 1042.0,
+   "h": 7,
+   "x": -299.0,
+   "y": 336,
+   "fill": "#C8102E",
+   "tags": [
+    "fx"
+   ],
+   "mask": {
+    "type": "wipe",
+    "dir": "right",
+    "t0": 1.55,
+    "dur": 0.2,
+    "ease": "outCubic",
+    "hard": true
+   }
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.dateline (python3 -m xedit.library.expand spec intel.dateline OUT.json); paths relative to this file"
+}

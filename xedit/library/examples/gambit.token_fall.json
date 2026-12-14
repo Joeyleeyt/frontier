@@ -1,0 +1,397 @@
+{
+ "_template": "gambit.token_fall",
+ "_slots": {
+  "head": "assets/gambit/people/khr_bust.png",
+  "title": "Game over"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 0.9,
+   "sound": "whoosh",
+   "db": -17
+  },
+  {
+   "t": 1.5,
+   "sound": "clack",
+   "db": -9
+  },
+  {
+   "t": 1.5,
+   "sound": "sub_boom",
+   "db": -13
+  },
+  {
+   "t": 2.063,
+   "sound": "pop",
+   "db": -21
+  },
+  {
+   "t": 2.147,
+   "sound": "pop",
+   "db": -21
+  },
+  {
+   "t": 2.23,
+   "sound": "pop",
+   "db": -21
+  },
+  {
+   "t": 2.313,
+   "sound": "pop",
+   "db": -21
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "head": {
+   "src": "../build/gambit/338ed6c42fdddf0c__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "pieces_left": {
+   "src": "../assets/gambit/kit/pieces_left.png",
+   "max": 1400
+  },
+  "pieces_right": {
+   "src": "../assets/gambit/kit/pieces_right.png",
+   "max": 1400
+  },
+  "pawn": {
+   "src": "../assets/gambit/kit/pawn.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fx_cut",
+   "t": 0.0,
+   "dur": 0.1,
+   "kind": "cut"
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fall_blur",
+   "t": 1.05,
+   "dur": 0.2,
+   "kind": "blur",
+   "n": 6,
+   "span": 0.8
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "dim",
+   "t": 1.5,
+   "dur": 1.4,
+   "kind": "dim",
+   "a": 0.35,
+   "pend": 1.9
+  },
+  {
+   "skill": "lib_gb_layers",
+   "id": "raw",
+   "t": 0.0,
+   "layers": [
+    {
+     "id": "stage",
+     "kind": "procedural",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 0,
+     "dof": false,
+     "gen": "gb_stage",
+     "w": 1920,
+     "h": 1080,
+     "fit": "cover",
+     "x": 0,
+     "y": 0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ],
+     "seed": "stage"
+    },
+    {
+     "id": "floor",
+     "kind": "procedural",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 2,
+     "dof": false,
+     "gen": "gb_board",
+     "w": 3264.0,
+     "h": 669.6,
+     "anchor": [
+      0.5,
+      0
+     ],
+     "x": 0,
+     "y": 162.0,
+     "half": 1.6
+    },
+    {
+     "id": "pl_far",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 3,
+     "dof": false,
+     "src": "pieces_left",
+     "h": 180.8,
+     "anchor": [
+      0,
+      1
+     ],
+     "x": -768.0,
+     "y": 197.6,
+     "filter": {
+      "bright": 0.62
+     }
+    },
+    {
+     "id": "pr_far",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 3,
+     "dof": false,
+     "src": "pieces_right",
+     "h": 180.8,
+     "anchor": [
+      1,
+      1
+     ],
+     "x": 768.0,
+     "y": 197.6,
+     "filter": {
+      "bright": 0.62
+     }
+    },
+    {
+     "id": "pl",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 4,
+     "dof": false,
+     "src": "pieces_left",
+     "h": 291.6,
+     "anchor": [
+      0,
+      1
+     ],
+     "x": -1027.2,
+     "y": 210.6
+    },
+    {
+     "id": "pr",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 4,
+     "dof": false,
+     "src": "pieces_right",
+     "h": 291.6,
+     "anchor": [
+      1,
+      1
+     ],
+     "x": 1027.2,
+     "y": 210.6
+    },
+    {
+     "id": "pawn",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 10,
+     "dof": false,
+     "src": "pawn",
+     "h": 253.8,
+     "anchor": [
+      0.5,
+      1
+     ],
+     "x": 0,
+     "y": 280.8,
+     "tags": [
+      "token"
+     ],
+     "keys": {
+      "rot": [
+       [
+        0.9,
+        0
+       ],
+       [
+        1.15,
+        9,
+        "inQuad"
+       ],
+       [
+        1.5,
+        88,
+        "inCubic"
+       ]
+      ],
+      "dx": [
+       [
+        0.9,
+        0
+       ],
+       [
+        1.5,
+        40,
+        "inCubic"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "face",
+     "kind": "image",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.1980000000000004,
+     "order": 11,
+     "dof": false,
+     "src": "head",
+     "h": 475.2,
+     "anchor": [
+      0.5,
+      1.4807
+     ],
+     "x": 0,
+     "y": 280.8,
+     "tags": [
+      "token",
+      "subject"
+     ],
+     "keys": {
+      "rot": [
+       [
+        0.9,
+        0
+       ],
+       [
+        1.15,
+        9,
+        "inQuad"
+       ],
+       [
+        1.5,
+        88,
+        "inCubic"
+       ]
+      ],
+      "dx": [
+       [
+        0.9,
+        0
+       ],
+       [
+        1.5,
+        40,
+        "inCubic"
+       ]
+      ]
+     }
+    }
+   ],
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "title",
+   "t": 2.0,
+   "dur": 1.2,
+   "wrap": "letter_pop_rise",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "Game over",
+   "cap_top": 0.11
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0.0,
+   "y": -53.999999999999986,
+   "sx": 0.0,
+   "sy": -53.999999999999986,
+   "zoom": 1.0,
+   "d": 0,
+   "rot": 0,
+   "ease": "hold"
+  },
+  {
+   "t": 0.0001,
+   "dur": 3.1996,
+   "zmul": 1.048,
+   "ease": "linear"
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.token_fall (python3 -m xedit.library.expand spec gambit.token_fall OUT.json); paths relative to this file"
+}

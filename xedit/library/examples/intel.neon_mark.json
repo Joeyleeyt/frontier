@@ -1,0 +1,209 @@
+{
+ "_template": "intel.neon_mark",
+ "_slots": {
+  "portrait": "assets/intel/people/kju_portrait.jpg",
+  "label": "prime suspect",
+  "place": "assets/places/london_night.jpg"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.0,
+ "duration": 3.0,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "portrait": {
+   "src": "../build/tone/109890e3cccf778e.png",
+   "max": 1800
+  },
+  "place": {
+   "src": "../assets/places/london_night.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "wad_finish",
+   "id": "wad",
+   "t": 0.0,
+   "dur": 3.0,
+   "pose_fps": 15,
+   "scan": 0.035
+  },
+  {
+   "skill": "torn_photo_piece",
+   "id": "piece",
+   "t": 0.1,
+   "dur": 0.45,
+   "slot": "hero",
+   "rect": [
+    0.35,
+    0.1,
+    0.68,
+    0.9
+   ],
+   "photo": "portrait",
+   "reveal": "grow_up",
+   "ease": "outCubic",
+   "amp": {
+    "t": 4,
+    "r": 8,
+    "b": 6,
+    "l": 5
+   },
+   "rim": "trbl",
+   "seed": 3,
+   "out": 3.0
+  },
+  {
+   "skill": "neon_loop_label",
+   "id": "neon",
+   "t": 0.55,
+   "card": "piece",
+   "label": "prime suspect",
+   "draw": 0.65,
+   "label_t0": 0.75,
+   "label_dur": 0.85,
+   "flick_p": 0.45,
+   "seed": 2,
+   "loop": {
+    "tilt": -10,
+    "wobble": 0.05
+   },
+   "label_at": [
+    0.06,
+    1.2
+   ],
+   "label_size": 0.25,
+   "out": 3.0,
+   "core": "#E7E324",
+   "glow": "#7F7D14",
+   "glow2": "#D0CC20"
+  },
+  {
+   "skill": "camera_decay_ramp",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 3.0,
+   "target": "piece",
+   "aim": [
+    0,
+    0
+   ],
+   "at": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "zoom_from": 1.25,
+   "zoom_tau": 0.6,
+   "entry": [
+    0.1,
+    0.0
+   ],
+   "tau": 0.15,
+   "cut": true
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.0,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.0,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2400,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 3,
+   "op": 1.0,
+   "grade": {
+    "b": 0.4,
+    "c": 1.05,
+    "s": 0.4
+   },
+   "tags": [
+    "plate"
+   ]
+  },
+  {
+   "id": "page",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.0,
+   "order": 0.4,
+   "dof": false,
+   "src": "place",
+   "w": 2400,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "plate"
+   ],
+   "op": 0.0
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "dof": {
+  "strength": 0
+ },
+ "post": {},
+ "ic": {
+  "decode": [
+   "portrait"
+  ]
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_c",
+  "lib",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.neon_mark (python3 -m xedit.library.expand spec intel.neon_mark OUT.json); paths relative to this file"
+}

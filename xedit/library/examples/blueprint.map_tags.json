@@ -1,0 +1,230 @@
+{
+ "_template": "blueprint.map_tags",
+ "_slots": {
+  "place1": {
+   "name": "Chernobyl NPP",
+   "lat": 51.3892,
+   "lon": 30.0994
+  },
+  "place2": {
+   "name": "Kyiv",
+   "lat": 50.45,
+   "lon": 30.5233
+  },
+  "place3": {
+   "name": "Zhytomyr",
+   "lat": 50.25,
+   "lon": 28.6667
+  }
+ },
+ "_options": {
+  "look": "grey"
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.8,
+ "duration": 4.8,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {
+  "m_ua_wide_relief": {
+   "src": "../assets/blueprint/maps/m_ua_wide_relief.png",
+   "max": 2400
+  },
+  "m_ua_wide_land": {
+   "src": "../assets/blueprint/maps/m_ua_wide_land.png",
+   "max": 2400
+  },
+  "m_ua_wide_bord": {
+   "src": "../assets/blueprint/maps/m_ua_wide_bord.png",
+   "max": 2400
+  },
+  "m_ua_wide_hi_ukr": {
+   "src": "../assets/blueprint/maps/m_ua_wide_hi_ukr.png",
+   "max": 2400
+  },
+  "m_ua_mid_relief": {
+   "src": "../assets/blueprint/maps/m_ua_mid_relief.png",
+   "max": 2400
+  },
+  "m_ua_mid_land": {
+   "src": "../assets/blueprint/maps/m_ua_mid_land.png",
+   "max": 2400
+  },
+  "m_ua_mid_bord": {
+   "src": "../assets/blueprint/maps/m_ua_mid_bord.png",
+   "max": 2400
+  },
+  "m_ua_mid_hi_ukr": {
+   "src": "../assets/blueprint/maps/m_ua_mid_hi_ukr.png",
+   "max": 2400
+  },
+  "m_ua_mid_hi_zone": {
+   "src": "../assets/blueprint/maps/m_ua_mid_hi_zone.png",
+   "max": 2400
+  },
+  "m_ua_zone_relief": {
+   "src": "../assets/blueprint/maps/m_ua_zone_relief.png",
+   "max": 2400
+  },
+  "m_ua_zone_land": {
+   "src": "../assets/blueprint/maps/m_ua_zone_land.png",
+   "max": 2400
+  },
+  "m_ua_zone_bord": {
+   "src": "../assets/blueprint/maps/m_ua_zone_bord.png",
+   "max": 2400
+  },
+  "m_ua_zone_hi_zone": {
+   "src": "../assets/blueprint/maps/m_ua_zone_hi_zone.png",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 4.8,
+   "panels": [
+    "MAP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    4.5,
+    0.3
+   ]
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam_map",
+   "t": 0.0,
+   "panel": "MAP",
+   "kind": "map",
+   "keys": [
+    {
+     "t": 0,
+     "lon": 31.2994,
+     "lat": 50.6892,
+     "z": 6.4
+    },
+    {
+     "t": 4.8,
+     "z": 8.3,
+     "pin": {
+      "screen": [
+       480,
+       300
+      ],
+      "geo": [
+       30.0994,
+       51.3892
+      ]
+     },
+     "ease": "smoother"
+    }
+   ]
+  },
+  {
+   "skill": "bp_map",
+   "id": "map",
+   "t": 0.0,
+   "dur": 4.8,
+   "panel": "MAP",
+   "kit": "ukr",
+   "look": "grey",
+   "levels": [
+    "ua_wide|ukr",
+    "ua_mid|ukr",
+    "ua_zone|zone"
+   ],
+   "hi": [
+    [
+     0,
+     0
+    ]
+   ],
+   "tag_size": 22,
+   "tags": [
+    {
+     "text": "CHERNOBYL NPP",
+     "lon": 30.0994,
+     "lat": 51.3892,
+     "t": 0.9
+    },
+    {
+     "text": "KYIV",
+     "lon": 30.5233,
+     "lat": 50.45,
+     "t": 1.6,
+     "below": true
+    },
+    {
+     "text": "ZHYTOMYR",
+     "lon": 28.6667,
+     "lat": 50.25,
+     "t": 2.3
+    }
+   ],
+   "dots": {
+    "pts": [
+     [
+      30.0994,
+      51.3892
+     ]
+    ],
+    "t": 0.8,
+    "per": 0.3
+   }
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.map_tags (python3 -m xedit.library.expand spec blueprint.map_tags OUT.json); paths relative to this file"
+}

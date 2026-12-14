@@ -1,0 +1,125 @@
+{
+ "_template": "ember.number_card",
+ "_slots": {
+  "photo": "assets/cards/rosenbergs.jpg",
+  "count": {
+   "value": 5,
+   "label": [
+    "Arrests",
+    "In 1950"
+   ]
+  },
+  "place": "assets/places/street_rain.jpg"
+ },
+ "_options": {
+  "orange": "no"
+ },
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "photo": {
+   "src": "../assets/cards/rosenbergs.jpg",
+   "max": 1800
+  },
+  "place": {
+   "src": "../assets/places/street_rain.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "set",
+   "t": 0.0,
+   "dur": 3.6,
+   "plate": "place",
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.02
+  },
+  {
+   "skill": "lib_ink_card",
+   "id": "num",
+   "t": 0.9,
+   "dur": 2.7,
+   "base": "ember_number_card",
+   "keep": "set",
+   "ink_op": 0.5,
+   "photo": "photo",
+   "number": "5",
+   "label": [
+    "Arrests",
+    "In 1950"
+   ],
+   "orange": false,
+   "photo_x": 0.72,
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "origin": [
+    0.66,
+    0.6
+   ],
+   "gate": [
+    0.42,
+    0.52
+   ]
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "lib"
+ ],
+ "_about": "example spec of library template ember.number_card (python3 -m xedit.library.expand spec ember.number_card OUT.json); paths relative to this file"
+}

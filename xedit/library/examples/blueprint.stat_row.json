@@ -1,0 +1,249 @@
+{
+ "_template": "blueprint.stat_row",
+ "_slots": {
+  "icons": [
+   "block",
+   "school",
+   "ferris"
+  ],
+  "values": [
+   "1200",
+   "15",
+   "1"
+  ],
+  "labels": [
+   "HOMES",
+   "SCHOOLS",
+   "FERRIS WHEEL"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.6,
+ "duration": 4.6,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {},
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 4.6,
+   "panels": [
+    "BP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    4.3,
+    0.3
+   ]
+  },
+  {
+   "skill": "blueprint_ground",
+   "id": "ground_bp",
+   "t": 0.0,
+   "dur": 4.6,
+   "panel": "BP",
+   "cell": 60
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "panel": "BP",
+   "kind": "bp",
+   "keys": [
+    {
+     "t": 0,
+     "x": 480,
+     "y": 270,
+     "z": 1.0
+    },
+    {
+     "t": 4.6,
+     "x": 480,
+     "y": 270,
+     "z": 1.04,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "skill": "bp_hero",
+   "id": "ic_0",
+   "t": 0.15,
+   "dur": 4.4,
+   "panel": "BP",
+   "kind": "block",
+   "x": 193.33333333333331,
+   "by": 290,
+   "size": 190,
+   "rise_dur": 0.7,
+   "space": "screen"
+  },
+  {
+   "skill": "bp_hero",
+   "id": "ic_1",
+   "t": 0.6,
+   "dur": 3.95,
+   "panel": "BP",
+   "kind": "school",
+   "x": 480.0,
+   "by": 290,
+   "size": 190,
+   "rise_dur": 0.7,
+   "space": "screen"
+  },
+  {
+   "skill": "bp_hero",
+   "id": "ic_2",
+   "t": 1.05,
+   "dur": 3.5,
+   "panel": "BP",
+   "kind": "ferris",
+   "x": 766.6666666666667,
+   "by": 290,
+   "size": 190,
+   "rise_dur": 0.7,
+   "space": "screen"
+  },
+  {
+   "skill": "count_up_number",
+   "id": "val_0",
+   "t": 0.5,
+   "dur": 3.9,
+   "panel": "BP",
+   "to": 1200.0,
+   "x": 193.33333333333331,
+   "y": 420,
+   "size": 84,
+   "align": "center",
+   "enter": "up",
+   "enter_dist": 40,
+   "count_dur": 1.2,
+   "count_delay": 0.1,
+   "group": true
+  },
+  {
+   "skill": "count_up_number",
+   "id": "val_1",
+   "t": 0.95,
+   "dur": 3.45,
+   "panel": "BP",
+   "to": 15.0,
+   "x": 480.0,
+   "y": 420,
+   "size": 84,
+   "align": "center",
+   "enter": "up",
+   "enter_dist": 40,
+   "count_dur": 1.2,
+   "count_delay": 0.1,
+   "group": true
+  },
+  {
+   "skill": "count_up_number",
+   "id": "val_2",
+   "t": 1.4,
+   "dur": 3.0,
+   "panel": "BP",
+   "to": 1.0,
+   "x": 766.6666666666667,
+   "y": 420,
+   "size": 84,
+   "align": "center",
+   "enter": "up",
+   "enter_dist": 40,
+   "count_dur": 1.2,
+   "count_delay": 0.1,
+   "group": true
+  },
+  {
+   "skill": "bp_typed",
+   "id": "lab_0",
+   "t": 1.1,
+   "dur": 3.3,
+   "panel": "BP",
+   "text": "HOMES",
+   "x": 193.33333333333331,
+   "y": 470,
+   "align": "center",
+   "size": 19
+  },
+  {
+   "skill": "bp_typed",
+   "id": "lab_1",
+   "t": 1.55,
+   "dur": 2.85,
+   "panel": "BP",
+   "text": "SCHOOLS",
+   "x": 480.0,
+   "y": 470,
+   "align": "center",
+   "size": 19
+  },
+  {
+   "skill": "bp_typed",
+   "id": "lab_2",
+   "t": 2.0,
+   "dur": 2.4,
+   "panel": "BP",
+   "text": "FERRIS WHEEL",
+   "x": 766.6666666666667,
+   "y": 470,
+   "align": "center",
+   "size": 19
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.stat_row (python3 -m xedit.library.expand spec blueprint.stat_row OUT.json); paths relative to this file"
+}

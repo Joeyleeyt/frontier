@@ -1,0 +1,73 @@
+/* ════════════════════════════════════════════════════════════════════════════════════════════════
+   FRONTIER STUDIO · refs.css — references in Extra instructions (js/composer/refs.js, js/refcount.js)
+   .refs-meta  under the field: .refs-strip (.refs-chip = a .chip with a thumbnail; .unknown struck through, .busy
+               while a photo uploads) · .refs-time (the minutes linked videos and photos add) · .refs-note (the
+               server's own words) · .refs-hint (.refs-add opens the photo picker)
+   .refs-pop   the "@" list, a .popover: .refs-list[role=listbox] > .refs-group + .refs-opt[role=option] (.on = active)
+   .refs-drag  a picture held over the field · .est-refs  "+3 min for references" beside the estimate
+   Only base.css variables, so it follows the theme.
+   ════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+.refs-meta{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+
+/* the chips */
+.refs-strip{ display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+.refs-chip{ height:28px; max-width:100%; min-width:0; gap:6px; padding:0 4px; background:var(--bg-3); border-color:var(--line-2); color:var(--text-1); cursor:pointer; }
+.refs-chip:hover{ background:var(--bg-4); }
+.refs-chip > .x{ margin:0; flex:none; }
+.refs-thumb{ width:34px; height:20px; flex:none; border-radius:4px; object-fit:cover; background:var(--bg-5); box-shadow:0 0 0 1px var(--line-2); }
+.refs-thumb.pic{ width:20px; }
+.refs-thumb.ph{ display:grid; place-items:center; color:var(--text-3); }
+.refs-l{ min-width:0; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12.5px; }
+.refs-chip[data-k=style] .refs-l{ font-size:11.5px; font-weight:600; letter-spacing:.05em; }
+.refs-why{ flex:none; font-size:11px; font-weight:500; color:var(--err); }
+.refs-chip.unknown{ border-style:dashed; color:var(--text-3); }
+.refs-chip.unknown .refs-l{ text-decoration:line-through; text-decoration-color:var(--err); }
+.refs-chip.unknown .refs-thumb{ opacity:.5; filter:grayscale(1); }
+.refs-chip.busy{ padding:0 10px 0 8px; color:var(--text-2); cursor:progress; }
+.refs-chip .spinner{ width:12px; height:12px; border-width:1.5px; }
+
+/* the notes */
+.refs-time,.refs-note,.refs-hint{ margin:0; font-size:12px; line-height:18px; color:var(--text-3); }
+.refs-time{ display:flex; align-items:flex-start; gap:6px; color:var(--text-2); }
+.refs-time > svg{ flex:none; margin-top:2px; color:var(--warn); }
+.refs-hint b{ font-family:var(--font-mono); font-weight:600; color:var(--text-2); }
+.refs-add{ font:inherit; font-weight:500; color:var(--accent); border-radius:var(--r-xs); text-underline-offset:3px; }
+.refs-add:hover{ color:var(--accent-hover); text-decoration:underline; }
+
+/* a picture held over the field */
+textarea.refs-drag{ border-color:var(--accent) !important; box-shadow:0 0 0 3px var(--accent-soft) !important; }
+
+/* the "@" list */
+.popover.refs-pop:not(.as-sheet){ max-height:340px; }
+.refs-list{ display:flex; flex-direction:column; gap:1px; }
+.refs-group{ padding:8px 10px 4px; font-size:11px; line-height:16px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--text-3); }
+.refs-opt{
+  display:flex; align-items:center; gap:10px; min-height:44px; padding:6px 10px; border-radius:var(--r-sm);
+  color:var(--text-1); cursor:pointer; user-select:none; -webkit-user-select:none; transition:background-color 80ms var(--ease-std);
+}
+.refs-opt.on{ background:var(--bg-4); box-shadow:inset 0 0 0 1px var(--accent-line); }
+.ro-thumb{ width:48px; height:27px; flex:none; border-radius:4px; object-fit:cover; background:var(--bg-4); box-shadow:0 0 0 1px var(--line-2); }
+.ro-thumb.ph{ display:grid; place-items:center; color:var(--text-3); }
+.refs-opt-photo .ro-thumb{ background:var(--accent-soft); box-shadow:0 0 0 1px var(--accent-line); color:var(--accent); }
+.ro-text{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.ro-text b{ font-size:13px; line-height:18px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ro-text small{ font-size:12px; line-height:16px; color:var(--text-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ro-tag{ flex:none; font-size:11.5px; color:var(--text-3); }
+.refs-opt.on .ro-tag{ color:var(--accent); }
+@media (hover:hover){ .refs-opt:not(.on):hover{ background:var(--bg-3); } }
+
+/* the estimate: the minutes the references add, beside the render time */
+.est-refs{
+  display:inline-flex; align-items:center; gap:4px; height:24px; padding:0 8px; border-radius:var(--r-full);
+  font-size:12px; color:var(--text-2); white-space:nowrap; cursor:help; transition:background-color var(--dur-1);
+}
+.est-refs:hover{ background:var(--warn-soft); }
+.est-refs > svg{ color:var(--warn); }
+
+@media (max-width:759.98px){
+  .refs-l{ max-width:52vw; }
+  .ro-tag{ display:none; }
+  .refs-opt{ min-height:48px; }
+}
+@media (forced-colors:active){ .refs-opt.on{ outline:2px solid Highlight; outline-offset:-2px; } }

@@ -1,0 +1,72 @@
+{
+ "id": "sports_tilted_print_archive_4hlo1hfvycm",
+ "status": "off",
+ "kind": "reflearn",
+ "version": "1.0-reflearn",
+ "niche_tags": [
+  "football history",
+  "premier league"
+ ],
+ "fits": [
+  "sports"
+ ],
+ "avoid": [
+  "true_crime",
+  "war",
+  "disaster",
+  "regime"
+ ],
+ "tones": [
+  "upbeat",
+  "serious"
+ ],
+ "needs": {
+  "threed": false,
+  "archival": false
+ },
+ "threed_preset": "",
+ "style_name": "Tilted print archive",
+ "reference": "Fearless Foxes: Our Story | Leicester City's 2015/16 Premier League Title (4hLo1hfvyCM)",
+ "video": "4hLo1hfvyCM",
+ "views": 5678833,
+ "ratio": 473.24,
+ "channel_hidden": true,
+ "first_title": "How Leicester City Won the Premier League at 5000-1",
+ "titles": [
+  "how-leicester-city-won-the-premier-league-at-5000-1"
+ ],
+ "written": "2026-10-04 17:20",
+ "valid": {
+  "browser": true,
+  "where": "RunPod rl1",
+  "kept": [
+   "title",
+   "odds",
+   "polaroid",
+   "nametag",
+   "letterbox",
+   "ledger",
+   "pair",
+   "stamp"
+  ],
+  "critique": {
+   "score": 4,
+   "verdict": "The kit has the reference's grammar, but its prints collide and hide their captions, its micro-labels are too small to read at 1920 wide, its footage scenes repeat one aircraft clip with no person, and its title floats small on a mostly empty frame.",
+   "problems": [
+    "polaroid: the five prints overlap so their captions are hidden (only 'Filbert W' and 'The tropi' show), and in frame 1 the rightmost print is clipped at the right edge. The reference spaces its prints so every caption reads in full. Fix: four prints spread across x 330-1590.",
+    "title: the headline is 140px and the lower half of the frame is empty, and frames 1-3 are almost identical holds. The reference fills the frame with tilted photo prints behind a large headline. Fix: a larger headline (168px, which fitW will trim to width).",
+    "odds and ledger: the gold 'BOOKMAKERS' ODDS ON THE TITLE' line (30px mono), the ledger column labels (30px) and the 'CHAMPIONS BY 10 POINTS' note (26px) read as texture at 1920 wide. The reference's supporting text is set large enough to read at a glance. Fix: raise all three sizes.",
+    "nametag, letterbox and stamp: all three use the same aircraft clip with no person in frame, and the nametag tags 'Claudio Ranieri, Leicester City manager' over a plane. The reference's nametag sits on a real interview face. This is a footage-selection fault that kit.js cannot fix; the frame needs replacing with an interview still.",
+    "letterbox: the top-bar date is 22px, which is about 4px tall in the contact sheet, and frames 2 and 3 show no legible text at all, so the bars read as empty black. The reference's bar text is clearly legible. Fix: 30px date.",
+    "pair: the left caption sits over a busy crowd photo under a weak 280px gradient at 0.6 opacity, so it is illegible. The reference keeps its caption on a clean lower band. Fix: a taller, darker top gradient."
+   ]
+  }
+ },
+ "minutes": 12.85,
+ "usd": 0.0087,
+ "note": "proof run 2 (2026-10-04 17:20): learned from the club's own film (interviews, few designed graphics) watched by a video model only; critique 4/10, generic devices. Kept for the record, never picked; superseded by sports_letterbox_caption_slam_7v_lw_8dslw (run 3, after the candidate screen).",
+ "genre": "sports",
+ "channel_key": "04137159f3e5",
+ "briefs": [],
+ "retagged": "2026-10-04 v22 fix: genre = the title's first genre, fits tightened, genre-only tags dropped"
+}

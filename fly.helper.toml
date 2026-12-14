@@ -1,0 +1,54 @@
+# The HELPER machine of the shared queue (peer.py, 2026-11-23): the same Frontier image as frontier-studio, its own disk.
+# Nobody visits it: frontier-studio sends it videos over HTTPS with FRONTIER_PEER_KEY and pulls the finished folders
+# back. It switches itself off when idle (fly/serve.py) and Fly starts it again on frontier-studio's next request.
+#
+#   fly apps create frontier-helper
+#   fly volumes create frontier_helper_data --size 100 --region ams -a frontier-helper
+#   fly secrets set FRONTIER_PEER_KEY=... (+ the same secrets frontier-studio has) -a frontier-helper
+#   fly deploy -c fly.helper.toml --remote-only
+
+app = "frontier-helper"
+primary_region = "ams"
+kill_signal = "SIGTERM"
+kill_timeout = "30s"
+
+[build]
+  dockerfile = "Dockerfile.fly"
+
+[env]
+  FRONTIER_ROLE = "helper"
+  FRONTIER_IDLE_STOP_MIN = "10"      # nobody browses a helper: 10 min without work and it stops (billing stops too)
+  FRONTIER_ARCHIVE = "1"
+  FRONTIER_ARCHIVE_CLEAN = "1"
+  FRONTIER_ARCHIVE_KEEP_DAYS = "3"
+  FRONTIER_FAST_PIPELINE_QUEUE = "1"
+  FRONTIER_PIPELINE_SLOTS = "2"
+  FRONTIER_PIPELINE_QUEUE_AT = "start"
+  YTDLP_COOKIES = "/data/home/yt_cookies.txt"
+  YTDLP_PROXY_COOKIES = "1"
+  FRONTIER_SERVER_USD_HR = "0.761"
+
+[[mounts]]
+  source = "frontier_helper_data"
+  destination = "/data"
+  initial_size = "100gb"
+
+[http_service]
+  internal_port = 7860
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+[[vm]]
+  size = "performance-16x"
+  memory = "32gb"
+
+[[restart]]
+  policy = "on-failure"
+  retries = 5

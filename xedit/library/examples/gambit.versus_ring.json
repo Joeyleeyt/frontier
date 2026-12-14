@@ -1,0 +1,132 @@
+{
+ "_template": "gambit.versus_ring",
+ "_slots": {
+  "head_a": "assets/gambit/people/khr_bust.png",
+  "head_b": "assets/gambit/people/jfk_waist.png",
+  "title": "ROUND 1"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 0.18,
+   "sound": "whoosh",
+   "db": -14
+  },
+  {
+   "t": 1.263,
+   "sound": "pop",
+   "db": -21
+  },
+  {
+   "t": 1.347,
+   "sound": "pop",
+   "db": -21
+  },
+  {
+   "t": 1.43,
+   "sound": "pop",
+   "db": -21
+  },
+  {
+   "t": 1.513,
+   "sound": "pop",
+   "db": -21
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "head_a": {
+   "src": "../build/gambit/338ed6c42fdddf0c__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "head_b": {
+   "src": "../build/gambit/68d0dceae4ece9a1__gambit.png",
+   "max": 1800,
+   "person": true
+  },
+  "pawn": {
+   "src": "../assets/gambit/kit/pawn.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "gb_versus_ring",
+   "t": 0.0,
+   "dur": 3.4,
+   "wrap": "gb_versus_ring",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "a": {
+    "face": "head_a",
+    "pawn": "pawn",
+    "face_h": 0.44
+   },
+   "b": {
+    "face": "head_b",
+    "pawn": "pawn",
+    "face_h": 0.44
+   },
+   "title": "ROUND 1"
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.versus_ring (python3 -m xedit.library.expand spec gambit.versus_ring OUT.json); paths relative to this file"
+}

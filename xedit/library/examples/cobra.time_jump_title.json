@@ -1,0 +1,105 @@
+{
+ "_template": "cobra.time_jump_title",
+ "_slots": {
+  "person": "assets/people/churchill_v.png",
+  "place": "assets/places/london_night.jpg",
+  "title": "Two Days Later"
+ },
+ "_options": {
+  "side": "right",
+  "grade": "dusk_gold",
+  "particles": "dust"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 2.6,
+ "duration": 2.6,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/churchill_v.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/london_night.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 2.6,
+   "plate": "place",
+   "grade": "dusk_gold",
+   "occluder": null,
+   "particles": "dust",
+   "n": 16,
+   "push": 0.045,
+   "drift": 10,
+   "fade_in": 0.25,
+   "plate_dof": 0.9,
+   "by": "height",
+   "h_frac": 0.84,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.69
+  },
+  {
+   "skill": "glow_serif_title",
+   "id": "title",
+   "t": 0.2,
+   "dur": 2.2,
+   "text": "Two Days Later",
+   "font": "EB Garamond",
+   "color": "#F2EAD8",
+   "glow": 0.6,
+   "size": 105.71428571428571,
+   "pos": [
+    0.28,
+    0.5
+   ],
+   "word_gap": 0.4,
+   "exit": 0.3,
+   "z": 1.0
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.time_jump_title (python3 -m xedit.library.expand spec cobra.time_jump_title OUT.json); paths relative to this file"
+}

@@ -1,0 +1,167 @@
+{
+ "_template": "blueprint.hero_measure",
+ "_slots": {
+  "number": {
+   "value": 330,
+   "unit": "METRES"
+  }
+ },
+ "_options": {
+  "hero": "tower",
+  "size": 340.0
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "InterVar",
+  "ink": "#EEEFF4",
+  "accent": "#DDB03E",
+  "accent2": "#31A2AD",
+  "ground": "#1B178C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.4,
+ "duration": 4.4,
+ "seed": 7,
+ "background": "#1B178C",
+ "images": {},
+ "timeline": [
+  {
+   "skill": "bp_stage",
+   "id": "stage",
+   "t": 0.0,
+   "dur": 4.4,
+   "panels": [
+    "BP"
+   ],
+   "theme": {
+    "g0": "#322E98",
+    "g1": "#1B178C",
+    "g2": "#0C0A3F",
+    "gridc": "#827FC0",
+    "gold": "#DDB03E",
+    "goldHi": "#E2BB59",
+    "goldLo": "#BE9735",
+    "teal": "#31A2AD",
+    "tealHi": "#50B0B9",
+    "white": "#EEEFF4",
+    "ink": "#161270"
+   },
+   "fonts": {
+    "title": "Anton",
+    "num": "InterVar",
+    "tag": "InterVar",
+    "cap": "Oswald"
+   },
+   "fade_in": 0.22,
+   "fade_out": [
+    4.1000000000000005,
+    0.3
+   ]
+  },
+  {
+   "skill": "blueprint_ground",
+   "id": "ground_bp",
+   "t": 0.0,
+   "dur": 4.4,
+   "panel": "BP",
+   "cell": 60
+  },
+  {
+   "skill": "bp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "panel": "BP",
+   "kind": "bp",
+   "keys": [
+    {
+     "t": 0,
+     "x": 480,
+     "y": 270,
+     "z": 1.0
+    },
+    {
+     "t": 4.4,
+     "x": 500,
+     "y": 270,
+     "z": 1.04,
+     "ease": "linear"
+    }
+   ]
+  },
+  {
+   "skill": "bp_hero",
+   "id": "hero",
+   "t": 0.1,
+   "dur": 4.3,
+   "panel": "BP",
+   "kind": "tower",
+   "x": 330,
+   "by": 478,
+   "size": 340.0,
+   "rise_dur": 0.8,
+   "shines": [
+    1.5
+   ]
+  },
+  {
+   "skill": "dimension_line",
+   "id": "dim",
+   "t": 0.9,
+   "dur": 3.3,
+   "panel": "BP",
+   "x0": 560,
+   "y0": 478,
+   "x1": 560,
+   "y1": 138.0,
+   "dur_draw": 1.7,
+   "arrows": [
+    560,
+    138.0
+   ],
+   "arrows_t": 1.6
+  },
+  {
+   "skill": "count_up_number",
+   "id": "num",
+   "t": 1.0,
+   "dur": 3.25,
+   "panel": "BP",
+   "to": 330.0,
+   "x": 640,
+   "y": 270,
+   "size": 124,
+   "align": "left",
+   "enter": "right",
+   "suffix": "",
+   "prefix": "",
+   "caption": "METRES",
+   "count_dur": 1.5,
+   "count_delay": 0.1,
+   "group": true,
+   "dec": 0
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "quad"
+ ],
+ "_about": "example spec of library template blueprint.hero_measure (python3 -m xedit.library.expand spec blueprint.hero_measure OUT.json); paths relative to this file"
+}

@@ -1,0 +1,301 @@
+{
+ "_template": "gambit.headline_strip",
+ "_slots": {
+  "page": "assets/docs/aachener_nachrichten_1945.jpg",
+  "date": "8 May 1945",
+  "paper_name": "Aachener Nachrichten"
+ },
+ "_options": {
+  "crop_top": 0.03,
+  "crop_bottom": 0.3,
+  "strip_y": 0.67,
+  "strip_x": 0.27,
+  "strip_w": 0.44
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [
+  {
+   "t": 0.25,
+   "sound": "whoosh",
+   "db": -14
+  },
+  {
+   "t": 0.72,
+   "sound": "paper_slap",
+   "db": -10
+  },
+  {
+   "t": 1.1,
+   "sound": "marker",
+   "db": -16
+  }
+ ],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "page": {
+   "src": "../build/gambit/2bfebf494a9a5146__gambit.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fx_cut",
+   "t": 0.0,
+   "dur": 0.1,
+   "kind": "cut"
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "fly_blur",
+   "t": 0.25,
+   "dur": 0.14,
+   "kind": "blur",
+   "n": 5,
+   "span": 0.9
+  },
+  {
+   "skill": "lib_gb_fx",
+   "id": "shake",
+   "t": 0.78,
+   "dur": 0.14,
+   "kind": "shake",
+   "amp": 9
+  },
+  {
+   "skill": "lib_gb_layers",
+   "id": "raw",
+   "t": 0.0,
+   "layers": [
+    {
+     "id": "paper",
+     "kind": "procedural",
+     "z": 1,
+     "in": 0.0,
+     "out": 3.398,
+     "order": 0,
+     "dof": false,
+     "gen": "gb_paper",
+     "w": 1920,
+     "h": 1080,
+     "fit": "cover",
+     "x": 0,
+     "y": 0,
+     "opaque": true,
+     "tags": [
+      "plate"
+     ],
+     "seed": "paper"
+    },
+    {
+     "id": "page",
+     "kind": "image",
+     "z": 1,
+     "in": 0.25,
+     "out": 3.398,
+     "order": 10,
+     "dof": false,
+     "src": "page",
+     "crop": [
+      0.0,
+      0.03,
+      1.0,
+      0.3
+     ],
+     "w": 1500,
+     "x": 0,
+     "y": 0,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "rot": -3,
+     "tags": [
+      "card"
+     ],
+     "keys": {
+      "dy": [
+       [
+        0.25,
+        -900
+       ],
+       [
+        0.7,
+        0,
+        "outCubic"
+       ]
+      ],
+      "scale": [
+       [
+        0.25,
+        1.35
+       ],
+       [
+        0.7,
+        1,
+        "outCubic"
+       ]
+      ],
+      "rot": [
+       [
+        0.25,
+        -14
+       ],
+       [
+        0.7,
+        -3,
+        "outCubic"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hilite",
+     "kind": "procedural",
+     "z": 1,
+     "in": 1.1,
+     "out": 3.398,
+     "order": 11,
+     "dof": false,
+     "gen": "gb_torn",
+     "color": "#0A14B8",
+     "w": 660.0,
+     "h": 100.16953528399313,
+     "amp": 6,
+     "seed": 5,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "x": -345.0,
+     "y": 85.14410499139417,
+     "rot": -3,
+     "blend": "multiply",
+     "mask": {
+      "type": "wipe",
+      "dir": "right",
+      "t0": 1.1,
+      "dur": 0.5,
+      "ease": "outCubic",
+      "hard": true
+     }
+    }
+   ],
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   }
+  },
+  {
+   "skill": "lib_gb",
+   "id": "tag",
+   "t": 1.5,
+   "dur": 1.9,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "8 MAY 1945",
+   "u": 0.055,
+   "v": 0.93,
+   "cap_h": 0.04,
+   "font": "Courier Prime",
+   "box": true,
+   "box_keep": true,
+   "space": "world"
+  },
+  {
+   "skill": "lib_gb",
+   "id": "tag2",
+   "t": 1.2,
+   "dur": 2.2,
+   "wrap": "typewriter_smear_reveal",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "text": "AACHENER NACHRICHTEN",
+   "u": 0.055,
+   "v": 0.865,
+   "cap_h": 0.03,
+   "weight": 400,
+   "font": "Courier Prime",
+   "box": true,
+   "box_keep": true,
+   "space": "world"
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0.0,
+   "y": 0.0,
+   "sx": 0.0,
+   "sy": 0.0,
+   "zoom": 1.0,
+   "d": 0,
+   "rot": 0,
+   "ease": "hold"
+  },
+  {
+   "t": 0.0001,
+   "dur": 3.3996,
+   "zmul": 1.068,
+   "ease": "linear"
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.headline_strip (python3 -m xedit.library.expand spec gambit.headline_strip OUT.json); paths relative to this file"
+}

@@ -1,0 +1,204 @@
+{
+ "_template": "roster.string_board",
+ "_slots": {
+  "prints": [
+   "assets/roster/board/1_gori.jpg",
+   "assets/roster/board/2_soso.jpg",
+   "assets/roster/board/3_keke.jpg",
+   "assets/roster/board/4_seminary.jpg"
+  ],
+  "note": [
+   "1899",
+   "dropped out"
+  ]
+ },
+ "_options": {
+  "spot": "none"
+ },
+ "_brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 12.0,
+ "duration": 12.0,
+ "seed": 7,
+ "background": "#07090A",
+ "images": {
+  "prints_0": {
+   "src": "../assets/roster/board/1_gori.jpg",
+   "max": 1800
+  },
+  "prints_1": {
+   "src": "../assets/roster/board/2_soso.jpg",
+   "max": 1800
+  },
+  "prints_2": {
+   "src": "../assets/roster/board/3_keke.jpg",
+   "max": 1800
+  },
+  "prints_3": {
+   "src": "../assets/roster/board/4_seminary.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "cork_board",
+   "id": "board",
+   "t": 0.0,
+   "photos": [
+    {
+     "id": "board_0",
+     "src": "prints_0",
+     "x": 0,
+     "y": 0,
+     "w": 880,
+     "rot": -1.2
+    },
+    {
+     "id": "board_1",
+     "src": "prints_1",
+     "x": 1630,
+     "y": 600,
+     "w": 600,
+     "rot": 1.5
+    },
+    {
+     "id": "board_2",
+     "src": "prints_2",
+     "x": 2980,
+     "y": -60,
+     "w": 580,
+     "rot": -1.4,
+     "treat": null
+    },
+    {
+     "id": "board_3",
+     "src": "prints_3",
+     "x": 4420,
+     "y": 470,
+     "w": 640,
+     "rot": 1.0
+    }
+   ],
+   "cam": [
+    0,
+    -20
+   ],
+   "out": 12.0
+  },
+  {
+   "skill": "defocus_through_black",
+   "id": "defocus_through_black_1",
+   "t": 0.0,
+   "dur": 0.8,
+   "mode": "in",
+   "blur": 30,
+   "dark": 0.6,
+   "grade_reset": true
+  },
+  {
+   "skill": "rs_cam",
+   "id": "rs_cam_2",
+   "t": 0.001,
+   "dur": 0.8,
+   "zmul": 1.05,
+   "ease": "outCubic"
+  },
+  {
+   "skill": "string_follow_cam",
+   "id": "s0",
+   "t": 1.4,
+   "from": "board_0",
+   "to": "board_1",
+   "land": [
+    -40,
+    -70
+   ]
+  },
+  {
+   "skill": "string_follow_cam",
+   "id": "s1",
+   "t": 4.0,
+   "from": "board_1",
+   "to": "board_2",
+   "land": [
+    -20,
+    -50
+   ]
+  },
+  {
+   "skill": "string_follow_cam",
+   "id": "s2",
+   "t": 6.6,
+   "from": "board_2",
+   "to": "board_3",
+   "land": [
+    0,
+    60
+   ]
+  },
+  {
+   "skill": "torn_note_type",
+   "id": "note",
+   "t": 10.1,
+   "below": "board_3",
+   "lines": [
+    "1899",
+    "dropped out"
+   ],
+   "times": [
+    10.1,
+    10.8
+   ]
+  },
+  {
+   "skill": "defocus_through_black",
+   "id": "defocus_through_black_7",
+   "t": 11.6,
+   "dur": 0.4,
+   "mode": "out",
+   "blur": 40,
+   "dark": 0.92
+  }
+ ],
+ "roster": true,
+ "roster_post": {
+  "scan": 0.05,
+  "period": 3,
+  "dust": 0.45
+ },
+ "post": {
+  "vignette": 1.0,
+  "grain": 0.04,
+  "bloom": 0.12
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "roster"
+ ],
+ "_about": "example spec of library template roster.string_board (python3 -m xedit.library.expand spec roster.string_board OUT.json); paths relative to this file"
+}

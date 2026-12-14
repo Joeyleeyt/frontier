@@ -1,0 +1,228 @@
+{
+ "_template": "intel.spy_ring",
+ "_slots": {
+  "members": [
+   "assets/intel/people/ring_philby.jpg",
+   "assets/intel/people/ring_burgess.jpg",
+   "assets/intel/people/ring_maclean.jpg"
+  ],
+  "labels": [
+   "philby",
+   "burgess",
+   "maclean",
+   "blunt"
+  ],
+  "title": "The fifth man"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "members_0": {
+   "src": "../build/tone/5864514dc88dc25f.png",
+   "max": 1800
+  },
+  "members_1": {
+   "src": "../build/tone/660b0b8ea06e36a0.png",
+   "max": 1800
+  },
+  "members_2": {
+   "src": "../build/tone/dacb86585e5e1d20.png",
+   "max": 1800
+  },
+  "paper": {
+   "src": "../assets/intel/kit/rust_dark.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "wad_finish",
+   "id": "wad",
+   "t": 0.0,
+   "dur": 3.4,
+   "pose_fps": 15,
+   "scan": 0.035
+  },
+  {
+   "skill": "lib_ix",
+   "id": "net",
+   "t": 0.0,
+   "dur": 3.4,
+   "wrap": "neon_network_board",
+   "fonts": {
+    "InterVar": "Courier Prime",
+    "Lora": "Courier Prime",
+    "Courier Prime": "Courier Prime",
+    "EB Garamond": "Courier Prime"
+   },
+   "world": "ring",
+   "paper": "paper",
+   "layout": "ring",
+   "core": "#C8102E",
+   "glow": "#D64C62",
+   "card_fill": "#640817",
+   "nodes": [
+    {
+     "id": "top",
+     "kind": "card",
+     "rect": [
+      0.425,
+      0.085,
+      0.575,
+      0.335
+     ]
+    },
+    {
+     "id": "ur",
+     "kind": "photo",
+     "photo": "members_0",
+     "rect": [
+      0.765,
+      0.2175,
+      0.905,
+      0.4625
+     ],
+     "label": "PHILBY",
+     "rot": 1.2
+    },
+    {
+     "id": "lr",
+     "kind": "photo",
+     "photo": "members_1",
+     "rect": [
+      0.635,
+      0.6575,
+      0.775,
+      0.9025
+     ],
+     "label": "BURGESS",
+     "rot": -1.0
+    },
+    {
+     "id": "ll",
+     "kind": "photo",
+     "photo": "members_2",
+     "rect": [
+      0.225,
+      0.6575,
+      0.365,
+      0.9025
+     ],
+     "label": "MACLEAN",
+     "rot": 0.8
+    },
+    {
+     "id": "ul",
+     "kind": "card",
+     "rect": [
+      0.095,
+      0.2175,
+      0.235,
+      0.4625
+     ],
+     "label": "BLUNT",
+     "fill": "#6E696C",
+     "fill_lo": "#4C484B",
+     "sil": "#161415",
+     "rot": -1.2
+    }
+   ],
+   "edges": [
+    {
+     "a": "top",
+     "b": "ur",
+     "at": 0.0,
+     "dur": 0.55
+    },
+    {
+     "a": "top",
+     "b": "ul",
+     "at": 0.0,
+     "dur": 0.55
+    },
+    {
+     "a": "ur",
+     "b": "lr",
+     "at": 0.35,
+     "dur": 0.55
+    },
+    {
+     "a": "ul",
+     "b": "ll",
+     "at": 0.35,
+     "dur": 0.55
+    },
+    {
+     "a": "lr",
+     "b": "ll",
+     "at": 0.62,
+     "dur": 0.55
+    }
+   ]
+  },
+  {
+   "skill": "scramble_decode_title",
+   "id": "title",
+   "t": 1.95,
+   "text": "THE FIFTH MAN",
+   "font": "Anton",
+   "lock0": 0.6,
+   "lock1": 1.07
+  },
+  {
+   "skill": "vignette_close",
+   "id": "vig",
+   "t": 2.65,
+   "dur": 0.7
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.4,
+   "dur": 0.0
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "dof": {
+  "strength": 0
+ },
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_c",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.spy_ring (python3 -m xedit.library.expand spec intel.spy_ring OUT.json); paths relative to this file"
+}

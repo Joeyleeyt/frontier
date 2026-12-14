@@ -1,0 +1,47 @@
+{
+ "name": "sam",
+ "label": "SAM — business-documentary highlight edit (polaroid line, 3D phone, neon money, screen glitch, icon flow)",
+ "family": "sam",
+ "ref": "s01 (sam__vfx 1857114551281652205 — 'Documentary editing highlights', a MrBeast business documentary)",
+ "study": "~/frontier_refs/xedit/sam15/study/s01/STUDY.md",
+ "pack": "xedit/js/skills_sam.js",
+ "sample": "~/frontier_refs/xedit/sam15/replica/deliver/final.mp4 ('One Man Controls Them All' — Meta / Mark Zuckerberg, 39.8 s)",
+ "idea": "A company or creator told as a stack of physical and digital objects under one moving 2.5D camera: their products hang as polaroids on a red cord, the founder rises in front, the app is a real phone that spins to its screen and counts users live, the money explodes in B&W, the story turns dark through an LED-screen glitch, and the business model ends as a neon icon chain. Every beat is black + one accent family; every event lands on a word and owns a sound.",
+ "look": {
+  "graphics": "xedit",
+  "xedit": {
+   "family": "sam",
+   "packs": ["sam"],
+   "scene_keys": {"background": "#000000", "out_exclusive": true, "post": {"grain": 0.03, "bloom": 0.32, "bloom_gain": 0.72, "bloom_contrast": 2.4}},
+   "global": [{"skill": "sm_vhs_streaks", "t": "from the money beat to the end"}],
+   "notes": "60 fps feel in A/B/D (kits shutter 3), 30 fps steps for the money burst and the icon chain (the skills step themselves). One camera per beat (spec camera keys): truck + pull-back + push in A, push into the phone in B, a hard reset on the money hit, optical pull-out anchored low in D, S-curve trucks in E."
+  }
+ },
+ "palette": {
+  "cord_red": "#5C0407", "paper": "#E2E2E0", "paper_shade": "#C9C9C7", "clip_black": "#141214",
+  "counter_white": "#FBFBFB", "users_red": "#E60107", "neon_green": "#21FF0D", "neon_dim": "#5AC929",
+  "serif_red": "#E5021B", "serif_red_body": "#B80C22", "serif_white": "#EDE8EB", "serif_silver": "#C9C6C9",
+  "icon_yellow": "#F2C21B", "icon_cyan": "#16FFF6", "icon_green": "#4DFF0A", "icon_white": "#ECEBEC", "screen_tint": "#A68CFF",
+  "rules": [
+   "each beat = black + ONE accent family (red cord / green neon / red+silver serif / yellow-cyan-green icons)",
+   "photographic objects (cards, phone, faces) never overshoot: exponential / outQuad / outExpo settles; graphic icons pop 0 → 125 % → 100 %",
+   "text only where the voice needs it: the narration line on the web card, the live counter + the amount, one serif sentence",
+   "the person's photo turns into an LED screen (stripes + scanlines + cold grade) exactly when the story turns to the problem"
+  ]
+ },
+ "fonts": {
+  "card": {"family": "Poppins", "weight": 600, "file": "Poppins-SemiBold.ttf", "use": "narration line over the web card, CAPS, cap 0.064 H, ≈ 65 % grey-white"},
+  "counter": {"family": "Montserrat", "weight": 800, "file": "Montserrat-ExtraBold.ttf", "use": "the live counter, white + soft glow, fast digits smear sideways"},
+  "neon": {"family": "Montserrat", "weight": 700, "style": "italic", "file": "~/Library/Fonts/Montserrat-BoldItalic.ttf", "use": "outline-only green neon amount + scramble"},
+  "serif": {"family": "Cinzel", "weight": 700, "file": "Cinzel.ttf", "use": "the problem sentence, word by word, red key phrase + silver rest"}
+ },
+ "skills": ["sm_polaroid_line", "sm_face_rise", "sm_screen_glitch", "sm_blur_dip", "sm_web_card", "sm_phone_flip", "sm_counter", "sm_neon_scramble",
+  "sm_money_burst", "sm_dim", "sm_vhs_streaks", "sm_glitch_cut", "sm_screen_portrait", "sm_serif_words", "sm_icon_flow"],
+ "beats": [
+  {"beat": "empire", "skills": ["sm_polaroid_line", "sm_face_rise", "sm_screen_glitch", "sm_blur_dip"], "use_when": "the VO lists the subject's products/brands/apps, then names the person"},
+  {"beat": "the app", "skills": ["sm_blur_dip", "sm_web_card", "sm_phone_flip", "sm_counter", "sm_neon_scramble"], "use_when": "a product launch / a metric that grows / a prize or price"},
+  {"beat": "the money", "skills": ["sm_money_burst", "sm_face_rise (arrive)", "sm_dim", "sm_vhs_streaks", "sm_glitch_cut"], "use_when": "a big amount lands on a beat; the person reacts / is named"},
+  {"beat": "the problem", "skills": ["sm_screen_portrait", "sm_serif_words", "sm_phone_flip", "sm_dim", "sm_blur_dip"], "use_when": "the story turns: 'but then problems started'"},
+  {"beat": "the model", "skills": ["sm_icon_flow"], "use_when": "explaining how the money flows: product → channels → brand → money → people"}
+ ]
+}

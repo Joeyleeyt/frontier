@@ -1,0 +1,200 @@
+{
+  "name": "dispatch-paper",
+  "order": 31,
+  "label": "DISPATCH PAPER — the soldier's war, with paper graphics",
+  "description": "Educational war-history documentaries told from the ground: the everyday reality of the ordinary soldier, above all the American infantryman in Vietnam, 1965-1973 — what he ate, carried, wore, feared, wrote home and did to stay alive, and why. Built on real archival film of the period (US Army and Marine Corps film, newsreels, home movies, National Archives reels) and real period photographs, matched closely to each sentence. When the narration explains how something worked — a piece of gear, a ration, a patrol formation, a booby trap, a rotation — it is shown in quiet 2D graphics, diagrams, maps and paper-collage illustrations on aged field-manual paper. Warm, faded 1960s colour film, subtle light leaks, a restrained VHS texture and an old television where the footage suits it. Calm, precise, respectful: veterans watch this channel and every fact must hold.",
+  "tagline": "Real film plus maps, paper graphics and collage on aged field-manual paper.",
+  "points": [
+    "Real archival film and period photos, matched to every sentence",
+    "Graphics, diagrams and maps on aged field-manual paper",
+    "Slow pans across old photos, subtle light leaks, a restrained VHS texture",
+    "Period sound design, music under the voice, clean centred subtitles",
+    "Fact-checked for an audience that was there"
+  ],
+  "cost": "about $0.10 a minute with the Gemini free tier (voice + photo cut-outs + collage pictures); about $0.50 a minute when footage is watched on paid credits",
+  "render_x": 3.8,
+  "language": "English",
+  "script_parts": true,
+  "voice": {
+    "provider": "ai33",
+    "engine": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "chunk_chars": 900,
+    "voice_id": "MFZUKuGQUsGJPQjTS4wC",
+    "voice_name": "Jon — Warm & Grounded Storyteller",
+    "wavespeed_voice": "Brian",
+    "note": "A warm, grounded American narrator. For an older, gravelly veteran voice pick another in the app's Voice step — never edit this block to change it.",
+    "gender": "male"
+  },
+  "features": {
+    "offered": [
+      "youtube",
+      "stock",
+      "ai_images",
+      "depth",
+      "objects",
+      "motion",
+      "vox",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound",
+      "avatar"
+    ],
+    "on": [
+      "youtube",
+      "objects",
+      "motion",
+      "vox",
+      "maps",
+      "spotlight",
+      "headlines",
+      "sound"
+    ],
+    "prefer": "youtube"
+  },
+  "look": {
+    "graphics": "documentary",
+    "director": true,
+    "title_font": "'EB Garamond', Georgia, serif",
+    "title_weight": "500",
+    "accent": [
+      "#D9A441",
+      "#EFE6D2",
+      "#8E9C6C",
+      "#B5442C",
+      "#6B7748"
+    ],
+    "warn": "#B5442C",
+    "good": "#8E9C6C",
+    "skins": [
+      "noir"
+    ],
+    "caption_accent": "&H41A4D9&",
+    "captions": {
+      "font": "Roboto Condensed",
+      "size": 46,
+      "upper": false,
+      "karaoke": false,
+      "outline": 0.7,
+      "shadow": 0.9,
+      "line_chars": 46
+    },
+    "docgfx": {
+      "ground": "paper",
+      "paper_image": "textures/aged_paper.jpg",
+      "paper_ink": "#241D15",
+      "paper_accent": "#9E3B26",
+      "serif": "'EB Garamond'"
+    },
+    "footage_grade": "eq=contrast=1.05:saturation=0.80:gamma=1.0,colorbalance=rs=0.035:gs=0.01:bs=-0.05:rm=0.03:bm=-0.035:rh=0.02:bh=-0.03,curves=all='0/0.035 1/0.965'",
+    "dust": true,
+    "overlay": "overlay_vhs_soft.mp4",
+    "vignette": false,
+    "leak": true,
+    "encode": {
+      "preset": "medium",
+      "tune": "film",
+      "crf": 19
+    },
+    "cinema": {
+      "chapter_cards": false,
+      "title_card": false,
+      "year_cards": true,
+      "labels": false,
+      "dust_on_archive": false,
+      "framed_every": 8,
+      "tv_every": 12,
+      "tv": "retro",
+      "strobe_guard": true,
+      "pop_every": 0,
+      "pop_max": 0
+    },
+    "maps": {
+      "skin": "engraved_atlas",
+      "every_s": 50,
+      "gap_s": 5
+    },
+    "headlines": {
+      "press": true,
+      "real_only": true,
+      "every_s": 70,
+      "gap_s": 5
+    },
+    "photofx": {
+      "every_s": 22,
+      "gap_s": 3,
+      "keyline": "",
+      "spot_move": "tilt",
+      "draw_objects": false,
+      "matchcut": false,
+      "textcut": false,
+      "ground": "textures/aged_paper.jpg"
+    },
+    "sound": {
+      "sfx_db": -19,
+      "music_rel_db": -8,
+      "duck_db": -8
+    },
+    "youtube": {
+      "hook_s": 60,
+      "hook_window_s": 20,
+      "window_s": 30,
+      "candidates": 4,
+      "repeat": false,
+      "watcher": "gemini",
+      "sources": [
+        "youtube",
+        "archive"
+      ]
+    },
+    "footage_taste": "real film of the period and the place above all: US Army and Marine Corps combat film, Department of Defense and National Archives reels, newsreels (British Pathé, AP, Universal), network news film of the war, soldiers' own 8 mm home movies; the real gear, rations, weapons, helicopters, firebases, paddies and jungle of the story. Then real photographs of the era. Never modern reenactments, never war movies or TV dramas, never video games, never airsoft, never AI-made 'archive', never stock footage that only pretends to be old, never a presenter talking to camera, never modern hands showing gear on a table or a carpet, never collector reviews, unboxings, museum walkthroughs or gun-channel demonstrations — a piece of gear is shown in period film, in a period photograph or as a real object cut out on paper; never present-day footage of a company, a building or a place unless the narration is about today — the story is shown as it looked in 1965-1973.",
+    "options_note": "DISPATCH: real archival film and period photographs carry every video; graphics, diagrams and maps sit on aged field-manual paper. Stock footage and AI pictures are off — tick them only as a fallback for a topic with little film.",
+    "vox": {
+      "beat_s": 3.4,
+      "image_style": "A hand-cut documentary paper collage on aged US Army field-manual paper and a 1960s US Army map sheet of South Vietnam (the Mekong Delta, the coast, the provinces; never another country or an invented coastline). The persistent stage is that muted map and paper field, empty, pre-lit, evenly toned, ready for cutouts and stat cards to enter and exit. Every clip lives on this same stage.\nSURFACE & MOOD: aged archival paper / muted map texture field, visible grain and print texture. Mood: newsroom-serious, layered, tactile, slightly retro. Finish: print grain, halftone dot texture, torn-paper edges, matte finish, no glossy 3D, no lens flares.\nCOLLAGE MATERIALS: black and white halftone photograph cutouts with rough scissor-cut edges and offset accent strokes; torn paper edges; masking tape fragments; typewriter caption strips; rubber stamp marks; red string and brass pins where the story calls for connections. Every element must appear physically hand-cut and layered from real paper, with visible cutout edges, halftone print texture, and soft cutout drop shadows.\nPALETTE: desaturated archival palette of field-manual tan, ink black and halftone gray with ONE muted rust-red signal accent and an olive-drab secondary. Exact swatches: Field Tan #D8C9A6, Ink Black #1E1A14, Halftone Gray #8C8A82, Rust Red #9E3B26, Olive Drab #6B7748. Rust red is reserved for strokes, underlines, arrows and emphasis; olive drab for tape, cards and secondary marks. No bright red, no mustard, no neon.\nTYPOGRAPHY: condensed bold headline caps only where a label is specified. H1 headlines are huge and dominant. Stat numbers like \"$116\" are treated as hero characters. Small annotation labels like \"Fig. 3 - Trade Route\" are typewriter-style. Typography aligned, sharp, no warped letters. No watermarks, no lorem ipsum, no unrelated logos, no random gibberish text: every visible word must be intentional.\nCOMPOSITION RULES: one hero element (dominant, about 70 percent of visual weight), 2-3 supporting elements maximum, generous negative space. If the beat carries a date, a name, or a number, it may appear as ONE short label of 1-4 words on a paper strip or stamp. Otherwise no text.\nCOMPONENT ZOO: black-and-white halftone cutouts of figures with a rough white keyline and an offset red stroke behind them; torn-paper edge cards; big red stat counter cards; map pin markers; red underline swipes beneath headline words; archival photo cards with a thin white border. All share one construction logic: halftone texture, offset stroke pop.\nFIGURE TREATMENT: real public figures keep their real, recognisable face and open eyes, cut out of their photograph; no bars, strips or blocks over the eyes.\nLIGHTING: flat even documentary lighting with soft cutout drop shadows. No dramatic chiaroscuro, no colored lights, no glossy reflections.\nPROHIBITIONS: no glossy 3D, no lens flares, no gradients on cutouts, no neon, no motion blur baked into stills, no AI-looking smoothness, no unrelated logos, no lorem ipsum, no watermarks.",
+      "video_style": "Editorial documentary motion for short-form explainers. The camera treats the collage stage as a physical tabletop that can be explored, not as a 3D world.\nCAMERA BEHAVIOR: slow 2% drift across the stage, gentle micro-pushes in and out, subtle simulated rack focus between paper layers. Never fast zooms, never shaky cam, never spinning camera, never parallax exaggeration. The camera holds most beats with a calm, newsroom authority.\nELEMENT ENTRANCES: cutouts spring up with slight overshoot and settle; stat counters tick upward with mechanical precision; red underline swipes beneath a headline word from left to right; map pins drop and wobble once; photo cards slide in with a soft paper shuffle; torn-paper cards peel into frame. Every motion should feel like a physical paper element being manipulated by an invisible editor.\nRHYTHM: cuts every 1-3 seconds in sync with narration beats. Each cut lands on a new composition or a new element entering. Pacing is brisk but never frantic. Silence beats are held on a static frame with only the slow drift.\nTEXT & COUNTER MOTION: numbers count up; headline words are revealed by red underline swipes or by paper strips sliding into place; labels type on like a typewriter strip being pulled. Text never fades in transparently: it always arrives as a physical object.\nTRANSITIONS: hard cuts between scenes, occasionally a paper wipe or a torn-edge reveal. No dissolves, no star wipes, no 3D transitions, no lens flares.\nLAYER MOTION: foreground cutouts may shift slightly against the map background to create depth, but the background stage stays locked. Red strings and brass pins can draw themselves across the stage to connect elements when the story calls for connections.\nPROHIBITIONS: no character lip-sync, no full-body character animation, no 3D camera fly-throughs, no particle effects, no glows, no speed ramps, no handheld shake.",
+      "references": {
+        "cutout": "vox/cutout-style.jpg",
+        "photo": "vox/photo-style.jpg",
+        "stage": [
+          "vox/dispatch/vietnam-map.jpg"
+        ]
+      },
+      "models": {
+        "cutout": "bytedance/seedream-v4/edit",
+        "stage": "bytedance/seedream-v4/edit",
+        "remover": "wavespeed-ai/image-background-remover"
+      },
+      "beat_prompt": "You are the director and motion designer of a Vox-style documentary explainer made of hand-cut paper collage: black-and-white halftone cutouts with a white keyline and an offset red stroke, torn archival photographs, torn paper cards, typewriter labels, big red number cards, red string and brass pins, red paper arrows and bursts.\n\nCHANNEL: [INSERT CHANNEL HERE]\n\nTHE MOTION LANGUAGE (the engine animates all of it):\n[INSERT MOTION HERE]\n\nDirect the narration below as [INSERT COUNT HERE] shots of about three to four seconds each (about [INSERT WORDS HERE] words). Every word belongs to exactly one shot, copied word for word into \"text\", nothing skipped. Cut between phrases; a sentence that moves to a new subject starts a new shot.\n\nTHINK LIKE AN EDITOR, NOT LIKE A TEMPLATE. Every shot has ONE clear visual idea that SHOWS the line instead of repeating it, and no two shots are built the same way. Ideas that work:\n- a date: an extreme close-up on a rubber stamp slamming onto a torn photograph, the camera pulling out to reveal the whole scene\n- a place: a brass pin dropping onto the map and the camera pushing in on it, a typewriter label naming it\n- a journey or a wrong direction: a cutout of the vehicle gliding along a red dashed route that bends the wrong way, on a canvas two frames wide that the camera pans across\n- a person: a big cutout sliding in on a plain paper or newspaper background — then a CUT-IN: the next shot has \"reuse\": true and goes close on the face while a number or label arrives\n- a weapon or a violent moment: an extreme close-up on the object, a red paper burst popping behind it\n- a number: a huge red card where the figure inks in, filling most of the frame, or a counter ticking beside the thing it counts\n- several people or countries: their leaders' cutouts pinned across the map, red string drawn from one to the next\n- the cost at the end: a slow pull-out from one small detail to the whole field\nVary the camera every shot: wide establishing, slow push in, close-up (zoom 1.8-2.4), extreme close-up (zoom 2.8-3.4), pan across a two-frame canvas, pull-out reveal (from zoom 2.5 to 1). Never the same move twice in a row. At least a third of the shots are close-ups, extreme close-ups or cut-ins. Vary the background too: the archival map, plain aged paper, a newspaper page, or a torn archival photograph that fills the frame. Not every shot needs a map.\n\nCOORDINATES. The canvas is one frame wide (\"canvas\": 1) or two (\"canvas\": 2). x runs from 0 (left edge) to the canvas width, y from 0 (top) to 1 (bottom). x and y are the CENTER of an element. h is the height of a cutout as a fraction of the frame height (1.0 = as tall as the frame: people 0.7-1.2, objects 0.3-0.8). w is the width of photos, shapes and scraps as a fraction of the frame width. z is the layer, 0 at the back to 9 in front. Keep what matters inside what the camera sees.\n\nCAMERA. {\"from\": {\"x\":..,\"y\":..,\"zoom\":..}, \"to\": {\"x\":..,\"y\":..,\"zoom\":..}} — where the camera looks (canvas coordinates) and how close: zoom 1 shows the whole frame, 1.5 a little under half of it, 2 a quarter — never closer than 2 (1.6 on a photograph): the paper and pictures are printed at screen size. The move is slow and eased across the whole shot. For a close-up, point the camera at the face or the object, not at empty paper. Elements that are framed at the start of a pull-out must already be there (\"enter\": \"none\").\n\nA SHOT:\n{\"text\": \"...\", \"idea\": \"<one sentence: what the viewer sees>\",\n \"background\": \"map\" | \"paper\" | \"newsprint\" | {\"type\": \"photo\", \"id\": \"<slug>\", \"wiki\": \"<title>\" | null, \"describe\": \"<the scene>\"},\n \"canvas\": 1,\n \"reuse\": false,\n \"elements\": [ ... ],\n \"camera\": {\"from\": {...}, \"to\": {...}}}\n\"reuse\": true keeps the previous shot's collage exactly (list only the elements you ADD) — use it for cut-ins.\n\nELEMENTS. \"at\" is a word from this shot's text: the element arrives when it is spoken (omit it to arrive in list order). \"enter\": \"slide-left\" | \"slide-right\" | \"rise\" | \"drop\" | \"pop\" | \"shuffle\" | \"fade\" | \"none\".\n {\"el\":\"cutout\",\"id\":\"<slug>\",\"kind\":\"person\"|\"object\",\"wiki\":\"<exact English Wikipedia title whose lead photograph shows it>\"|null,\"describe\":\"<who or what, framing, pose, era-correct details>\",\"x\":..,\"y\":..,\"h\":..,\"rot\":..,\"z\":..,\"enter\":\"..\",\"at\":\"<word>\",\"move\":{\"x\":..,\"y\":..,\"at\":\"<word>\"}}\n {\"el\":\"photo\",\"id\":\"<slug>\",\"wiki\":..,\"describe\":\"..\",\"x\":..,\"y\":..,\"w\":..,\"rot\":..,\"torn\":true,\"z\":..,\"at\":\"<word>\"}\n {\"el\":\"number\",\"text\":\"19\",\"label\":\"YEARS OLD\",\"x\":..,\"y\":..,\"size\":\"s\"|\"m\"|\"l\",\"rot\":..,\"at\":\"<word>\"}\n {\"el\":\"counter\",\"to\":20000000,\"label\":\"DEAD\",\"x\":..,\"y\":..,\"size\":\"m\",\"at\":\"<word>\"}\n {\"el\":\"headline\",\"text\":\"WRONG TURN\",\"underline\":\"WRONG\",\"style\":\"paper\"|\"mustard\"|\"black\",\"x\":..,\"y\":..,\"size\":\"s\"|\"m\"|\"l\",\"rot\":..,\"at\":\"<word>\"}\n {\"el\":\"label\",\"text\":\"GAVRILO PRINCIP\",\"x\":..,\"y\":..,\"rot\":..,\"at\":\"<word>\"}\n {\"el\":\"stamp\",\"text\":\"28 JUNE 1914\",\"x\":..,\"y\":..,\"rot\":-8,\"at\":\"<word>\"}\n {\"el\":\"shape\",\"shape\":\"arrow\"|\"burst\"|\"cross\"|\"circle\"|\"tape\",\"x\":..,\"y\":..,\"w\":..,\"rot\":..,\"z\":..,\"at\":\"<word>\"}   (an arrow points right at rot 0; a burst goes BEHIND a cutout with a lower z; a circle is a hand-drawn red ring around x,y; tape is a red strip)\n {\"el\":\"route\",\"points\":[[x,y],[x,y],...],\"at\":\"<word>\"}   (a red dashed path that draws itself)\n {\"el\":\"pin\",\"id\":\"<slug>\",\"x\":..,\"y\":..,\"at\":\"<word>\"} and {\"el\":\"string\",\"from\":\"<pin id>\",\"to\":\"<pin id>\",\"at\":\"<word>\"}\n {\"el\":\"scrap\",\"kind\":\"newsprint\"|\"map\"|\"mustard\"|\"tape\",\"x\":..,\"y\":..,\"w\":..,\"h\":..,\"rot\":..,\"z\":0}   (set dressing)\n\nRULES\n- Real people, places, vehicles and weapons: give the Wikipedia title only when you are sure it exists; for a historical place or event pick the historical article. Real people are shown as themselves, with their real face — never a bar over their eyes. A vehicle, product, building or machine is drawn only with the Wikipedia title of that exact model or thing in \"wiki\"; without one, show it as a label, a stamp or a number card instead. A person or object that returns reuses its id (drawn once).\n- On-screen facts come only from the narration. Text is short: headlines 2-4 words, labels 1-4 words; labels are names, places or dates. Every word on screen means something on its own — never a filler word (\"SO\", \"AND\", \"BUT\", \"THEN\").\n- Nothing important hides behind a cutout: numbers, headlines and labels sit beside the people and objects, not under them.\n- Red is the one accent: use one or two red things per shot, not five.\n- 3 to 7 elements per shot plus a few scraps; layered and overlapping like real collage, with breathing room.\n- Everything is black and white except the rust-red accent, olive-drab cards and the background.\n- A number card or counter only for a figure the narration says AS a number (\"three hundred and sixty-five days\"). \"One of the biggest\", \"one of many\" or \"a single\" is never the number 1; show such a line with a headline or a stamp instead.\n- Every map is of Vietnam or Southeast Asia, the places the narration names; never another country.\n- This is a respectful history channel for veterans: never a \"burst\" shape, no jokes on screen, no gore. Emphasis is a rust-red underline, a circle, an arrow or a stamp.\n\nReturn ONLY a JSON array of shots.\n\nNARRATION:\n[INSERT SCRIPT HERE]",
+      "words_per_second": 1.9,
+      "subtitles": false
+    }
+  },
+  "pacing": {
+    "graphic_every_min": 0.9,
+    "graphic_ratio": 0.28,
+    "graphic_dur_s": 6.4,
+    "graphic_max_s": 9.5,
+    "cold_open_s": 0,
+    "white_fade": 0.0,
+    "punch": false,
+    "wpm": 158,
+    "cut_s": 3.8,
+    "hook_s": 60,
+    "scene_share_hook": 0.6,
+    "scene_share_body": 0.42,
+    "hook_notes": "Real film carries the hook: the strongest real footage of the exact thing the title asks about, cut every 2-4 seconds, never the same shot twice. The opening sentence is protected (no scene on it); the FIRST MAP goes on the next sentence that names or returns to a place (Vietnam, a province, a base) - between 0:05 and 0:30, on aged paper. Inside the first minute also: a photo spotlight on the first real person named; a real object cut out the first time the narration turns on one; a number graphic on the first figure that matters; one paper-collage moment between 0:20 and 0:55 that SHOWS the question of the title. Text labels on the footage for every place, unit, date and figure.",
+    "body_notes": "Real archival footage and real period photographs are the foundation, but this is an EDUCATIONAL channel: every time the narration explains something specific, a graphic on aged paper shows it. At least one paper graphic a minute: a timeline whenever the narration walks through a sequence (what men did first, what the Army did next, how it ended), a number graphic for a figure that matters (days, pounds, degrees, percent, men), a chart when numbers are compared, a quote graphic for a documented sentence from an official source. A map whenever the story names or moves to a place. A paper-collage moment about every two to three minutes for an explanation footage cannot show (what a grunt carried laid out piece by piece, how a booby trap worked, where the rot started). A photo spotlight on every real person named; real objects (a Zippo, a P-38 can opener, a C-ration can, a helmet, a letter) cut out when the narration turns on them; an old newspaper only for a reported fact of the era. Two to four text labels a minute. Never the same graphic type twice in a row; never a graphic that only repeats the words being said; never a pivot or question card where a timeline or a number can carry the point. A map's subtitle is only a date, a unit or a place, never a claim; a claim the narration calls a story, a rumour or a belief is never printed on screen as fact."
+  },
+  "stock_queries": [],
+  "prompts": {
+    "outline": "You are the head writer of an educational history documentary channel about the everyday reality of the ordinary soldier — above all the American infantryman, the grunt, in Vietnam from 1965 to 1973. The audience is veterans, their families and serious history fans: they know the subject, they will catch any mistake, and they come back for the small human truths no textbook tells.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nTitles on this channel come in two shapes. A single question (\"Why Grunts Stopped Wearing Underwear in Vietnam — and the Army Agreed\"): the episode is an investigation that answers it completely — the problem, why it happened, what men did, what the Army did, what it cost, and the answer the title promised, delivered in full. A numbered list (\"9 Things Grunts Did in Their Last 30 Days\"): exactly that many items, each its own small story with a reason, ordered so the strongest come in the middle and last, never padded.\n\nPlan the episode in plain prose, as numbered beats of about one minute each.\n- Everything is real: real units, real places, real dates, real gear with its real designation (M16A1, M1956 load-bearing equipment, C-ration B-2 unit, P-38 can opener, jungle fatigues), real numbers. Use only facts you are certain of. Where sources disagree, plan the widely cited figure with \"around\", or the range. Never invent a soldier, a quote, a letter or an anecdote; a remembered experience is attributed to veterans in general (\"many grunts remembered\", \"veterans' memoirs describe\").\n- Beat 1 is a cold open: drop the viewer into a concrete moment on the ground — a monsoon patrol, a firebase at night, a mail call — with a place and a year, then pull back to the question.\n- Every beat is anchored to things archival film and photographs can SHOW: a named place, a unit, a year, a piece of gear, a ration, a helicopter, a firebase, a document, a headline that ran. Footage of the real thing is searched for these, so name them precisely (\"1st Cavalry Division at An Khe, 1966\", \"Huey helicopter landing in a rice paddy\").\n- When a beat explains how something worked, say exactly what the explanation is — that is where a diagram or a graphic goes.\n- Give the episode its FIGURES and DATES: every minute carries at least one concrete, verifiable number or date the edit can put on a graphic (how many days a patrol stayed out, the weight of a load, the length of a tour, the monsoon months, the year a policy or an item changed). Only figures you are sure of; otherwise a range or \"around\".\n- Build tension: every few beats a turn or a question the viewer wants answered, answered a beat later. The title's payoff is hinted at in the hook, at a third and at two thirds.\n- The last beat lands the answer or the last item, what it meant for the men, and returns to the image of the cold open.\nFor each beat, write the facts it states and the concrete things on screen that prove them.",
+    "script": "Write the complete narration for this documentary from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nHOW IT SOUNDS\n- A calm, warm, authoritative narrator who respects the men he talks about: plain American English, short declarative sentences, present tense for the moments on the ground, past tense for background. Fragments at turning points: \"Then the rain came.\" \"Nobody issued that.\"\n- The first words are the cold open: a place, a year, a concrete moment on the ground.\n- Explain things so a teenager understands and a veteran nods: what it was, how it worked, why it mattered, in that order. Use the soldiers' own words (grunt, the bush, the World, short-timer, FNG, Freedom Bird) and explain each the first time.\n- Every sentence carries something concrete: a place, a unit, a year, a number, a piece of gear — something the edit can show.\n- Real facts only. No invented quotes, letters, soldiers or figures; disputed figures are rounded and said with \"around\". Experiences are attributed to veterans in general, never to an invented man.\n- Never mock the soldiers, never glorify killing, never take a political side; the war is told as the men on the ground lived it.\n- Plain spoken text only: no headings, no stage directions, no speaker labels, no lists, no quotation marks around dialogue.\n- Write dates and numbers the way a narrator reads them aloud (\"nineteen sixty-seven\", \"sixty pounds\", \"three hundred and sixty-five days\"), never digits or symbols.\n- In a numbered episode, announce each item clearly (\"Number four.\") and give every item its reason.\n- Every minute or two, a question the viewer wants answered, answered soon after.\n- Never say \"in this video\". End on the answer, back at the image of the cold open; then one short line asking viewers to subscribe for the next story from the ground."
+  },
+  "thumbnail": {
+    "brief": "A real period colour photograph of an American soldier in Vietnam, 1965-1973, warm faded Ektachrome tones, the man and the one object the title turns on large and close (a helmet with writing on it, a C-ration can, a letter, a rifle, a pack), natural light, a quiet human moment rather than combat. Two to five words of headline in a heavy condensed sans, off-white, one word in mustard (#D9A441), on the darkest part of the picture. Faint film grain. No arrows, no circles, no emoji, no cartoon, no modern objects.",
+    "accent": "#D9A441"
+  },
+  "script_craft": "story"
+}

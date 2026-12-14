@@ -1,0 +1,113 @@
+{
+ "_template": "cobra.charges_list",
+ "_slots": {
+  "person": "assets/people/oswald_arrest.png",
+  "place": "assets/places/depository.jpg",
+  "lines": [
+   "Murder of the President",
+   "Murder of Officer J. D. Tippit",
+   "Arrested in the Texas Theatre"
+  ]
+ },
+ "_options": {
+  "side": "left",
+  "grade": "cold_blue",
+  "particles": "none"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 4.0,
+ "duration": 4.0,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "person": {
+   "src": "../assets/people/oswald_arrest.png",
+   "max": 1800,
+   "person": true
+  },
+  "place": {
+   "src": "../assets/places/depository.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "diorama_scene",
+   "id": "world",
+   "t": 0.0,
+   "dur": 4.0,
+   "plate": "place",
+   "grade": "cold_blue",
+   "occluder": null,
+   "particles": null,
+   "n": 16,
+   "push": 0.035,
+   "drift": -6,
+   "fade_in": 0.25,
+   "plate_dof": 0.9,
+   "by": "height",
+   "h_frac": 0.8,
+   "bottom": 1.03,
+   "subject": "person",
+   "subject_x": 0.5
+  },
+  {
+   "skill": "lib_doc_strips",
+   "id": "strips",
+   "t": 0.5,
+   "lines": [
+    "Murder of the President",
+    "Murder of Officer J. D. Tippit",
+    "Arrested in the Texas Theatre"
+   ],
+   "n": 10,
+   "hold": 3.1,
+   "paper": "#F5EEE0",
+   "ink": "#0E0D0C",
+   "accent": "#B11A1A",
+   "bokeh": 6,
+   "globe": false,
+   "dim_subject": 0.8,
+   "dim_plate": 0.8,
+   "clear": 0.17,
+   "near": 0.55
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "lib"
+ ],
+ "_about": "example spec of library template cobra.charges_list (python3 -m xedit.library.expand spec cobra.charges_list OUT.json); paths relative to this file"
+}

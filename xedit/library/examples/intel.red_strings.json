@@ -1,0 +1,350 @@
+{
+ "_template": "intel.red_strings",
+ "_slots": {
+  "photos": [
+   "assets/intel/people/t_hyon.jpg",
+   "assets/intel/people/t_jil.jpg",
+   "assets/intel/people/t_aircraft.jpg"
+  ],
+  "label": "who knew?",
+  "place": "assets/intel/kit/slate.jpg"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#E9E9E6",
+  "accent": "#C8102E",
+  "accent2": "#E7E324",
+  "ground": "#101010"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#101010",
+ "images": {
+  "photos_0": {
+   "src": "../assets/intel/people/t_hyon.jpg",
+   "max": 1800
+  },
+  "photos_1": {
+   "src": "../assets/intel/people/t_jil.jpg",
+   "max": 1800
+  },
+  "photos_2": {
+   "src": "../assets/intel/people/t_aircraft.jpg",
+   "max": 1800
+  },
+  "place": {
+   "src": "../assets/intel/kit/slate.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "createwadnan_finish",
+   "id": "finish",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15,
+   "scan": 0.05,
+   "chroma_px": 4.0,
+   "vignette": 0.5,
+   "vignette_start": 0.45,
+   "soft_px": 0,
+   "until": 3.6
+  },
+  {
+   "skill": "red_string_connect",
+   "id": "strings",
+   "t": 1.0,
+   "pins": [
+    {
+     "x": -470,
+     "y": -358
+    },
+    {
+     "x": 470,
+     "y": -388
+    },
+    {
+     "x": 0,
+     "y": -103
+    }
+   ],
+   "links": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "pin_r": 23,
+   "string": "#C8102E",
+   "string_hi": "#D64C62",
+   "end": 3.6
+  },
+  {
+   "skill": "handwrite_on",
+   "id": "label",
+   "t": 1.8,
+   "dur": 0.9,
+   "text": "who knew?",
+   "x": 300,
+   "y": 330,
+   "size": 100,
+   "font": "Caveat",
+   "color": "#C8102E",
+   "rot": -8,
+   "end": 3.6
+  },
+  {
+   "skill": "speed_ramp_camera",
+   "id": "cam",
+   "t": 0.0,
+   "dur": 3.6,
+   "x": 0,
+   "y": 0,
+   "zoom": 1.0,
+   "entry": {
+    "dist": 0
+   },
+   "drift": [
+    -6,
+    0
+   ],
+   "zoom_ramp": {
+    "to": 1.14,
+    "entry_tau": 0.25,
+    "entry": 0.2,
+    "creep": 0.8,
+    "exit": 0.0,
+    "exit_ramp": 0.1
+   }
+  },
+  {
+   "skill": "lib_end",
+   "id": "end",
+   "t": 3.6,
+   "dur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "id": "ground",
+   "kind": "image",
+   "z": 1,
+   "in": 0.0,
+   "out": 3.6,
+   "order": 0.5,
+   "dof": false,
+   "src": "place",
+   "w": 2600,
+   "x": 0,
+   "y": 0,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blur": 4,
+   "op": 1,
+   "grade": {
+    "b": 0.42,
+    "c": 1.05,
+    "s": 0.5
+   },
+   "tags": [
+    "plate"
+   ]
+  },
+  {
+   "id": "pol0",
+   "kind": "procedural",
+   "z": 1,
+   "in": 0.1,
+   "out": 3.6,
+   "order": 10.2,
+   "dof": false,
+   "gen": "ix_polaroid",
+   "src": "photos_0",
+   "w": 400,
+   "h": 520,
+   "x": -470,
+   "y": -120,
+   "rot": -6,
+   "side": 0.055,
+   "bottom": 0.18,
+   "gradeCss": "saturate(0.55) contrast(1.05)",
+   "shadow": {
+    "blur": 26,
+    "dx": 6,
+    "dy": 14,
+    "alpha": 0.55
+   },
+   "tags": [
+    "card",
+    "polaroid"
+   ],
+   "keys": {
+    "scale": [
+     [
+      0.1,
+      1.45
+     ],
+     [
+      0.37,
+      1,
+      "outCubic"
+     ]
+    ],
+    "op": [
+     [
+      0.1,
+      0
+     ],
+     [
+      0.17,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pol1",
+   "kind": "procedural",
+   "z": 1,
+   "in": 0.38,
+   "out": 3.6,
+   "order": 10.209999999999999,
+   "dof": false,
+   "gen": "ix_polaroid",
+   "src": "photos_1",
+   "w": 400,
+   "h": 520,
+   "x": 470,
+   "y": -150,
+   "rot": 5,
+   "side": 0.055,
+   "bottom": 0.18,
+   "gradeCss": "saturate(0.55) contrast(1.05)",
+   "shadow": {
+    "blur": 26,
+    "dx": 6,
+    "dy": 14,
+    "alpha": 0.55
+   },
+   "tags": [
+    "card",
+    "polaroid"
+   ],
+   "keys": {
+    "scale": [
+     [
+      0.38,
+      1.45
+     ],
+     [
+      0.65,
+      1,
+      "outCubic"
+     ]
+    ],
+    "op": [
+     [
+      0.38,
+      0
+     ],
+     [
+      0.45,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pol2",
+   "kind": "procedural",
+   "z": 1,
+   "in": 0.66,
+   "out": 3.6,
+   "order": 10.219999999999999,
+   "dof": false,
+   "gen": "ix_polaroid",
+   "src": "photos_2",
+   "w": 460,
+   "h": 590,
+   "x": 0,
+   "y": 170,
+   "rot": -2,
+   "side": 0.055,
+   "bottom": 0.18,
+   "gradeCss": "saturate(0.55) contrast(1.05)",
+   "shadow": {
+    "blur": 26,
+    "dx": 6,
+    "dy": 14,
+    "alpha": 0.55
+   },
+   "tags": [
+    "card",
+    "polaroid"
+   ],
+   "keys": {
+    "scale": [
+     [
+      0.66,
+      1.45
+     ],
+     [
+      0.93,
+      1,
+      "outCubic"
+     ]
+    ],
+    "op": [
+     [
+      0.66,
+      0
+     ],
+     [
+      0.73,
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "out_exclusive": true,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "intel_a",
+  "lib",
+  "libgi"
+ ],
+ "_about": "example spec of library template intel.red_strings (python3 -m xedit.library.expand spec intel.red_strings OUT.json); paths relative to this file"
+}

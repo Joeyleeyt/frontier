@@ -1,0 +1,192 @@
+{
+ "_template": "pages.headline_brush",
+ "_slots": {
+  "page": "assets/pages/ww2_paper.jpg"
+ },
+ "_options": {
+  "look": "pg_white"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Inter",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B3121E",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.0,
+ "duration": 3.0,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "page": {
+   "src": "../assets/pages/ww2_paper.jpg",
+   "max": 4600
+  }
+ },
+ "timeline": [
+  {
+   "skill": "pg_look",
+   "id": "pg_look_0",
+   "t": 0.0,
+   "preset": "pg_white",
+   "dur": 0.05,
+   "vignette": 0.95,
+   "scan": {
+    "period": 14,
+    "amp": 0.026
+   }
+  },
+  {
+   "skill": "pg_ground",
+   "id": "pg_ground_1",
+   "t": 0.0,
+   "dur": 3.0
+  },
+  {
+   "skill": "screen_plane_3d",
+   "id": "plane",
+   "t": 0.0,
+   "dur": 3.0,
+   "surface": "plane",
+   "page": "page",
+   "persp": 1700,
+   "cam": [
+    [
+     0.0,
+     {
+      "at": "headline",
+      "fdx": 0.0,
+      "fdy": 0.22,
+      "fit": 0.62,
+      "rx": 6,
+      "ry": -8,
+      "rz": -1.5
+     }
+    ]
+   ],
+   "dof": {
+    "px": 6,
+    "band": 0.34,
+    "ramp": 0.32,
+    "far": 1,
+    "near": 0.72
+   },
+   "focus": [
+    [
+     0.0,
+     "headline"
+    ],
+    [
+     1.7999999999999998,
+     "headline2"
+    ]
+   ],
+   "drift": {
+    "zoom": 0.008
+   },
+   "shutter": 0.024
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_3",
+   "t": 0.0,
+   "dur": 0.55,
+   "surface": "plane",
+   "ease": "outCubic",
+   "at": "headline",
+   "fdx": 0.0,
+   "fdy": 0.0,
+   "fit": 0.62
+  },
+  {
+   "skill": "brush_marker",
+   "id": "brush_marker_4",
+   "t": 0.54,
+   "dur": 0.54,
+   "surface": "plane",
+   "page": "page",
+   "box": "headline",
+   "pad_x": 0.06,
+   "pad_y": 0.12
+  },
+  {
+   "skill": "pg_camera",
+   "id": "pg_camera_5",
+   "t": 1.35,
+   "dur": 1.5,
+   "surface": "plane",
+   "ease": "inOutSine",
+   "at": "headline2",
+   "fit": 0.8,
+   "fdy": -0.08
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "pages"
+ ],
+ "pages": {
+  "page": {
+   "img": "page",
+   "w": 2200,
+   "h": 1226,
+   "theme": "light",
+   "boxes": {
+    "headline": [
+     120,
+     318,
+     1040,
+     346
+    ],
+    "headline2": [
+     56,
+     700,
+     1774,
+     268
+    ],
+    "headline3": [
+     216,
+     980,
+     1864,
+     240
+    ],
+    "masthead": [
+     75,
+     121,
+     2014,
+     171
+    ],
+    "date": [
+     1180,
+     330,
+     370,
+     22
+    ]
+   },
+   "words": {},
+   "chars": {},
+   "lines": {}
+  }
+ },
+ "_about": "example spec of library template pages.headline_brush (expand + pages_prep.attach); paths relative to this file"
+}

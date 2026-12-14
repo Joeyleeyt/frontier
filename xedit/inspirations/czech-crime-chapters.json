@@ -1,0 +1,67 @@
+{
+ "id": "czech-crime-chapters",
+ "title": "Czech true-crime / communism documentary (KAPITOLA chapters)",
+ "source": "Robin's screen recording 2026-10-21 22.05.18",
+ "given": "Robin 2026-10-21",
+ "vibes": [
+  "veksl",
+  "komunis",
+  "normalizac",
+  "stb",
+  "estébák",
+  "socialis",
+  "černý trh",
+  "tuzex",
+  "devíz",
+  "podvod",
+  "zločin",
+  "kriminál",
+  "mafi",
+  "loupež",
+  "vražd",
+  "gang",
+  "1980",
+  "osmdesát",
+  "prl",
+  "milicj",
+  "peerel"
+ ],
+ "look": {
+  "group": "dark-archival",
+  "group2": "diorama",
+  "palette": [
+   "#120707",
+   "#E9E1D6",
+   "#C1121F"
+  ],
+  "framing": "each chapter opens on a metallic, embossed title over a dark red collage of the era's objects (banknotes, photos); the story itself is black-and-white archive photos",
+  "type": "KAPITOLA I. in heavy embossed caps with a light sweep, a two-line subtitle in white caps",
+  "grade": "b/w archive, red only for the chapter cards"
+ },
+ "pacing": {
+  "cuts_per_min": 8.0
+ },
+ "devices": {
+  "chapter": [
+   "intel.kicker_title",
+   "casefile.folder_title"
+  ],
+  "person_intro": [
+   "dossier.detail_reveal",
+   "intel.curl_print"
+  ],
+  "document": [
+   "intel.stamp_file",
+   "dossier.front_page"
+  ],
+  "list": [
+   "showcase.photo_cascade",
+   "dossier.polaroid_labels"
+  ],
+  "aftermath": [
+   "roster.red_drips",
+   "heads.print_vanish"
+  ]
+ },
+ "notes": "Chapters as events: KAPITOLA I. in embossed metallic caps over a dark red collage of the era's money and photos, then straight into black-and-white archive; red is kept for the chapter cards."
+}

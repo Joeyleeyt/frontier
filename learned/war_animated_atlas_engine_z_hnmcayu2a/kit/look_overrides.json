@@ -1,0 +1,22 @@
+{
+ "fx": {
+  "transitions": [
+   {
+    "id": "smooth_drift",
+    "at": "chapter",
+    "max": 2
+   }
+  ]
+ },
+ "assets": [
+  {
+   "id": "overlay_dust",
+   "when": "archive_shots"
+  }
+ ],
+ "kit_palette": false,
+ "kit_fonts": false,
+ "cinema": {
+  "title_card": false
+ }
+}

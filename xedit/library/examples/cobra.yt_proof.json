@@ -1,0 +1,102 @@
+{
+ "_template": "cobra.yt_proof",
+ "_slots": {
+  "thumbnail": "assets/cards/seraph.jpg",
+  "title": "What Made the Seraph So Secret?",
+  "views": "1.1M views",
+  "channel": "Naval History"
+ },
+ "_options": {
+  "marker_to_word": 3.0
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "thumbnail": {
+   "src": "../assets/cards/seraph.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "icon_wall_backdrop",
+   "id": "wall",
+   "t": 0.0,
+   "out": 3.4,
+   "board": [
+    "#9E9476",
+    "#6D6651",
+    "#312D24"
+   ],
+   "box": [
+    -2160,
+    -1560,
+    3320,
+    2880
+   ]
+  },
+  {
+   "skill": "lib_yt_card",
+   "id": "card",
+   "t": 0.0,
+   "src": "thumbnail",
+   "title": "What Made the Seraph So Secret?",
+   "views": "1.1M views",
+   "meta": "Naval History",
+   "x": -30,
+   "y": -122,
+   "w": 996,
+   "out": 3.4,
+   "chip": "#BD3C3C"
+  },
+  {
+   "skill": "title_marker_box",
+   "id": "marker",
+   "t": 2.25,
+   "target": "card",
+   "from_word": 0,
+   "to_word": 3,
+   "color": "#B11A1A"
+  }
+ ],
+ "post": {
+  "vignette": 0.8,
+  "bloom": 0.1
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06",
+  "cobra2",
+  "lib"
+ ],
+ "_about": "example spec of library template cobra.yt_proof (python3 -m xedit.library.expand spec cobra.yt_proof OUT.json); paths relative to this file"
+}

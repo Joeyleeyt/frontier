@@ -1,0 +1,231 @@
+{
+ "name": "gen_the_wow_signal_72_ab95",
+ "js": "kit.js",
+ "label": "COLD KEYLINE INSTRUMENT SILENCE (learned)",
+ "fonts": [
+  [
+   "CK Hero",
+   "Inter-ExtraBold.ttf",
+   "800",
+   "normal"
+  ],
+  [
+   "CK Label",
+   "BarlowCondensed-SemiBold.ttf",
+   "600",
+   "normal"
+  ],
+  [
+   "CK Label",
+   "BarlowCondensed-SemiBoldItalic.ttf",
+   "600",
+   "italic"
+  ],
+  [
+   "CK Mono",
+   "KodeMono.ttf",
+   "400 700",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#0B0D12",
+  "ink": "#FFFFFF",
+  "accent": "#4EA8DE",
+  "accent2": "#D90429",
+  "muted": "#888888",
+  "sub": "#A0A0A0"
+ },
+ "types": {
+  "silencecard": 9.5,
+  "title": 7.0,
+  "floatframe": 9.5,
+  "wave_trace": 9.5,
+  "countdown": 9.5,
+  "printcall": 9.5,
+  "subjectid": 9.5,
+  "dimline": 9.5
+ },
+ "min_s": {
+  "silencecard": 5.0,
+  "title": 4.0,
+  "floatframe": 5.0,
+  "wave_trace": 5.0,
+  "countdown": 4.5,
+  "printcall": 6.0,
+  "subjectid": 4.5,
+  "dimline": 5.0
+ },
+ "photo_types": [
+  "subjectid",
+  "printcall",
+  "dimline",
+  "floatframe"
+ ],
+ "frame_types": [],
+ "grounds": {
+  "floatframe": [
+   12.0,
+   0.38,
+   0.4
+  ]
+ },
+ "sounds": {
+  "title": [
+   [
+    0.15,
+    "whoosh",
+    -22.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -24.0
+   ]
+  ],
+  "floatframe": [
+   [
+    0.0,
+    "whoosh",
+    -16.0
+   ],
+   [
+    0.9,
+    "click",
+    -26.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -20.0
+   ]
+  ],
+  "wave_trace": [
+   [
+    0.0,
+    "whoosh",
+    -18.0
+   ],
+   [
+    1.2,
+    "click",
+    -24.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -22.0
+   ]
+  ],
+  "countdown": [
+   [
+    0.0,
+    "rumble",
+    -12.0
+   ],
+   [
+    0.05,
+    "typekey",
+    -28.0
+   ],
+   [
+    1.6,
+    "clock_tick",
+    -24.0
+   ],
+   [
+    2.1,
+    "clock_tick",
+    -26.0
+   ],
+   [
+    2.6,
+    "clock_tick",
+    -26.0
+   ],
+   [
+    3.1,
+    "clock_tick",
+    -26.0
+   ],
+   [
+    3.6,
+    "clock_tick",
+    -26.0
+   ],
+   [
+    4.1,
+    "clock_tick",
+    -27.0
+   ],
+   [
+    4.6,
+    "clock_tick",
+    -27.0
+   ],
+   [
+    5.1,
+    "clock_tick",
+    -27.0
+   ]
+  ],
+  "printcall": [
+   [
+    2.0,
+    "servo",
+    -24.0
+   ],
+   [
+    2.05,
+    "click",
+    -20.0
+   ],
+   [
+    2.3,
+    "whoosh",
+    -20.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -22.0
+   ]
+  ],
+  "subjectid": [
+   [
+    0.0,
+    "whoosh",
+    -18.0
+   ],
+   [
+    0.6,
+    "click",
+    -26.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -22.0
+   ]
+  ],
+  "dimline": [
+   [
+    0.3,
+    "whoosh",
+    -18.0
+   ],
+   [
+    0.9,
+    "click",
+    -24.0
+   ],
+   [
+    -0.45,
+    "whoosh_out",
+    -22.0
+   ]
+  ]
+ },
+ "prompt": "- graphic — a COLD KEYLINE INSTRUMENT SILENCE (learned) scene: every device is one precise hairline measurement written left to right onto a real photo or a near-black void, after which a single short uppercase label settles beside its anchor and holds still long enough to be read.\nOne of:\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"On the night of August 15, 1977\", \"type\": \"silencecard\", \"title\": \"AUGUST 15, 1977\", \"sub\": \"DELAWARE, OHIO\"}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"a field outside Delaware, Ohio\", \"type\": \"title\", \"index\": \"01\", \"title\": \"THE NIGHT AND THE PLACE\", \"sub\": \"BIG EAR RADIO OBSERVATORY\"}\n  {\"tool\": \"graphic\", \"cue\": 5, \"words\": \"the Big Ear radio telescope\", \"type\": \"floatframe\", \"subject\": \"Big Ear radio telescope\", \"query\": \"Big Ear radio observatory Ohio State University aerial\", \"caption\": \"BIG EAR RADIO OBSERVATORY\", \"sub\": \"OHIO STATE UNIVERSITY · DELAWARE, OHIO\"}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"something rose out of the noise\", \"type\": \"wave_trace\", \"value\": \"1420\", \"unit\": \"MHZ\", \"code\": \"6EQUJ5\"}\n  {\"tool\": \"graphic\", \"cue\": 11, \"words\": \"it lasted seventy-two seconds\", \"type\": \"countdown\", \"value\": \"72\", \"unit\": \"SECONDS\", \"major\": 12}\n  {\"tool\": \"graphic\", \"cue\": 14, \"words\": \"six characters on the printout\", \"type\": \"printcall\", \"subject\": \"Wow! signal printout\", \"query\": \"Wow signal computer printout 6EQUJ5 circled\", \"code\": \"6EQUJ5\", \"label\": \"CIRCLED IN RED PEN\", \"mark_x\": 0.5, \"mark_y\": 0.5}\n  {\"tool\": \"graphic\", \"cue\": 16, \"words\": \"Jerry Ehman was reading the printouts\", \"type\": \"subjectid\", \"subject\": \"Jerry R. Ehman\", \"query\": \"Jerry R. Ehman astronomer Big Ear\", \"name\": \"JERRY R. EHMAN\", \"role\": \"VOLUNTEER ASTRONOMER · BIG EAR\"}\n  {\"tool\": \"graphic\", \"cue\": 20, \"words\": \"tuned near 1420 megahertz, the hydrogen line\", \"type\": \"dimline\", \"subject\": \"Big Ear radio telescope\", \"query\": \"Big Ear radio telescope reflector Ohio\", \"value\": \"1420\", \"unit\": \"MHZ\", \"note\": \"HYDROGEN LINE · 21 CM\", \"span\": [0.22, 0.72], \"line_y\": 0.68}\nRules: open the film on silencecard (the date alone on black, one line + place); use it once more as the very last graphic with \"pre\": 2 so two seconds of empty frame come before the closing date. Use title once at the start of each chapter (01-05), never directly after silencecard.\nOne device per beat, never the same type twice in a row, never two devices back to back: put at least one plain real shot (2 s or more) between devices and hold each device 6-13 s. Graphics are about 40 % of the film.\nfloatframe when Big Ear is first named; wave_trace when the signal is described arriving; countdown on the words 72 seconds; printcall when the printout or 6EQUJ5 appears, after 2 s of quiet footage; subjectid on the first mention of Jerry R. Ehman; dimline on 1420 MHz / the hydrogen line.\nOn-screen text names facts only (names, dates, frequencies, durations, one or two key words), short and uppercase, in the narration's language; never retype the sentence being said and never add a fact the narration does not state.\nprintcall: set mark_x / mark_y (0-1 fractions of the photo) only if you know where the circled code sits in that image, otherwise leave 0.5; code is the real six-character sequence, which the kit also draws as its measured intensities.\ndimline: span is the [left, right] fraction of the photo the measuring line covers (default 0.22-0.72), line_y its height (0-1); keep the value and unit separate (value \"1420\", unit \"MHZ\").",
+ "learned": true
+}

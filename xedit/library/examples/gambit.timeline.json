@@ -1,0 +1,116 @@
+{
+ "_template": "gambit.timeline",
+ "_slots": {
+  "dates": [
+   "OCT 14",
+   "OCT 22",
+   "OCT 28"
+  ],
+  "photos": [
+   "assets/gambit/places/san_cristobal_recon.jpg",
+   "assets/gambit/frames/f_20.jpg",
+   "assets/gambit/frames/f_05.jpg"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.8,
+ "duration": 3.8,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "photos_0": {
+   "src": "../build/gambit/2b66e55d41d1d7d6__gambit.png",
+   "max": 1800
+  },
+  "photos_1": {
+   "src": "../build/gambit/66e2863059400c93__gambit.png",
+   "max": 1800
+  },
+  "photos_2": {
+   "src": "../build/gambit/169aa859ff929935__gambit.png",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "gb_timeline_chips",
+   "t": 0.0,
+   "dur": 3.8,
+   "wrap": "gb_timeline_chips",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "items": [
+    {
+     "date": "OCT 14",
+     "photo": "photos_0"
+    },
+    {
+     "date": "OCT 22",
+     "photo": "photos_1"
+    },
+    {
+     "date": "OCT 28",
+     "photo": "photos_2"
+    }
+   ],
+   "spacing": 0.42,
+   "slide_at": 0.25
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.timeline (python3 -m xedit.library.expand spec gambit.timeline OUT.json); paths relative to this file"
+}

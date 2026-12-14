@@ -1,0 +1,42 @@
+{
+ "_doc": "QUEST HUD timeline (job/quest/game.json). Times in seconds of the finished video. Written by quest.plan() from the script + the captions; this example is the reference video (56.4 s) re-timed from its transcript.",
+ "lang": "en",
+ "dur": 56.4,
+ "ui": {"level": "LEVEL", "xp": "XP", "final": "FINAL LEVEL", "new_item": "NEW ITEM", "unlocked": "UNLOCKED", "quest_done": "COMPLETE"},
+ "stats": [
+  {"id": "pay", "label": "PAY", "icon": "coin", "color": "#E9B44C"},
+  {"id": "danger", "label": "DANGER", "icon": "warning", "color": "#E0383A"},
+  {"id": "prestige", "label": "PRESTIGE", "icon": "laurel", "color": "#8B6CF0"}
+ ],
+ "slots": 6,
+ "levels": [
+  {"n": 1, "rank": "TIRO", "t": 0.0, "stats": {"pay": 1, "danger": 1, "prestige": 1}},
+  {"n": 2, "rank": "LEGIONARY", "t": 10.1, "stats": {"pay": 2, "danger": 5, "prestige": 2}},
+  {"n": 3, "rank": "OPTIO", "t": 19.8, "stats": {"pay": 3, "danger": 5, "prestige": 4}},
+  {"n": 4, "rank": "CENTURION", "t": 26.7, "stats": {"pay": 7, "danger": 9, "prestige": 6}},
+  {"n": 5, "rank": "PRIMUS PILUS", "t": 35.8, "stats": {"pay": 10, "danger": 9, "prestige": 9}},
+  {"n": "FINAL", "rank": "LEGATE", "t": 45.1, "final": true}
+ ],
+ "events": [
+  {"t": 0.0, "type": "hide", "t_end": 1.0},
+  {"t": 1.9, "type": "item", "slot": 0, "name": "GLADIUS", "icon": "sword"},
+  {"t": 2.1, "type": "item", "slot": 1, "name": "PARMA", "icon": "round_shield"},
+  {"t": 4.1, "type": "quest", "id": "march", "text": "MARCH 20 ROMAN MILES", "count": [0, 20], "t_end": 9.4},
+  {"t": 5.6, "type": "quest", "id": "hours", "text": "IN 5 HOURS", "timer": true, "t_end": 9.4},
+  {"t": 9.4, "type": "quest_done", "id": "march"},
+  {"t": 10.9, "type": "item", "slot": 1, "name": "SCUTUM", "icon": "shield"},
+  {"t": 11.2, "type": "item", "slot": 2, "name": "PACK", "icon": "bag"},
+  {"t": 15.5, "type": "quest", "id": "camp", "text": "BUILD A FORTIFIED CAMP", "t_end": 19.3},
+  {"t": 18.6, "type": "quest_done", "id": "camp"},
+  {"t": 21.0, "type": "item", "slot": 3, "name": "STAFF", "icon": "staff"},
+  {"t": 24.3, "type": "quest", "id": "runs", "text": "MAKE SURE NOBODY RUNS", "t_end": 26.4},
+  {"t": 28.3, "type": "toast", "name": "VINE STICK", "icon": "stick", "slot": 3},
+  {"t": 29.6, "type": "quest", "id": "front", "text": "LEAD FROM THE FRONT", "t_end": 35.5},
+  {"t": 31.4, "type": "stats", "values": {"danger": 10}},
+  {"t": 37.4, "type": "item", "slot": 5, "name": "AQUILA", "icon": "eagle"},
+  {"t": 41.0, "type": "stats", "values": {"pay": 10}},
+  {"t": 43.0, "type": "unlock", "text": "UPPER CLASS", "t_end": 45.0},
+  {"t": 47.3, "type": "boss", "name": "LEGATE", "counter": {"from": 0, "to": 5000, "unit": "SOLDIERS", "t_end": 49.6}, "t_end": 50.4},
+  {"t": 51.5, "type": "achievement", "text": "BORN A SENATOR", "sub": "You can't march your way into it", "t_end": 54.5}
+ ]
+}

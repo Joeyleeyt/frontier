@@ -1,0 +1,201 @@
+{
+ "_template": "roster.versus_split",
+ "_slots": {
+  "left": [
+   "assets/roster/prints/gaddafi.jpg",
+   "assets/roster/prints/saddam_hussein.jpg",
+   "assets/roster/prints/joseph_stalin.jpg"
+  ],
+  "right": [
+   "assets/roster/prints/kim_jong_un.jpg",
+   "assets/roster/prints/bashar_al_assad.jpg",
+   "assets/roster/prints/kim_jong_il.jpg"
+  ]
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "brand": {
+  "display_font": "Bebas Neue",
+  "text_font": "Poppins",
+  "ink": "#E9E9E9",
+  "accent": "#E5141B",
+  "accent2": "#5BFF2A",
+  "ground": "#07090A"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#07090A",
+ "images": {
+  "left_0": {
+   "src": "../assets/roster/prints/gaddafi.jpg",
+   "max": 1800
+  },
+  "left_1": {
+   "src": "../assets/roster/prints/saddam_hussein.jpg",
+   "max": 1800
+  },
+  "left_2": {
+   "src": "../assets/roster/prints/joseph_stalin.jpg",
+   "max": 1800
+  },
+  "right_0": {
+   "src": "../assets/roster/prints/kim_jong_un.jpg",
+   "max": 1800
+  },
+  "right_1": {
+   "src": "../assets/roster/prints/bashar_al_assad.jpg",
+   "max": 1800
+  },
+  "right_2": {
+   "src": "../assets/roster/prints/kim_jong_il.jpg",
+   "max": 1800
+  }
+ },
+ "timeline": [
+  {
+   "skill": "rs_ground",
+   "id": "dust",
+   "t": 0.0,
+   "style": "dust",
+   "z": 3,
+   "tag": "ground"
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "l0",
+   "t": 0.1001,
+   "src": "left_0",
+   "at": [
+    0.2,
+    0.3
+   ],
+   "rot": -6,
+   "w": 0.21,
+   "aspect": 1.12,
+   "from": "l"
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "l1",
+   "t": 0.22,
+   "src": "left_1",
+   "at": [
+    0.33,
+    0.62
+   ],
+   "rot": 3,
+   "w": 0.21,
+   "aspect": 1.12,
+   "from": "l"
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "l2",
+   "t": 0.3398,
+   "src": "left_2",
+   "at": [
+    0.14,
+    0.78
+   ],
+   "rot": -2,
+   "w": 0.21,
+   "aspect": 1.12,
+   "from": "l"
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "r0",
+   "t": 0.1598,
+   "src": "right_0",
+   "at": [
+    0.8,
+    0.3
+   ],
+   "rot": 5,
+   "w": 0.21,
+   "aspect": 1.12,
+   "from": "r"
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "r1",
+   "t": 0.2801,
+   "src": "right_1",
+   "at": [
+    0.67,
+    0.62
+   ],
+   "rot": -3,
+   "w": 0.21,
+   "aspect": 1.12,
+   "from": "r"
+  },
+  {
+   "skill": "polaroid_slide_in",
+   "id": "r2",
+   "t": 0.4,
+   "src": "right_2",
+   "at": [
+    0.86,
+    0.78
+   ],
+   "rot": 4,
+   "w": 0.21,
+   "aspect": 1.12,
+   "from": "r"
+  },
+  {
+   "skill": "versus_lightning_crack",
+   "id": "bolt",
+   "t": 0.7999,
+   "x": 0.5,
+   "at_t": 0.7999200000000001,
+   "core_px": 9,
+   "glow_px": 32,
+   "color": "#E5141B"
+  },
+  {
+   "skill": "rs_cam",
+   "id": "rs_cam_8",
+   "t": 1.1999,
+   "dur": 2.4001,
+   "dd": 45,
+   "ease": "linear"
+  }
+ ],
+ "roster": true,
+ "roster_post": {
+  "scan": 0.05,
+  "period": 3,
+  "dust": 0.45
+ },
+ "post": {
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "roster"
+ ],
+ "_about": "example spec of library template roster.versus_split (python3 -m xedit.library.expand spec roster.versus_split OUT.json); paths relative to this file"
+}

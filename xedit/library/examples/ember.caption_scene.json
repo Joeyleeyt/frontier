@@ -1,0 +1,165 @@
+{
+ "_template": "ember.caption_scene",
+ "_slots": {
+  "place": "assets/places/courtroom.jpg",
+  "person": "assets/people/greenglass.png",
+  "kicker": "A Machinist,",
+  "payoff": "David Greenglass"
+ },
+ "_options": {
+  "side": "left"
+ },
+ "_brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "brand": {
+  "display_font": "InterVar",
+  "text_font": "InterVar",
+  "ink": "#E2E4E2",
+  "accent": "#D47E31",
+  "accent2": "#C00010",
+  "ground": "#0D0C0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.2,
+ "duration": 3.2,
+ "seed": 7,
+ "background": "#0D0C0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/courtroom.jpg",
+   "max": 2400
+  },
+  "person": {
+   "src": "../build/tone/c888493f6cfcc847.png",
+   "max": 1800,
+   "person": true,
+   "fade": {
+    "bottom": 0.14
+   }
+  }
+ },
+ "timeline": [
+  {
+   "skill": "amber_candle_grade",
+   "id": "grade",
+   "t": 0.0,
+   "bloom": 0.24,
+   "vignette": 0.62,
+   "grain": 18,
+   "chroma_px": 2.6
+  },
+  {
+   "skill": "ember_scene",
+   "id": "scene",
+   "t": 0.0,
+   "dur": 3.2,
+   "plate": "place",
+   "frame": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "push": 0.025,
+   "push_tau": 1.6,
+   "pivot": [
+    0.3,
+    0.5
+   ],
+   "moves": [
+    {
+     "t": 1.1199999999999999,
+     "dur": 1.92,
+     "to": [
+      0.5,
+      0.5,
+      1.09
+     ],
+     "ease": "smoother"
+    }
+   ],
+   "people": [
+    {
+     "src": "person",
+     "x": 0.3,
+     "y": 1.03,
+     "h": 0.52,
+     "z": 0.95,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "shadow": 0.38,
+     "shadow_dx": 34,
+     "shadow_dy": 6,
+     "shadow_blur": 40,
+     "wrap": 0.2
+    }
+   ],
+   "dust": 14,
+   "lights": [
+    {
+     "u": 0.5,
+     "v": 0.2,
+     "r": 0.14,
+     "alpha": 0.3,
+     "back": true
+    }
+   ]
+  },
+  {
+   "skill": "ember_caption",
+   "id": "cap",
+   "t": 0.4,
+   "lines": [
+    {
+     "text": "A Machinist,",
+     "cap": 0.05,
+     "weight": 500,
+     "color": "#E2E4E2"
+    },
+    {
+     "text": "David Greenglass",
+     "cap": 0.0525,
+     "weight": 700,
+     "color": "#E2E4E2"
+    }
+   ],
+   "at": [
+    0.5,
+    0.2
+   ],
+   "align": "left",
+   "ref_t": 1.4,
+   "scrim": 0.35
+  }
+ ],
+ "dof": {
+  "strength": 0
+ },
+ "shutter": 3,
+ "post": {
+  "bloom_gain": 0.62,
+  "bloom_contrast": 2.6
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember"
+ ],
+ "_about": "example spec of library template ember.caption_scene (python3 -m xedit.library.expand spec ember.caption_scene OUT.json); paths relative to this file"
+}

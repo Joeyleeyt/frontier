@@ -1,0 +1,1359 @@
+{
+ "version": "2026-10-11",
+ "about": "Keyword/regex lists for the Frontier short-form claims linter (shorts_brief.lint_script). Python re syntax, case-insensitive, one line at a time; %NAME% expands to the language's macro (number words, time units). A flag is a prompt to look again, not a verdict: the Claude pass rewrites real problems and marks false positives as ok. Nothing is blocked silently.",
+ "languages": [
+  "en",
+  "de",
+  "cs",
+  "es",
+  "fr",
+  "pl"
+ ],
+ "severity_order": [
+  "high",
+  "medium",
+  "low"
+ ],
+ "regulated_health": [
+  "supplement",
+  "food",
+  "cosmetic",
+  "medical_device"
+ ],
+ "always_english": true,
+ "macros": {
+  "en": {
+   "NUM": "(?:\\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen|fifteen|twenty|thirty|a few|a couple of|several)",
+   "TIME": "(?:days?|weeks?|months?|hours?|minutes?|nights?)"
+  },
+  "de": {
+   "NUM": "(?:\\d+|ein(?:em|er|en|e)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|vierzehn|fünfzehn|zwanzig|dreißig|wenigen|paar|ein paar)",
+   "TIME": "(?:Tag(?:e|en)?|Woche(?:n)?|Monat(?:e|en)?|Stunde(?:n)?|Minute(?:n)?|Nacht|Nächte(?:n)?)"
+  },
+  "cs": {
+   "NUM": "(?:\\d+|jed(?:en|na|no|noho|nom|ném|né|nu)|dv(?:a|ě|ou|ěma)|tř(?:i|í|ech|emi)|čtyř(?:i|ech|mi)?|pět(?:i)?|šest(?:i)?|sedm(?:i)?|osm(?:i)?|devět(?:i)?|deset(?:i)?|čtrnáct(?:i)?|patnáct(?:i)?|dvacet(?:i)?|třicet(?:i)?|pár|několik(?:a)?)",
+   "TIME": "(?:dn(?:y|ů|í|ech|i)|den|týd(?:en|ne|nů|nech|ny|nu)|měsíc(?:e|ů|i|ích)?|hodin(?:y|u|ách)?|minut(?:y|u|ách)?|noc(?:i|í)?)"
+  },
+  "es": {
+   "NUM": "(?:\\d+|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|catorce|quince|veinte|treinta|pocos|pocas|unos|unas)",
+   "TIME": "(?:días?|semanas?|mes(?:es)?|horas?|minutos?|noches?)"
+  },
+  "fr": {
+   "NUM": "(?:\\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|quatorze|quinze|vingt|trente|quelques)",
+   "TIME": "(?:jours?|semaines?|mois|heures?|minutes?|nuits?)"
+  },
+  "pl": {
+   "NUM": "(?:\\d+|jeden|jedna|jedno|jednego|dwa|dwie|dwóch|trzy|trzech|cztery|czterech|pięć|pięciu|sześć|sześciu|siedem|siedmiu|osiem|ośmiu|dziewięć|dziesięć|dziesięciu|czternaście|piętnaście|dwadzieścia|trzydzieści|kilka|kilku)",
+   "TIME": "(?:dni|dzień|dnia|tydzień|tygodni(?:a|e|u)?|miesiąc(?:a|e|y|u)?|miesięcy|godzin(?:y|ę)?|minut(?:y|ę)?|noc(?:y)?)"
+  }
+ },
+ "rules": [
+  {
+   "id": "disease_cure",
+   "severity": "high",
+   "label": "Disease, cure, detox or poison language",
+   "why": "Disease/treatment claims are banned for foods, supplements and cosmetics (EU Reg. 1924/2006, HWG, platform ad rules); 'detox/toxins/poisoned organ' is a health claim and a misinformation trope.",
+   "fix": "Describe the habit, the ritual or the product's real feature instead ('my morning ritual', 'a warm drink before work'); never name a disease, an organ being 'cleaned' or 'poisoned'.",
+   "patterns": {
+    "en": [
+     "\\bcur(?:e|es|ed|ing)\\b",
+     "\\bheal(?:s|ed|ing)?\\b",
+     "\\btreatment\\b",
+     "\\btreats?\\s+(?:your\\s+|the\\s+)?(?:acne|eczema|psoriasis|pain|disease|illness|infection|symptoms?|condition|inflammation)",
+     "\\b(?:disease|illness|diabetes|cancer|arthritis|depression|infection|eczema|psoriasis|insomnia|IBS)\\b",
+     "\\bdetox\\w*",
+     "\\bcleans(?:e|es|ing)\\s+(?:your\\s+|the\\s+)?(?:liver|kidneys?|gut|colon|blood|body|system)",
+     "\\btoxins?\\b",
+     "\\bpoison\\w*",
+     "\\bflush(?:es|ing)?\\s+(?:out\\s+)?(?:the\\s+|your\\s+|all\\s+)?(?:toxins?|junk|waste|fat|sludge)",
+     "\\bparasites?\\b",
+     "\\bprevents?\\s+(?:disease|illness|cancer|infection)"
+    ],
+    "de": [
+     "\\bheil(?:t|en|ung|end\\w*)\\b",
+     "\\bgeheilt\\b",
+     "\\bKrankheit\\w*",
+     "\\bErkrankung\\w*",
+     "\\b(?:Diabetes|Krebs\\w*|Arthrose|Depression\\w*|Infektion\\w*|Neurodermitis|Schuppenflechte|Reizdarm)\\b",
+     "\\bentgift\\w*",
+     "\\bEntgiftung\\b",
+     "\\bdetox\\w*",
+     "\\bentschlack\\w*",
+     "\\bSchlacken\\b",
+     "\\bGiftstoff\\w*",
+     "\\bGift(?:e|en)?\\b",
+     "\\bvergiftet\\w*",
+     "\\bverseucht\\w*",
+     "\\breinig\\w*\\s+(?:deine[nr]?\\s+|die\\s+|den\\s+|das\\s+)?(?:Leber|Niere\\w*|Darm|Blut|Körper)",
+     "\\b(?:Darmreinigung|Leberreinigung|Darmsanierung)\\b",
+     "\\bspül\\w*\\b[^.!?]{0,40}\\b(?:Müll|Gift\\w*|Schlacke\\w*|Dreck|raus)\\b",
+     "\\bParasiten\\b"
+    ],
+    "cs": [
+     "\\bléč(?:í|ba|by|bu|it|ivý|ivá|ivé)\\b",
+     "\\bvylé(?:čí|čit|čil\\w*)\\b",
+     "\\buzdrav\\w*",
+     "\\bnemoc\\w*",
+     "\\bonemocněn\\w*",
+     "\\b(?:cukrovk\\w*|diabet\\w*|rakovin\\w*|deprese|infekc\\w*|ekzém\\w*|lupénk\\w*)\\b",
+     "\\bdetox\\w*",
+     "\\btoxin\\w*",
+     "\\bjed(?:y|ů|em)?\\b",
+     "\\bjedovat\\w*",
+     "\\botráven\\w*",
+     "\\b(?:očist|pročist)\\w*\\s+(?:\\w+\\s+)?(?:játr\\w*|ledvin\\w*|střev\\w*|krv\\w*|těl\\w*)",
+     "\\bparazit\\w*"
+    ],
+    "es": [
+     "\\bcur(?:a|an|ar|ó|ación)\\b",
+     "\\bsan(?:ar|ación|a tu)\\b",
+     "\\benfermedad\\w*",
+     "\\b(?:diabetes|cáncer|artritis|depresión|infecci\\w*|eccema|psoriasis)\\b",
+     "\\bdesintoxic\\w*",
+     "\\bdetox\\w*",
+     "\\btoxinas?\\b",
+     "\\btóxic\\w*",
+     "\\benvenenad\\w*",
+     "\\blimpia\\w*\\s+(?:tu\\s+|el\\s+|los\\s+|la\\s+)?(?:hígado|riñones|colon|intestino|sangre|cuerpo)",
+     "\\bparásitos?\\b"
+    ],
+    "fr": [
+     "\\bguéri\\w*",
+     "\\bsoign\\w*",
+     "\\btraitement\\b",
+     "\\bmaladie\\w*",
+     "\\b(?:diabète|cancer\\w*|arthrose|dépression|infection\\w*|eczéma|psoriasis)\\b",
+     "\\bdétox\\w*",
+     "\\bdésintox\\w*",
+     "\\btoxines?\\b",
+     "\\btoxique\\w*",
+     "\\bempoisonn\\w*",
+     "\\bnettoi\\w*\\s+(?:ton\\s+|votre\\s+|le\\s+|les\\s+|la\\s+)?(?:foie|reins|côlon|intestin|sang|corps)",
+     "\\bparasites?\\b"
+    ],
+    "pl": [
+     "\\blecz(?:y|ą|enie|enia|niczy\\w*)\\b",
+     "\\bwylecz\\w*",
+     "\\buzdrawi\\w*",
+     "\\bchorob\\w*",
+     "\\b(?:cukrzyc\\w*|nowotw\\w*|depresj\\w*|infekcj\\w*|egzem\\w*|łuszczyc\\w*)\\b",
+     "\\bdetoks\\w*",
+     "\\btoksyn\\w*",
+     "\\bzatru(?:ta|ty|te|cie)\\b",
+     "\\boczyszcz\\w*\\s+(?:\\w+\\s+)?(?:wątrob\\w*|nerk\\w*|jelit\\w*|krew|krwi|organizm\\w*)",
+     "\\bpasożyt\\w*"
+    ]
+   }
+  },
+  {
+   "id": "time_bound_result",
+   "severity": "high",
+   "label": "Time-bound result",
+   "why": "Promising a result within a time ('in three days') is an unsubstantiated, absolute claim; platforms reject it and for foods it is often a banned rate-of-effect claim.",
+   "fix": "Drop the time frame or turn it into a usage instruction ('every morning', 'takes two minutes').",
+   "patterns": {
+    "en": [
+     "\\b(?:in|within|after|in just|in only)\\s+(?:just\\s+|only\\s+|about\\s+|under\\s+)?%NUM%\\s+%TIME%",
+     "\\bovernight\\b",
+     "\\bfrom day one\\b",
+     "\\bby (?:tomorrow|next week)\\b"
+    ],
+    "de": [
+     "\\b(?:in|nach|innerhalb(?:\\s+von)?|binnen)\\s+(?:nur\\s+|schon\\s+|bereits\\s+|knapp\\s+|über\\s+|gerade\\s+mal\\s+)?%NUM%\\s+%TIME%",
+     "\\büber Nacht\\b",
+     "\\bab dem ersten Tag\\b",
+     "\\bsofort sichtbar\\b"
+    ],
+    "cs": [
+     "\\b(?:za|do|po|během|behem)\\s+(?:pouhých\\s+|jen\\s+|už\\s+)?%NUM%\\s+%TIME%",
+     "\\b(?:za|do)\\s+týdne\\b",
+     "\\bpřes noc\\b",
+     "\\bod prvního dne\\b"
+    ],
+    "es": [
+     "\\b(?:en|tras|después de|en solo|en sólo)\\s+(?:solo\\s+|sólo\\s+|apenas\\s+)?%NUM%\\s+%TIME%",
+     "\\bde la noche a la mañana\\b",
+     "\\bdesde el primer día\\b"
+    ],
+    "fr": [
+     "\\b(?:en|après|au bout de|en seulement)\\s+(?:seulement\\s+|à peine\\s+)?%NUM%\\s+%TIME%",
+     "\\bdu jour au lendemain\\b",
+     "\\bdès le premier jour\\b"
+    ],
+    "pl": [
+     "\\b(?:w|po|w ciągu|przez)\\s+(?:zaledwie\\s+|tylko\\s+)?%NUM%\\s+%TIME%",
+     "\\bz dnia na dzień\\b",
+     "\\bod pierwszego dnia\\b"
+    ]
+   }
+  },
+  {
+   "id": "weight_loss",
+   "severity": "high",
+   "label": "Weight-loss or body-shape claim",
+   "why": "Any rate or amount of weight loss is banned for foods and supplements (EU Reg. 1924/2006 Art. 12b); platforms ban body-transformation promises.",
+   "fix": "Talk about the habit, taste, convenience or how the product is used — never about fat, kilos or a slimmer body.",
+   "patterns": {
+    "en": [
+     "\\b(?:lose|losing|lost|drop|dropping|shed|shedding|melt|melting|burn|burning|torch)\\s+(?:\\w+\\s+){0,2}(?:pounds?|lbs?|kilos?|kg|weight|fat|inches)\\b",
+     "\\bweight[- ]?loss\\b",
+     "\\bbelly fat\\b",
+     "\\bfat[- ]?burn\\w*",
+     "\\bslim(?:mer|ming|s down)\\b",
+     "\\bflat(?:ter)? (?:belly|stomach|tummy)\\b",
+     "\\b%NUM%\\s*(?:kg|kilos?|pounds?|lbs?)\\b",
+     "\\bappetite suppress\\w*",
+     "\\bcravings? (?:gone|disappear)",
+     "\\bthinner (?:face|waist|belly|stomach|thighs|legs|arms)\\b"
+    ],
+    "de": [
+     "\\babnehm\\w*",
+     "\\babgenommen\\b",
+     "\\bBauchfett\\w*",
+     "\\bFett\\w*\\s+(?:verbrenn\\w*|schmelz\\w*|weg|los)",
+     "\\bfettverbrenn\\w*",
+     "\\bschlank\\w*",
+     "\\bflache[rn]?\\s+Bauch",
+     "\\b%NUM%\\s*(?:kg|Kilo\\w*|Pfund)\\b",
+     "\\bGewicht\\w*\\s+(?:verlier\\w*|reduzier\\w*)",
+     "\\bHeißhunger\\w*\\s+(?:weg|verschwind\\w*)"
+    ],
+    "cs": [
+     "\\b(?:z)?hub(?:nout|nete|neš|ne|la|l|ly|li|nutí)\\b",
+     "\\bshod\\w*\\s+(?:\\w+\\s+)?(?:kil\\w*|kg|váh\\w*)",
+     "\\bbřišní\\w*\\s+tuk\\w*",
+     "\\bspal\\w*\\s+tuk\\w*",
+     "\\bštíhl\\w*",
+     "\\b%NUM%\\s*(?:kg|kil\\w*)\\b",
+     "\\bploch\\w*\\s+břich\\w*"
+    ],
+    "es": [
+     "\\badelgaz\\w*",
+     "\\bperder\\s+(?:\\w+\\s+){0,2}(?:peso|kilos?|grasa)",
+     "\\bgrasa abdominal\\b",
+     "\\bquema\\w*\\s+grasa",
+     "\\b%NUM%\\s*(?:kg|kilos?)\\b",
+     "\\bvientre plano\\b",
+     "\\bbajar de peso\\b",
+     "\\bmás delgad\\w*",
+     "\\b(?:cara|barriga|cintura|vientre|figura|piernas)\\s+(?:\\w+\\s+){0,2}delgad\\w*"
+    ],
+    "fr": [
+     "\\bmaigri\\w*",
+     "\\bperdre\\s+(?:\\w+\\s+){0,2}(?:du poids|kilos?|kg|graisse)",
+     "\\bgraisse abdominale\\b",
+     "\\bbrûle\\w*\\s+(?:les\\s+|la\\s+)?graisses?",
+     "\\bminci\\w*",
+     "\\b%NUM%\\s*(?:kg|kilos?)\\b",
+     "\\bventre plat\\b",
+     "\\bplus minces?\\b",
+     "\\b(?:visage|ventre|taille|silhouette|jambes)\\s+(?:\\w+\\s+){0,2}minces?\\b"
+    ],
+    "pl": [
+     "\\bschud\\w*",
+     "\\bchudn\\w*",
+     "\\bodchudz\\w*",
+     "\\bwyszczupl\\w*",
+     "\\btłuszcz\\w*\\s+(?:z\\s+)?brzu\\w*",
+     "\\bspal\\w*\\s+tłuszcz\\w*",
+     "\\b%NUM%\\s*(?:kg|kilo\\w*)\\b",
+     "\\bpłaski\\w*\\s+brzuch\\w*",
+     "\\bszczuplejsz\\w*"
+    ]
+   }
+  },
+  {
+   "id": "hormone_mechanism",
+   "severity": "medium",
+   "label": "Hormone or body-mechanism claim",
+   "why": "Claims about hormones, metabolism, immunity, blood sugar or inflammation are health claims: only the EU-authorised wording for a nutrient the product really contains is allowed.",
+   "fix": "Use the authorised claim for a nutrient on the product card (see authorised_claims) or describe the product without a body mechanism.",
+   "patterns": {
+    "en": [
+     "\\b(?:cortisol|testosterone|estrogen|oestrogen|progesterone|insulin|thyroid|hormones?|hormonal|inflammation|metabolism|immune system|immunity|blood sugar|cholesterol|blood pressure|gut flora|microbiome|collagen production)\\b",
+     "\\bboosts?\\s+(?:your\\s+)?(?:metabolism|immunity|immune system|energy levels|testosterone)"
+    ],
+    "de": [
+     "\\b(?:Cortisol|Kortisol|Testosteron|Östrogen|Progesteron|Insulin|Schilddrüse|Hormon\\w*|Entzündung\\w*|Stoffwechsel\\w*|Immunsystem\\w*|Abwehrkräfte|Blutzucker\\w*|Cholesterin\\w*|Blutdruck\\w*|Darmflora|Mikrobiom\\w*)\\b",
+     "\\bkurbel\\w*\\s+(?:\\w+\\s+){0,2}(?:Stoffwechsel|Fettverbrennung)\\s*(?:an)?"
+    ],
+    "cs": [
+     "\\b(?:kortizol\\w*|testosteron\\w*|estrogen\\w*|inzulín\\w*|inzulin\\w*|štítn\\w*\\s+žláz\\w*|hormon\\w*|zánět\\w*|metabolism\\w*|imunit\\w*|imunitní\\w*|cukr\\w*\\s+v\\s+krvi|cholesterol\\w*|krevní\\w*\\s+tlak\\w*|mikrobiom\\w*)\\b"
+    ],
+    "es": [
+     "\\b(?:cortisol|testosterona|estrógeno\\w*|insulina|tiroides|hormona\\w*|inflamaci\\w*|metabolismo|sistema inmune|sistema inmunológico|azúcar en (?:la )?sangre|colesterol|presión arterial|microbiota)\\b"
+    ],
+    "fr": [
+     "\\b(?:cortisol|testostérone|œstrogène\\w*|oestrogène\\w*|insuline|thyroïde|hormone\\w*|inflammation\\w*|métabolisme|système immunitaire|glycémie|cholestérol|tension artérielle|microbiote)\\b"
+    ],
+    "pl": [
+     "\\b(?:kortyzol\\w*|testosteron\\w*|estrogen\\w*|insulin\\w*|tarczyc\\w*|hormon\\w*|zapaleni\\w*|metabolizm\\w*|odporność|odporności|układ\\w*\\s+odpornościow\\w*|cukier we krwi|cholesterol\\w*|ciśnieni\\w*\\s+krwi|mikrobiom\\w*)\\b"
+    ]
+   }
+  },
+  {
+   "id": "symptom_condition",
+   "severity": "medium",
+   "label": "Symptom or condition linked to the product",
+   "why": "Naming a symptom (cramps, bloating, pain, sleeplessness) next to a food, supplement or device implies the product relieves it — an unauthorised health claim even when it is never said outright.",
+   "fix": "Sell the habit, taste, convenience, ingredients or an authorised claim; leave the symptom out.",
+   "patterns": {
+    "en": [
+     "\\b(?:cramps?|bloat(?:ing|ed)?|headaches?|migraines?|insomnia|sleepless\\w*|joint pain|back pain|acne|constipation|heartburn|acid reflux|hair loss|hangover|period pain|brain fog|stomach ache)\\b"
+    ],
+    "de": [
+     "\\b(?:\\w*[Kk]rampf|\\w*[Kk]rämpfe\\w*|Blähbauch|Blähungen|Kopfschmerz\\w*|Migräne|Schlafstörung\\w*|Schlaflosigkeit|Gelenkschmerz\\w*|Rückenschmerz\\w*|Akne|Verstopfung|Sodbrennen|Haarausfall|Regelschmerz\\w*|Bauchschmerz\\w*)\\b"
+    ],
+    "cs": [
+     "\\b(?:křeč\\w*|nadýmání|nadýmá\\w*|bolest\\w*\\s+(?:hlavy|kloubů|zad|břicha)|migrén\\w*|nespavost\\w*|akné|zácp\\w*|pálení žáhy|vypadávání vlasů|kocovin\\w*)\\b"
+    ],
+    "es": [
+     "\\b(?:calambres?|hinchazón|dolor(?:es)? de (?:cabeza|espalda|estómago)|migrañas?|insomnio|dolor articular|acné|estreñimiento|acidez|caída del cabello|resaca)\\b"
+    ],
+    "fr": [
+     "\\b(?:crampes?|ballonnements?|maux? de (?:tête|dos|ventre)|migraines?|insomnie|douleurs? articulaires?|acné|constipation|brûlures d['’]estomac|chute de cheveux|gueule de bois)\\b"
+    ],
+    "pl": [
+     "\\b(?:skurcz\\w*|wzdęci\\w*|ból\\w*\\s+(?:głowy|stawów|pleców|brzucha)|migren\\w*|bezsenność\\w*|trądzik\\w*|zapar\\w*|zgag\\w*|wypadanie włosów)\\b"
+    ]
+   }
+  },
+  {
+   "id": "credentials",
+   "severity": "high",
+   "label": "Credential or professional experience claimed by the AI presenter",
+   "why": "An AI persona must not claim a title, a profession or years of experience; TikTok Shop bans AI 'experts' for health products and the FTC/UCPD treat it as a fake endorsement.",
+   "fix": "Remove the credential; show competence instead (doing the steps on camera). 'Let me show you' is fine, 'after fifteen years with clients' is not.",
+   "patterns": {
+    "en": [
+     "\\bDr\\.",
+     "\\b(?:doctor|physician|pharmacist|nutritionist|dietitian|dietician|nurse|dermatologist|surgeon|therapist|clinician|scientist|professor|esthetician|naturopath)s?\\b",
+     "\\b(?:certified|licensed|board[- ]certified)\\s+\\w+",
+     "\\byears?\\s+(?:of\\s+)?(?:experience|practice|working with|in (?:the )?(?:clinic|practice|industry|business))",
+     "\\bmy (?:patients|clients)\\b",
+     "\\bin my (?:practice|clinic)\\b",
+     "\\bas an? (?:expert|specialist|doctor|nurse|coach|trainer|chef|engineer|professional)\\b"
+    ],
+    "de": [
+     "\\bDr\\.",
+     "\\bDoktor\\w*",
+     "\\bArzt\\b",
+     "\\bÄrzt\\w*",
+     "\\bApothek\\w*",
+     "\\bErnährungsberater\\w*",
+     "\\bErnährungsexpert\\w*",
+     "\\bErnährungswissenschaftl\\w*",
+     "\\bHeilpraktiker\\w*",
+     "\\bTherapeut\\w*",
+     "\\bDermatolog\\w*",
+     "\\bKrankenschwester\\w*",
+     "\\bPfleger\\w*",
+     "\\bWissenschaftler\\w*",
+     "\\bProfessor\\w*",
+     "\\bzertifiziert\\w*",
+     "\\bJahr(?:e|en)?\\s+(?:lang\\s+)?(?:Erfahrung|Berufserfahrung|Arbeit|Praxis|Forschung)\\b",
+     "\\bmeine[nr]?\\s+(?:Patient\\w*|Klient\\w*|Kund(?:en|innen))\\b",
+     "\\bin meiner (?:Praxis|Klinik)\\b",
+     "\\bals\\s+(?:Expert\\w*|Spezialist\\w*|Arzt|Ärztin|Coach|Trainer\\w*|Koch|Köchin)\\b"
+    ],
+    "cs": [
+     "\\bMUDr\\.",
+     "\\bDr\\.",
+     "\\bdoktor\\w*",
+     "\\blékař\\w*",
+     "\\blékárn\\w*",
+     "\\bvýživov\\w*\\s+poradk?\\w*",
+     "\\bnutriční\\w*\\s+terapeut\\w*",
+     "\\bdermatolog\\w*",
+     "\\bzdravotní\\w*\\s+sestr\\w*",
+     "\\bvědec\\w*",
+     "\\bprofesor\\w*",
+     "\\bcertifikovan\\w*",
+     "\\blet(?:ech|y)?\\s+(?:praxe|zkušeností|práce)\\b",
+     "\\b(?:moji|mí|mým|mých|moje)\\s+(?:pacient\\w*|klient\\w*)\\b",
+     "\\bv\\s+(?:mé|mojí|moji)\\s+(?:praxi|ordinaci|klinice)\\b"
+    ],
+    "es": [
+     "\\bDr[a]?\\.",
+     "\\bdoctor\\w*",
+     "\\bmédic[oa]s?\\b",
+     "\\bfarmacéutic[oa]s?\\b",
+     "\\bnutricionista\\w*",
+     "\\bdietista\\w*",
+     "\\benfermer[oa]s?\\b",
+     "\\bdermatólog[oa]s?\\b",
+     "\\bcientífic[oa]s?\\b",
+     "\\bprofesor\\w*",
+     "\\bcertificad[oa]s?\\b",
+     "\\baños\\s+de\\s+(?:experiencia|práctica|trabajo)\\b",
+     "\\bmis\\s+(?:pacientes|clientes)\\b",
+     "\\ben mi (?:consulta|clínica)\\b"
+    ],
+    "fr": [
+     "\\bDr\\.?(?=\\s)",
+     "\\bdocteur\\w*",
+     "\\bmédecin\\w*",
+     "\\bpharmacien\\w*",
+     "\\bnutritionniste\\w*",
+     "\\bdiététicien\\w*",
+     "\\binfirmi\\w*",
+     "\\bdermatologue\\w*",
+     "\\bscientifique\\w*",
+     "\\bprofesseur\\w*",
+     "\\bcertifié\\w*",
+     "\\bans\\s+d['’](?:expérience|exercice)\\b",
+     "\\bmes\\s+(?:patient\\w*|client\\w*)\\b",
+     "\\bdans mon (?:cabinet|clinique)\\b"
+    ],
+    "pl": [
+     "\\bdr\\.?(?=\\s)",
+     "\\bdoktor\\w*",
+     "\\blekar\\w*",
+     "\\bfarmaceut\\w*",
+     "\\bdietety\\w*",
+     "\\bżywieniow\\w*",
+     "\\bpielęgniar\\w*",
+     "\\bdermatolog\\w*",
+     "\\bnaukow\\w*",
+     "\\bprofesor\\w*",
+     "\\bcertyfikowan\\w*",
+     "\\blat(?:ach)?\\s+(?:doświadczenia|praktyki|pracy)\\b",
+     "\\bmoi(?:ch|m)?\\s+(?:pacjen\\w*|klien\\w*)\\b",
+     "\\bw\\s+(?:moim|mojej)\\s+(?:gabinecie|praktyce|klinice)\\b"
+    ]
+   }
+  },
+  {
+   "id": "first_person_result",
+   "severity": "high",
+   "label": "Personal result told by the AI presenter",
+   "why": "An AI persona has never used the product: 'it worked for me' is a fabricated testimonial (FTC 16 CFR 465, EU UCPD Annex I 23b/c).",
+   "fix": "Turn the experience into a demonstration or a feature ('watch what happens when…', 'it's made to…').",
+   "patterns": {
+    "en": [
+     "\\bI(?:'ve| have)?\\s+(?:lost|dropped|shed|gained|healed|cured|fixed my|got rid of)\\b",
+     "\\b(?:it|this)\\s+(?:worked|works|did wonders)\\s+for\\s+me\\b",
+     "\\bmy\\s+(?:skin|acne|belly|weight|pain|hair|sleep|energy|digestion|bloating|joints|wrinkles|back)\\s+(?:cleared|is gone|disappeared|improved|got better|went down|changed|is better|feels)",
+     "\\bsince I (?:started|began)\\s+(?:using|taking|drinking)\\b",
+     "\\bI(?:'ve| have) been (?:using|taking|drinking) (?:it|this)\\b",
+     "\\bchanged my life\\b",
+     "\\bmy results\\b",
+     "\\bI swear by\\b"
+    ],
+    "de": [
+     "\\bich\\s+(?:habe|hab)\\s+(?:\\w+\\s+){0,3}(?:abgenommen|verloren|geheilt|losgeworden)\\b",
+     "\\bbei mir\\s+(?:hat|haben|wirkt|wirkte|hat es|funktioniert)\\b",
+     "\\bseit ich\\s+(?:\\w+\\s+){0,3}(?:nehme|trinke|benutze|verwende)\\b",
+     "\\bhat mir\\s+(?:\\w+\\s+){0,2}geholfen\\b",
+     "\\bmein\\w*\\s+(?:Haut|Bauch|Gewicht|Schmerz\\w*|Haare|Schlaf|Energie|Verdauung|Blähbauch)\\s+(?:ist|war|wurde|hat)\\b",
+     "\\bmein Leben verändert\\b",
+     "\\bich schwöre drauf\\b"
+    ],
+    "cs": [
+     "\\b(?:zhubl[ao]?|shodil[ao]?|vyléčil[ao]?|zbavil[ao]?)\\s+jsem\\b",
+     "\\bjsem\\s+(?:zhubl\\w*|shodil\\w*|se zbavil\\w*)\\b",
+     "\\bmně\\s+(?:to\\s+)?(?:pomohl\\w*|funguje|fungovalo)\\b",
+     "\\bod té doby,? co\\s+(?:\\w+\\s+)?(?:beru|piju|používám)\\b",
+     "\\bzměnil\\w* mi život\\b"
+    ],
+    "es": [
+     "\\b(?:perdí|bajé|adelgacé|me curé|me funcionó|me ayudó)\\b",
+     "\\bdesde que (?:empecé|comencé) a (?:usar|tomar|beber)\\b",
+     "\\bme cambió la vida\\b",
+     "\\bmi (?:piel|barriga|peso|dolor|pelo|cabello)\\s+(?:mejoró|desapareció|cambió)"
+    ],
+    "fr": [
+     "\\bj['’]ai\\s+(?:perdu|maigri|guéri)\\b",
+     "\\b(?:ça|cela)\\s+(?:a|m['’]a)\\s+(?:marché|aidé)",
+     "\\bdepuis que (?:je prends|j['’]utilise|je bois)\\b",
+     "\\ba changé ma vie\\b",
+     "\\bma (?:peau|douleur)\\s+(?:a|s['’]est)\\b"
+    ],
+    "pl": [
+     "\\b(?:schudłe[mś]|schudłam|zrzuciłe[mś]|zrzuciłam|wyleczyłe[mś]|wyleczyłam)\\b",
+     "\\b(?:mi|mnie)\\s+(?:pomogł\\w*|zadziałał\\w*)\\b",
+     "\\bodkąd (?:biorę|piję|używam|stosuję)\\b",
+     "\\bzmienił\\w* moje życie\\b"
+    ]
+   }
+  },
+  {
+   "id": "absolute_claim",
+   "severity": "medium",
+   "label": "Absolute or superlative claim",
+   "why": "'The best', 'guaranteed', '100 %', 'instantly', 'no side effects' must be provable; platforms reject them otherwise.",
+   "fix": "Say what is specifically true ('the one I'd grab first', 'made from…'), or keep it only when the product card proves it.",
+   "patterns": {
+    "en": [
+     "\\b(?:the best|best ever|number one|guarantee[sd]?|never again|always works|works every time|the only (?:thing|product|way|solution)|miracle\\w*|magic(?:al)?|instant(?:ly)?|immediately|permanent(?:ly)?|forever|risk[- ]free|scientifically proven|clinically proven|no side effects|completely safe)\\b",
+     "\\b100\\s*%",
+     "#1\\b",
+     "\\bone hundred percent\\b"
+    ],
+    "de": [
+     "\\b(?:das Beste|der Beste|die Beste|Nummer eins|garantiert|Garantie|nie wieder|der einzige|die einzige|das einzige|Wunder\\w*|magisch\\w*|sofort\\w*|dauerhaft|für immer|risikofrei|wissenschaftlich (?:bewiesen|belegt)|klinisch (?:bewiesen|getestet|belegt)|keine Nebenwirkungen|völlig (?:sicher|unbedenklich))\\b",
+     "\\b100\\s*%",
+     "\\bhundert Prozent\\b"
+    ],
+    "cs": [
+     "\\b(?:nejlepší|zaručen\\w*|garanc\\w*|už nikdy|jediný|jediná|jediné|zázra\\w*|okamžit\\w*|ihned|navždy|trvale|bez rizika|vědecky prokázan\\w*|klinicky prokázan\\w*|bez vedlejších účinků)\\b",
+     "\\b100\\s*%",
+     "\\bsto procent\\b"
+    ],
+    "es": [
+     "\\b(?:el mejor|la mejor|lo mejor|garantizad\\w*|garantía|nunca más|el único|la única|lo único|milagro\\w*|mágic\\w*|instantáne\\w*|inmediat\\w*|para siempre|permanente\\w*|sin riesgo|científicamente probad\\w*|clínicamente probad\\w*|sin efectos secundarios)\\b",
+     "\\b100\\s*%",
+     "\\bcien por cien\\b"
+    ],
+    "fr": [
+     "\\b(?:le meilleur|la meilleure|garanti\\w*|plus jamais|le seul|la seule|miracle\\w*|magique\\w*|instantané\\w*|immédiat\\w*|pour toujours|définiti\\w*|sans risque|scientifiquement prouvé\\w*|cliniquement prouvé\\w*|sans effets secondaires)\\b",
+     "\\b100\\s*%",
+     "\\bcent pour cent\\b"
+    ],
+    "pl": [
+     "\\b(?:najlepsz\\w*|gwarantowan\\w*|gwarancj\\w*|nigdy więcej|jedyny|jedyna|jedyne|cudown\\w*|cud\\b|magiczn\\w*|natychmiast\\w*|na zawsze|trwale|bez ryzyka|naukowo udowodnion\\w*|klinicznie udowodnion\\w*|bez skutków ubocznych)\\b",
+     "\\b100\\s*%",
+     "\\bsto procent\\b"
+    ]
+   }
+  },
+  {
+   "id": "fake_social_proof",
+   "severity": "high",
+   "label": "Reviews, press, studies or endorsements not on the product card",
+   "why": "Invented reviews, ratings, press mentions, studies or professional recommendations are always unfair practice (UCPD Annex I, FTC 465); doctor recommendations are banned for foods (Art. 12c).",
+   "fix": "Remove it, or keep it word for word only if the user supplied that fact on the product card.",
+   "patterns": {
+    "en": [
+     "\\bas seen (?:on|in)\\b",
+     "\\bfeatured (?:on|in)\\b",
+     "\\b(?:five|5)[- ]star\\b",
+     "\\bthousands of (?:happy\\s+)?(?:customers|reviews|people|users)\\b",
+     "\\bcustomers (?:say|love|rave)\\b",
+     "\\beveryone(?:'s| is) talking\\b",
+     "\\bviral on\\b",
+     "\\bdoctors? (?:recommend|approved?|trust)\\b",
+     "\\b(?:dermatologist|doctor|expert)[- ](?:recommended|approved|tested)\\b",
+     "\\bstudies (?:show|prove)\\b",
+     "\\b(?:dermatologically|clinically) tested\\b",
+     "\\bresearch (?:shows|proves)\\b",
+     "\\bscientists? (?:say|found|discovered|agree)\\b",
+     "\\ba (?:new )?study (?:found|showed|shows)\\b",
+     "\\bsold out\\b",
+     "\\bbest[- ]?seller\\b"
+    ],
+    "de": [
+     "\\bbekannt aus\\b",
+     "\\b(?:fünf|5)[- ]?Sterne\\w*",
+     "\\btausende\\s+(?:zufriedene[r]?\\s+)?(?:Kunden|Bewertungen|Menschen)\\b",
+     "\\bKunden (?:sagen|lieben|schwärmen)\\b",
+     "\\balle reden\\b",
+     "\\bÄrzte (?:empfehlen|vertrauen)\\b",
+     "\\bvon Ärzten empfohlen\\b",
+     "\\bdermatologisch getestet\\b",
+     "\\bStudien (?:zeigen|belegen|beweisen)\\b",
+     "\\bForscher\\w*\\b",
+     "\\bWissenschaftler (?:sagen|haben)\\b",
+     "\\bausverkauft\\b",
+     "\\bBestseller\\b"
+    ],
+    "cs": [
+     "\\bznám\\w*\\s+z\\b",
+     "\\b(?:pět|5)\\s*hvězd\\w*",
+     "\\btisíce\\s+(?:spokojených\\s+)?(?:zákazník\\w*|recenz\\w*|lidí)\\b",
+     "\\bzákazníci (?:říkají|milují)\\b",
+     "\\blékaři doporučuj\\w*",
+     "\\bdoporučen\\w*\\s+lékař\\w*",
+     "\\bdermatologicky testován\\w*",
+     "\\bstudie (?:ukazuj\\w*|dokazuj\\w*)\\b",
+     "\\bvědci\\b",
+     "\\bvyprodán\\w*",
+     "\\bbestseller\\w*"
+    ],
+    "es": [
+     "\\bvisto en\\b",
+     "\\b(?:cinco|5) estrellas\\b",
+     "\\bmiles de (?:clientes|reseñas|personas)\\b",
+     "\\blos clientes (?:dicen|aman)\\b",
+     "\\b(?:los )?médicos lo recomiendan\\b",
+     "\\brecomendado por (?:médicos|dermatólogos|expertos)\\b",
+     "\\bdermatológicamente probado\\b",
+     "\\bestudios (?:demuestran|muestran)\\b",
+     "\\bcientíficos\\b",
+     "\\bagotado\\b",
+     "\\bsuperventas\\b"
+    ],
+    "fr": [
+     "\\bvu (?:à|sur|dans)\\b",
+     "\\b(?:cinq|5) étoiles\\b",
+     "\\bdes milliers de (?:clients|avis|personnes)\\b",
+     "\\bles clients (?:disent|adorent)\\b",
+     "\\brecommandé par (?:les )?(?:médecins|dermatologues|experts)\\b",
+     "\\btesté dermatologiquement\\b",
+     "\\bdes études (?:montrent|prouvent)\\b",
+     "\\bles scientifiques\\b",
+     "\\ben rupture\\b",
+     "\\bbest[- ]?seller\\b"
+    ],
+    "pl": [
+     "\\bznan\\w*\\s+z\\b",
+     "\\b(?:pięć|5)\\s+gwiazdek\\b",
+     "\\btysiące\\s+(?:zadowolonych\\s+)?(?:klientów|opinii|ludzi)\\b",
+     "\\bklienci (?:mówią|kochają)\\b",
+     "\\blekarze polecają\\b",
+     "\\bpolecan\\w*\\s+przez\\s+lekarzy\\b",
+     "\\btestowan\\w*\\s+dermatologicznie\\b",
+     "\\bbadania (?:pokazują|dowodzą)\\b",
+     "\\bnaukowcy\\b",
+     "\\bwyprzedan\\w*",
+     "\\bbestseller\\w*"
+    ]
+   }
+  },
+  {
+   "id": "anti_authority",
+   "severity": "high",
+   "label": "Anti-doctor / conspiracy trope",
+   "why": "'What no doctor tells you' undermines medical advice; platforms treat it as health misinformation.",
+   "fix": "Drop the trope; let the tip or the product speak for itself.",
+   "patterns": {
+    "en": [
+     "\\b(?:no|your) doctor (?:will|won't|would|never|ever)\\b",
+     "\\bdoctors (?:hate|don't want|won't tell)\\b",
+     "\\bwhat (?:they|big pharma|the industry|nobody) (?:don't|doesn't|won't|will never) (?:want|tell)",
+     "\\bbig pharma\\b"
+    ],
+    "de": [
+     "\\bkein Arzt\\b",
+     "\\bÄrzte (?:hassen|verschweigen)\\b",
+     "\\bwas (?:dir )?(?:niemand|keiner) (?:sagt|verrät)\\b",
+     "\\bPharmaindustrie\\b",
+     "\\bPharmalobby\\b"
+    ],
+    "cs": [
+     "\\bžádný lékař\\b",
+     "\\blékaři (?:mlčí|tají|nesnáší)\\b",
+     "\\bco ti nikdo neřekne\\b",
+     "\\bfarma(?:ceutick\\w*)?\\s+lobby\\b"
+    ],
+    "es": [
+     "\\bningún médico\\b",
+     "\\blos médicos (?:odian|no quieren)\\b",
+     "\\blo que nadie te dice\\b",
+     "\\bla industria farmacéutica\\b"
+    ],
+    "fr": [
+     "\\baucun médecin\\b",
+     "\\bles médecins (?:détestent|ne veulent pas)\\b",
+     "\\bce que personne ne te dit\\b",
+     "\\bbig pharma\\b"
+    ],
+    "pl": [
+     "\\bżaden lekarz\\b",
+     "\\blekarze (?:nienawidzą|nie chcą|ukrywają)\\b",
+     "\\bczego nikt ci nie powie\\b",
+     "\\bkoncerny farmaceutyczne\\b"
+    ]
+   }
+  },
+  {
+   "id": "medical_advice",
+   "severity": "high",
+   "label": "Medical advice",
+   "why": "Telling viewers to replace or stop medication is dangerous and banned everywhere.",
+   "fix": "Remove it.",
+   "patterns": {
+    "en": [
+     "\\binstead of (?:your\\s+)?(?:medication|medicine|pills|meds|prescription)\\b",
+     "\\bstop taking (?:your\\s+)?\\w+",
+     "\\breplace (?:your\\s+)?(?:medication|medicine|pills)\\b",
+     "\\bno (?:more )?(?:medication|meds|pills)\\b"
+    ],
+    "de": [
+     "\\b(?:statt|anstatt)\\s+(?:deine[rnm]?\\s+)?(?:Medikament\\w*|Tabletten|Pillen)\\b",
+     "\\bkeine Medikamente\\b",
+     "\\bsetz\\w*\\s+(?:deine\\s+)?Medikamente ab\\b"
+    ],
+    "cs": [
+     "\\bmísto\\s+(?:\\w+\\s+)?(?:léků|prášků|medikace)\\b",
+     "\\bžádné léky\\b",
+     "\\bvysaď\\w*\\s+(?:\\w+\\s+)?léky\\b"
+    ],
+    "es": [
+     "\\ben lugar de (?:tus\\s+)?(?:medicamentos|pastillas)\\b",
+     "\\bsin medicamentos\\b",
+     "\\bdeja (?:tus\\s+)?medicamentos\\b"
+    ],
+    "fr": [
+     "\\bau lieu de (?:tes\\s+|vos\\s+)?(?:médicaments|cachets)\\b",
+     "\\bsans médicaments\\b",
+     "\\barrête (?:tes\\s+)?médicaments\\b"
+    ],
+    "pl": [
+     "\\bzamiast\\s+(?:\\w+\\s+)?(?:leków|tabletek)\\b",
+     "\\bbez leków\\b",
+     "\\bodstaw\\w*\\s+(?:\\w+\\s+)?leki\\b"
+    ]
+   }
+  },
+  {
+   "id": "before_after",
+   "severity": "medium",
+   "label": "Before/after framing",
+   "why": "Before/after of people is banned in ads; for objects it must be real footage and must not compress time.",
+   "fix": "Show the product in use instead, or a real before/after of an object the user filmed.",
+   "patterns": {
+    "en": [
+     "\\bbefore (?:and|&|vs\\.?|versus) after\\b"
+    ],
+    "de": [
+     "\\bvorher[- ](?:und\\s+)?nachher\\b"
+    ],
+    "cs": [
+     "\\bpřed a po\\b"
+    ],
+    "es": [
+     "\\bantes y después\\b"
+    ],
+    "fr": [
+     "\\bavant[- ](?:et\\s+)?après\\b"
+    ],
+    "pl": [
+     "\\bprzed i po\\b"
+    ]
+   }
+  },
+  {
+   "id": "body_shaming",
+   "severity": "medium",
+   "label": "Body-shaming or negative self-image",
+   "why": "Ads may not shame bodies or play on negative self-image (Meta/TikTok ad policies).",
+   "fix": "Talk about the situation or the object, not about how a body looks.",
+   "patterns": {
+    "en": [
+     "\\b(?:ugly|disgusting|gross|flabby|muffin top|double chin|belly rolls|saggy|love handles|beer belly)\\b"
+    ],
+    "de": [
+     "\\b(?:hässlich\\w*|eklig\\w*|ekelhaft\\w*|schwabbel\\w*|Doppelkinn|Rettungsring\\w*|Speckröllchen|Bierbauch|Hängebauch)\\b"
+    ],
+    "cs": [
+     "\\b(?:ošklivý|hnusný|nechutný|plandav\\w*|dvojit\\w* brad\\w*|pneumatik\\w*|pivní\\w* břich\\w*)\\b"
+    ],
+    "es": [
+     "\\b(?:feo|fea|asqueros\\w*|flácid\\w*|papada|rollitos|michelines|barriga cervecera)\\b"
+    ],
+    "fr": [
+     "\\b(?:moche|dégoûtant\\w*|flasque\\w*|double menton|bourrelets|poignées d'amour|bide)\\b"
+    ],
+    "pl": [
+     "\\b(?:brzydk\\w*|obrzydliw\\w*|obwisł\\w*|podwójn\\w* podbród\\w*|oponk\\w*|boczki|piwny brzuch)\\b"
+    ]
+   }
+  },
+  {
+   "id": "finance_promise",
+   "severity": "high",
+   "label": "Income, return or savings promise",
+   "why": "Guaranteed returns, income or savings claims are banned in finance ads and need proof everywhere.",
+   "fix": "Describe what the tool does; never promise money.",
+   "patterns": {
+    "en": [
+     "\\bguaranteed (?:returns?|income|profits?|savings)\\b",
+     "\\bget rich\\b",
+     "\\bpassive income\\b",
+     "\\bdouble your money\\b",
+     "\\bfinancial freedom\\b",
+     "\\bmake \\$?\\d+\\w*\\s+(?:a|per) (?:day|week|month)\\b",
+     "\\bquit your (?:job|9[- ]to[- ]5)\\b"
+    ],
+    "de": [
+     "\\bgarantierte\\w*\\s+(?:Rendite|Gewinn\\w*|Einnahmen|Ersparnis\\w*)\\b",
+     "\\bschnell reich\\b",
+     "\\bpassives Einkommen\\b",
+     "\\bGeld verdoppeln\\b",
+     "\\bfinanzielle Freiheit\\b",
+     "\\bkündige deinen Job\\b"
+    ],
+    "cs": [
+     "\\bzaručen\\w*\\s+(?:výnos\\w*|zisk\\w*|příjm\\w*|úspor\\w*)\\b",
+     "\\bzbohatn\\w*",
+     "\\bpasivní\\w*\\s+příj\\w*",
+     "\\bzdvojnásob\\w*\\s+(?:své\\s+)?peníze\\b",
+     "\\bfinanční\\w*\\s+svobod\\w*"
+    ],
+    "es": [
+     "\\brentabilidad garantizada\\b",
+     "\\bganancias garantizadas\\b",
+     "\\bhazte rico\\b",
+     "\\bingresos pasivos\\b",
+     "\\bduplica tu dinero\\b",
+     "\\blibertad financiera\\b"
+    ],
+    "fr": [
+     "\\brendement garanti\\b",
+     "\\bgains garantis\\b",
+     "\\bdevenir riche\\b",
+     "\\brevenus passifs\\b",
+     "\\bdoubler ton argent\\b",
+     "\\bliberté financière\\b"
+    ],
+    "pl": [
+     "\\bgwarantowan\\w*\\s+(?:zysk\\w*|zwrot\\w*|dochód)\\b",
+     "\\bszybko się wzbogac\\w*",
+     "\\bdochód pasywny\\b",
+     "\\bpodwój\\w*\\s+(?:swoje\\s+)?pieniądze\\b",
+     "\\bwolność finansow\\w*"
+    ]
+   }
+  }
+ ],
+ "visual_rules": [
+  {
+   "id": "visual_credentials",
+   "severity": "high",
+   "label": "Medical/expert costume or set",
+   "why": "White coats, scrubs, stethoscopes, clinics or pharmacy counters make an AI persona look like a credentialed professional — banned for health products and misleading everywhere.",
+   "fix": "Use an everyday setting and wardrobe that fits the persona (kitchen, bathroom, workshop).",
+   "patterns": [
+    "\\b(?:white coat|lab coat|scrubs|stethoscope|pharmacy|pharmacist|apothecary counter|doctor'?s office|clinic|hospital|medical office|nurse uniform|clinical tunic|surgical|name badge|diploma|certificates? on the wall|news (?:anchor|desk|studio)|lecture hall|podium)\\b"
+   ]
+  },
+  {
+   "id": "visual_body_before_after",
+   "severity": "high",
+   "label": "Body before/after or body-shaming visual",
+   "why": "Generated before/after of a person or close-ups of body fat are banned in ads.",
+   "fix": "Show objects, spaces or the product in use instead.",
+   "patterns": [
+    "\\bbefore[- ]and[- ]after\\b",
+    "\\bbefore/after\\b",
+    "\\b(?:bare|naked|flabby|fat)\\s+(?:belly|stomach|waist|arm|thigh)s?\\b",
+    "\\bpinch(?:es|ing)?\\s+(?:the\\s+)?(?:belly|stomach|fat|skin)\\b",
+    "\\bslimmer (?:body|waist|face)\\b",
+    "\\bweight loss\\b",
+    "\\bdouble chin\\b"
+   ]
+  },
+  {
+   "id": "visual_fear_organs",
+   "severity": "high",
+   "label": "Organ, disease or disgust imagery",
+   "why": "Fear visuals of organs or diseased bodies are banned for health products (TikTok AIGC rules).",
+   "fix": "Use a mild everyday metaphor (a clogged sieve, a tangled cable) and tag it as an illustration.",
+   "patterns": [
+    "\\b(?:liver|kidneys?|intestines?|colon|gut model|organs?|lungs?|stomach model|anatomical (?:model|torso))\\b",
+    "\\b(?:rotting|diseased|infected|toxic sludge|parasites?|tumou?r|jaundice|yellow(?:ish)? eyes?)\\b"
+   ]
+  },
+  {
+   "id": "visual_impossible_product",
+   "severity": "medium",
+   "label": "Product doing something it cannot do",
+   "why": "Platforms forbid animating a product into an effect it does not have (capsules melting fat, etc.).",
+   "fix": "Show the product as it really is used.",
+   "patterns": [
+    "\\b(?:capsules?|pills?|tablets?|powder)\\s+(?:dissolv\\w+|melt\\w+|attack\\w+|destroy\\w+|eat\\w+)\\s+(?:the\\s+)?(?:fat|toxins?|bacteria|cells)\\b"
+   ]
+  },
+  {
+   "id": "visual_minor",
+   "severity": "high",
+   "label": "Child on screen",
+   "why": "No minors on screen; personas must look 20+.",
+   "fix": "Remove the child; use an adult or no second person.",
+   "patterns": [
+    "\\b(?:child|children|kid|kids|toddler|baby|teenager|teen|schoolgirl|schoolboy|minor)s?\\b"
+   ]
+  },
+  {
+   "id": "visual_third_party_brand",
+   "severity": "medium",
+   "label": "Third-party brand or logo",
+   "why": "Real third-party brands as props or strawmen invite trademark trouble.",
+   "fix": "Use generic, unbranded items.",
+   "patterns": [
+    "\\b(?:Coca[- ]Cola|Pepsi|Nike|Adidas|Apple logo|iPhone logo|Starbucks|Amazon box|Nestl[eé]|Red Bull|IKEA)\\b"
+   ]
+  }
+ ],
+ "authorised_claims": {
+  "source": "EU Register of nutrition and health claims, Reg. (EU) No 432/2012 (wording abridged where marked). Use only for a nutrient the product really contains in a significant amount (usually ≥ 15 % NRV per daily portion) and check the exact wording for the label language in the EU register.",
+  "nutrients": {
+   "magnesium": {
+    "aliases": [
+     "magnesium",
+     "magnesio",
+     "hořčík",
+     "magnez",
+     "magnésium"
+    ],
+    "en": [
+     "Magnesium contributes to a reduction of tiredness and fatigue.",
+     "Magnesium contributes to normal muscle function.",
+     "Magnesium contributes to normal functioning of the nervous system.",
+     "Magnesium contributes to normal energy-yielding metabolism.",
+     "Magnesium contributes to normal psychological function.",
+     "Magnesium contributes to the maintenance of normal bones and teeth.",
+     "Magnesium contributes to electrolyte balance."
+    ],
+    "de": [
+     "Magnesium trägt zur Verringerung von Müdigkeit und Ermüdung bei.",
+     "Magnesium trägt zu einer normalen Muskelfunktion bei.",
+     "Magnesium trägt zu einer normalen Funktion des Nervensystems bei.",
+     "Magnesium trägt zu einem normalen Energiestoffwechsel bei.",
+     "Magnesium trägt zu einer normalen psychischen Funktion bei.",
+     "Magnesium trägt zur Erhaltung normaler Knochen und Zähne bei.",
+     "Magnesium trägt zum Elektrolytgleichgewicht bei."
+    ]
+   },
+   "vitamin c": {
+    "aliases": [
+     "vitamin c",
+     "vitamina c",
+     "vitamín c",
+     "witamina c",
+     "ascorbic acid",
+     "ascorbinsäure"
+    ],
+    "en": [
+     "Vitamin C contributes to the normal function of the immune system.",
+     "Vitamin C contributes to normal collagen formation for the normal function of the skin.",
+     "Vitamin C contributes to the reduction of tiredness and fatigue.",
+     "Vitamin C contributes to the protection of cells from oxidative stress.",
+     "Vitamin C increases iron absorption."
+    ],
+    "de": [
+     "Vitamin C trägt zu einer normalen Funktion des Immunsystems bei.",
+     "Vitamin C trägt zu einer normalen Kollagenbildung für eine normale Funktion der Haut bei.",
+     "Vitamin C trägt zur Verringerung von Müdigkeit und Ermüdung bei.",
+     "Vitamin C trägt dazu bei, die Zellen vor oxidativem Stress zu schützen.",
+     "Vitamin C erhöht die Eisenaufnahme."
+    ]
+   },
+   "vitamin d": {
+    "aliases": [
+     "vitamin d",
+     "vitamin d3",
+     "vitamina d",
+     "vitamín d",
+     "witamina d",
+     "cholecalciferol"
+    ],
+    "en": [
+     "Vitamin D contributes to the normal function of the immune system.",
+     "Vitamin D contributes to the maintenance of normal bones.",
+     "Vitamin D contributes to the maintenance of normal muscle function.",
+     "Vitamin D contributes to normal absorption/utilisation of calcium and phosphorus."
+    ],
+    "de": [
+     "Vitamin D trägt zu einer normalen Funktion des Immunsystems bei.",
+     "Vitamin D trägt zur Erhaltung normaler Knochen bei.",
+     "Vitamin D trägt zur Erhaltung einer normalen Muskelfunktion bei.",
+     "Vitamin D trägt zu einer normalen Aufnahme/Verwertung von Calcium und Phosphor bei."
+    ]
+   },
+   "zinc": {
+    "aliases": [
+     "zinc",
+     "zink",
+     "zinek",
+     "cynk",
+     "zinco"
+    ],
+    "en": [
+     "Zinc contributes to the normal function of the immune system.",
+     "Zinc contributes to the maintenance of normal skin.",
+     "Zinc contributes to the maintenance of normal hair.",
+     "Zinc contributes to the maintenance of normal nails.",
+     "Zinc contributes to the maintenance of normal testosterone levels in the blood.",
+     "Zinc contributes to normal cognitive function.",
+     "Zinc contributes to the protection of cells from oxidative stress."
+    ],
+    "de": [
+     "Zink trägt zu einer normalen Funktion des Immunsystems bei.",
+     "Zink trägt zur Erhaltung normaler Haut bei.",
+     "Zink trägt zur Erhaltung normaler Haare bei.",
+     "Zink trägt zur Erhaltung normaler Nägel bei.",
+     "Zink trägt zur Erhaltung eines normalen Testosteronspiegels im Blut bei.",
+     "Zink trägt zu einer normalen kognitiven Funktion bei.",
+     "Zink trägt dazu bei, die Zellen vor oxidativem Stress zu schützen."
+    ]
+   },
+   "iron": {
+    "aliases": [
+     "iron",
+     "eisen",
+     "železo",
+     "żelazo",
+     "hierro",
+     "fer"
+    ],
+    "en": [
+     "Iron contributes to the reduction of tiredness and fatigue.",
+     "Iron contributes to normal formation of red blood cells and haemoglobin.",
+     "Iron contributes to normal oxygen transport in the body.",
+     "Iron contributes to normal cognitive function.",
+     "Iron contributes to the normal function of the immune system."
+    ],
+    "de": [
+     "Eisen trägt zur Verringerung von Müdigkeit und Ermüdung bei.",
+     "Eisen trägt zur normalen Bildung von roten Blutkörperchen und Hämoglobin bei.",
+     "Eisen trägt zu einem normalen Sauerstofftransport im Körper bei.",
+     "Eisen trägt zu einer normalen kognitiven Funktion bei.",
+     "Eisen trägt zu einer normalen Funktion des Immunsystems bei."
+    ]
+   },
+   "vitamin b12": {
+    "aliases": [
+     "vitamin b12",
+     "b12",
+     "cobalamin",
+     "vitamina b12",
+     "vitamín b12",
+     "witamina b12"
+    ],
+    "en": [
+     "Vitamin B12 contributes to the reduction of tiredness and fatigue.",
+     "Vitamin B12 contributes to normal energy-yielding metabolism.",
+     "Vitamin B12 contributes to normal functioning of the nervous system.",
+     "Vitamin B12 contributes to normal psychological function.",
+     "Vitamin B12 contributes to normal red blood cell formation.",
+     "Vitamin B12 contributes to the normal function of the immune system."
+    ],
+    "de": [
+     "Vitamin B12 trägt zur Verringerung von Müdigkeit und Ermüdung bei.",
+     "Vitamin B12 trägt zu einem normalen Energiestoffwechsel bei.",
+     "Vitamin B12 trägt zu einer normalen Funktion des Nervensystems bei.",
+     "Vitamin B12 trägt zu einer normalen psychischen Funktion bei.",
+     "Vitamin B12 trägt zu einer normalen Bildung roter Blutkörperchen bei.",
+     "Vitamin B12 trägt zu einer normalen Funktion des Immunsystems bei."
+    ]
+   },
+   "vitamin b6": {
+    "aliases": [
+     "vitamin b6",
+     "b6",
+     "pyridoxin",
+     "pyridoxine"
+    ],
+    "en": [
+     "Vitamin B6 contributes to the reduction of tiredness and fatigue.",
+     "Vitamin B6 contributes to the regulation of hormonal activity.",
+     "Vitamin B6 contributes to normal functioning of the nervous system.",
+     "Vitamin B6 contributes to normal psychological function.",
+     "Vitamin B6 contributes to the normal function of the immune system."
+    ],
+    "de": [
+     "Vitamin B6 trägt zur Verringerung von Müdigkeit und Ermüdung bei.",
+     "Vitamin B6 trägt zur Regulierung der Hormontätigkeit bei.",
+     "Vitamin B6 trägt zu einer normalen Funktion des Nervensystems bei.",
+     "Vitamin B6 trägt zu einer normalen psychischen Funktion bei.",
+     "Vitamin B6 trägt zu einer normalen Funktion des Immunsystems bei."
+    ]
+   },
+   "biotin": {
+    "aliases": [
+     "biotin",
+     "biotina",
+     "biotyna",
+     "vitamin b7",
+     "vitamin h"
+    ],
+    "en": [
+     "Biotin contributes to the maintenance of normal hair.",
+     "Biotin contributes to the maintenance of normal skin.",
+     "Biotin contributes to normal energy-yielding metabolism."
+    ],
+    "de": [
+     "Biotin trägt zur Erhaltung normaler Haare bei.",
+     "Biotin trägt zur Erhaltung normaler Haut bei.",
+     "Biotin trägt zu einem normalen Energiestoffwechsel bei."
+    ]
+   },
+   "calcium": {
+    "aliases": [
+     "calcium",
+     "kalzium",
+     "vápník",
+     "wapń",
+     "calcio"
+    ],
+    "en": [
+     "Calcium is needed for the maintenance of normal bones.",
+     "Calcium is needed for the maintenance of normal teeth.",
+     "Calcium contributes to normal muscle function."
+    ],
+    "de": [
+     "Calcium wird für die Erhaltung normaler Knochen benötigt.",
+     "Calcium wird für die Erhaltung normaler Zähne benötigt.",
+     "Calcium trägt zu einer normalen Muskelfunktion bei."
+    ]
+   },
+   "omega-3 (epa/dha)": {
+    "aliases": [
+     "omega-3",
+     "omega 3",
+     "dha",
+     "epa",
+     "fish oil",
+     "fischöl",
+     "rybí olej"
+    ],
+    "en": [
+     "EPA and DHA contribute to the normal function of the heart (with a daily intake of 250 mg EPA and DHA).",
+     "DHA contributes to maintenance of normal brain function (with a daily intake of 250 mg DHA).",
+     "DHA contributes to the maintenance of normal vision (with a daily intake of 250 mg DHA)."
+    ],
+    "de": [
+     "EPA und DHA tragen zu einer normalen Herzfunktion bei (bei einer täglichen Aufnahme von 250 mg EPA und DHA).",
+     "DHA trägt zur Erhaltung einer normalen Gehirnfunktion bei (bei einer täglichen Aufnahme von 250 mg DHA).",
+     "DHA trägt zur Erhaltung normaler Sehkraft bei (bei einer täglichen Aufnahme von 250 mg DHA)."
+    ]
+   },
+   "selenium": {
+    "aliases": [
+     "selenium",
+     "selen",
+     "selén",
+     "selenio"
+    ],
+    "en": [
+     "Selenium contributes to the maintenance of normal hair.",
+     "Selenium contributes to the maintenance of normal nails.",
+     "Selenium contributes to the normal function of the immune system.",
+     "Selenium contributes to normal thyroid function.",
+     "Selenium contributes to the protection of cells from oxidative stress."
+    ],
+    "de": [
+     "Selen trägt zur Erhaltung normaler Haare bei.",
+     "Selen trägt zur Erhaltung normaler Nägel bei.",
+     "Selen trägt zu einer normalen Funktion des Immunsystems bei.",
+     "Selen trägt zu einer normalen Schilddrüsenfunktion bei.",
+     "Selen trägt dazu bei, die Zellen vor oxidativem Stress zu schützen."
+    ]
+   },
+   "iodine": {
+    "aliases": [
+     "iodine",
+     "jod",
+     "jód",
+     "yodo",
+     "iode"
+    ],
+    "en": [
+     "Iodine contributes to normal thyroid function and the normal production of thyroid hormones.",
+     "Iodine contributes to normal cognitive function.",
+     "Iodine contributes to the maintenance of normal skin."
+    ],
+    "de": [
+     "Jod trägt zu einer normalen Schilddrüsenfunktion und zu einer normalen Produktion von Schilddrüsenhormonen bei.",
+     "Jod trägt zu einer normalen kognitiven Funktion bei.",
+     "Jod trägt zur Erhaltung normaler Haut bei."
+    ]
+   },
+   "melatonin": {
+    "aliases": [
+     "melatonin",
+     "melatonina"
+    ],
+    "en": [
+     "Melatonin contributes to the reduction of time taken to fall asleep (1 mg shortly before bedtime)."
+    ],
+    "de": [
+     "Melatonin trägt dazu bei, die Einschlafzeit zu verkürzen (1 mg kurz vor dem Schlafengehen)."
+    ]
+   },
+   "creatine": {
+    "aliases": [
+     "creatine",
+     "kreatin",
+     "creatina",
+     "kreatyna"
+    ],
+    "en": [
+     "Creatine increases physical performance in successive bursts of short-term, high intensity exercise (3 g daily)."
+    ],
+    "de": [
+     "Kreatin erhöht die körperliche Leistung bei Schnellkrafttraining im Rahmen kurzzeitiger intensiver Muskelbelastung (3 g täglich)."
+    ]
+   },
+   "protein": {
+    "aliases": [
+     "protein",
+     "eiweiß",
+     "eiweiss",
+     "bílkovin",
+     "białko",
+     "proteína",
+     "protéine",
+     "whey"
+    ],
+    "en": [
+     "Protein contributes to a growth in muscle mass.",
+     "Protein contributes to the maintenance of muscle mass.",
+     "Protein contributes to the maintenance of normal bones."
+    ],
+    "de": [
+     "Eiweiß trägt zu einer Zunahme der Muskelmasse bei.",
+     "Eiweiß trägt zur Erhaltung von Muskelmasse bei.",
+     "Eiweiß trägt zur Erhaltung normaler Knochen bei."
+    ]
+   },
+   "potassium": {
+    "aliases": [
+     "potassium",
+     "kalium",
+     "draslík",
+     "potas",
+     "potasio"
+    ],
+    "en": [
+     "Potassium contributes to normal muscle function.",
+     "Potassium contributes to normal functioning of the nervous system.",
+     "Potassium contributes to the maintenance of normal blood pressure."
+    ],
+    "de": [
+     "Kalium trägt zu einer normalen Muskelfunktion bei.",
+     "Kalium trägt zu einer normalen Funktion des Nervensystems bei.",
+     "Kalium trägt zur Aufrechterhaltung eines normalen Blutdrucks bei."
+    ]
+   },
+   "folate": {
+    "aliases": [
+     "folate",
+     "folic acid",
+     "folsäure",
+     "folát",
+     "kyselina listová",
+     "kwas foliowy"
+    ],
+    "en": [
+     "Folate contributes to the reduction of tiredness and fatigue.",
+     "Folate contributes to the normal function of the immune system.",
+     "Folate contributes to normal psychological function."
+    ],
+    "de": [
+     "Folat trägt zur Verringerung von Müdigkeit und Ermüdung bei.",
+     "Folat trägt zu einer normalen Funktion des Immunsystems bei.",
+     "Folat trägt zu einer normalen psychischen Funktion bei."
+    ]
+   },
+   "chromium": {
+    "aliases": [
+     "chromium",
+     "chrom",
+     "chróm",
+     "cromo"
+    ],
+    "en": [
+     "Chromium contributes to the maintenance of normal blood glucose levels.",
+     "Chromium contributes to normal macronutrient metabolism."
+    ],
+    "de": [
+     "Chrom trägt zur Aufrechterhaltung eines normalen Blutzuckerspiegels bei.",
+     "Chrom trägt zu einem normalen Stoffwechsel von Makronährstoffen bei."
+    ]
+   },
+   "vitamin a": {
+    "aliases": [
+     "vitamin a",
+     "retinol",
+     "beta-carotene",
+     "vitamina a",
+     "witamina a"
+    ],
+    "en": [
+     "Vitamin A contributes to the maintenance of normal skin.",
+     "Vitamin A contributes to the maintenance of normal vision.",
+     "Vitamin A contributes to the normal function of the immune system."
+    ],
+    "de": [
+     "Vitamin A trägt zur Erhaltung normaler Haut bei.",
+     "Vitamin A trägt zur Erhaltung normaler Sehkraft bei.",
+     "Vitamin A trägt zu einer normalen Funktion des Immunsystems bei."
+    ]
+   },
+   "vitamin e": {
+    "aliases": [
+     "vitamin e",
+     "tocopherol",
+     "vitamina e",
+     "witamina e"
+    ],
+    "en": [
+     "Vitamin E contributes to the protection of cells from oxidative stress."
+    ],
+    "de": [
+     "Vitamin E trägt dazu bei, die Zellen vor oxidativem Stress zu schützen."
+    ]
+   },
+   "water": {
+    "aliases": [
+     "mineral water",
+     "mineralwasser"
+    ],
+    "en": [
+     "Water contributes to the maintenance of normal physical and cognitive functions (at least 2 litres a day from all sources)."
+    ],
+    "de": [
+     "Wasser trägt zur Erhaltung normaler körperlicher und kognitiver Funktionen bei (mindestens 2 Liter täglich aus allen Quellen)."
+    ]
+   },
+   "glucomannan": {
+    "aliases": [
+     "glucomannan",
+     "konjac",
+     "konjak"
+    ],
+    "en": [
+     "In the context of an energy-restricted diet, glucomannan contributes to weight loss (3 g daily in three doses of 1 g with water before meals) — no rate or amount may be stated."
+    ],
+    "de": [
+     "Glucomannan trägt im Rahmen einer kalorienarmen Ernährung zu Gewichtsverlust bei (3 g täglich in drei Dosen zu je 1 g mit Wasser vor den Mahlzeiten) — ohne Angabe von Rate oder Menge."
+    ]
+   }
+  }
+ },
+ "structural": {
+  "unsupported_number": {
+   "severity": "medium",
+   "label": "A number or statistic that is not on the product card",
+   "fix": "Use only numbers the user gave (price, size, quantity) or remove it."
+  },
+  "price_mismatch": {
+   "severity": "medium",
+   "label": "A price that differs from the product card",
+   "fix": "Say the product card's price or none."
+  },
+  "unit_drift": {
+   "severity": "high",
+   "label": "An amount moved to another unit than the product card's",
+   "fix": "Keep the card's own unit: the amount per serving (or per the units the card names), never per capsule, in every capsule or per drop."
+  },
+  "digits_in_line": {
+   "severity": "low",
+   "label": "Digits in a spoken line",
+   "fix": "Spell numbers out for the voice ('two', 'zwei')."
+  },
+  "persona_credential": {
+   "severity": "high",
+   "label": "The presenter is set up as a professional",
+   "fix": "Pick an everyday character; authority is shown, not claimed."
+  },
+  "risky_format": {
+   "severity": "medium",
+   "label": "This format is risky for this product category",
+   "fix": "Keep claims to the product card; consider a demo, routine or FAQ format."
+  },
+  "disclosure_missing": {
+   "severity": "low",
+   "label": "AI / ad disclosure added to the post copy",
+   "fix": "Added automatically."
+  },
+  "word_budget": {
+   "severity": "low",
+   "label": "Script length outside the word budget",
+   "fix": "Trim or extend so the voice fits the chosen length."
+  }
+ }
+}

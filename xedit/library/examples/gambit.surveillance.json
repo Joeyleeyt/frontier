@@ -1,0 +1,137 @@
+{
+ "_template": "gambit.surveillance",
+ "_slots": {
+  "photo": "assets/gambit/places/san_cristobal_recon.jpg",
+  "tags": [
+   "SAN CRISTOBAL",
+   "14 OCT 1962"
+  ],
+  "plane": "assets/gambit/props/u2_flight.png"
+ },
+ "_options": {
+  "t1x": 0.224,
+  "t1y": 0.894,
+  "t2x": 0.332,
+  "t2y": 0.618,
+  "t3x": 0.585,
+  "t3y": 0.85
+ },
+ "_brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "brand": {
+  "display_font": "Anton",
+  "text_font": "Courier Prime",
+  "ink": "#131216",
+  "accent": "#B00020",
+  "accent2": "#0A14B8",
+  "ground": "#9C9C9C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.6,
+ "duration": 3.6,
+ "seed": 7,
+ "background": "#9C9C9C",
+ "images": {
+  "photo": {
+   "src": "../build/gambit/3744b62b563256fd__gambit.png",
+   "max": 1800
+  },
+  "plane": {
+   "src": "../build/gambit/6653d5be33c0cb9a__gambit.png",
+   "max": 1400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "on_twos_stepping",
+   "id": "twos",
+   "t": 0.0,
+   "dur": 0.0,
+   "fps": 15
+  },
+  {
+   "skill": "crt_grille_texture",
+   "id": "crt",
+   "t": 0.0,
+   "dur": 0.0
+  },
+  {
+   "skill": "lib_gb",
+   "id": "surveillance_crosshairs",
+   "t": 0.0,
+   "dur": 3.6,
+   "wrap": "surveillance_crosshairs",
+   "brand": {
+    "accent": "#B00020",
+    "accent2": "#0A14B8",
+    "ink": "#131216",
+    "ground": "#9C9C9C",
+    "display_font": "Anton",
+    "text_font": "Courier Prime"
+   },
+   "photo": "photo",
+   "plane": "plane",
+   "tags": [
+    "SAN CRISTOBAL",
+    "14 OCT 1962"
+   ],
+   "w": 0.6797306249999999,
+   "push": 0.025,
+   "v": 0.47,
+   "plane_v": 0.07,
+   "targets": [
+    [
+     0.224,
+     0.894
+    ],
+    [
+     0.332,
+     0.618
+    ],
+    [
+     0.585,
+     0.85
+    ]
+   ],
+   "target_at": [
+    0.9,
+    1.08,
+    1.24
+   ],
+   "tag_at": 1.15,
+   "plane_at": [
+    0.05,
+    1.45
+   ],
+   "tag_pos": [
+    0.16013468750000004,
+    0.8799999999999999
+   ]
+  }
+ ],
+ "shutter": 1,
+ "motion_blur": false,
+ "post": {},
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "gambit",
+  "libgi"
+ ],
+ "_about": "example spec of library template gambit.surveillance (python3 -m xedit.library.expand spec gambit.surveillance OUT.json); paths relative to this file"
+}

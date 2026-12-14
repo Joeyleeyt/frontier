@@ -1,0 +1,230 @@
+{
+ "name": "gen_how_leicester_city_b203",
+ "js": "kit.js",
+ "label": "TILTED PRINT ARCHIVE (learned)",
+ "fonts": [
+  [
+   "LK Hero",
+   "Montserrat-ExtraBold.ttf",
+   "800",
+   "normal"
+  ],
+  [
+   "LK Label",
+   "Poppins-Medium.ttf",
+   "500",
+   "normal"
+  ],
+  [
+   "LK Label",
+   "Poppins-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "LK Mono",
+   "SpaceMono-Bold.ttf",
+   "400 700",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#0A1628",
+  "ink": "#FFFFFF",
+  "accent": "#C9A54C",
+  "accent2": "#2B4C8C",
+  "muted": "#B8C2D1"
+ },
+ "types": {
+  "title": 5.0,
+  "odds": 4.5,
+  "polaroid": 6.0,
+  "nametag": 4.0,
+  "letterbox": 5.0,
+  "ledger": 5.0,
+  "pair": 4.5,
+  "stamp": 3.0
+ },
+ "min_s": {
+  "title": 3.0,
+  "odds": 3.2,
+  "polaroid": 4.0,
+  "nametag": 2.6,
+  "letterbox": 3.0,
+  "ledger": 3.4,
+  "pair": 3.0,
+  "stamp": 2.0
+ },
+ "photo_types": [
+  "polaroid",
+  "pair"
+ ],
+ "frame_types": [
+  "nametag",
+  "letterbox",
+  "stamp",
+  "pair"
+ ],
+ "grounds": {
+  "title": [
+   24.0,
+   0.4,
+   0.7
+  ],
+  "odds": [
+   24.0,
+   0.4,
+   0.7
+  ],
+  "ledger": [
+   24.0,
+   0.4,
+   0.7
+  ],
+  "polaroid": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "pair": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "nametag": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "letterbox": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "stamp": [
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "sounds": {
+  "title": [
+   [
+    0.0,
+    "hit",
+    -8.0
+   ],
+   [
+    0.02,
+    "sting",
+    -16.0
+   ],
+   [
+    -0.5,
+    "whoosh_out",
+    -18.0
+   ]
+  ],
+  "odds": [
+   [
+    0.0,
+    "riser",
+    -12.0
+   ],
+   [
+    2.45,
+    "hit",
+    -12.0
+   ],
+   [
+    -0.5,
+    "whoosh_out",
+    -18.0
+   ]
+  ],
+  "polaroid": [
+   [
+    0.05,
+    "paper",
+    -16.0
+   ],
+   [
+    0.3,
+    "paper",
+    -18.0
+   ],
+   [
+    0.55,
+    "paper",
+    -17.0
+   ],
+   [
+    0.8,
+    "paper",
+    -18.0
+   ],
+   [
+    1.05,
+    "paper",
+    -17.0
+   ],
+   [
+    -0.5,
+    "whoosh_out",
+    -18.0
+   ]
+  ],
+  "nametag": [
+   [
+    0.0,
+    "tap",
+    -22.0
+   ]
+  ],
+  "letterbox": [
+   [
+    0.0,
+    "whoosh",
+    -22.0
+   ],
+   [
+    -0.8,
+    "whoosh_out",
+    -22.0
+   ]
+  ],
+  "ledger": [
+   [
+    0.1,
+    "crowd",
+    -9.0
+   ],
+   [
+    0.12,
+    "hit",
+    -14.0
+   ],
+   [
+    -0.5,
+    "whoosh_out",
+    -18.0
+   ]
+  ],
+  "pair": [
+   [
+    0.0,
+    "whoosh",
+    -18.0
+   ]
+  ],
+  "stamp": [
+   [
+    0.0,
+    "stamp",
+    -18.0
+   ]
+  ]
+ },
+ "prompt": "- graphic — a TILTED PRINT ARCHIVE (learned) scene: real footage and real photographs alternate with clean panels that state one fact at a time — tilted white-bordered prints, letterboxed interviews with a small name tag, wide-tracked gold titles and mono figures that count on a dark navy ground; every graphic carries a name, a date, a number or a place and enters and leaves with smoothstep. One of:\n  {\"tool\": \"graphic\", \"cue\": 1, \"words\": \"Leicester City\", \"type\": \"title\", \"title\": \"Leicester City\", \"label\": \"Premier League 2015-16\", \"chapter\": \"1 / 3\"}\n  {\"tool\": \"graphic\", \"cue\": 2, \"words\": \"five thousand to one\", \"type\": \"odds\", \"from\": 1, \"value\": 5000, \"suffix\": \"-1\", \"kicker\": \"August 2015\", \"label\": \"Bookmakers' odds on the title\"}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"the fans who filled the King Power\", \"type\": \"polaroid\", \"subject\": \"Leicester City fans\", \"query\": \"Leicester City fans King Power Stadium 2016 title celebration\", \"heading\": \"King Power Stadium\", \"date\": \"7 May 2016\", \"captions\": [\"Filbert Way\", \"Leicester v Everton\", \"The trophy lift\", \"Blue flags\", \"Leicester, England\"]}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"Ranieri told his players\", \"type\": \"nametag\", \"name\": \"Claudio Ranieri\", \"role\": \"Leicester City manager\"}\n  {\"tool\": \"graphic\", \"cue\": 10, \"words\": \"we just keep going\", \"type\": \"letterbox\", \"line\": \"Leicester, England\", \"date\": \"2016\"}\n  {\"tool\": \"graphic\", \"cue\": 60, \"words\": \"twenty-three wins, eighty-one points\", \"type\": \"ledger\", \"heading\": \"Premier League 2015-16\", \"columns\": [{\"value\": \"23\", \"label\": \"Wins\"}, {\"value\": \"12\", \"label\": \"Draws\"}, {\"value\": \"3\", \"label\": \"Losses\"}, {\"value\": \"81\", \"label\": \"Points\"}], \"accent\": 3, \"note\": \"Champions by 10 points\"}\n  {\"tool\": \"graphic\", \"cue\": 24, \"words\": \"Vardy scored in eleven games in a row\", \"type\": \"pair\", \"subject\": \"Jamie Vardy\", \"query\": \"Jamie Vardy Leicester City celebration 2015\", \"left\": \"Jamie Vardy\", \"left_sub\": \"Leicester City striker\", \"right\": \"Leicester 1-1 Manchester United\", \"right_sub\": \"28 November 2015\"}\n  {\"tool\": \"graphic\", \"cue\": 48, \"words\": \"a draw at Old Trafford\", \"type\": \"stamp\", \"place\": \"Old Trafford\", \"date\": \"1 May 2016\"}\nCold open: title at cue 1 (the club and the season) -> odds (5000-1, the pre-season price) -> polaroid of the fans; footage takes over from about 30 s. Each of the three chapters (the odds and the season start; the run of results; the final weeks and the title) opens with a title (\"chapter\": \"2 / 3\", \"3 / 3\"); the ledger closes the final chapter, once, near the end.\nnametag only over interview footage, at a speaker's FIRST on-screen appearance (Claudio Ranieri, Jamie Vardy, Kasper Schmeichel...), never twice for the same person; letterbox for a talking head whose words carry the scene; stamp when the narration names a date or a ground over match footage.\npolaroid for fans, the squad or the city (subject + query name the group; 3-5 captions of real places, dates or names); pair for one person against a match moment (subject = that person's full name; left = the person, right = the match, the place or the date); odds for one striking number with its suffix (prefix allowed, e.g. a fee).\nAbout one cut in four is a graphic; never the same type twice in a row; outside the cold open keep footage between two dark-ground panels (title, odds, ledger). Every on-screen string is short (1-6 words), in the narration's language, and every figure exactly as spoken.",
+ "learned": true
+}

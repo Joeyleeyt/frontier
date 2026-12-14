@@ -1,0 +1,492 @@
+[
+ {
+  "id": "intel.red_x_card",
+  "family": "intel",
+  "title": "Pushed out: the person's real photo rises as a card on the dark desk, the name types under it, two red brush strokes cross the card",
+  "use_when": "ONLY when the narration says this named person was fired, removed from office, forced to resign or pushed out of power (Robin's JB reference 2026-10-21: the finance minister crossed out). Never for a death, a victim, an arrest or a suspect.",
+  "slots": {
+   "photo": {
+    "type": "photo",
+    "required": true,
+    "doc": "a real portrait of the person (the card)"
+   },
+   "name": {
+    "type": "text",
+    "required": true,
+    "max_chars": 24,
+    "doc": "the person's name as the narrator says it"
+   },
+   "role": {
+    "type": "text",
+    "required": false,
+    "max_chars": 34,
+    "doc": "optional: the post they lost, the narrator's words ('Finance Minister')"
+   },
+   "backdrop": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "a real photo of the place / the institution / the film's own footage frame, soft behind the card (never an empty ground)"
+   }
+  },
+  "dur": [
+   2.6,
+   4.2
+  ],
+  "dur_default": 3.2,
+  "packs": [
+   "pages"
+  ],
+  "brand": [
+   "text_font",
+   "ink",
+   "accent",
+   "ground"
+  ],
+  "expand": {
+   "skills": [
+    {
+     "skill": "pg_look",
+     "t": 0,
+     "params": {
+      "preset": "pg_dark",
+      "dur": 0.05,
+      "vignette": 1.05,
+      "scan": {
+       "period": 14,
+       "amp": 0.018
+      }
+     }
+    },
+    {
+     "skill": "pg_ground",
+     "t": 0,
+     "params": {
+      "dur": "=dur",
+      "colors": [
+       "{brand:ground|lighten:0.1}",
+       "{brand:ground}",
+       "{brand:ground|darken:0.5}"
+      ],
+      "backdrop": "{slot:backdrop}",
+      "backdrop_op": [
+       [
+        0,
+        0.78
+       ]
+      ],
+      "blur": 9,
+      "zoom": 0.04
+     }
+    },
+    {
+     "skill": "icon_card_pop",
+     "id": "card",
+     "t": 0.08,
+     "dur": 0.7,
+     "params": {
+      "card": "{id:card}",
+      "img": "{slot:photo}",
+      "icon": null,
+      "w": 0.34,
+      "aspect": 0.95,
+      "from": [
+       960,
+       940
+      ],
+      "to": [
+       0.5,
+       0.41
+      ],
+      "t1": "=t0+dur",
+      "sound": "pop",
+      "db": -18
+     }
+    },
+    {
+     "skill": "red_x_strike",
+     "t": "=max(1.1, dur*0.52)",
+     "params": {
+      "card": "{id:card}",
+      "frames": 9,
+      "color": "{brand:accent}",
+      "px": 17,
+      "gap": 1.0,
+      "rough": 2.4
+     }
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "name",
+     "kind": "text",
+     "z": 1,
+     "in": "=t0+0.5",
+     "out": "=t0+dur",
+     "order": 9,
+     "dof": false,
+     "text": "{slot:name}",
+     "font": "{brand:text_font}",
+     "size": "=max(46, min(70, 1100/(0.6*max(1, len_name))))",
+     "color": "{brand:ink}",
+     "caps": false,
+     "x": 960,
+     "y": 900,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "align": "center",
+     "shadow": {
+      "color": "#000000",
+      "blur": 14,
+      "alpha": 0.75,
+      "dy": 3
+     },
+     "reveal": {
+      "mode": "typewriter",
+      "t0": "=t0+0.5",
+      "per": "=min(0.05, 0.7/max(1, len_name))",
+      "cursor": false
+     },
+     "tags": [
+      "text"
+     ],
+     "space": "screen"
+    },
+    {
+     "id": "rule",
+     "kind": "rect",
+     "z": 1,
+     "in": "=t0+0.55",
+     "out": "=t0+dur",
+     "order": 8.9,
+     "dof": false,
+     "x": 960,
+     "y": 944,
+     "w": "=min(640, 26*max(4, len_name))",
+     "h": 4,
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "fill": "{brand:accent}",
+     "keys": {
+      "sx": [
+       [
+        "=t0+0.55",
+        0
+       ],
+       [
+        "=t0+1.0",
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "tags": [
+      "fx"
+     ],
+     "space": "screen"
+    },
+    {
+     "$if": "role",
+     "then": {
+      "id": "role",
+      "kind": "text",
+      "z": 1,
+      "in": "=t0+0.85",
+      "out": "=t0+dur",
+      "order": 9,
+      "dof": false,
+      "text": "{slot:role}",
+      "font": "{brand:text_font}",
+      "size": 30,
+      "color": "{brand:ink|darken:0.22}",
+      "caps": true,
+      "x": 960,
+      "y": 982,
+      "anchor": [
+       0.5,
+       0.5
+      ],
+      "align": "center",
+      "reveal": {
+       "mode": "typewriter",
+       "t0": "=t0+0.85",
+       "per": 0.03,
+       "cursor": false
+      },
+      "tags": [
+       "text"
+      ],
+      "space": "screen"
+     }
+    }
+   ]
+  },
+  "example": {
+   "photo": "assets/intel/people/maclean_face.jpg",
+   "name": "Donald Maclean",
+   "role": "Foreign Office",
+   "backdrop": "assets/places/parade_ground.jpg"
+  },
+  "preview_t": [
+   0.5,
+   1.5,
+   2.9
+  ],
+  "notes": "From Robin's JB / Ndebela reference (2026-10-21): the dismissed minister's portrait card, name under it, a red brush X. A dark rounded card with a white border (icon_card_pop) so it reads as evidence on the desk, never text on an empty ground (the backdrop is a real photo far out of focus). The name, rule and role are screen-space layers: PAGES draws its opaque ground (pg_dyn) in screen space over world layers."
+ },
+ {
+  "id": "intel.place_pin",
+  "family": "intel",
+  "title": "Pin on the real place: a pin pops on the film's own picture of the place, a thin line draws to its name",
+  "use_when": "The story moves to a named place (a suburb, a compound, a base, a street, a building) and the film has its picture: the pin lands on it, the line draws to the place name as the narrator says it (Robin's JB reference: 'suburb of Saxonwold').",
+  "slots": {
+   "place": {
+    "type": "place_photo",
+    "required": true,
+    "doc": "the film's own footage frame or a real photo of the place"
+   },
+   "name": {
+    "type": "text",
+    "required": true,
+    "max_chars": 28,
+    "doc": "the place as the narrator says it"
+   },
+   "sub": {
+    "type": "text",
+    "required": false,
+    "max_chars": 28,
+    "doc": "optional: the city / country / year, the narrator's words"
+   }
+  },
+  "options": {
+   "side": {
+    "values": [
+     "right",
+     "left"
+    ],
+    "default": "right",
+    "doc": "which way the line runs to the name"
+   }
+  },
+  "dur": [
+   2.4,
+   4.0
+  ],
+  "dur_default": 3.0,
+  "brand": [
+   "text_font",
+   "ink",
+   "accent"
+  ],
+  "expand": {
+   "skills": [
+    {
+     "skill": "createwadnan_finish",
+     "id": "finish",
+     "t": 0,
+     "dur": 0,
+     "params": {
+      "fps": 15,
+      "scan": 0.04,
+      "chroma_px": 2.5,
+      "vignette": 0.45,
+      "vignette_start": 0.45,
+      "soft_px": 0,
+      "until": "=t0+dur"
+     }
+    },
+    {
+     "skill": "map_pin_callout",
+     "id": "pin",
+     "t": 0.3,
+     "params": {
+      "x": "=-150 if opt_side=='right' else 150",
+      "y": 30,
+      "leg1": 72,
+      "leg2": 120,
+      "dir": "=1 if opt_side=='right' else -1",
+      "color": "{brand:ink}"
+     }
+    },
+    {
+     "skill": "speed_ramp_camera",
+     "id": "cam",
+     "t": 0,
+     "params": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "drift": [
+       -30,
+       0
+      ],
+      "entry": {
+       "dir": [
+        0,
+        1
+       ],
+       "dist": 260,
+       "T": 1.2,
+       "p": 2.0,
+       "fast": 0.2,
+       "tau_fast": 0.07
+      },
+      "whip_max": 140
+     },
+     "dur": "=dur"
+    },
+    {
+     "skill": "lib_end",
+     "id": "end",
+     "t": "=dur",
+     "dur": 0,
+     "params": {}
+    }
+   ],
+   "layers": [
+    {
+     "id": "plate",
+     "kind": "image",
+     "z": 1.15,
+     "in": "=t0",
+     "out": "=t0+dur",
+     "order": 0,
+     "dof": false,
+     "src": "{slot:place}",
+     "fit": "cover",
+     "at": [
+      0.5,
+      0.5
+     ],
+     "at_t": "=t0",
+     "opaque": true,
+     "filter": {
+      "bright": 0.82,
+      "sat": 0.92
+     },
+     "tags": [
+      "plate"
+     ]
+    },
+    {
+     "id": "name",
+     "kind": "text",
+     "z": 1,
+     "in": "=t0+0.85",
+     "out": "=t0+dur",
+     "order": 9,
+     "dof": false,
+     "text": "{slot:name}",
+     "font": "{brand:text_font}",
+     "size": "=max(40, min(60, 1000/(0.6*max(1, len_name))))",
+     "color": "{brand:ink}",
+     "caps": false,
+     "x": "=-14 if opt_side=='right' else 14",
+     "y": 118,
+     "anchor": "=[0, 0.5] if opt_side=='right' else [1, 0.5]",
+     "align": "=('left' if opt_side=='right' else 'right')",
+     "shadow": {
+      "color": "#000000",
+      "blur": 16,
+      "alpha": 0.8,
+      "dy": 3
+     },
+     "reveal": {
+      "mode": "typewriter",
+      "t0": "=t0+0.85",
+      "per": "=min(0.045, 0.6/max(1, len_name))",
+      "cursor": false
+     },
+     "tags": [
+      "text"
+     ]
+    },
+    {
+     "id": "rule",
+     "kind": "rect",
+     "z": 1,
+     "in": "=t0+0.9",
+     "out": "=t0+dur",
+     "order": 8.9,
+     "dof": false,
+     "x": "=-14 if opt_side=='right' else 14",
+     "y": 152,
+     "w": "=min(620, 24*max(4, len_name))",
+     "h": 4,
+     "anchor": "=[0, 0.5] if opt_side=='right' else [1, 0.5]",
+     "fill": "{brand:accent}",
+     "keys": {
+      "sx": [
+       [
+        "=t0+0.9",
+        0
+       ],
+       [
+        "=t0+1.3",
+        1,
+        "outCubic"
+       ]
+      ]
+     },
+     "tags": [
+      "fx"
+     ]
+    },
+    {
+     "$if": "sub",
+     "then": {
+      "id": "sub",
+      "kind": "text",
+      "z": 1,
+      "in": "=t0+1.15",
+      "out": "=t0+dur",
+      "order": 9,
+      "dof": false,
+      "text": "{slot:sub}",
+      "font": "{brand:text_font}",
+      "size": 28,
+      "color": "{brand:ink|darken:0.2}",
+      "caps": true,
+      "x": "=-14 if opt_side=='right' else 14",
+      "y": 186,
+      "anchor": "=[0, 0.5] if opt_side=='right' else [1, 0.5]",
+      "align": "=('left' if opt_side=='right' else 'right')",
+      "reveal": {
+       "mode": "typewriter",
+       "t0": "=t0+1.15",
+       "per": 0.03,
+       "cursor": false
+      },
+      "tags": [
+       "text"
+      ]
+     }
+    }
+   ]
+  },
+  "example": {
+   "place": "assets/places/depository.jpg",
+   "name": "Dealey Plaza",
+   "sub": "Dallas, 1963"
+  },
+  "example_options": {
+   "side": "right"
+  },
+  "preview_t": [
+   0.4,
+   1.3,
+   2.6
+  ],
+  "notes": "From Robin's JB / Ndebela reference (2026-10-21): a location pin with the place name and a red underline over the real footage of the place. The intel pin (white disc, red ring, elbow line) lands on the picture; the name types at the line's end."
+ }
+]

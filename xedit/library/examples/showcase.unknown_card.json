@@ -1,0 +1,279 @@
+{
+ "_template": "showcase.unknown_card",
+ "_slots": {
+  "facts": [
+   "Found in a disused warehouse",
+   "near King's Cross, London.",
+   "Died 28 January 1943",
+   "of phosphorus poisoning.",
+   "St Pancras mortuary."
+  ],
+  "label": "Glyndwr Michael",
+  "notes": [
+   "HOMELESS",
+   "WELSH",
+   "RAT POISON"
+  ],
+  "place": "assets/places/mortuary.jpg"
+ },
+ "_options": {},
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "Courier Prime",
+  "ink": "#E9E1CF",
+  "accent": "#B3121E",
+  "accent2": "#E7E324",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 6.2,
+ "duration": 6.2,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "place": {
+   "src": "../assets/places/mortuary.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "sc_step_window",
+   "id": "step",
+   "t": 0.0,
+   "dur": 6.2,
+   "fps": 15
+  },
+  {
+   "skill": "sc_scanlines",
+   "id": "scan",
+   "t": 0.0,
+   "dur": 6.2,
+   "amp": 0.55,
+   "fade": 0.15
+  },
+  {
+   "skill": "sc_silhouette_card",
+   "id": "card",
+   "t": 0.0,
+   "dur": 6.2,
+   "wpos": [
+    -330,
+    -40
+   ],
+   "w": 440,
+   "h": 520,
+   "color": "#8C0E17"
+  },
+  {
+   "skill": "sc_type_lines",
+   "id": "facts",
+   "t": 0.15,
+   "lines": [
+    "Found in a disused warehouse",
+    "near King's Cross, London.",
+    "Died 28 January 1943",
+    "of phosphorus poisoning.",
+    "St Pancras mortuary."
+   ],
+   "wpos": [
+    40,
+    -300
+   ],
+   "size": 34,
+   "color": "#979287",
+   "cps": 44,
+   "gap": 1.5,
+   "font": "Courier Prime",
+   "until": 6.2
+  },
+  {
+   "skill": "sc_type_lines",
+   "id": "wall1",
+   "t": 0.2,
+   "lines": [
+    "found in a disused warehouse",
+    "near king's cross, london.",
+    "died 28 january 1943",
+    "of phosphorus poisoning.",
+    "st pancras mortuary.",
+    "found in a disused warehouse",
+    "near king's cross, london.",
+    "died 28 january 1943",
+    "of phosphorus poisoning.",
+    "st pancras mortuary."
+   ],
+   "wpos": [
+    -980,
+    260
+   ],
+   "size": 20,
+   "color": "#4B4842",
+   "cps": 120,
+   "gap": 1.45,
+   "blur": 2.2,
+   "cursor": false,
+   "font": "Courier Prime",
+   "until": 6.2
+  },
+  {
+   "skill": "sc_type_lines",
+   "id": "wall2",
+   "t": 0.3,
+   "lines": [
+    "Found in a disused warehouse",
+    "near King's Cross, London.",
+    "Died 28 January 1943",
+    "of phosphorus poisoning.",
+    "St Pancras mortuary.",
+    "Found in a disused warehouse",
+    "near King's Cross, London.",
+    "Died 28 January 1943",
+    "of phosphorus poisoning.",
+    "St Pancras mortuary."
+   ],
+   "wpos": [
+    -1000,
+    -470
+   ],
+   "size": 18,
+   "color": "#46443E",
+   "cps": 120,
+   "gap": 1.45,
+   "blur": 3,
+   "cursor": false,
+   "font": "Courier Prime",
+   "until": 6.2
+  },
+  {
+   "skill": "sc_neon_loop",
+   "id": "loop",
+   "t": 2.0,
+   "dur": 0.65,
+   "wpos": [
+    -330,
+    -84
+   ],
+   "rx": 92,
+   "ry": 124,
+   "off_at": 5.4
+  },
+  {
+   "skill": "sc_neon_text",
+   "id": "name",
+   "t": 2.3,
+   "text": "Glyndwr Michael",
+   "wpos": [
+    -350,
+    -362
+   ],
+   "size": 96,
+   "rot": -5,
+   "per": 0.05,
+   "off_at": 5.4,
+   "color": "#F8F7BD",
+   "glow": "#ADAA1B"
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "note_0",
+   "t": 3.4,
+   "text": "HOMELESS",
+   "wpos": [
+    215,
+    165
+   ],
+   "w": 362,
+   "rot": -4,
+   "seed": 3,
+   "underline": false,
+   "until": 6.2
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "note_1",
+   "t": 4.0,
+   "text": "WELSH",
+   "wpos": [
+    545,
+    55
+   ],
+   "w": 260,
+   "rot": 5,
+   "seed": 5,
+   "underline": false,
+   "until": 6.2
+  },
+  {
+   "skill": "sc_note_slap",
+   "id": "note_2",
+   "t": 4.6,
+   "text": "RAT POISON",
+   "wpos": [
+    330,
+    330
+   ],
+   "w": 430,
+   "rot": -2,
+   "seed": 7,
+   "underline": true,
+   "until": 6.2
+  }
+ ],
+ "layers": [
+  {
+   "id": "page",
+   "kind": "image",
+   "src": "place",
+   "fit": "cover",
+   "z": 1,
+   "at": [
+    0.5,
+    0.5
+   ],
+   "tags": [
+    "plate"
+   ],
+   "grade": {
+    "b": 0.5,
+    "c": 1.0,
+    "s": 0.4
+   },
+   "blur": 5,
+   "in": 0.0,
+   "out": 6.2,
+   "order": -1,
+   "dof": false
+  }
+ ],
+ "post": {
+  "vignette": 0.36,
+  "grain": 0.05,
+  "bloom": 0.14
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "ember",
+  "lib",
+  "showcase"
+ ],
+ "_about": "example spec of library template showcase.unknown_card (python3 -m xedit.library.expand spec showcase.unknown_card OUT.json); paths relative to this file"
+}

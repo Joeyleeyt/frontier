@@ -1,0 +1,161 @@
+{
+ "_template": "cobra.flatlay_era",
+ "_slots": {
+  "props": [
+   "assets/props/passport.png",
+   "assets/props/rubles.png",
+   "assets/props/radio.png",
+   "assets/props/camera.png",
+   "assets/props/suitcase.png",
+   "assets/props/usmc_patch.png"
+  ],
+  "ground": "assets/places/map_desk.jpg",
+  "title": "A life in objects"
+ },
+ "_options": {
+  "grade": "warm_film"
+ },
+ "_brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "brand": {
+  "display_font": "EB Garamond",
+  "text_font": "InterVar",
+  "ink": "#F2EAD8",
+  "accent": "#F3E3B5",
+  "accent2": "#B11A1A",
+  "ground": "#0E0D0C"
+ },
+ "_problems": [],
+ "_sfx": [],
+ "_t0": 0.0,
+ "_dur": 3.4,
+ "duration": 3.4,
+ "seed": 7,
+ "background": "#0E0D0C",
+ "images": {
+  "props_0": {
+   "src": "../build/crops/2111f0c3ea9bf59c.png",
+   "max": 1400
+  },
+  "props_1": {
+   "src": "../build/crops/1aae256487a88e40.png",
+   "max": 1400
+  },
+  "props_2": {
+   "src": "../build/crops/3ea92bb026c15e13.png",
+   "max": 1400
+  },
+  "props_3": {
+   "src": "../build/crops/653cbaf58df1c3d0.png",
+   "max": 1400
+  },
+  "props_4": {
+   "src": "../build/crops/6894d5c57e2119fb.png",
+   "max": 1400
+  },
+  "props_5": {
+   "src": "../build/crops/4623bb6d9365dbb8.png",
+   "max": 1400
+  },
+  "ground": {
+   "src": "../assets/places/map_desk.jpg",
+   "max": 2400
+  }
+ },
+ "timeline": [
+  {
+   "skill": "flatlay_collage_pan",
+   "id": "flat",
+   "t": 0.0,
+   "dur": 3.4,
+   "ground": "ground",
+   "props": [
+    "props_0",
+    "props_1",
+    "props_2",
+    "props_3",
+    "props_4",
+    "props_5"
+   ],
+   "grade": "warm_film",
+   "drift": [
+    0.3,
+    -0.34
+   ],
+   "fade_in": 0.3,
+   "map": true,
+   "shadow": 0.5
+  }
+ ],
+ "layers": [
+  {
+   "kind": "text",
+   "id": "title",
+   "text": "A life in objects",
+   "font": "EB Garamond",
+   "weight": 600,
+   "size": 111.76470588235294,
+   "color": "#F4EDDE",
+   "glow": {
+    "color": "#0E0D0C",
+    "px": 22,
+    "alpha": 0.9
+   },
+   "shadow": {
+    "alpha": 0.9,
+    "blur": 14,
+    "dy": 4
+   },
+   "space": "screen",
+   "x": 960,
+   "y": 540,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "align": "center",
+   "dof": false,
+   "in": 0.5,
+   "out": 3.3,
+   "fade_out": 0.25,
+   "order": 2,
+   "tags": [
+    "text",
+    "title"
+   ],
+   "reveal": {
+    "mode": "word_blur",
+    "t0": 0.5,
+    "per": 0.4,
+    "dur": 0.32,
+    "blur": 18,
+    "dx": 40,
+    "streak": true
+   }
+  }
+ ],
+ "post": {
+  "vignette": 0.35,
+  "grain": 0.05,
+  "bloom": 0.2
+ },
+ "camera": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "d": 0,
+   "zoom": 1
+  }
+ ],
+ "packs": [
+  "r06"
+ ],
+ "_about": "example spec of library template cobra.flatlay_era (python3 -m xedit.library.expand spec cobra.flatlay_era OUT.json); paths relative to this file"
+}
