@@ -185,7 +185,7 @@
    "chapter_word": "Number",
    "chapter_numeral": true,
    "chapter_neon": "#39FF14",
-   "chapter_dish_prompt": "A clean, bright, professional product photograph of {item}, the real kind of product sold today for this list: {list}. The product alone, sharp and filling most of the frame, on a simple light studio background or in use on an e-bike or EV where that shows it best. True colours, soft studio light. No people's faces, no text, no labels, no logos, no brand names, no watermark."
+   "chapter_dish_prompt": "A clean, bright, professional product photograph of {item} as it is made for the vehicles this list is about (an e-bike, a bicycle, a scooter or an EV - a headlight is a light mounted on handlebars, never a head torch; a lock, a mirror or a horn fits a bike), the real kind of product sold today for this list: {list}. The product alone, sharp and filling most of the frame, on a simple light studio background or in use on an e-bike or EV where that shows it best. True colours, soft studio light. No people's faces, no text, no labels, no logos, no brand names, no watermark."
   },
   "maps": {
    "every_s": 900,
