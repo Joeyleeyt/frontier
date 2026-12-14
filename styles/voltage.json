@@ -1,0 +1,306 @@
+{
+ "name": "voltage",
+ "order": 38,
+ "label": "VOLTAGE — tech gear countdowns",
+ "description": "Fast, energetic countdown lists about gadgets, e-bikes, EVs and tech gear (\"25 Cheap E-Bike Accessories That Feel Illegal\", \"New EV Rules Coming in 2027\"), told by a confident American host who sounds like a friend who tests everything. Real product footage carries it: reviews' b-roll, riding POV, close-ups of the gadget working, cut every two to three seconds and faster in the hook. Each item opens on a neon number card - a dark green data ground with falling dots, \"NUMBER 24\" typed on, the product photo tilted in a thin white frame and its name on a rough neon-green brush stroke - with a colour flash in and a digital glitch out. While an item runs its name sits in a black bar in the top-right corner with a neon tab. Key words drop in at the bottom as white capitals on black, revealed by a neon line; in the hook figures and dates pop up big and neon green. Black, white and neon green, upbeat electronic music, glitch hits on every card.",
+ "tagline": "Every item numbered, shown working, priced.",
+ "points": [
+  "Neon \"NUMBER 24\" cards with the product photo",
+  "Real product and riding footage, fast cuts",
+  "Item name bar top right, neon keyword captions",
+  "Big green figures in the hook",
+  "Upbeat electronic bed, glitch hits"
+ ],
+ "script_craft": "teaching",
+ "script_parts": true,
+ "cost": "about $0.20-0.50 a minute (voice, footage watching, item photos)",
+ "render_x": 3.6,
+ "language": "English",
+ "voice": {
+  "provider": "ai33",
+  "engine": "elevenlabs",
+  "model": "eleven_multilingual_v2",
+  "chunk_chars": 900,
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "voice_name": "Liam — Energetic",
+  "wavespeed_voice": "Liam",
+  "gender": "male",
+  "note": "An energetic, confident American male in his 30s, upbeat and a little promotional. Change it in the app's Voice step, not here."
+ },
+ "features": {
+  "offered": [
+   "youtube",
+   "stock",
+   "ai_images",
+   "motion",
+   "spotlight",
+   "objects",
+   "sound",
+   "avatar"
+  ],
+  "on": [
+   "youtube",
+   "motion",
+   "sound"
+  ],
+  "prefer": "youtube"
+ },
+ "pacing": {
+  "graphic_every_min": 99,
+  "graphic_ratio": 0.0,
+  "graphic_dur_s": 6.0,
+  "graphic_max_s": 8.0,
+  "cold_open_s": 0,
+  "white_fade": 0.0,
+  "punch": false,
+  "wpm": 150,
+  "cut_s": 2.6,
+  "hook_s": 45,
+  "scene_share_hook": 0.0,
+  "scene_share_body": 0.0,
+  "scene_share_local": true,
+  "same_tool_penalty": 0.6,
+  "short_redraft": false,
+  "hook_notes": "The opening is a fast montage of the products on the list in action, cut every one to two seconds. The number cards and the title card are placed by the engine (never add one). Text labels carry the hook: about one every five to eight seconds, on the figures, prices, dates and the one or two punch words the narration hits (\"$30\", \"2027\", \"ILLEGAL\", \"YES\") - one to three words each. No other scenes.",
+  "body_notes": "Each item opens on its own number card (the engine places it). Inside an item: real footage of that product working carries everything. Text labels about two a minute: a two-to-four-word key phrase or a figure the narration stresses (\"CONTINUOUS GLOWING RING\", \"UNDER $20\", \"2019 AND 2023\"). No other scenes: no graphics, no maps, no headlines, no photos."
+ },
+ "look": {
+  "graphics": "documentary",
+  "director": true,
+  "title_font": "'Oswald', 'Arial Narrow', sans-serif",
+  "title_weight": "700",
+  "accent": [
+   "#39FF14",
+   "#FFFFFF",
+   "#9AA3A8",
+   "#E5322D",
+   "#F2D027"
+  ],
+  "warn": "#F2D027",
+  "good": "#39FF14",
+  "skins": [
+   "noir"
+  ],
+  "caption_accent": "&H14FF39&",
+  "captions": {
+   "off": true,
+   "font": "Roboto Condensed",
+   "size": 46,
+   "upper": false,
+   "karaoke": false,
+   "outline": 0.5,
+   "shadow": 0.6,
+   "line_chars": 48
+  },
+  "labels": {
+   "mode": "popup",
+   "per_min": 2.4,
+   "only": [
+    "phrase",
+    "date",
+    "number",
+    "place"
+   ],
+   "font": "Oswald",
+   "size": 62,
+   "bold": true,
+   "box": "#050505",
+   "box_text": "#FFFFFF",
+   "box_h": 92,
+   "pad_x": 34,
+   "pos": "bc",
+   "y": 950,
+   "enter": "bar",
+   "bar": "#39FF14",
+   "hook": {
+    "s": 45,
+    "size": 150,
+    "colour": "#39FF14",
+    "font": "Oswald",
+    "y": 540,
+    "dur": 1.8
+   },
+   "item_bar": {
+    "font": "Roboto Condensed",
+    "size": 40,
+    "h": 62,
+    "top": 40,
+    "tab": 26,
+    "box": "#0A0A0A",
+    "accent": "#39FF14"
+   },
+   "title_card": {
+    "font": "Oswald",
+    "size": 92,
+    "accent": "#39FF14",
+    "dur": 3.6,
+    "line_chars": 22
+   },
+   "note": "VOLTAGE 2026-12-14: keyword captions = a neon line that thickens into a bar and drops to an underline, uncovering white capitals on black (make_video._bar_events); in the hook the words stand alone, big and neon (hook); the item name top right (item_bar); the title card before the first number card (title_card)."
+  },
+  "docgfx": {
+   "skip": [
+    "pivot",
+    "question",
+    "dateline",
+    "social",
+    "chart",
+    "timeline",
+    "quote",
+    "card",
+    "step",
+    "number",
+    "price",
+    "place",
+    "pull"
+   ]
+  },
+  "footage_grade": "eq=contrast=1.04:saturation=1.06",
+  "dust": false,
+  "vignette": false,
+  "leak": false,
+  "encode": {
+   "preset": "medium",
+   "tune": "film",
+   "crf": 19
+  },
+  "cinema": {
+   "frame": "stage",
+   "ground": "circuit",
+   "frame_every": 9,
+   "frame_all": false,
+   "chapter_cards": true,
+   "title_card": false,
+   "year_cards": false,
+   "labels": false,
+   "dust_on_archive": false,
+   "framed_every": 0,
+   "tv_every": 0,
+   "strobe_guard": true,
+   "pop_every": 0,
+   "pop_max": 0,
+   "opener": false,
+   "chapter_layout": "neon",
+   "chapter_count": "down",
+   "chapter_word": "Number",
+   "chapter_numeral": true,
+   "chapter_neon": "#39FF14",
+   "chapter_dish_prompt": "A clean, bright, professional product photograph of {item}, the real kind of product sold today for this list: {list}. The product alone, sharp and filling most of the frame, on a simple light studio background or in use on an e-bike or EV where that shows it best. True colours, soft studio light. No people's faces, no text, no labels, no logos, no brand names, no watermark."
+  },
+  "maps": {
+   "every_s": 900,
+   "gap_s": 5,
+   "zoom": false,
+   "fx": false
+  },
+  "headlines": {
+   "real_only": true,
+   "every_s": 900,
+   "gap_s": 4
+  },
+  "photofx": {
+   "table": false,
+   "strip": false,
+   "every_s": 900,
+   "gap_s": 3,
+   "keyline": "",
+   "draw_objects": false,
+   "matchcut": false,
+   "textcut": false,
+   "spare_stills": false
+  },
+  "sound": {
+   "sfx_db": -17,
+   "music_rel_db": -13,
+   "duck_db": -7,
+   "credit": "\"{title}\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "note": "Music: upbeat electronic Kevin MacLeod tracks (CC BY 4.0) in assets/music/voltage/, one per video, credited in the description."
+  },
+  "youtube": {
+   "hook_s": 45,
+   "hook_window_s": 10,
+   "window_s": 25,
+   "repeat": false,
+   "watcher": "gemini",
+   "sources": [
+    "youtube"
+   ],
+   "fill_any": true,
+   "photo_again_within": 25,
+   "candidates": 3,
+   "second_search": true,
+   "clip_min_s": 1.4,
+   "skip_words": [
+    "reaction",
+    "reacts",
+    "react to",
+    "explained",
+    "breakdown",
+    "analysis",
+    "video essay",
+    "commentary",
+    "podcast",
+    "fan edit",
+    "fanmade",
+    "fan made",
+    "fan film",
+    "concept trailer",
+    "deepfake",
+    "parody",
+    "cosplay",
+    "tribute",
+    "AI generated",
+    "remake vs",
+    "vs original",
+    "honest trailer",
+    "pitch meeting",
+    "everything wrong",
+    "cinemasins",
+    "lego",
+    "gameplay",
+    "unboxing live",
+    "livestream",
+    "shorts"
+   ],
+   "judge_rule": "REAL FOOTAGE OF THE PRODUCT OR THE SITUATION THE SENTENCE NAMES. Good: b-roll of the exact kind of gadget or vehicle working (mounted, glowing, locking, charging, being ridden), close-ups of it, riding POV, street and traffic shots that match the sentence, factory or news footage when the sentence is about a law or a company. Replace: a YouTuber talking to the camera, a face-cam, a podcast or interview, a screen recording, a slideshow of stills, big burned-in titles or subtitles, an intro logo, a black or fading frame, a video game. A small logo in a corner is fine.",
+   "brief": "A countdown of tech gear: every item is shown WORKING - mounted on an e-bike or EV, in a rider's hands, on the road - from reviews' b-roll, riding POV and product videos. The hook may show any item on the list. Never one item's footage under another item.",
+   "pick_taste": "Prefer clean, bright, sharp shots where the product fills the frame or is clearly in use; motion over stills; riding shots for anything about speed, safety or the road."
+  },
+  "gapfill": {
+   "photos": true,
+   "photos_max": 30,
+   "photos_per_subject": 2,
+   "time_s": 600
+  },
+  "footage_taste": "real footage of the exact product kind or vehicle the narration is about, working: review b-roll, riding POV, product close-ups. Every search names the product the way a shopper would (\"valve stem LED lights bike\", \"ebike handlebar mirror\"). Never a face-cam, a podcast, a slideshow, a video game.",
+  "options_note": "VOLTAGE: real product footage, a neon NUMBER card per item, the item name top right, neon keyword captions. Paste a script with one \"## Item name\" line before each item.",
+  "real_stills": {
+   "rule": "Real product photographs of the exact kind of item the sentence names, or of the vehicle or place it is about. Never a screenshot of a shop page, a photo with big text over it, or a watermark."
+  },
+  "director_off": [
+   "graphic",
+   "map",
+   "headline",
+   "spotlight",
+   "object",
+   "vox",
+   "strip",
+   "press",
+   "matchcut",
+   "textcut"
+  ],
+  "zoom": "alternate",
+  "zoom_per_s": 0.03
+ },
+ "prompts": {
+  "outline": "You are the head writer of an energetic tech channel that makes long countdown lists about gadgets, e-bikes, electric vehicles and the gear around them (\"25 Cheap E-Bike Accessories That Feel Illegal\", \"13 E-Trike Habits That Save You Money\", \"New E-Bike Rules Coming in 2027\").\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 20 minutes]\n\nHow many items: the number in the title. Without one: one item for about every 50-60 seconds of the length (at least five).\n\nPlan the episode in plain prose, labelled BEAT 1, BEAT 2 and so on.\n- BEAT 1 is the hook (40-60 seconds before the first item): open on a sharp contrast the viewer recognises (\"most owners spend thousands on the machine and nothing on the things that make it safe\"), then the promise of the list with its one concrete hook (a price ceiling, a date, a rule), then what the viewer loses by clicking away. End the hook by moving straight into the countdown.\n- Then one beat per item, in countdown order: the first item is the highest number, the last is number one. Save the most useful or most surprising item for number one; put a strong one in the middle.\n- For every item plan: its NAME (2-5 words, the way a shopper would search it, no brand names unless the brand IS the item); what it does in one plain line; how it works; what it really costs (real price ranges, rounded, \"about\"); the honest catch or limit (\"does it replace a real light? No - but...\"); and the reframe that makes it stick (\"the real value is not X, it is Y\").\n- Everything true: real products of this kind that exist today, real price ranges, real rules and dates only when they are real. Where a rule differs by country or state, say so. No invented statistics, studies or quotes.\n- The last beat closes after number one: a short wrap-up of the list's point, a question for the comments, and one line pointing to another video on the channel's topic.\nFor each beat write the facts it states and the concrete things on screen that show them: the gadget mounted and working, a rider using it, a close-up, the road, the price.",
+  "script": "Write the complete narration for this tech countdown from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nFORMAT — this matters to the edit\n- Before each item write one line holding only two hash signs and the item's name, e.g. \"## Valve Stem LED Lights\". Nothing else on that line: no number, no colon. The engine numbers the items and draws their cards.\n- The hook comes first, before the first \"##\" line. The closing words come after the last item's paragraphs.\n- Everything else is plain spoken narration in paragraphs: no other headings, no lists, no stage directions, no speaker labels.\n\nHOW IT SOUNDS\n- A confident, upbeat American host who rides, tests and buys this stuff - talking to a friend, quick and direct, a little playful. Short punchy sentences; questions the viewer would ask, answered straight away (\"Do they replace a real headlight? Absolutely not. But...\").\n- Each item starts with its number and name, said once: \"Number twenty-five. Valve stem LED lights.\" Then what it does, how it works, what it costs, the honest catch, and the reframe (\"The real value here is not the glow. It is being seen from the side.\").\n- About fifty to sixty seconds per item; the top three a little longer.\n- Real facts only: real kinds of products, real price ranges said with \"about\" or \"around\", real rules. No invented people, quotes or statistics.\n- Every sentence carries something the edit can show: the gadget, a rider, a part of the bike or car, the road, a price.\n- Write numbers and prices the way a narrator reads them aloud (\"about thirty dollars\", \"twenty twenty-seven\"), never digits or symbols.\n- Never say \"in this video\" or \"smash that like button\". End with the wrap-up, one question for the comments and one line sending the viewer to another video on the topic."
+ },
+ "thumbnail": {
+  "brief": "A bright product shot of the list's most surprising gadget large on the right, slightly tilted, with a neon-green glow behind it; a dark, almost black background with faint green circuit lines. The headline on the left in two or three stacked lines of heavy white condensed capitals, the last word neon green (\"FEEL ILLEGAL\"), 3-5 words in all. One red arrow or circle at most. No faces, no emoji.",
+  "accent": "#39FF14"
+ },
+ "chapters": {
+  "pause_s": 1.4
+ }
+}

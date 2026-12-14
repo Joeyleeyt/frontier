@@ -923,6 +923,9 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
             n_ch = int(ch.get("n") or 1)
             if cfg.get("chapter_layout") == "boxes":  # VINTAGE: the item itself, bright, under the two boxes
                 ground = _dish_ground(mv, job, ch, title, cfg, pics, t0)
+            neon_photo = ""
+            if cfg.get("chapter_layout") == "neon":   # VOLTAGE: the item's own product photo in the tilted frame
+                neon_photo = _dish_ground(mv, job, ch, title, cfg, pics, t0)
             if not ground and photos and (not kit or creative):      # a kit card sits on the chapter's own footage, not a portrait
                 src = photos[(n_ch - 1) % len(photos)]
                 try:
@@ -975,6 +978,10 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
                         except Exception:             # noqa: BLE001
                             pass
                     sc["art"] = bool(art)
+                if cfg.get("chapter_layout") == "neon":
+                    sc["photo"] = neon_photo
+                    if cfg.get("chapter_neon"):
+                        sc["neon"] = str(cfg["chapter_neon"])
                 if cfg.get("chapter_layout"):
                     sc["layout"] = str(cfg["chapter_layout"])
                     if cfg.get("chapter_box"):
@@ -993,6 +1000,9 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
                     kd["wall"] = [len(sc.get("thumbs") or []), sc.get("hi") or []]
                 if sc["layout"] == "poster":
                     kd["poster"] = [sc.get("tab", ""), bool(sc.get("art")), len(sc.get("poster") or "")]
+                if sc["layout"] == "neon":
+                    kd["neon"] = [sc.get("neon", ""), (job / "motion" / f"dish_{n_ch:02d}.jpg").exists(),
+                                  len(sc.get("photo") or "")]
             if xedit:                                 # an XEDIT card is drawn without the light leak (stamp: redrawn)
                 kd["leak"] = False
             if look.get("fx") or creative:            # autostyle v2: the look is part of the card (stamp unchanged
@@ -1028,9 +1038,9 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
                 docgfx.render(jobs, workers=max(1, min(2, workers)), look=look)
                 for _sc, mp4 in jobs:
                     # XEDIT: no flat orange film-burn frames (R7); a "boxes" card opens on its own paper tear
-                    if not xedit and _sc.get("layout") not in ("boxes", "ribbon", "wall", "poster"):
+                    if not xedit and _sc.get("layout") not in ("boxes", "ribbon", "wall", "poster", "neon"):
                         _leak_in(Path(mp4))
-                    if _sc.get("layout") in ("boxes", "ribbon", "wall", "poster"):  # its own sounds on its own moves (sfx reads the marks)
+                    if _sc.get("layout") in ("boxes", "ribbon", "wall", "poster", "neon"):  # its own sounds on its own moves (sfx reads the marks)
                         Path(mp4).with_suffix(".sfx.json").write_text(json.dumps(docgfx.sound_marks(_sc)),
                                                                       encoding="utf-8")
     finally:

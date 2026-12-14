@@ -664,7 +664,8 @@ def _font_css() -> str:
                  ("Doc Typer", "normal", "100 900", "CourierPrime.ttf"),       # DISCOVERY's typed line
                  ("Doc Bold", "normal", "850 900", "Montserrat-Black.ttf"),   # the "boxes" item card
                  ("Doc Bold", "normal", "100 849", "Montserrat-ExtraBold.ttf"),
-                 ("Doc Play", "normal", "400 900", "PlayfairDisplay.ttf")]   # ROADSIDE's cards
+                 ("Doc Play", "normal", "400 900", "PlayfairDisplay.ttf"),   # ROADSIDE's cards
+                 ("Doc Cond", "normal", "100 900", "Oswald-Bold.ttf")]   # VOLTAGE's neon number card
         css = []
         for fam, style, wt, name in faces:
             f = FONTS / name
@@ -691,6 +692,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0D0C0A
 .typer{font-family:'Doc Typer','Courier Prime','Courier New',monospace}
 .bold{font-family:'Doc Bold','Montserrat','Arial Black',sans-serif}
 .play{font-family:'Doc Play','Playfair Display',Georgia,serif}
+.cond{font-family:'Doc Cond','Oswald','Arial Narrow',sans-serif}
 #ground2{position:absolute;left:-60px;top:-34px;width:2040px;height:1148px;background-size:cover;background-position:center;transform-origin:50% 50%;pointer-events:none}
 .ghost{position:absolute;left:0;top:0;width:100%;pointer-events:none;mix-blend-mode:screen}
 .lining{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
@@ -1224,7 +1226,49 @@ function build(){
     // the tab fits the frame (a portrait poster is narrow): max-content, so the width measured is the text's own
     for(let fs=30;fs>14&&parts.pt.offsetWidth>Math.max(fw-10,300);){fs-=2;parts.pt.style.fontSize=fs+'px'}
   }
-  if(t==='chapter'&&S.layout!=='countdown'&&S.layout!=='boxes'&&S.layout!=='ribbon'&&S.layout!=='wall'&&S.layout!=='poster'){
+  if(t==='chapter'&&S.layout==='neon'){
+    // the item card of a tech countdown (look.cinema.chapter_layout "neon", VOLTAGE 2026-12-14, learned from the
+    // e-bike countdown channels): a dark green data ground with falling dots and code columns, "NUMBER 24" typed on
+    // at the top, the item's photo in a thin white frame tilted a few degrees, a rough neon brush stroke across the
+    // photo's foot with the item's name wiping in on it; a colour flash in, a digital glitch out
+    const neon=S.neon||'#39FF14';
+    shade.style.background='radial-gradient(ellipse at 50% 46%,rgba(4,22,12,.86) 0%,rgba(2,12,7,.94) 60%,rgba(0,4,2,.99) 100%)';
+    document.getElementById('grain').style.opacity='0'; ground.style.filter='saturate(.2) brightness(.55) hue-rotate(60deg)';
+    document.getElementById('vig').style.background='radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)';
+    let h=11; for(const c of String(S.title||'x')+String(S.kicker||'')) h=(h*31+c.charCodeAt(0))%9973;
+    const rr=i=>{const v=Math.sin((i+1)*12.9898+h*78.233)*43758.5453; return v-Math.floor(v)};
+    // the brush stroke: a ragged band, the same for this card on every render
+    const BW=1180, BH=128, top=[], bot=[]; for(let i=0;i<=36;i++){const x=i*(BW/36);
+      top.push(`${x.toFixed(1)},${(10+rr(i)*14+Math.sin(i*.7+h)*4).toFixed(1)}`);
+      bot.push(`${(BW-x).toFixed(1)},${(BH-8-rr(i+60)*16-Math.sin(i*.5+h)*5).toFixed(1)}`)}
+    const ends=`${BW+18},${BH*.35} ${BW-6},${BH*.55} ${BW+12},${BH*.8}`, lend=`-16,${BH*.7} 8,${BH*.5} -12,${BH*.28}`;
+    const pts=top.join(' ')+' '+ends+' '+bot.join(' ')+' '+lend;
+    // code columns: a few short lines of hex and register names, dim green
+    const hex=k=>{let o='';for(let i=0;i<8;i++){o+='0123456789ABCDEF'[Math.floor(rr(k*13+i)*16)]}return o};
+    let code=''; for(let b=0;b<4;b++){const x=[70,1560,90,1530][b], y=[170,190,720,700][b]; let ln='';
+      for(let i=0;i<7;i++) ln+=`${['MOV','LDR','CMP','JMP','ADD','XOR','STR'][(b+i)%7]} 0x${hex(b*20+i)} ${hex(b*20+i+7).slice(0,4)}<br>`;
+      code+=`<div class="cd sans abs" style="left:${x}px;top:${y}px;font-size:19px;line-height:1.45;letter-spacing:.08em;color:${neon};opacity:.0;white-space:nowrap">${ln}</div>`}
+    const pw=1040, ph=585, nl=String(S.title||'').length, ts=nl>34?58:nl>26?68:nl>18?80:90;
+    scene.innerHTML=`<div class="abs" style="left:0;top:0;width:1920px;height:1080px">
+      <canvas id="mx" class="abs" width="1920" height="1080" style="left:0;top:0;width:1920px;height:1080px"></canvas>
+      ${code}
+      <div id="nk" class="cond abs" style="left:0;width:1920px;top:58px;text-align:center;font-size:120px;font-weight:700;letter-spacing:.02em;color:#FFFFFF;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 26px rgba(57,255,20,.28),0 6px 18px rgba(0,0,0,.7)"></div>
+      <div id="np" class="abs" style="left:${960-pw/2-12}px;top:${598-ph/2-12}px;width:${pw+24}px;height:${ph+24}px;transform-origin:50% 50%">
+        <div class="abs" style="left:0;top:0;width:${pw+24}px;height:${ph+24}px;background:#F4F6F2;box-shadow:0 30px 70px rgba(0,0,0,.7)"></div>
+        <div id="npi" class="abs" style="left:12px;top:12px;width:${pw}px;height:${ph}px;background:#0b130e url(${S.photo||S.ground||''}) center/cover no-repeat"></div>
+        <div id="nb" class="abs" style="left:${(pw+24-BW)/2}px;top:${ph-62}px;width:${BW}px;height:${BH}px">
+          <svg class="abs" style="left:0;top:0;overflow:visible" width="${BW}" height="${BH}"><polygon points="${pts}" fill="${neon}"/></svg>
+          <div id="nt" class="cond abs" style="left:0;top:0;width:${BW}px;height:${BH}px;display:flex;align-items:center;justify-content:center;font-size:${ts}px;font-weight:700;color:#FFFFFF;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;text-shadow:0 3px 0 rgba(0,40,10,.55),0 0 14px rgba(0,30,8,.45)"><span id="nts" style="white-space:nowrap">${esc(S.title)}</span></div>
+        </div>
+      </div>
+      <div id="ngl" class="abs" style="left:0;top:0;width:1920px;height:1080px;pointer-events:none"></div>
+      <div id="nfl" class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(115deg,${neon} 0%,#E6FF3A 45%,#FF7A1A 100%);mix-blend-mode:screen;opacity:0"></div></div>`;
+    parts.mx=document.getElementById('mx'); parts.nk=document.getElementById('nk'); parts.np=document.getElementById('np');
+    parts.nb=document.getElementById('nb'); parts.nt=document.getElementById('nt'); parts.nfl=document.getElementById('nfl');
+    parts.ngl=document.getElementById('ngl'); parts.cd=[...document.querySelectorAll('.cd')]; parts.rr=rr; parts.neon=neon;
+    const nts=document.getElementById('nts'); for(let fs=ts;fs>26&&nts.offsetWidth>BW-110;){fs-=2;parts.nt.style.fontSize=fs+'px'}
+  }
+  if(t==='chapter'&&S.layout!=='countdown'&&S.layout!=='boxes'&&S.layout!=='ribbon'&&S.layout!=='wall'&&S.layout!=='poster'&&S.layout!=='neon'){
     // a chapter card (cinema.py): the kicker between two hairlines, the title rising line by line; the first
     // chapter also carries the episode's own title above it
     shade.style.background=S.vhs?'radial-gradient(ellipse at 50% 50%,rgba(6,7,7,.30) 0%,rgba(3,4,4,.62) 70%,rgba(0,0,0,.84) 100%)'
@@ -1464,7 +1508,35 @@ window.renderFrame=function(t){
     parts.rul.style.transform=`translateX(${(-20-34*t).toFixed(2)}px)`; parts.tk.style.transform=`translateX(${(-(14*t)%20).toFixed(2)}px)`;
     ground.style.transform=`scale(${1.08+.05*eSine(seg(t,0,D))+.25*o*o})`;
   }
-  if(ty==='chapter'&&S.layout!=='boxes'&&S.layout!=='ribbon'&&S.layout!=='wall'&&S.layout!=='poster'){
+  if(ty==='chapter'&&S.layout==='neon'){
+    // in: a one-frame colour flash, the photo snapping in a little large and settling at -4 degrees, the number typed
+    // letter by letter, the brush stroke wiping across, the name after it; held: the dots fall, the photo pushes in;
+    // out: the title and frame tear into green glitch slices in the last third of a second, then the cut
+    const rr=parts.rr, neon=parts.neon, gs=Math.max(.5,D-.34);
+    parts.nfl.style.opacity=(.92*(1-eo3(seg(t,0,.14))))+'';
+    const back=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+    const pin=seg(t,.04,.46), s=(1.14-.14*back(pin))*(1+.045*eSine(seg(t,.46,D)));
+    parts.np.style.transform=`rotate(${(-4+.8*eSine(seg(t,0,D))).toFixed(3)}deg) scale(${s.toFixed(4)})`;
+    parts.np.style.opacity=Math.min(1,seg(t,.04,.14)*1.4)+'';
+    const word=String(S.kicker||'').toUpperCase(), n=Math.round(word.length*seg(t,.1,.62));
+    parts.nk.textContent=word.slice(0,n)+(t<.7&&Math.floor(t*12)%2===0?'_':'');
+    const bw=eo3(seg(t,.42,.74)); parts.nb.style.clipPath=`inset(-30px ${((1-bw)*100).toFixed(1)}% -30px -30px)`;
+    const tw=eo3(seg(t,.56,.92)); parts.nt.style.clipPath=`inset(-20px ${((1-tw)*100).toFixed(1)}% -20px -20px)`;
+    parts.cd.forEach((c,i)=>{c.style.opacity=(.42*seg(t,.2+i*.08,.5+i*.08))+''; c.style.transform=`translateY(${(-18*t).toFixed(2)}px)`});
+    const cx=parts.mx.getContext('2d'); cx.clearRect(0,0,1920,1080);
+    for(let i=0;i<96;i++){const x=10+i*20, sp=70+rr(i+200)*260, len=6+Math.floor(rr(i+300)*14), y0=rr(i+400)*1300;
+      for(let k=0;k<len;k++){const y=((y0+sp*t-k*18)%1300+1300)%1300-110; const a=(1-k/len)*(.16+.5*rr(i+k+500));
+        cx.fillStyle=k===0?`rgba(210,255,200,${(a*1.2).toFixed(3)})`:`rgba(57,255,20,${a.toFixed(3)})`; cx.fillRect(x,y,3,3)}}
+    // the glitch out: slices of the frame shoved sideways, a green block over the title, every other frame
+    if(t>=gs){const f=Math.floor(t*30), on=f%2===0; let g='';
+      for(let k=0;k<5;k++){const y=Math.floor(rr(f*7+k)*1000), hh=14+Math.floor(rr(f*5+k+9)*70);
+        g+=`<div class="abs" style="left:${Math.floor((rr(f+k*3)-.5)*160)}px;top:${y}px;width:1920px;height:${hh}px;background:${k%2?neon:'rgba(0,0,0,.8)'};opacity:${on?.85:.45};mix-blend-mode:${k%2?'screen':'normal'}"></div>`}
+      g+=`<div class="abs" style="left:${560+Math.floor(rr(f+77)*300)}px;top:${72+Math.floor(rr(f+31)*40)}px;width:${300+Math.floor(rr(f+5)*500)}px;height:${46+Math.floor(rr(f+6)*40)}px;background:${neon}"></div>`;
+      parts.ngl.innerHTML=g; parts.nk.style.transform=`translateX(${Math.floor((rr(f+11)-.5)*60)}px)`;
+      parts.np.style.transform+=` translateX(${Math.floor((rr(f+13)-.5)*40)}px)`}
+    else{parts.ngl.innerHTML=''; parts.nk.style.transform='none'}
+  }
+  if(ty==='chapter'&&S.layout!=='boxes'&&S.layout!=='ribbon'&&S.layout!=='wall'&&S.layout!=='poster'&&S.layout!=='neon'){
     // soft: the card breathes up out of black over most of a second and settles, the picture behind it pushing in
     // slowly; the title rises on a long ease in-out and sharpens from a slight blur; the rules open unhurried
     const fin=eio3(seg(t,0,.8)), fout=1-eio3(seg(t,D-.7,D));
@@ -1977,6 +2049,11 @@ def sound_marks(sc: dict) -> list:
         if sc.get("layout") == "poster":      # the flash and the frame's snap, the tab, the push-in out
             return [(0.0, "whoosh", -4.0), (0.12, "hit", -5.0), (0.42, "tap", -10.0),
                     (max(0.5, float(sc.get("duration", 3.4)) - 0.3), "whoosh", -9.0)]
+        if sc.get("layout") == "neon":        # the flash, the typed number, the brush stroke, the glitch out
+            d_ = float(sc.get("duration", 3.4))
+            return ([(0.0, "flash", -5.0), (0.02, "glitch", -4.0)]
+                    + [(round(0.12 + i * 0.07, 2), "typekey", -13.0) for i in range(6)]
+                    + [(0.42, "whoosh", -10.0), (max(0.5, d_ - 0.34), "glitch", -5.0)])
         if sc.get("layout") == "ribbon":      # the box wipes, the paper strip slides open, the pen line
             return [(0.05, "whoosh", -7.0), (0.3, "paper", -5.0)]
         if sc.get("vhs"):

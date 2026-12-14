@@ -17076,12 +17076,44 @@ def _overlay_ass_popup(job: Path, mute: list, style: str, items: list, cfg: dict
                            y=int(c.get("y") or {"c": 540, "tc": 150}.get(str(c.get("pos") or "bc").lower(), 968)))
         return looks[kind]
     look_of("")                 # the channel's own look: always there, and first
+    # VOLTAGE (2026-12-14): the keyword bar's neon line, the hook's big green words, the title card's window
+    bar_c = _ass_hex(str(cfg.get("bar") or "#39FF14"))
+    hook = cfg.get("hook") if isinstance(cfg.get("hook"), dict) else {}
+    hook_s = float(hook.get("s") or 0)
+    tcard = _title_card_window(job, cfg)
+    if any((looks[k].get("enter") == "bar") for k in looks) or any(str(v.get("enter") or "") == "bar"
+                                                                   for v in kinds.values() if isinstance(v, dict)):
+        styles.append(f"Style: PopBar,Arial,10,{bar_c},&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,0,0,0,1")
+    if hook_s:
+        hf = str(hook.get("font") or cfg.get("font") or "Oswald")
+        styles.append(f"Style: PopHook,{hf},{round(int(hook.get('size') or 130) / _ass_em(hf), 1)},"
+                      f"{_ass_hex(str(hook.get('colour') or '#39FF14'))},&H000000FF,&H00101010,&H8C000000,-1,0,0,0,100,100,"
+                      f"1,0,1,2.5,4,5,0,0,0,1")
     try:
         lang = _job_language(job, style)            # figures are written the way this language writes them
     except Exception:                               # noqa: BLE001 - English separators then
         lang = "English"
     events, last_end = [], -9.0
-    for it in _popup_pick(items, mute, cfg, job):
+    picked = _popup_pick(items, mute, cfg, job)
+    if hook_s:
+        # VOLTAGE: the hook runs to the first number card; its words are not thinned to per_min (one every few
+        # seconds is the point there), only kept 2.5 s apart and off the scenes
+        if tcard:
+            hook_s = min(hook_s, tcard[1] + 0.2)
+        keep_ = {str(k).lower() for k in cfg["only"]} if cfg.get("only") else None
+        early, last_ = [], -9.0
+        for x_ in sorted((x for x in items if isinstance(x, dict)), key=lambda x: float(x.get("t") or 0)):
+            t_ = float(x_.get("t") or 0)
+            if t_ >= hook_s or t_ < last_ + 2.5 or not str(x_.get("text") or "").strip():
+                continue
+            if keep_ is not None and str(x_.get("style") or "phrase").lower() not in keep_:
+                continue
+            if any(t_ - 0.1 < e + 0.3 and t_ + 1.8 > s0 - 0.3 for s0, e in mute):
+                continue
+            early.append(x_)
+            last_ = t_
+        picked = early + [x for x in picked if float(x.get("t") or 0) >= hook_s]
+    for it in picked:
         kind = str(it.get("style") or "phrase").lower()
         a, dur = _popup_span(it)
         b = a + dur
@@ -17118,6 +17150,21 @@ def _overlay_ass_popup(job: Path, mute: list, style: str, items: list, cfg: dict
             w = max(w, int(_font_measure(lk["sub_font"], lk["sub_size"])(note)) + 2 * pad)
         ms = int(dur * 1000)
         cx = int(lk["left"]) + w // 2 if lk["left"] is not None else 960
+        if tcard and a < tcard[1] + 0.3 and b > tcard[0] - 0.3:
+            continue                                # the title card owns those seconds
+        if hook_s and a < hook_s:
+            # VOLTAGE: in the hook a figure, a date or a key word stands alone, big and neon green in the middle of the
+            # picture, on its word ("2027", "30 BUCKS"), pops in and is gone with its sentence
+            hb = min(b, a + float(hook.get("dur") or 1.8))
+            hy = int(hook.get("y") or 540)
+            events.append(f"Dialogue: 7,{_ass_time(a)},{_ass_time(hb)},PopHook,,0,0,0,,{{\\an5\\pos(960,{hy})\\fscx70\\fscy70"
+                          f"\\t(0,120,\\fscx106\\fscy106)\\t(120,220,\\fscx100\\fscy100)\\fad(0,120)}}{text}")
+            continue
+        if lk["enter"] == "bar":
+            if (HERE / "assets" / "fonts" / f"{font.replace(' ', '')}-Bold.ttf").exists():   # drawn bold: measured bold
+                w = max(w, int(_font_measure(font + " Bold", size)(text)) + 2 * pad)
+            events += _bar_events(a, b, cx, y, w, h, text, size, em, lk)
+            continue
         if lk["cut"]:           # quiet: it is simply there, with the shortest fade
             fx = f"\\an5\\pos({cx},{y})\\fad(90,90)"
         elif lk["enter"] == "slide":                # ROADSIDE: in from the left edge, eased; gone with a short fade
@@ -17146,7 +17193,170 @@ def _overlay_ass_popup(job: Path, mute: list, style: str, items: list, cfg: dict
             ux = int(lk["left"]) + 4 if lk["left"] is not None else cx - w // 2 + 4
             events.append(f"Dialogue: 6,{_ass_time(a + 0.5)},{B},PopSub{lk['tag']},,0,0,0,,"
                           f"{{\\an7\\pos({ux},{y + h // 2 + 12})\\fad(260,160)}}{under}")
+    if isinstance(cfg.get("item_bar"), dict):
+        st_, ev_ = _item_bar_events(job, cfg["item_bar"])
+        styles += st_
+        events += ev_
+    if tcard:
+        st_, ev_ = _title_card_events(job, cfg.get("title_card") or {}, tcard)
+        styles += st_
+        events += ev_
     return styles, events
+
+
+def _bar_events(a: float, b: float, cx: int, y: int, w: int, h: int, text: str, size: int, em: float, lk: dict) -> list:
+    """look.labels {"mode": "popup", "enter": "bar"} (VOLTAGE, 2026-12-14, learned from the tech countdown channels):
+    a thin neon line draws out from the middle under where the box will be, thickens into a full neon bar, then drops
+    back to an underline and so uncovers the black box with the white words; at the end the words slide down behind
+    the line, the box folds onto it and the line closes from both ends."""
+    ms = int((b - a) * 1000)
+    A, B = _ass_time(a), _ass_time(b)
+    yb = y + h // 2                                  # the box's foot: the line sits on it
+    ul = max(4, int(round(h * 0.09)))
+    k = round(100 * ul / h, 1)
+    shown = _ass_time(a + 0.36)
+    out0, out1 = max(700, ms - 300), max(800, ms - 60)
+    bar = (f"Dialogue: 7,{A},{B},PopBar,,0,0,0,,{{\\an2\\pos({cx},{yb + ul})\\fscx0\\fscy{k}"
+           f"\\t(0,190,\\fscx100)\\t(190,330,\\fscy100)\\t(330,520,\\fscy{k})"
+           f"\\t({out1 - 180},{out1},\\fscx0)\\p1}}m 0 0 l {w} 0 {w} {h} 0 {h}{{\\p0}}")
+    ms2 = ms - 360
+    box = (f"Dialogue: 5,{shown},{B},PopBox{lk['tag']},,0,0,0,,{{\\an2\\pos({cx},{yb})"
+           f"\\t({max(300, out0 - 360)},{max(400, out1 - 360)},\\fscy0)\\p1}}m 0 0 l {w} 0 {w} {h} 0 {h}{{\\p0}}")
+    word = (f"Dialogue: 6,{shown},{B},PopText{lk['tag']},,0,0,0,,{{\\an5\\clip({cx - w // 2},{yb - h},{cx + w // 2},{yb})"
+            f"\\move({cx},{y},{cx},{y + h},{max(300, ms2 - 300)},{max(400, ms2 - 80)})\\fs{round(size / em, 1)}}}{text}")
+    return [bar, box, word]
+
+
+def _title_card_window(job: Path, cfg: dict):
+    """(start, end) of the VOLTAGE title card (look.labels.title_card): the seconds just before the first numbered
+    item's card, at the end of the hook — or None."""
+    tc = cfg.get("title_card")
+    if not isinstance(tc, dict) or tc.get("on") is False:
+        return None
+    try:
+        chapters = json.loads((Path(job) / "chapters.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    firsts = [float(c["t"]) for c in chapters if c.get("t") is not None
+              and (Path(job) / "motion" / f"chapter_{int(c.get('n') or 0):02d}.json").exists()]
+    if not firsts:
+        return None
+    t1 = min(firsts)
+    dur = float(tc.get("dur") or 3.6)
+    if t1 < dur + 6:
+        return None
+    return (round(t1 - dur - 0.1, 3), round(t1 - 0.1, 3))
+
+
+def _title_card_events(job: Path, tc: dict, span: tuple) -> tuple:
+    """The VOLTAGE title card: the picture darkens, a thin white line opens across the middle and grows into an
+    outlined frame, the video's title rises inside it line by line in white capitals, the last line neon green."""
+    try:
+        title = (Path(job) / "title.txt").read_text(encoding="utf-8").splitlines()[0].strip()
+    except (OSError, IndexError):
+        return [], []
+    title = re.sub(r"[{}\\]", "", title).upper()
+    if not title:
+        return [], []
+    font = str(tc.get("font") or "Oswald")
+    size = int(tc.get("size") or 92)
+    em = _ass_em(font)
+    words, lines_, cur = title.split(), [], ""
+    for w_ in words:                                 # lines of at most ~22 letters, the last one kept short
+        if cur and len(cur) + 1 + len(w_) > int(tc.get("line_chars") or 22):
+            lines_.append(cur)
+            cur = w_
+        else:
+            cur = f"{cur} {w_}".strip()
+    if cur:
+        lines_.append(cur)
+    lines_ = lines_[:4]
+    mfont = font + " Bold" if (HERE / "assets" / "fonts" / f"{font.replace(' ', '')}-Bold.ttf").exists() else font
+    meas = _font_measure(mfont, size)
+    while size > 50 and max(meas(l_) for l_ in lines_) > 1400:
+        size -= 4
+        meas = _font_measure(mfont, size)
+    lh = int(size * 1.12)
+    bw = int(max(meas(l_) for l_ in lines_)) + 180
+    bh = lh * len(lines_) + 90
+    a, b = span
+    A, B = _ass_time(a), _ass_time(b)
+    ms = int((b - a) * 1000)
+    green = _ass_hex(str(tc.get("accent") or "#39FF14"))
+    styles = [f"Style: TcText,{font},{round(size / em, 1)},&H00FFFFFF,&H000000FF,&H00101010,&H90000000,-1,0,0,0,100,100,"
+              f"1,0,1,1.5,3,5,0,0,0,1",
+              "Style: TcShade,Arial,10,&H00000000,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1",
+              "Style: TcLine,Arial,10,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1"]
+    ev = [f"Dialogue: 3,{A},{B},TcShade,,0,0,0,,{{\\an7\\pos(0,0)\\alpha&HFF&\\t(0,260,\\alpha&H70&)"
+          f"\\t({ms - 200},{ms},\\alpha&HFF&)\\p1}}m 0 0 l 1920 0 1920 1080 0 1080{{\\p0}}"]
+    x0, y0, t_ = 960 - bw // 2, 540 - bh // 2, 4      # the frame: four thin white sides
+    sides = [(x0, y0, bw, t_), (x0, y0 + bh - t_, bw, t_), (x0, y0, t_, bh), (x0 + bw - t_, y0, t_, bh)]
+    for i, (sx, sy, sw, sh) in enumerate(sides):
+        if i < 2:   # top and bottom open out from the middle, the bottom one a moment later
+            grow = f"\\an8\\pos({sx + sw // 2},{sy})\\fscx0\\t({i * 80},{260 + i * 80},\\fscx100)"
+        else:       # the sides grow from the middle once the line is across
+            grow = f"\\an4\\pos({sx},{sy + sh // 2})\\fscy0\\t(240,440,\\fscy100)"
+        ev.append(f"Dialogue: 4,{A},{B},TcLine,,0,0,0,,{{{grow}\\fad(0,180)\\p1}}m 0 0 l {sw} 0 {sw} {sh} 0 {sh}{{\\p0}}")
+    top = 540 - (lh * len(lines_)) // 2 + lh // 2
+    for i, l_ in enumerate(lines_):
+        ly = top + i * lh
+        col = f"\\1c{green}" if i == len(lines_) - 1 and len(lines_) > 1 else ""
+        st = 380 + i * 140
+        ev.append(f"Dialogue: 5,{A},{B},TcText,,0,0,0,,{{\\an5\\clip({x0},{ly - lh // 2},{x0 + bw},{ly + lh // 2 + 4})"
+                  f"\\move(960,{ly + lh},960,{ly},{st},{st + 300}){col}\\fad(0,180)}}{l_}")
+    return styles, ev
+
+
+def _item_bar_events(job: Path, cfg: dict) -> tuple:
+    """look.labels.item_bar (VOLTAGE): the item being talked about, in a black bar flush with the top-right corner of
+    the frame with a neon square at its end, for as long as the item lasts — gone while its number card plays."""
+    try:
+        chapters = json.loads((Path(job) / "chapters.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return [], []
+    chapters = sorted((c for c in chapters if c.get("t") is not None), key=lambda c: float(c["t"]))
+    font = str(cfg.get("font") or "Roboto Condensed")
+    size = int(cfg.get("size") or 40)
+    em = _ass_em(font)
+    meas = _font_measure(font, size)
+    tab = int(cfg.get("tab") or 26)
+    h = int(cfg.get("h") or 62)
+    top = int(cfg.get("top") or 42)
+    styles = [f"Style: IbText,{font},{round(size / em, 1)},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,"
+              f"0.5,0,1,0,0,6,0,0,0,1",
+              f"Style: IbBox,Arial,10,{_ass_hex(str(cfg.get('box') or '#0A0A0A'), '18')},&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1",
+              f"Style: IbTab,Arial,10,{_ass_hex(str(cfg.get('accent') or '#39FF14'))},&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1"]
+    ev = []
+    for i, c in enumerate(chapters):
+        stamp = Path(job) / "motion" / f"chapter_{int(c.get('n') or 0):02d}.json"
+        if not stamp.exists():
+            continue                                 # the hook and the closing: no item
+        try:
+            dur = float(json.loads(stamp.read_text(encoding="utf-8")).get("duration") or 3.5)
+        except (OSError, ValueError, AttributeError):
+            dur = 3.5
+        a = float(c["t"]) + dur + 0.15
+        b = float(chapters[i + 1]["t"]) - 0.05 if i + 1 < len(chapters) else a + 50.0
+        if b - a < 2.0:
+            continue
+        name = re.sub(r"[{}\\]", "", str(c.get("title") or "")).strip()
+        if not name:
+            continue
+        sz = size
+        while sz > 26 and meas(name) > 900:
+            sz -= 2
+            meas = _font_measure(font, sz)
+        w = int(meas(name)) + 64
+        meas = _font_measure(font, size)
+        x = 1920 - tab - w
+        A, B = _ass_time(a), _ass_time(b)
+        mv_ = f"\\move({x + w + tab},{top},{x},{top},0,300)"
+        ev.append(f"Dialogue: 4,{A},{B},IbBox,,0,0,0,,{{\\an7{mv_}\\fad(0,150)\\p1}}m 0 0 l {w} 0 {w} {h} 0 {h}{{\\p0}}")
+        ev.append(f"Dialogue: 4,{A},{B},IbTab,,0,0,0,,{{\\an7\\pos({1920 - tab},{top})\\fad(120,150)\\p1}}"
+                  f"m 0 0 l {tab} 0 {tab} {h} 0 {h}{{\\p0}}")
+        ev.append(f"Dialogue: 5,{A},{B},IbText,,0,0,0,,{{\\an6\\move({1920 + w},{top + h // 2},{1920 - tab - 30},"
+                  f"{top + h // 2},0,300)\\fs{round(sz / em, 1)}\\fad(0,150)}}{name}")
+    return styles, ev
 
 
 def _ass_box(w: int, h: int, r: int = 0) -> str:
