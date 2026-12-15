@@ -312,6 +312,8 @@ def photo_subject(sent: dict) -> tuple:
         return person, person
     subj = re.sub(r"^\s*illustrative of [^:]*:\s*", "", str(sent.get("subject") or ""), flags=re.I).strip()
     subj = " ".join(subj.split()[:10])
+    if subj.lower().strip(" .-") in ("none", "n/a", "na", "null", "nothing", "unknown", "no subject", ""):
+        return "", ""                 # the planner's own "none" is no search: it found None, a town in Italy, nine times
     return subj, subj
 
 

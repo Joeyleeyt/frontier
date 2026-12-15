@@ -203,6 +203,8 @@ def _descendants() -> list[str]:
             continue
         try:
             stat = (p / "stat").read_text(encoding="utf-8", errors="replace")
+            if stat[stat.rindex(")") + 2:].split()[0] == "Z":      # a finished child nobody collected (a style copy's
+                continue                                     # runner, 2026-12-15) is not work: it kept main on all night
             # "pid (comm) state ppid ..." — comm may hold spaces and brackets, so split after the last ")"
             name[int(p.name)] = stat[stat.index("(") + 1:stat.rindex(")")]
             parent[int(p.name)] = int(stat[stat.rindex(")") + 2:].split()[1])

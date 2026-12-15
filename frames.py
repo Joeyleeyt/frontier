@@ -184,6 +184,41 @@ def _mk_chart(p: Path) -> None:
     img.save(p, quality=95)
 
 
+def _mk_circuit(p: Path) -> None:
+    """A black circuit-board ground (VOLTAGE, 2026-12-14): thin white traces that run straight and turn at 45 degrees,
+    a ring at each end, a few neon-green specks of light — the tech countdowns' picture-in-picture backdrop. Drawn
+    here, the same every time (seeded), so the channel needs no image model for it."""
+    import random
+    from PIL import Image, ImageDraw, ImageFilter
+    rnd = random.Random(1214)
+    im = Image.new("RGB", (W, H), (4, 6, 6))
+    d = ImageDraw.Draw(im)
+    for _ in range(150):
+        x, y = rnd.randrange(0, W // 16) * 16, rnd.randrange(0, H // 16) * 16
+        if 330 < x < 1590 and 160 < y < 920 and rnd.random() < 0.8:
+            continue                                  # most traces live round the edges, where the inset leaves room
+        pts = [(x, y)]
+        for _ in range(rnd.randint(2, 4)):
+            dx, dy = rnd.choice([(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)])
+            n = rnd.randint(3, 14) * 16
+            x, y = x + dx * n, y + dy * n
+            pts.append((x, y))
+        shade = rnd.choice([(150, 160, 158), (205, 212, 210), (95, 105, 102)])
+        d.line(pts, fill=shade, width=2)
+        for q in (pts[0], pts[-1]):
+            r = rnd.choice([4, 5, 7])
+            d.ellipse((q[0] - r, q[1] - r, q[0] + r, q[1] + r), outline=shade, width=2)
+    glow = Image.new("RGB", (W, H), (0, 0, 0))
+    g = ImageDraw.Draw(glow)
+    for _ in range(90):
+        x, y, r = rnd.randrange(W), rnd.randrange(H), rnd.choice([2, 2, 3, 4])
+        g.ellipse((x - r, y - r, x + r, y + r), fill=(57, 255, 20) if rnd.random() < 0.7 else (220, 255, 220))
+    glow = Image.blend(glow.filter(ImageFilter.GaussianBlur(5)), glow, 0.5)
+    from PIL import ImageChops
+    im = ImageChops.add(im, glow)
+    im.save(p)
+
+
 def _mk_bluegrid(p: Path) -> None:
     """A flat blueprint grid: one blue, thin light lines every 48 px, a brighter dot where every fifth line
     crosses (the ground Robin sent for HUSTLE)."""
@@ -556,7 +591,7 @@ def stage(seg: Path, dst: Path, dur: float, n: int, cfg: dict) -> bool:
     # look.cinema.ground picks another ground under the stage: a generated gen_<name>.jpg, or a drawn one
     # ("bluegrid": the flat blueprint grid)
     name = str(cfg.get("ground") or "stage")
-    bg = _ground(name, f"{name}.png", {"bluegrid": _mk_bluegrid}.get(name, _mk_stage))
+    bg = _ground(name, f"{name}.png", {"bluegrid": _mk_bluegrid, "circuit": _mk_circuit}.get(name, _mk_stage))
     mask = _png("stage_mask.png", lambda p: _mk_rounded_mask(p, 1574, 886, 42))
     fc = (f"[0:v]scale=1574:886:force_original_aspect_ratio=increase:flags=lanczos,crop=1574:886,setsar=1,format=rgba[p];"
           f"[2:v]format=gray[m];[p][m]alphamerge[pm];"

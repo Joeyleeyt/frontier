@@ -3363,6 +3363,12 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
                                 sc["cut"] = motion.image_data_uri(Path(cut))
                         except Exception as e:                    # noqa: BLE001 - the whole photo still shows
                             log(f"  kits: {sc['type']} keeps the whole photo — no cutout ({str(e)[:90]})")
+            if KITS[kit].get("js_path") and sc["type"] in (KITS[kit].get("need_photo") or ()) and not sc.get("photo"):
+                # kit.json "need_photo": a card that names a thing shows THAT thing or is left out — with no photo found
+                # it took the footage of the moment, and "MP40" stood over a shop interior (GUNMETAL, 2026-12-15)
+                log(f"  kits: the {sc['type']} at {int(at) // 60}:{int(at) % 60:02d} is left out — no real photo of "
+                    f"{str(sc.get('subject') or sc.get('label') or sc.get('query') or 'its subject')[:60]!r}")
+                continue
             if KITS[kit].get("js_path") and sc["type"] in (KITS[kit].get("item_photo_types") or ()) and sc.get("items"):
                 # kit.json "item_photo_types": one real photo per listed item, cut out (S.item_photos, "" where none
                 # was found — the card then shows the item's name). AGELESS's countdown carousel: a food on each card.

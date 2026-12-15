@@ -1,0 +1,213 @@
+{
+ "name": "gunmetal",
+ "order": 200,
+ "label": "GUNMETAL — archive dossier typewriter",
+ "description": "A brisk narrated evidence file: mixed-grade archive footage, scans and museum macros on slow pushes, cut every ~2.5 s, punctuated by austere typewriter cards, crimson/charcoal split circles and red-framed paper photos. Signature graphics: crimson/charcoal split circles, red-framed photo on paper, two chips with dashed link, word-synced typewriter sentence, didone title with red bar, typewriter keyword on footage, clip over blurred copy, black wavy-line ground. Footage: archive, photos, stock, screen — full frame with linear Ken-Burns push 1-3 %/s; source grades kept (B&W archive, faded 70s colour, warm museum macros, white document scans). Grade: no unifying LUT: each archive source keeps its own grade (B&W grain, faded 70s colour, warm museum macros); low saturation, lifted blacks, soft vignette on archive. No captions.",
+ "tagline": "Weapon history as an evidence file: old film, close-ups, typewriter cards",
+ "points": [
+  "Archive film, manuals and museum close-ups, a cut every 2.5 s",
+  "Maroon and charcoal split screens, photos on crumpled paper",
+  "Typewriter thesis lines on a black wave ground",
+  "Big serif section titles with a red bar",
+  "Film burns, dust and a dark ticking score"
+ ],
+ "script_craft": "story",
+ "cost": "about $0.19 a minute (the voice, footage watching); its graphics are drawn on the server",
+ "render_x": 3.0,
+ "language": "English",
+ "voice": {
+  "provider": "ai33",
+  "engine": "elevenlabs",
+  "model": "eleven_multilingual_v2",
+  "chunk_chars": 900,
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "voice_name": "Bill - Wise, Mature, Balanced",
+  "wavespeed_voice": "Bill",
+  "gender": "male",
+  "note": "Bill reads this channel's kind of sentence at 172 words a minute by himself (measured 2026-12-15), so nothing is sped up; Daniel, the copier's pick, reached only 130 at his fastest. Pick any voice in the Voice step.",
+  "target_wpm": 175
+ },
+ "features": {
+  "offered": [
+   "ai_images",
+   "motion",
+   "sound",
+   "stock",
+   "youtube"
+  ],
+  "on": [
+   "motion",
+   "sound",
+   "youtube",
+   "stock"
+  ],
+  "prefer": "youtube"
+ },
+ "look": {
+  "title_font": "'Playfair Display', sans-serif",
+  "title_weight": "900",
+  "accent": [
+   "#8A2433",
+   "#BF0027",
+   "#D22D2D",
+   "#3B7A8E",
+   "#C38755"
+  ],
+  "warn": "#8A2433",
+  "good": "#3B7A8E",
+  "skins": [
+   "paper"
+  ],
+  "caption_accent": "&H33248A&",
+  "captions": {
+   "off": true,
+   "font": "Inter SemiBold",
+   "size": 46,
+   "upper": false,
+   "karaoke": false,
+   "outline": 0.5,
+   "shadow": 0.5,
+   "line_chars": 44
+  },
+  "footage_grade": "eq=contrast=1.05:saturation=0.86,noise=alls=5:allf=t",
+  "dust": false,
+  "vignette": false,
+  "leak": true,
+  "encode": {
+   "preset": "medium",
+   "tune": "film",
+   "crf": 19
+  },
+  "cinema": {
+   "chapter_cards": true,
+   "title_card": false,
+   "year_cards": false,
+   "labels": false,
+   "dust_on_archive": true,
+   "framed_every": 0,
+   "tv_every": 0,
+   "pop_every": 9999
+  },
+  "sound": {
+   "sfx_db": -12,
+   "music_rel_db": -3.4,
+   "duck_db": -4.0,
+   "moods": true,
+   "epidemic": {
+    "music": {
+     "tension": "dark cinematic documentary underscore",
+     "curious": "Cold-War tension pulses",
+     "dramatic": "low strings"
+    },
+    "sfx_flavor": "typewriter_clicks; soft_whoosh; pop; film_crackle_burn; glitch_burst; paper_rustle",
+    "avoid": [
+     "vocals",
+     "christmas"
+    ]
+   }
+  },
+  "graphics": "kit",
+  "kit": "copy_gunmetal",
+  "director": true,
+  "footage_taste": "archive; photos; stock; screen; full frame with linear Ken-Burns push 1-3 %/s; source grades kept (B&W archive, faded 70s colour, warm museum macros, white document scans); off-aspect over a blurred darkened copy or as a 4:3 window on the black contour ground; dust/scratch/gate-hair overlay and orange burns on archive. Never another channel's graphics, logos, watermarks or burned-in captions. Avoid: no channel mark; no presenter, mascot or character; no running captions track; no bouncy/overshooting pops except the second split circle; no added camera roll, shake or whip pans; no saturated colour beyond the three reds",
+  "youtube": {
+   "hook_s": 60,
+   "hook_window_s": 10,
+   "window_s": 18,
+   "candidates": 6,
+   "repeat": false,
+   "sources": [
+    "youtube",
+    "archive"
+   ],
+   "fit": "pillar",
+   "watcher": "gemini",
+   "skip_words": [
+    "reaction",
+    "reacts",
+    "gameplay",
+    "airsoft",
+    "nerf",
+    "toy",
+    "lego",
+    "call of duty",
+    "battlefield",
+    "pubg",
+    "cs2",
+    "unboxing",
+    "for sale",
+    "gun shop",
+    "giveaway",
+    "podcast",
+    "AI generated",
+    "tier list",
+    "minecraft",
+    "cosplay"
+   ],
+   "judge_rule": "REAL HISTORY OF THE REAL WEAPON. Good: archive film and newsreels of the period, museum and collection close-ups of the exact model, its parts, markings and ammunition, demonstrations where the weapon fills the picture, factory film, patents and manuals, documentary or period-drama shots of soldiers of the right army and years. \"replace\": a presenter talking to the camera, a YouTuber's range vlog or face, a video game, airsoft or a toy, a shop advert, another channel's title cards, captions or big text, and a DIFFERENT weapon than the sentence names - a sentence about one model never shows another."
+  },
+  "options_note": "Copied style (footage kit): A brisk narrated evidence file: mixed-grade archive footage, scans and museum macros on slow pushes, cut every ~2.5 s, punctuated by austere typewriter cards. Made by the style copier from your reference — refine it with Claude Code.",
+  "gapfill": {
+   "photos": true,
+   "photos_max": 60,
+   "photos_per_subject": 4,
+   "time_s": 600,
+   "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11.",
+   "maps": false
+  },
+  "real_stills": {
+   "rule": "Real photographs, scans and documents of exactly what the sentence names: the real person at the age he was in the story, the exact model of the weapon or the part named, its patent drawing, manual page or advertisement, the factory, the unit, the place. Never a different model, a toy, airsoft, a video game, a modern custom build, a shop listing with a price, a drawing by a fan, or a picture with a watermark or big text over it.",
+   "between_film": false
+  }
+ },
+ "pacing": {
+  "wpm": 175,
+  "cut_s": 2.8,
+  "punch": false,
+  "white_fade": 0.0,
+  "cold_open_s": 0,
+  "graphic_dur_s": 4.8,
+  "graphic_max_s": 13.7,
+  "graphic_every_min": 1.04,
+  "graphic_ratio": 0.32,
+  "scene_share_hook": 0.42,
+  "scene_share_body": 0.32,
+  "hook_s": 60,
+  "body_notes": "Transitions: hard cut — default between all shots (~80 %, ~20/min); quick fade black (0.3 s) — into and out of every pull-text card and into chapter titles; light leak burn (0.5 s) — scene change inside archive passages or entering a card, ~1/min; film glitch (0.6 s) — a hard turn ('not X, but Y') or a card entrance, rare; slow dissolve (0.7 s) — a sketch becoming a photo, rare. Camera: linear Ken-Burns push 1-3 %/s on every still, scan, card and title (title +3 %/s, parented to the photo); pans <= 45 px/s; no added roll; measured still 46 % of the time, median zoom 0.18 %/s, p90 4.7 %/s; moves: ken burns push (4 s) — every still shot, whole shot length; card scale settle (0.45 s) — paper card 0.75->1.0 or chart/graph photo 1.12-1.25->1.0 on entrance; inset push (1 s) — a quick push inside a footage inset or poster. Copied style — when each device appears (measured on the reference): split_circle_card: a contrast sentence: A vs B, not A but B; paper_photo_card: first naming of a person, place or model; a moral one-liner; label_chip_pair: cause -> effect, before -> after, this vs that; typewriter_pull_text: the payoff or thesis sentence of a paragraph, ~every 40-60 s; chapter_title_bar: chapter start; typed_keyword_label: a place, organisation, term or model name; blur_fill_frame: any non-16:9 archive clip; contour_line_ground: any designed card that is not paper; film_texture_overlay: archive montage; archive_scan_full: a document-backed claim (order, table, manual, map); red_hud_alert: naming a specific piece of kit or ammo; graph_paper_photo_board: setting up two sides / an A-or-B choice; window_on_contour: colour period or modern 4:3/vertical clips; red_stencil_heading: a NOT/BUT correction or an object tagline; framed_inset_chip: naming a physical feature or a weapon model; data_chart_minimal: a stated series of numbers or percentages; year_scramble_counter: a specific year turn in the story; cutout_on_contour: introducing a person or the hero object. CHANNEL MUST-HAVES: paper_photo_card or cutout_on_contour when a person enters the story (real photo, once per person); a contrast card (split_circle_card, label_chip_pair, graph_paper_photo_board or red_stencil_heading) about once a section, a different one each time; typewriter_pull_text at most once a minute; red_hud_alert at most 3 in the film; never two cards within 7 s; never chapter_title_bar (the engine places the section titles).",
+  "hook_notes": "The reference's hook: open mid-fact on a year with no title, state the received wisdom, puncture it ('the record says otherwise'), set the thesis on a pull-text card, then the first chapter title Transitions: hard cut — default between all shots (~80 %, ~20/min); quick fade black (0.3 s) — into and out of every pull-text card and into chapter titles; light leak burn (0.5 s) — scene change inside archive passages or entering a card, ~1/min; film glitch (0.6 s) — a hard turn ('not X, but Y') or a card entrance, rare; slow dissolve (0.7 s) — a sketch becoming a photo, rare. Camera: linear Ken-Burns push 1-3 %/s on every still, scan, card and title (title +3 %/s, parented to the photo); pans <= 45 px/s; no added roll; measured still 46 % of the time, median zoom 0.18 %/s, p90 4.7 %/s; moves: ken burns push (4 s) — every still shot, whole shot length; card scale settle (0.45 s) — paper card 0.75->1.0 or chart/graph photo 1.12-1.25->1.0 on entrance; inset push (1 s) — a quick push inside a footage inset or poster. CHANNEL MUST-HAVES in the opening: a split_circle_card or label_chip_pair on the first contrast, a typewriter_pull_text on the thesis line, a year_scramble_counter or paper_photo_card on the first date or person. Never chapter_title_bar."
+ },
+ "stock_queries": [],
+ "prompts": {
+  "outline": "You are the head writer of a documentary channel about the history and engineering of famous weapons: who needed them, who made them, what they cost, where they served. The narrator is an older, dry, well-read man talking to one listener. He likes a fact that turns a legend upside down.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nThe narration runs at about 175 words a minute. Plan the whole story for LENGTH, as numbered beats (BEAT 1, BEAT 2, ...). Each beat is a paragraph or two of STORY: what happened, to whom, when, the exact figures, and the question it leaves open for the next beat. Write what the narrator TELLS, never what is on screen: no cards, no captions, no shots, no graphics, no \"cut to\". Give each beat its word count; a beat is 120 to 260 words of narration, and all of them together reach the full LENGTH.\n\nTHE SHAPE\n- The opening (about 8 %, no heading): begin inside the contradiction in the weapon's own record — a year, the weapon, the thing about it that makes no sense. Three hard facts with figures. Then the turn: none of that was a mistake, or the part everybody gets wrong. Name the thesis in one short phrase of 3 to 6 words and end on an open question.\n- Then 5 or 6 sections. Good ones: the need (who was outmatched, where, by what), the maker (a real life, one human detail), the problem nobody could solve, the choice and what it cost, the day it was used, the rival on the other side, the second life nobody planned.\n- The close (about 6 %): what became of the maker and the weapon, the thesis phrase one last time, a quiet last line.\n\nEach section opens on a scene or a person, not on a label, and ends on a turn. Keep the strongest surprise for the middle.\n\nEverything is real: real people, places, dates and numbers you are certain of; disputed figures are rounded and said with \"around\". Never invent a quote.\nNo sponsor read and no plug for anything.\n\nSECTIONS: each section has one heading line of its own before its first beat, '## <Title>': 2 to 4 words, title case, an image or a fact ('## Forged in Cleveland', '## The Bill Comes Due'). Never numbers, never 'Chapter', never 'Introduction' or 'Conclusion'. The opening has none.\nThis is the history of a weapon as a museum would tell it. Never instructions for making, converting or modifying one.",
+  "script": "Write the complete narration for this video from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nLENGTH: [INSERT TARGET LENGTH]. Reach it: tell every beat in full, with its people, places and figures.\n\nHOW IT SOUNDS\n- One man telling a story out loud, at about 175 words a minute. Full sentences that lead into each other, most of them 8 to 22 words; then, now and then, a very short one that lands. Never more than two fragments in a row.\n- Dry understatement. He lets a figure be funny or terrible by itself. He says \"you\" when he puts the listener in the place: \"Picture a platoon of thirty men...\"\n- Explain the engineering in plain words with an everyday comparison, then say what it meant for the man holding it.\n- Every paragraph has something concrete: a name, a place, a year, a calibre, a price, a weight, a number of men.\n- Paragraphs of 3 to 6 sentences. Each one answers something and opens the next thing.\n- The thesis phrase comes back at least twice after the opening, the last time in the final lines.\n\nNEVER\n- Never write or read out anything that belongs on the screen: no titles, card texts, captions, labels, lists of pictures or shots, no line in capitals, no \"Patent drawings. Parts lists.\" Never repeat a section's heading as a sentence.\n- No stage directions, speaker labels or bullet points. Never say \"in this video\".\n- No invented quotes or figures. Never instructions for making, converting or modifying a weapon.\n\nFORM: plain spoken text. A section's heading stands on its own line, '## <Title>' (2 to 4 words, as in the plan); the opening has none. Write dates and numbers the way a narrator reads them aloud."
+ },
+ "thumbnail": {
+  "brief": "In the copied look: A brisk narrated evidence file: mixed-grade archive footage, scans and museum macros on slow pushes, cut every ~2.5 s, punctuated by austere typewriter cards. Palette #8A2433, #BF0027, #D22D2D; two to four words of headline in the channel's title face; one clear subject; no logos, no channel names.",
+  "accent": "#8A2433",
+  "note": "Send Claude five thumbnails you like and ask it to rewrite this brief."
+ },
+ "tab": "production",
+ "draft": false,
+ "copied": {
+  "source": "youtube",
+  "url": "https://www.youtube.com/watch?v=C1_V-4I63f4",
+  "title": "The Soviets Didn't Build the Dragunov to Snipe — They Built It for Something Worse",
+  "created": 1797310506.4,
+  "depth": "standard",
+  "job": "1215-042835-a87d0c",
+  "shape": "footage_kit",
+  "engine": "kit",
+  "kit": "copy_gunmetal",
+  "fidelity": 3.0,
+  "fidelity_devices": 5.39,
+  "fidelity_note": "the finished sample beside the reference",
+  "remote": false,
+  "state": "ready",
+  "published": 1797311514.9,
+  "fidelity_sample": 3.0
+ },
+ "chapters": {
+  "pause_s": 1.0
+ },
+ "script_parts": true
+}
