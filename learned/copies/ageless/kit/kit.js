@@ -1,6 +1,6 @@
 /* copy_ageless — AGELESS (copied): red-and-black typewriter template cards for a voice-led listicle biography.
    Types: chapter_title · quote_card · keyword_caption · paper_grid_collage · timeline_bar · label_chip_split ·
-          wave_line_ground · blur_fill_band · bullet_list · red_number_tiles · numbered_tile_carousel
+          wave_line_ground · blur_fill_band · bullet_list · pill_list · red_number_tiles · numbered_tile_carousel
    Every text on screen comes from S fields; every property is a function of t. */
 const C = {
   ground: P.ground || '#0A0808', ink: P.ink || '#EDEBE9', red: P.accent || '#E02124', red2: P.accent2 || '#BF0026',
@@ -15,7 +15,7 @@ const F = {
 };
 const NOM = { chapter_title: 5.5, quote_card: 6.5, keyword_caption: 4.8, paper_grid_collage: 5.0, timeline_bar: 5.0,
   label_chip_split: 4.2, wave_line_ground: 4.5, blur_fill_band: 4.5, bullet_list: 5.0, red_number_tiles: 6.0,
-  numbered_tile_carousel: 8.2 };
+  numbered_tile_carousel: 8.2, pill_list: 8.0 };
 const K = Math.min(1, D / (NOM[S.type] || D));
 const B = s => s * K;
 const SM = p => { p = clamp(p); return p * p * (3 - 2 * p); };
@@ -140,7 +140,7 @@ function fChapter(t) {
     const a = B(0.12) + (parts.rank[i] / Math.max(1, n)) * B(0.82);
     s.style.opacity = seg(t, a, a + B(0.1));
   });
-  if (parts.num) parts.num.style.opacity = 0.25 * seg(t, B(0.3), B(0.9));
+  if (parts.num) parts.num.style.opacity = 0.85 * seg(t, B(0.3), B(0.9));
   parts.rule.style.transform = `scaleX(${eo3(seg(t, B(0.8), B(1.3)))})`;
   const gp = seg(t, B(1.3), B(1.6));
   parts.glint.style.transform = `translateX(${lerp(-240, 1380, gp)}px)`;
@@ -362,7 +362,12 @@ function chip(x, text) {
     background:rgba(0,0,0,.78);border:2px solid #D4D4D0;border-radius:6px;display:flex;align-items:center;justify-content:center`);
   const l = tx('div', `width:370px;text-align:center;font-family:${F.mono};font-weight:700;font-size:64px;line-height:1.16;
     color:#F4F4F2;text-transform:uppercase;letter-spacing:0.01em;overflow-wrap:break-word`, b, text);
-  shrink(l, 64, 30, 330);
+  let fs = shrink(l, 64, 30, 330);
+  // the longest word decides too: "WASHINGTON" and "ABSORPTION" were broken over two lines (2026-12-15)
+  const pr = el('span', `position:absolute;visibility:hidden;white-space:nowrap;font-family:${F.mono};font-weight:700;text-transform:uppercase;letter-spacing:0.01em`);
+  const wide = z => { pr.style.fontSize = z + 'px'; let m = 0; for (const w of str(text).split(/\s+/)) { pr.textContent = w; m = Math.max(m, pr.offsetWidth); } return m; };
+  while (fs > 26 && wide(fs) > 366) fs -= 2;
+  l.style.fontSize = fs + 'px'; pr.remove();
   return { b, l };
 }
 function bChips() {
@@ -478,6 +483,92 @@ function fBullets(t) {
   });
 }
 
+/* ── pill_list ─────────────────────────────────────────────────────────────────────────────────────────────────────
+   the boss's steps list (2026-12-15): black frame, glowing dark pills stacked in the centre — a red ring with the
+   two-digit number, a red icon, the step in white Oswald. Each pill opens on the second its step is spoken
+   (S.item_at, kits.py item_sync_types). The whole stack is one size, measured: a long step never wraps or is cut. */
+function bPills() {
+  document.body.style.background = '#000';
+  ground.style.background = '#000'; ground.style.backgroundImage = 'none';
+  const items = arr(S.items).slice(0, 6), n = Math.max(1, items.length);
+  const ic = Array.isArray(S.icon_paths) ? S.icon_paths : [];
+  const ph = n <= 3 ? 158 : n === 4 ? 144 : n === 5 ? 130 : 116, gap = Math.round(ph * 0.17);
+  const ring = ph - 28, ico = Math.round(ph * 0.42), tX = 14 + ring + 24 + Math.round(ico * 1.25) + 30;
+  const wrap = el('div', 'position:absolute;left:0;top:0;width:1920px;height:1080px');
+  parts.wrap = wrap; parts.pills = [];
+  // one font size for every pill, from the widest step (the room: 1600 px of the frame)
+  const probe = el('div', `position:absolute;left:-9999px;top:0;white-space:nowrap;font-family:${F.cond};font-weight:700`);
+  let fs = Math.round(ph * 0.43), wide = 0;
+  const widest = z => { probe.style.fontSize = z + 'px'; let m = 0; for (const s of items) { probe.textContent = s; m = Math.max(m, probe.offsetWidth); } return m; };
+  while ((wide = widest(fs)) > 1600 - tX - 70 && fs > 30) fs -= 2;
+  probe.remove();
+  const pw = Math.max(Math.round(ph * 6.3), tX + wide + 70), x0 = Math.round(960 - pw / 2);
+  const top = Math.round(540 - (n * ph + (n - 1) * gap) / 2);
+  const names = arr(S.icons);
+  items.forEach((s, i) => {
+    // the empty slot that waits for its step: the frame is never one lonely pill on black
+    const slot = el('div', `position:absolute;left:${x0}px;top:${top + i * (ph + gap)}px;width:${pw}px;height:${ph}px;border-radius:${ph / 2}px;
+      border:2px solid rgba(255,255,255,.26);background:rgba(255,255,255,.05)`, wrap);
+    tx('div', `position:absolute;left:12px;top:12px;width:${ring}px;height:${ring}px;border-radius:50%;border:${Math.round(ph * 0.045)}px solid rgba(255,42,54,.5);
+      display:flex;align-items:center;justify-content:center;font-family:${F.cond};font-weight:700;font-size:${Math.round(ph * 0.31)}px;line-height:1;color:rgba(255,255,255,.5)`, slot, String(i + 1).padStart(2, '0'));
+    const row = el('div', `position:absolute;left:${x0}px;top:${top + i * (ph + gap)}px;width:${pw}px;height:${ph}px`, wrap);
+    const halo = el('div', `position:absolute;left:${-ph * 0.75}px;top:${-ph * 0.75}px;width:${ph * 2.5}px;height:${ph * 2.5}px;
+      background:radial-gradient(circle,rgba(255,30,44,.42) 0%,rgba(255,30,44,.16) 34%,rgba(255,30,44,0) 68%)`, row);
+    const cap = el('div', `position:absolute;left:0;top:0;height:${ph}px;width:${pw}px;border-radius:${ph / 2}px;overflow:hidden;
+      border:2px solid rgba(255,255,255,.27);background:linear-gradient(180deg,#262626 0%,#131313 42%,#050505 100%)`, row);
+    const inner = el('div', `position:absolute;left:-2px;top:-2px;width:${pw}px;height:${ph}px`, cap);
+    el('div', `position:absolute;inset:0;background:linear-gradient(90deg,rgba(120,0,8,.5) 0%,rgba(60,0,4,.18) 16%,rgba(0,0,0,0) 34%)`, inner);
+    const shine = el('div', `position:absolute;top:0;width:${ph * 2.2}px;height:${ph}px;transform:skewX(-20deg);
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0))`, inner);
+    const r = ring / 2 - 6, C2 = 2 * Math.PI * r;
+    const rg = el('div', `position:absolute;left:14px;top:14px;width:${ring}px;height:${ring}px`, inner);
+    rg.innerHTML = `<svg width="${ring}" height="${ring}" viewBox="0 0 ${ring} ${ring}" style="overflow:visible;display:block">
+      <circle cx="${ring / 2}" cy="${ring / 2}" r="${r}" fill="#0B0B0B"/>
+      <circle class="arc" cx="${ring / 2}" cy="${ring / 2}" r="${r}" fill="none" stroke="#FF2A36" stroke-width="${Math.round(ph * 0.062)}"
+        stroke-dasharray="${C2}" stroke-dashoffset="${C2}" transform="rotate(-90 ${ring / 2} ${ring / 2})" style="filter:drop-shadow(0 0 9px rgba(255,42,54,.75))"/></svg>`;
+    const num = tx('div', `position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:${F.cond};
+      font-weight:700;font-size:${Math.round(ph * 0.31)}px;line-height:1;color:#FFF;text-shadow:0 0 10px rgba(255,255,255,.45)`, rg, String(i + 1).padStart(2, '0'));
+    const ib = el('div', `position:absolute;left:${14 + ring + 24}px;top:${(ph - ico) / 2}px;width:${Math.round(ico * 1.25)}px;height:${ico}px;
+      display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 9px rgba(255,42,54,.6))`, inner);
+    const p = ic[i];
+    if (p && p.d) ib.innerHTML = `<svg viewBox="${p.vb || '0 0 512 512'}" width="${Math.round(ico * 1.25)}" height="${ico}" style="display:block;overflow:visible"><path d="${p.d}" fill="#FF2A36"${/^(check|plus|xmark|minus)?$/.test(names[i] || '') ? ' stroke="#FF2A36" stroke-width="46" stroke-linejoin="round"' : ''}/></svg>`;
+    const T = tx('div', `position:absolute;left:${tX}px;top:0;height:${ph}px;line-height:${ph - 4}px;white-space:nowrap;font-family:${F.cond};
+      font-weight:700;font-size:${fs}px;color:#FFFFFF;text-shadow:0 0 12px rgba(255,255,255,.38),0 2px 3px rgba(0,0,0,.8)`, inner, s);
+    parts.pills.push({ row, slot, halo, cap, shine, rg, arc: rg.querySelector('.arc'), C2, num, ib, T });
+  });
+  // the seconds the pills open: on their words when heard, else evenly; never so late that the last is not read
+  const said = Array.isArray(S.item_at) && S.item_at.length >= n ? S.item_at.map(Number) : null;
+  const end = Math.max(0.6, D - 1.7), step = Math.min(0.95, (end - 0.25) / Math.max(1, n - 1));
+  let at = items.map((_, i) => said ? said[i] : 0.25 + i * step);
+  if (n > 1 && at[n - 1] > end) at = at.map(a => 0.1 + (a - at[0]) * (end - 0.1) / Math.max(0.1, at[n - 1] - at[0]));
+  parts.at = at; parts.ph = ph; parts.pw = pw;
+}
+function fPills(t) {
+  const { ph, pw, at } = parts;
+  parts.pills.forEach((o, i) => {
+    const a = at[i], u = t - a;
+    // there from the first frame: the timeline may bring the list early and hold that frame (3 s of black, 2026-12-15)
+    const gi = eo3(seg(t, 0, 0.45 + i * 0.07));
+    o.slot.style.opacity = lerp(0.8, 1, gi) * (1 - seg(u, 0.1, 0.5)); o.slot.style.transform = `translateX(${(1 - gi) * -30}px)`;
+    o.row.style.visibility = u < 0 ? 'hidden' : 'visible';
+    if (u < 0) return;
+    const pop = seg(u, 0, 0.3), open = eo5(seg(u, 0.14, 0.72));
+    o.cap.style.width = lerp(ph, pw, open) + 'px';
+    o.row.style.opacity = clamp(u / 0.12);
+    o.rg.style.transform = `scale(${lerp(0.4, 1, eback(pop))})`;
+    o.arc.setAttribute('stroke-dashoffset', String(o.C2 * (1 - eio3(seg(u, 0.04, 0.5)))));
+    const ip = seg(u, 0.3, 0.62);
+    o.ib.style.opacity = clamp(ip * 3); o.ib.style.transform = `scale(${lerp(0.2, 1, eback(ip))}) rotate(${(1 - eo3(ip)) * -35}deg)`;
+    const tp = eo3(seg(u, 0.36, 0.78));
+    o.T.style.opacity = tp; o.T.style.clipPath = `inset(-20px ${(1 - tp) * 100}% -20px 0)`;
+    o.shine.style.left = lerp(-ph * 2.6, pw + ph, seg(u, 0.5, 1.25)) + 'px';
+    // the newest pill burns brightest, then settles into a slow breath
+    const hot = 1 - eo3(seg(u, 0.25, 1.5)), br = 0.5 + 0.08 * Math.sin(t * 2.1 + i * 0.9);
+    o.halo.style.opacity = clamp(u / 0.18) * Math.min(1, br + hot * 0.5);
+    o.cap.style.boxShadow = hot > 0.01 ? `0 0 ${Math.round(34 * hot)}px rgba(255,42,54,${(0.5 * hot).toFixed(2)})` : 'none';
+  });
+}
+
 /* ── red_number_tiles ──────────────────────────────────────────────────────────────────────────────────────────── */
 function bTiles() {
   document.body.style.background = '#000';
@@ -585,12 +676,12 @@ function fCarousel(t) {
 }
 
 /* ── dispatch ──────────────────────────────────────────────────────────────────────────────────────────────────── */
-const DIP = { chapter_title: 1, quote_card: 1, red_number_tiles: 1, paper_grid_collage: 0, timeline_bar: 0 };
+const DIP = { chapter_title: 1, quote_card: 1, red_number_tiles: 1, pill_list: 1, paper_grid_collage: 0, timeline_bar: 0 };
 const TYPES = {
   chapter_title: [bChapter, fChapter], quote_card: [bQuote, fQuote], keyword_caption: [bKeyword, fKeyword],
   paper_grid_collage: [bCollage, fCollage], timeline_bar: [bTimeline, fTimeline], label_chip_split: [bChips, fChips],
   wave_line_ground: [bWave, fWave], blur_fill_band: [bBand, fBand], bullet_list: [bBullets, fBullets],
-  red_number_tiles: [bTiles, fTiles], numbered_tile_carousel: [bCarousel, fCarousel],
+  red_number_tiles: [bTiles, fTiles], pill_list: [bPills, fPills], numbered_tile_carousel: [bCarousel, fCarousel],
 };
 // The engine's own chapter card (cinema, look.cinema.chapter_cards; kit.json "types" has "chapter") arrives as
 // {type: "chapter", n, kicker, title}: the "## " heading of the script. "Number one: Eggs — Fresh From Her Own Hens"
@@ -599,7 +690,7 @@ const WORDNUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, 
   twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
 function asChapter() {
   let head = str(S.title).replace(/^#+\s*/, ''), num = '', sub = str(S.subtitle);
-  const m = head.match(/^(?:[A-Za-z]+\s+)?number\s+([A-Za-z]+|\d+)\s*[:.,\-–—]?\s*(.*)$/i);
+  const m = head.match(/^(?:rule|step|tip|(?:[A-Za-z]+\s+)?number)\s+([A-Za-z]+|\d+)\s*[:.,\-–—]?\s*(.*)$/i);
   if (m) { num = /^\d+$/.test(m[1]) ? m[1] : String(WORDNUM[m[1].toLowerCase()] || ''); head = m[2] || head; }
   if (!num) {
     const k = str(S.kicker).match(/(\d+)|\b([A-Za-z]+)\s*$/);
@@ -622,7 +713,7 @@ function frame(t) {
   const k = TYPES[S.type] || TYPES.chapter_title;
   k[1](t);
   let o = glitchFrame(t);
-  if (DIP[S.type]) o *= clamp(t / 0.33) * (1 - seg(t, OUT, D));
+  if (DIP[S.type]) o *= (S.type === 'pill_list' ? 1 : clamp(t / 0.33)) * (1 - seg(t, OUT, D));
   scene.style.opacity = o;
   if (DIP[S.type]) ground.style.opacity = clamp(t / 0.33) * (1 - seg(t, OUT, D));
 }

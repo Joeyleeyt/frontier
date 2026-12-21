@@ -1,0 +1,516 @@
+{
+ "name": "copy_throwback",
+ "js": "kit.js",
+ "label": "THROWBACK",
+ "fonts": [
+  [
+   "TW Type",
+   "SpecialElite.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "TW Cond",
+   "Oswald.ttf",
+   "200 700",
+   "normal"
+  ],
+  [
+   "TW Anton",
+   "Anton-Regular.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "TW Geo",
+   "Montserrat-ExtraBold.ttf",
+   "400 800",
+   "normal"
+  ],
+  [
+   "TW Serif",
+   "Lora.ttf",
+   "400 700",
+   "normal"
+  ],
+  [
+   "TW Script",
+   "Gelasio-SemiBoldItalic.ttf",
+   "700",
+   "italic"
+  ],
+  [
+   "TW Mono",
+   "CourierPrime.ttf",
+   "400",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#131313",
+  "ink": "#F4F2EE",
+  "accent": "#C8142F",
+  "accent2": "#841B33",
+  "accent3": "#F1EDE1",
+  "good": "#A9CBEA",
+  "bad": "#C8142F",
+  "muted": "#8E8A89"
+ },
+ "types": {
+  "chapter": 3.6,
+  "price_line": 4.4,
+  "stat_box": 4,
+  "graph_pair": 5.4,
+  "photo_caption": 4.4,
+  "split_list": 7,
+  "split_circles": 5,
+  "money_card": 4.4,
+  "callout_shot": 5.6,
+  "callout_item": 5.6,
+  "year_dial": 4.4,
+  "versus": 5.4,
+  "card_slide": 6,
+  "year_ruler": 5,
+  "cost_slip": 6,
+  "pointer_tag": 4,
+  "paper_label": 4,
+  "old_ad": 4.4
+ },
+ "min_s": {
+  "chapter": 2.4,
+  "price_line": 2.8,
+  "stat_box": 2.4,
+  "graph_pair": 3.6,
+  "photo_caption": 2.6,
+  "split_list": 4,
+  "split_circles": 3.2,
+  "money_card": 2.8,
+  "callout_shot": 3.6,
+  "callout_item": 3.6,
+  "year_dial": 2.8,
+  "versus": 3.4,
+  "card_slide": 3.8,
+  "year_ruler": 3.2,
+  "cost_slip": 3.8,
+  "pointer_tag": 2.4,
+  "paper_label": 2.4,
+  "old_ad": 2.4
+ },
+ "engine_chapters": [
+  "chapter"
+ ],
+ "item_sync_types": [
+  "graph_pair",
+  "split_list",
+  "split_circles",
+  "callout_shot",
+  "callout_item",
+  "versus",
+  "card_slide",
+  "cost_slip"
+ ],
+ "item_scene_types": [
+  "graph_pair",
+  "split_circles",
+  "versus",
+  "card_slide"
+ ],
+ "need_item_photos": {
+  "graph_pair": 2,
+  "split_circles": 2,
+  "versus": 2,
+  "card_slide": 2
+ },
+ "photo_types": [
+  "photo_caption",
+  "split_list",
+  "callout_shot",
+  "callout_item",
+  "year_ruler",
+  "cost_slip",
+  "old_ad"
+ ],
+ "need_photo": [
+  "photo_caption",
+  "callout_item",
+  "year_ruler",
+  "old_ad"
+ ],
+ "cutout_types": [
+  "callout_item",
+  "year_ruler"
+ ],
+ "point_types": [
+  "callout_item",
+  "pointer_tag"
+ ],
+ "photo_library": true,
+ "min_items": {
+  "graph_pair": 2,
+  "split_list": 2,
+  "split_circles": 2,
+  "callout_shot": 2,
+  "callout_item": 1,
+  "versus": 2,
+  "card_slide": 2,
+  "cost_slip": 2
+ },
+ "frame_types": [
+  "price_line",
+  "stat_box",
+  "year_dial",
+  "split_list",
+  "photo_caption",
+  "callout_shot",
+  "cost_slip",
+  "pointer_tag",
+  "paper_label"
+ ],
+ "grounds": {
+  "price_line": [
+   0,
+   1,
+   1
+  ],
+  "stat_box": [
+   0,
+   1,
+   1
+  ],
+  "year_dial": [
+   0,
+   1,
+   1
+  ],
+  "split_list": [
+   0,
+   1,
+   1
+  ],
+  "photo_caption": [
+   0,
+   1,
+   1
+  ],
+  "callout_shot": [
+   0,
+   1,
+   1
+  ],
+  "cost_slip": [
+   0,
+   1,
+   1
+  ],
+  "pointer_tag": [
+   0,
+   1,
+   1
+  ],
+  "paper_label": [
+   0,
+   1,
+   1
+  ]
+ },
+ "sounds": {
+  "chapter": [
+   [
+    0,
+    "whoosh",
+    -13
+   ],
+   [
+    0.15,
+    "typekey",
+    -14
+   ],
+   [
+    0.35,
+    "typekey",
+    -15
+   ],
+   [
+    0.55,
+    "click",
+    -14
+   ]
+  ],
+  "price_line": [
+   [
+    0.05,
+    "click",
+    -15
+   ],
+   [
+    0.25,
+    "click",
+    -16
+   ],
+   [
+    0.45,
+    "click",
+    -16
+   ],
+   [
+    0.65,
+    "click",
+    -16
+   ],
+   [
+    0.95,
+    "typekey",
+    -13
+   ]
+  ],
+  "stat_box": [
+   [
+    0.05,
+    "whoosh",
+    -17
+   ],
+   [
+    0.45,
+    "click",
+    -14
+   ]
+  ],
+  "graph_pair": [
+   [
+    0.05,
+    "paper",
+    -14
+   ]
+  ],
+  "photo_caption": [
+   [
+    0,
+    "shutter",
+    -14
+   ],
+   [
+    0.35,
+    "typekey",
+    -16
+   ],
+   [
+    0.6,
+    "typekey",
+    -16
+   ]
+  ],
+  "split_list": [
+   [
+    0,
+    "whoosh",
+    -15
+   ]
+  ],
+  "split_circles": [
+   [
+    0.15,
+    "pop",
+    -14
+   ]
+  ],
+  "money_card": [
+   [
+    0.12,
+    "paper",
+    -14
+   ],
+   [
+    0.3,
+    "paper",
+    -15
+   ],
+   [
+    0.5,
+    "cash",
+    -13
+   ]
+  ],
+  "callout_shot": [
+   [
+    0,
+    "whoosh",
+    -15
+   ]
+  ],
+  "callout_item": [
+   [
+    0,
+    "whoosh",
+    -14
+   ]
+  ],
+  "year_dial": [
+   [
+    0.15,
+    "riser",
+    -20
+   ],
+   [
+    1.5,
+    "click",
+    -12
+   ]
+  ],
+  "versus": [
+   [
+    0.05,
+    "whoosh",
+    -15
+   ]
+  ],
+  "card_slide": [
+   [
+    0,
+    "whoosh",
+    -15
+   ]
+  ],
+  "year_ruler": [
+   [
+    0.05,
+    "whoosh",
+    -16
+   ],
+   [
+    0.95,
+    "pop",
+    -13
+   ],
+   [
+    1.1,
+    "paper",
+    -15
+   ]
+  ],
+  "cost_slip": [
+   [
+    0,
+    "paper",
+    -13
+   ]
+  ],
+  "pointer_tag": [
+   [
+    0.1,
+    "pop",
+    -14
+   ],
+   [
+    0.6,
+    "click",
+    -15
+   ]
+  ],
+  "paper_label": [
+   [
+    0.1,
+    "paper",
+    -14
+   ],
+   [
+    0.4,
+    "typekey",
+    -15
+   ]
+  ],
+  "old_ad": [
+   [
+    0,
+    "paper",
+    -12
+   ]
+  ]
+ },
+ "item_sounds": {
+  "graph_pair": [
+   [
+    0,
+    "paper",
+    -15
+   ]
+  ],
+  "split_list": [
+   [
+    0,
+    "click",
+    -17
+   ]
+  ],
+  "split_circles": [
+   [
+    0,
+    "pop",
+    -15
+   ]
+  ],
+  "callout_shot": [
+   [
+    0,
+    "click",
+    -15
+   ]
+  ],
+  "callout_item": [
+   [
+    0,
+    "pop",
+    -14
+   ]
+  ],
+  "versus": [
+   [
+    0,
+    "whoosh",
+    -18
+   ]
+  ],
+  "card_slide": [
+   [
+    -0.4,
+    "whoosh",
+    -16
+   ]
+  ],
+  "cost_slip": [
+   [
+    0,
+    "typekey",
+    -15
+   ]
+  ]
+ },
+ "truth_fields": {},
+ "blank_fields": {},
+ "checks": {
+  "year": "year_ruler",
+  "limit": {
+   "price_line": 7,
+   "stat_box": 8,
+   "graph_pair": 5,
+   "photo_caption": 7,
+   "split_list": 5,
+   "split_circles": 3,
+   "money_card": 4,
+   "callout_shot": 4,
+   "callout_item": 5,
+   "year_dial": 3,
+   "versus": 3,
+   "card_slide": 5,
+   "year_ruler": 5,
+   "cost_slip": 7,
+   "pointer_tag": 4,
+   "paper_label": 6,
+   "old_ad": 5
+  }
+ },
+ "learned": true,
+ "prompt": "- graphic — a THROWBACK scene: an old catalogue of ways to live cheap — big worn typewriter prices over dim pictures, graph paper with dashed red frames, a ruler of years with the thing itself standing on it, parts named on a cut-out, a cream slip that adds up what it cost. All text in the narration's language. One of:\n  {\"tool\":\"graphic\",\"cue\":1,\"words\":\"...\",\"type\":\"price_line\",\"value\":\"$900\",\"tail\":\"Sloop.\"}\n  {\"tool\":\"graphic\",\"cue\":4,\"words\":\"...\",\"type\":\"stat_box\",\"value\":\"$3,000\",\"label\":\"per month\"}\n  {\"tool\":\"graphic\",\"cue\":6,\"words\":\"...\",\"type\":\"year_dial\",\"year\":\"1987\",\"label\":\"Tucson, Arizona\"}\n  {\"tool\":\"graphic\",\"cue\":8,\"words\":\"...\",\"type\":\"year_ruler\",\"year\":\"1982\",\"label\":\"Winnebago Class C\",\"subject\":\"a 1982 Winnebago Class C motorhome, side view\",\"query\":\"1982 Winnebago motorhome side view\"}\n  {\"tool\":\"graphic\",\"cue\":11,\"words\":\"...\",\"type\":\"versus\",\"items\":[{\"text\":\"1980s repairable part\",\"subject\":\"a carburetor on a workbench\",\"query\":\"carburetor repair workbench\"},{\"text\":\"Today sealed module\",\"subject\":\"a sealed electronic car module\",\"query\":\"car engine control module\"}]}\n  {\"tool\":\"graphic\",\"cue\":14,\"words\":\"...\",\"type\":\"split_list\",\"title\":\"Registration categories\",\"items\":[\"Registered as a vessel\",\"Classified as a raft\",\"Registered as a trailer\"],\"subject\":\"a houseboat at a dock\",\"query\":\"old houseboat dock photograph\"}\n  {\"tool\":\"graphic\",\"cue\":17,\"words\":\"...\",\"type\":\"graph_pair\",\"items\":[{\"text\":\"The marina office\",\"subject\":\"...\",\"query\":\"...\"},{\"text\":\"The owner\",\"subject\":\"...\",\"query\":\"...\"}]}\n  {\"tool\":\"graphic\",\"cue\":20,\"words\":\"...\",\"type\":\"callout_item\",\"items\":[\"Porthole\",\"Side mural\"],\"subject\":\"a 1970s custom van, side view\",\"query\":\"1970s custom van mural side view\"}\n  {\"tool\":\"graphic\",\"cue\":23,\"words\":\"...\",\"type\":\"callout_shot\",\"items\":[\"Conduit bent into arches\",\"Canvas stretched overhead\",\"A market tent trick\"],\"subject\":\"a canvas canopy on a small boat\",\"query\":\"canvas canopy jon boat\"}\n  {\"tool\":\"graphic\",\"cue\":26,\"words\":\"...\",\"type\":\"cost_slip\",\"items\":[{\"label\":\"Van\",\"show\":\"$600\"},{\"label\":\"Foam, bed, vent\",\"show\":\"$450\"}],\"total_label\":\"Just over\",\"total\":\"$1,000\",\"subject\":\"...\",\"query\":\"...\"}\n  {\"tool\":\"graphic\",\"cue\":29,\"words\":\"...\",\"type\":\"money_card\",\"value\":\"$450\",\"label\":\"Jon boat purchase\"}\n  {\"tool\":\"graphic\",\"cue\":32,\"words\":\"...\",\"type\":\"photo_caption\",\"label\":\"Built-in sleeping space\",\"subject\":\"inside an enclosed lifeboat\",\"query\":\"enclosed lifeboat interior\"}\n  {\"tool\":\"graphic\",\"cue\":35,\"words\":\"...\",\"type\":\"old_ad\",\"subject\":\"a 1970s Winnebago brochure\",\"query\":\"Winnebago brochure 1973 advertisement\"}\n  {\"tool\":\"graphic\",\"cue\":38,\"words\":\"...\",\"type\":\"card_slide\",\"items\":[{\"text\":\"On the route\",\"subject\":\"a school bus in the 1980s\",\"query\":\"1980s school bus photograph\"},{\"text\":\"At the auction\",\"subject\":\"retired school buses in a row\",\"query\":\"retired school buses lot\"}]}\n  {\"tool\":\"graphic\",\"cue\":41,\"words\":\"...\",\"type\":\"split_circles\",\"items\":[{\"text\":\"On the water\",\"subject\":\"...\",\"query\":\"...\"},{\"text\":\"On the hill\",\"subject\":\"...\",\"query\":\"...\"}]}\n  {\"tool\":\"graphic\",\"cue\":44,\"words\":\"...\",\"type\":\"pointer_tag\",\"label\":\"Berth 14\"}\n  {\"tool\":\"graphic\",\"cue\":47,\"words\":\"...\",\"type\":\"paper_label\",\"label\":\"Bus class\",\"pos\":\"bottom\"}\nRules: the ENGINE puts the countdown card (the hollow number, \"Number Fourteen\", the item) on every \"## \" item — never plan type \"chapter\" yourself.\nWHAT EACH ONE IS FOR\nprice_line: a price or a span that opens a story (\"$900 / Sloop.\", \"10 to 12 / years\"): value = the figure, tail = one or two words. stat_box: the figure it is compared with (the rent, the fee, the size), label = its unit. money_card: what somebody paid for the thing itself; label 2 to 4 words.\ncost_slip: EVERY time the narration adds a build up: 2 to 4 rows with the sums it says, and the total exactly as said. Never a row nobody says.\nyear_dial: the first date of the film or a jump back in time. year_ruler: the model year of the thing this item is about, said in that very sentence; label = its name, subject and query = that model seen from the side.\ncallout_item: 1 to 4 parts of one vehicle, boat or hut the narration points out, each 1 to 3 words and visible from outside; subject and query = the whole thing from the side. callout_shot: 2 or 3 tricks of a build, 2 to 4 words each, over a picture of it.\nsplit_list: 2 to 5 short items named in a row (categories, what you need, whom to call) beside a photo; title 1 to 3 words.\nversus: then against now, owner against tenant: two things of the same kind, each with its picture, label at most 24 characters. split_circles: two places or two people set side by side. graph_pair: two pictures of one story (the office and the owner, before and after). card_slide: the same thing in two or three stages.\nphoto_caption: one telling picture with a title of 2 to 5 words. old_ad: a real brochure, catalogue page or advert of the product, when one can be found. pointer_tag: one thing to find in a wide view of the place. paper_label: 1 to 3 words naming what the picture is proof of.\nRHYTHM: inside an item: the countdown card, two or three shots of the thing, ONE of price_line, year_ruler or callout_item, footage, then the owner's story with ONE of cost_slip, money_card or graph_pair, footage, and the rule that makes it legal with a split_list or a label. About two graphics a minute, 6 s of footage between two, never the same type twice in a row and never the same two cards in two items running; a ten-minute film uses at least ten different types.\nEvery photo asked for names the exact thing and model. Fact rule: a card never adds a figure, a year, a name or a law the narration does not give there.",
+ "libs": [
+  "lib/cash.js"
+ ]
+}

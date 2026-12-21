@@ -1032,6 +1032,20 @@ def _bal_ai33(env):
                 "Under 50,000 credits — about 40 minutes of narration." if low else "")
 
 
+def _bal_ai84(env):
+    import ai84
+    d = ai84.credits(env["AI84_API_KEY"], timeout=_ROW_TIMEOUT)
+    cr = float(d["credits"])
+    low = cr < 50000
+    why = "Under 50,000 credits — about 45 minutes of narration." if low else ""
+    if d.get("hasPaid") is False:
+        low, why = True, "No paid credits on this account — ai84's API only works with paid ones."
+    elif float(d.get("nextExpiryCredits") or 0) > 0 and d.get("nextExpiryAt"):
+        why = (why + " " if why else "") + f"{_short(float(d['nextExpiryCredits']))} credits expire on {str(d['nextExpiryAt'])[:10]}."
+    return _row("ai84", "ai84", "empty" if cr <= 0 else "low" if low else "ok", cr, "credits", f"{_short(cr)} cr",
+                f"≈ {cr / 1035:,.0f} min of narration at about 1,035 credits a minute", "https://ai84.pro/pricing", why)
+
+
 def _bal_runpod(env):
     r = _http().post("https://api.runpod.io/graphql",
                      headers={"Authorization": f"Bearer {env['RUNPOD_API_KEY']}", "Content-Type": "application/json",
@@ -1366,6 +1380,7 @@ _PROVIDERS = [
     ("kie", "kie.ai", ("KIE_API_KEY",), _bal_kie, "https://kie.ai"),
     ("algrow", "Algrow", ("ALGROW_API_KEY",), _bal_algrow, "https://go.algrow.online/tool"),
     ("ai33", "ai33", ("AI33_API_KEY",), _bal_ai33, "https://ai33.pro"),
+    ("ai84", "ai84", ("AI84_API_KEY",), _bal_ai84, "https://ai84.pro/pricing"),
     ("elevenlabs", "ElevenLabs", ("ELEVENLABS_API_KEY",), _bal_elevenlabs, "https://elevenlabs.io/app/subscription"),
     ("openlux", "OpenLux", ("OPENLUX_API_KEY",), _bal_openlux, "https://openlux.ai"),
     ("runpod", "RunPod", ("RUNPOD_API_KEY",), _bal_runpod, "https://www.runpod.io/console/user/billing"),
@@ -3083,6 +3098,7 @@ _FIELD_GROUPS = [
                            ("openrouter", "ElevenLabs v4 via OpenRouter", "OPENROUTER_API_KEY"),
                            ("algrow", "Algrow", "ALGROW_API_KEY"), ("wavespeed", "WaveSpeed", "WAVESPEED_API_KEY"),
                            ("ai33", "ai33", "AI33_API_KEY"),
+                           ("ai84", "ai84 — every channel with an ElevenLabs voice", "AI84_API_KEY"),
                            ("custom", "Your own voice API (set up below)", ""),
                            ("local", "Local voice — free, on this computer (no key)", "")]),
          "help": "Used when the channel's voice does not name a service. “Your own” and “Local voice” read every "
@@ -3108,6 +3124,7 @@ _FIELD_GROUPS = [
                            ("elevenlabs", "ElevenLabs (direct)", "ELEVENLABS_API_KEY"),
                            ("openrouter", "ElevenLabs v4 via OpenRouter", "OPENROUTER_API_KEY"),
                            ("algrow", "Algrow", "ALGROW_API_KEY"), ("ai33", "ai33", "AI33_API_KEY"),
+                           ("ai84", "ai84", "AI84_API_KEY"),
                            ("wavespeed", "WaveSpeed", "WAVESPEED_API_KEY"),
                            ("custom", "Your own voice API", ""),
                            ("local", "Local voice (free, on this computer)", ""),
@@ -3143,6 +3160,10 @@ _FIELD_GROUPS = [
          "options": _opts([("eleven_v4", "Eleven v4"), ("eleven_v3", "Eleven v3"),
                            ("eleven_multilingual_v2", "Multilingual v2")]), "custom": True,
          "help": "Only with ELEVENLABS_API_KEY."},
+        {"env": "AI84_MODEL", "label": "ai84 voice model", "kind": "select", "default": "eleven_v4",
+         "options": _opts([("eleven_v4", "Eleven v4"), ("eleven_v4_turbo", "Eleven v4 Turbo"), ("eleven_v3", "Eleven v3"),
+                           ("eleven_multilingual_v2", "Multilingual v2")]),
+         "help": "Only with AI84_API_KEY. Every model costs the same credits. A channel's own voice.ai84_model wins."},
         {"env": "ALGROW_TTS_MODEL", "label": "Algrow voice model", "kind": "select", "default": "eleven_v3",
          "options": _opts([("eleven_v3", "Eleven v3"), ("eleven_multilingual_v2", "Multilingual v2")]),
          "custom": True, "help": "A channel's own voice.model wins."},
@@ -3411,6 +3432,8 @@ _KEYS = [
     ("KIE_API_KEY", "kie.ai", "Renders the AI presenter (with WaveSpeed); backup pictures",
      "https://kie.ai", "kie"),
     ("AI33_API_KEY", "ai33", "Voices, if you use ai33", "https://ai33.pro", "ai33"),
+    ("AI84_API_KEY", "ai84", "ElevenLabs voices (v4, v3) paid in ai84 credits — then pick ai84 under Voice → Voice service",
+     "https://ai84.pro/app/api-document", "ai84"),
     ("PIXABAY_API_KEY", "Pixabay", "Stock footage and photos — free (Pexels gives out no new keys)",
      "https://pixabay.com/api/docs/", "pixabay"),
     ("PEXELS_API_KEY", "Pexels", "Stock footage — free (only if you already have a key: new ones are paused)",

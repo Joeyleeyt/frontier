@@ -1,0 +1,247 @@
+{
+ "name": "hometown",
+ "order": 201,
+ "label": "HOMETOWN — local history countdown",
+ "description": "A countdown of one state's or town's own things — foods, companies, places, sayings, rules — told by a warm, dry local narrator. Real photographs and film of the exact dish, shop, street and product, a cut every four seconds; big cream numbers over the item itself, dark county maps with pinned towns, timelines of taped old photographs, boxes and arrows on graph paper, one line worth remembering. One rust accent, no captions, no presenter.",
+ "tagline": "A state's own foods, places and lost companies, counted down",
+ "points": [
+  "Big countdown number over the real thing",
+  "Dark county maps with pinned towns",
+  "Timelines of taped, torn old photos",
+  "Graph-paper steps, typed records, side lists",
+  "Whip-zoom and light-leak cuts, rust on navy"
+ ],
+ "script_craft": "story",
+ "cost": "about $0.15 a minute (the voice, footage watching); its graphics are drawn on the server",
+ "render_x": 3,
+ "language": "English",
+ "voice": {
+  "provider": "ai33",
+  "engine": "elevenlabs",
+  "model": "eleven_multilingual_v2",
+  "chunk_chars": 900,
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "voice_name": "Chris - Charming, Down-to-Earth",
+  "wavespeed_voice": "Chris",
+  "gender": "male",
+  "note": "Chris: a friendly, plain American voice, the nearest to a neighbour telling it. The reference reads 172 words a minute. Pick any other voice in the Voice step.",
+  "target_wpm": 172,
+  "speed": 1
+ },
+ "features": {
+  "offered": [
+   "ai_images",
+   "motion",
+   "sound",
+   "stock",
+   "youtube"
+  ],
+  "on": [
+   "motion",
+   "sound",
+   "youtube",
+   "stock"
+  ],
+  "prefer": "youtube"
+ },
+ "look": {
+  "title_font": "'Anton', sans-serif",
+  "title_weight": "400",
+  "accent": [
+   "#B24A2B",
+   "#D9774F",
+   "#F0BFA0",
+   "#535C6D",
+   "#ECE4D9"
+  ],
+  "warn": "#B24A2B",
+  "good": "#535C6D",
+  "skins": [
+   "paper"
+  ],
+  "caption_accent": "&H2B4AB2&",
+  "captions": {
+   "off": true,
+   "font": "Inter SemiBold",
+   "size": 46,
+   "upper": false,
+   "karaoke": false,
+   "outline": 0.5,
+   "shadow": 0.5,
+   "line_chars": 44
+  },
+  "footage_grade": "eq=contrast=1.03:saturation=1.05",
+  "dust": false,
+  "vignette": false,
+  "leak": true,
+  "encode": {
+   "preset": "medium",
+   "tune": "film",
+   "crf": 19
+  },
+  "labels": {
+   "mode": "popup",
+   "skin": "tags",
+   "per_min": 2.2,
+   "only": [
+    "place",
+    "number",
+    "date",
+    "name",
+    "phrase"
+   ],
+   "colour": "#ECE4D9",
+   "rule": "#B24A2B",
+   "box": "#ECE4D9",
+   "box_text": "#17181B",
+   "prefer": [
+    "place",
+    "number"
+   ],
+   "kinds": {
+    "number": {
+     "sub": "under"
+    },
+    "date": {
+     "sub": "under"
+    }
+   }
+  },
+  "cinema": {
+   "chapter_cards": true,
+   "title_card": false,
+   "year_cards": false,
+   "labels": false,
+   "dust_on_archive": false,
+   "framed_every": 0,
+   "tv_every": 0,
+   "pop_every": 9999,
+   "chapter_items": "number",
+   "chapter_count": "down",
+   "chapter_word": "Number",
+   "chapter_layout": "countdown",
+   "chapter_hold_s": 3.5,
+   "chapter_leak": false,
+   "chapter_photo": true,
+   "pause_s": 0.6
+  },
+  "sound": {
+   "sfx_db": -12,
+   "music_rel_db": -8,
+   "duck_db": -4,
+   "moods": true,
+   "epidemic": {
+    "music": {
+     "curious": "warm acoustic guitar documentary underscore",
+     "hopeful": "gentle folk americana instrumental",
+     "tension": "sparse acoustic mystery underscore"
+    },
+    "sfx_flavor": "soft_whoosh; pop; paper_rustle; film_burn; click",
+    "avoid": [
+     "vocals",
+     "christmas"
+    ]
+   }
+  },
+  "graphics": "kit",
+  "kit": "copy_hometown",
+  "director": true,
+  "footage_taste": "The real thing the sentence names, sharp and close: the dish on its plate, the shop front, the sign, the product, the street, the town from a drone; old photographs, postcards, adverts and film for the past. Natural colour, daylight. Pictures of another shape stand whole over a blurred copy of themselves. Never another channel's graphics, logos, watermarks or burned-in captions, never a presenter talking to the camera, never a drawing or an AI picture where a real one exists.",
+  "youtube": {
+   "hook_s": 60,
+   "hook_window_s": 10,
+   "window_s": 20,
+   "candidates": 5,
+   "repeat": false,
+   "sources": [
+    "youtube",
+    "archive"
+   ],
+   "fit": "pillar",
+   "watcher": "gemini",
+   "skip_words": [
+    "reaction",
+    "reacts",
+    "mukbang",
+    "asmr",
+    "gameplay",
+    "podcast",
+    "AI generated",
+    "tier list",
+    "minecraft",
+    "roblox",
+    "cartoon",
+    "shorts compilation",
+    "unboxing",
+    "giveaway",
+    "karaoke",
+    "slideshow",
+    "top 10",
+    "ranked"
+   ],
+   "judge_rule": "THE REAL THING THE SENTENCE NAMES. Good: the exact dish being made, served or cut open; the exact restaurant, shop, factory, sign, street, town or landscape; the real product and its packaging; local news film, home movies, old adverts and archive film of the place in its years; drone film of the right town. A sentence about a place takes that place, never another town standing in for it. \"replace\": a presenter or vlogger talking to the camera, a reviewer's face or eating face, another channel's title cards, countdown numbers, captions or big text, a cartoon, a video game, a slideshow with effects, an AI-made clip, a different dish or a different brand than the one named, and any person the sentence does not name or describe."
+  },
+  "options_note": "HOMETOWN (2026-12-16): built from the study of one local-history channel: its countdown card, maps, taped timelines, graph-paper steps, tags and cuts. Its look, never its name, words or footage.",
+  "photofx": {
+   "draw_objects": false
+  },
+  "gapfill": {
+   "photos": true,
+   "photos_max": 90,
+   "photos_per_subject": 8,
+   "library": true,
+   "time_s": 1200,
+   "note": "Where the film runs out the gap gets a real, checked photograph of the thing the sentence names. The reference is about a third photographs on slow pushes.",
+   "maps": false
+  },
+  "real_stills": {
+   "between_film": false,
+   "rule": "Real photographs, postcards, adverts and documents of exactly what the sentence names: the dish itself, the real shop, sign, factory, product, street or person. A picture belongs to the story's time: an old date takes an old photograph, today takes a modern one. Never a drawing, an AI picture, a menu screenshot, a map, a meme, a collage, a picture with a watermark or big text over it, a different dish or brand, or a different town. A person is taken only when the picture's own title or caption names them."
+  }
+ },
+ "pacing": {
+  "wpm": 172,
+  "cut_s": 4,
+  "punch": false,
+  "white_fade": 0,
+  "cold_open_s": 0,
+  "graphic_dur_s": 7,
+  "graphic_max_s": 16,
+  "graphic_every_min": 1.6,
+  "graphic_ratio": 0.26,
+  "scene_share_hook": 0.22,
+  "scene_share_body": 0.34,
+  "hook_s": 60,
+  "reframe_s": 4.2,
+  "body_notes": "The channel's edit, measured: real pictures carry it, a cut every 4 seconds; graphics stand 7 to 12 seconds each because they build piece by piece on the words. Inside each item: the countdown card (the engine's), two or three shots of the thing itself, then ONE board — a state_map when a town or county is named, a taped_timeline when the paragraph walks through dates, a paper_flow for an origin or a cause, a side_list for what goes in it, a bar_compare for two figures — then footage, then the line worth keeping as a quote_card in about every second item. Text labels over the footage: the place (\"text\": the shop, street or town; \"sub\": the town or state) the first time the picture shows it, and a figure or a year (\"text\": \"1926\", \"sub\": \"the inn opens\") when the sentence turns on it — about two a minute, every one with a \"sub\".",
+  "hook_notes": "The opening is nearly all real footage of the first surprise: no board in the first 20 seconds. One \"number\" label on the line that announces the list (\"text\": \"15 foods\", \"sub\": \"normal in Ohio, almost nowhere else\"). At most one quote_card or state_map before the first item."
+ },
+ "stock_queries": [],
+ "script_parts": true,
+ "chapters": {
+  "pause_s": 0.6
+ },
+ "prompts": {
+  "outline": "You are the head writer of a local-history channel. The narrator grew up around here: warm, plain-spoken, dry, proud of the place and honest about it. He tells one listener about the things a state, a region or a town has that nobody else does, and where each one really came from.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nThe narration runs at about 172 words a minute. Plan the whole video for LENGTH as numbered beats (BEAT 1, BEAT 2, ...), each with its word count; together they reach the full LENGTH. Write what the narrator TELLS, never what is on screen.\n\nTHE SHAPE\n- The opening (about 5 %, no heading): walk the listener straight into one small scene where the name of a thing is a lie or a surprise (\"ask for it at the counter and what comes back is...\"). Say why everybody here finds it normal. Then say what the list is in one sentence, tease three of its items by their oddest fact without naming them, and the number-one item last.\n- The items (about 88 %), counting down to number one. Each has four moves: what outsiders think it is, against what it is here; where it was born — the town, the person, the year; the turn — the part that is disputed, forgotten or goes against the local legend; and a last line that sums it up in three quick things and names it again (\"One family since 1912, and a stick of smoked beef that took the village's name with it. That's Trail bologna.\").\n- Number one takes a third longer than the others and answers the opening's tease.\n- The close (about 5 %): one thought about what these things say about the place, a question to the listener about the one they grew up with, and a last dry line that calls back to the opening scene.\n\nFACTS. Everything is real: real towns, shops, people, years and figures you are certain of. Where the origin is argued, say so and give both sides. Round what is disputed and say \"around\". Never invent a quote, a name, an address or a price. Choose items that really belong to this place and that were filmed or photographed.\nNo sponsor read and no plug for anything.\n\nNUMBERED ITEMS (the channel's countdown cards depend on this):\n- A list video counts DOWN: the first item is the highest number, the last one is number one.\n- Each item is its own chapter: a heading line '## <Item>' (1 to 4 words, the item's plain name, no number, no tagline — '## Sauerkraut Balls'), and its narration starts with the number and the name as two short spoken sentences: 'Number fourteen. Sauerkraut balls.'\n- The opening comes before the first heading and has no heading. Nothing else ever starts with the word 'Number'.\n- When the title is no list (one company, one town, one disaster), write four to seven chapters with plain headings and no numbers.",
+  "script": "Write the complete narration for this video from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nLENGTH: [INSERT TARGET LENGTH]. Reach it: tell every beat in full.\n\nHOW IT SOUNDS\n- A neighbour telling it across the counter, about 172 words a minute. Sentences of 8 to 22 words, most around 14, with a short one now and then that lands: \"Just one is made in Trail.\"\n- He says \"you\": \"Walk up to the counter and ask for it.\" He is dry, never excited; no \"amazing\", no \"incredible\", no exclamation marks.\n- Every sentence has something a camera can show: a dish, a shop, a street, a sign, a town, a year, a person, a price.\n- Say places with their town and, the first time, their county or where they lie: \"in Holmes County, in the middle of Amish country\".\n- Give dates in the order they happened when an item has a history: the founding, the change of hands, today.\n- Small turns carry him on: \"Now for the part they don't love to hear.\" \"So why call it chicken?\" \"Here's where it gets messy.\" A different one each time, never the same turn twice.\n- Each item ends on its three-part summary and its name.\n\nNEVER\n- No stage directions, card texts, captions or lists. Never \"in this video\", never \"let's dive in\", never \"stay tuned\".\n- No invented quotes, names, prices or figures. Say \"as the story goes\" for a legend.\n- Never copy another channel's sentences.\n\nFORM: plain spoken text. Write dates and numbers the way a narrator reads them aloud.\n\nNUMBERED ITEMS (the channel's countdown cards depend on this):\n- A list video counts DOWN: the first item is the highest number, the last one is number one.\n- Each item is its own chapter: a heading line '## <Item>' (1 to 4 words, the item's plain name, no number, no tagline — '## Sauerkraut Balls'), and its narration starts with the number and the name as two short spoken sentences: 'Number fourteen. Sauerkraut balls.'\n- The opening comes before the first heading and has no heading. Nothing else ever starts with the word 'Number'.\n- When the title is no list (one company, one town, one disaster), write four to seven chapters with plain headings and no numbers."
+ },
+ "thumbnail": {
+  "brief": "One real, close, appetising or striking photograph of the strangest item, filling the right two thirds, natural bright colour. Left or bottom: two to four words in heavy condensed capitals (Anton), cream or white with a hard black shadow, one word or the state's name on a deep red or rust bar. A small outline of the state or a red arrow at most. No faces unless the video is about a person, no logos, no channel names.",
+  "accent": "#B24A2B",
+  "note": "Send Claude five thumbnails you like and ask it to rewrite this brief."
+ },
+ "tab": "production",
+ "draft": false,
+ "copied": {
+  "source": "youtube",
+  "url": "https://www.youtube.com/watch?v=68nZOAMjnZo",
+  "title": "15 Foods That Are Normal in Ohio But Nowhere Else",
+  "created": 1797430929,
+  "depth": "hand-built from frames",
+  "shape": "footage_kit",
+  "engine": "kit",
+  "kit": "copy_hometown",
+  "remote": false,
+  "state": "ready"
+ }
+}

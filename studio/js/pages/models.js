@@ -38,7 +38,7 @@ const NEEDS_ANY = {
   avatar: ['WAVESPEED_API_KEY', 'KIE_API_KEY'],
   youtube: ['GEMINI_API_KEY', 'OPENLUX_API_KEY', 'ALGROW_API_KEY', 'WAVESPEED_API_KEY', 'KIE_API_KEY'],
 };
-const BASE_NEEDS = { claude: ['ANTHROPIC_API_KEY', 'KIE_API_KEY'], voice: ['ALGROW_API_KEY', 'WAVESPEED_API_KEY', 'AI33_API_KEY', 'OPENROUTER_API_KEY'] };
+const BASE_NEEDS = { claude: ['ANTHROPIC_API_KEY', 'KIE_API_KEY'], voice: ['ALGROW_API_KEY', 'WAVESPEED_API_KEY', 'AI33_API_KEY', 'AI84_API_KEY', 'OPENROUTER_API_KEY'] };
 const BASE_LABEL = { claude: 'Scripts (Claude)', voice: 'Narration' };
 // README.md "Before you start: your API keys" — what its table calls each key
 const KEY_TAG = {
@@ -50,7 +50,7 @@ const KEY_GROUPS = [
   { id: 'presenter', label: 'Presenter fallback & photo effects', keys: ['WAVESPEED_API_KEY', 'KIE_API_KEY'] },
   // NexLev's MCP: the alternative to Algrow for YouTube data (Robin 10-22) — the Connect row, then its API key
   { id: 'ytdata', label: 'YouTube data', keys: ['NEXLEV_API_KEY'] },
-  { id: 'more', label: 'More services', keys: ['OPENLUX_API_KEY', 'AI33_API_KEY', 'PEXELS_API_KEY', 'OPENVERSE_CLIENT_ID', 'OPENVERSE_CLIENT_SECRET', 'BRAVE_API_KEY', 'SIRAY_API_KEY', 'ANTHROPIC_API_KEY'] },
+  { id: 'more', label: 'More services', keys: ['OPENLUX_API_KEY', 'AI84_API_KEY', 'AI33_API_KEY', 'PEXELS_API_KEY', 'OPENVERSE_CLIENT_ID', 'OPENVERSE_CLIENT_SECRET', 'BRAVE_API_KEY', 'SIRAY_API_KEY', 'ANTHROPIC_API_KEY'] },
   { id: 'farm', label: 'Cloud render', keys: ['RUNPOD_API_KEY', 'FARM_BUCKET_KEY_ID', 'FARM_BUCKET_SECRET'] },
 ];
 

@@ -2708,7 +2708,7 @@ def build_style(ch: dict) -> dict:
     v = dict(st.get("voice") or {})
     v["gender"] = "female" if p.get("gender") == "woman" else "male"
     pick = ch.get("voice") or {}
-    if pick.get("voice_id") and pick.get("provider") in ("ai33", "algrow", "wavespeed", "elevenlabs"):
+    if pick.get("voice_id") and pick.get("provider") in ("ai33", "ai84", "algrow", "wavespeed", "elevenlabs"):
         v.update(provider=pick["provider"], voice_id=pick["voice_id"], voice_name=pick.get("name") or pick["voice_id"])
     v["note"] = f"{first}'s voice ({p.get('voice') or ''})"[:300]
     st["voice"] = v
@@ -2837,7 +2837,7 @@ def voice_options(cid: str) -> dict:
     code = LANGS[ch["language"]][0]
     gender = "female" if p.get("gender") == "woman" else "male" if p.get("gender") == "man" else ""
     out, errors = [], []
-    for prov in ("elevenlabs", "ai33", "algrow"):
+    for prov in ("elevenlabs", "ai84", "ai33", "algrow"):
         if not have.get(prov):
             continue
         try:
@@ -2909,7 +2909,7 @@ def _voice_pick(style_name: str, pick: dict) -> None:
 
 
 def pick_voice(cid: str, provider: str, voice_id: str, name: str = "", gender: str = "", preview: str = "") -> dict:
-    if provider not in ("elevenlabs", "ai33", "algrow", "wavespeed") or not re.fullmatch(r"[\w.\- ]{1,100}", voice_id or ""):
+    if provider not in ("elevenlabs", "ai33", "ai84", "algrow", "wavespeed") or not re.fullmatch(r"[\w.\- ]{1,100}", voice_id or ""):
         raise ChannelError("Pick one of the voices.")
 
     def put(x):

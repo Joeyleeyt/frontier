@@ -876,7 +876,21 @@ def _ask(engine, title: str, cues: list, lo: float, hi: float, intro: bool, styl
         with _LOCKS_GUARD:                      # _draft notes it beside the draft (director_raw.failed.json)
             _FAILED.setdefault(str(job), []).append([round(float(lo), 1), round(float(hi), 1)])
         return []
-    return [x for x in items if isinstance(x, dict) and x.get("tool")]
+    return [_kit_item(engine, x) for x in items if isinstance(x, dict) and x.get("tool")]
+
+
+def _kit_item(engine, x: dict) -> dict:
+    """A kit's scene type written where the tool belongs ({"tool": "spec_callout"}) is that graphic: GUNMETAL's planner did so
+    for 120 of 155 cards, and every one of them was thrown away as an unknown tool (2026-12-17)."""
+    tool = str(x.get("tool") or "").strip().lower()
+    if tool in TOOLS or tool in ("text", "look", "vox"):
+        return x
+    kit = _kit(engine, getattr(engine, "_STYLE_NOW", "") or "")
+    if kit:
+        import kits
+        if tool in (kits.KITS[kit].get("types") or {}):
+            return dict(x, tool="graphic", type=tool)
+    return x
 
 
 def _time(engine, stream, rows: list, it: dict, clock: float = 1.0, end: bool = False):

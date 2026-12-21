@@ -186,7 +186,8 @@ def capabilities() -> dict:
     """{"base": {...}, "features": {key: {"ok": bool, "why": str}}} for the UI and the engine."""
     env = _env()
     claude = bool(shutil.which("claude")) or _has(env, "ANTHROPIC_API_KEY", "KIE_API_KEY") or _own_llm(env)
-    voice = _has(env, "ALGROW_API_KEY", "WAVESPEED_API_KEY", "AI33_API_KEY", "ELEVENLABS_API_KEY", "OPENROUTER_API_KEY") \
+    voice = _has(env, "ALGROW_API_KEY", "WAVESPEED_API_KEY", "AI33_API_KEY", "AI84_API_KEY", "ELEVENLABS_API_KEY",
+                 "OPENROUTER_API_KEY") \
         or _own(env, "voice") or _local_voice_on(env)
     # siray draws every AI picture too (make_video._image_provider, IMAGE_PROVIDER=siray) — 10-18 (Dark Rhino): with only
     # a Siray key, AI images stayed red although Models & Keys offered Siray as the picture service
@@ -196,7 +197,7 @@ def capabilities() -> dict:
                    "Scripts need Claude: log in to Claude Code, add ANTHROPIC_API_KEY (or KIE_API_KEY) to .env, or set "
                    "up your own provider in Models & Keys → Claude."},
         "voice": {"ok": voice, "why": "" if voice else
-                  "The voiceover needs ALGROW_API_KEY, WAVESPEED_API_KEY, AI33_API_KEY, ELEVENLABS_API_KEY or "
+                  "The voiceover needs ALGROW_API_KEY, WAVESPEED_API_KEY, AI33_API_KEY, AI84_API_KEY, ELEVENLABS_API_KEY or "
                   "OPENROUTER_API_KEY in .env — or pick the free Local voice in Models & Keys → Voice."},
     }
     try:                                                # a Linux server: until when its Claude token works (linux/)
@@ -262,8 +263,8 @@ def prices() -> dict:
     vp = (env.get("VOICE_PROVIDER") or "").strip().lower()
     voice = "custom" if _own(env, "voice") else "local" if vp == "local" else "openrouter" \
         if vp == "openrouter" and has("OPENROUTER_API_KEY") else "elevenlabs" if vp == "elevenlabs" and \
-        has("ELEVENLABS_API_KEY") else "algrow" if has("ALGROW_API_KEY") else "wavespeed" \
-        if has("WAVESPEED_API_KEY") else "ai33" if has("AI33_API_KEY") else "openrouter" \
+        has("ELEVENLABS_API_KEY") else "ai84" if vp == "ai84" and has("AI84_API_KEY") else "algrow" if has("ALGROW_API_KEY") else "wavespeed" \
+        if has("WAVESPEED_API_KEY") else "ai33" if has("AI33_API_KEY") else "ai84" if has("AI84_API_KEY") else "openrouter" \
         if has("OPENROUTER_API_KEY") else "elevenlabs" if has("ELEVENLABS_API_KEY") else ""
     pick = (env.get("IMAGE_PROVIDER") or "").strip().lower()
     have_img = {"algrow": has("ALGROW_API_KEY"), "siray": has("SIRAY_API_KEY"), "wavespeed": has("WAVESPEED_API_KEY"),
@@ -296,6 +297,7 @@ def prices() -> dict:
          "wavespeed": (0.18, "ElevenLabs v3 on WaveSpeed — about $0.18 a minute"),
          # measured: about 1,200 credits a minute of narration, and ai33 sells a million credits for $5
          "ai33": (0.006, "ai33 — about $0.006 a minute (1,200 credits, $5 per million)"),
+         "ai84": (0.0124, "ai84 — about $0.012 a minute (about 1,035 credits, $12 per million in the smallest pack)"),
          "custom": (_num_env(env, "CUSTOM_TTS_USD_MIN", 0.05), "your own voice API — the price a minute you set"),
          "local": (0.0, "the local voice on this computer (Kokoro) — free"),
          "openrouter": (_or_per_min(), "ElevenLabs on OpenRouter — Eleven v4 $0.08, v4 Turbo $0.04 per 1,000 characters"),

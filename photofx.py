@@ -2488,6 +2488,20 @@ def _img_headers(url: str) -> dict:
     return _IMG_HEADERS
 
 
+def _speck(im) -> bool:
+    """A picture that is nearly all empty page: one even border colour all round and everything drawn on it inside less
+    than 7 % of its area (a thumbnail pasted on a big white sheet stood on screen as a dot, GUNMETAL 2026-12-15)."""
+    try:
+        a = np.asarray(im.convert("L").resize((160, 160)), dtype=np.float32)
+        edge = np.concatenate([a[:6].ravel(), a[-6:].ravel(), a[:, :6].ravel(), a[:, -6:].ravel()])
+        if float(edge.std()) > 4.0:
+            return False
+        ys, xs = np.where(np.abs(a - float(np.median(edge))) > 22)
+        return not len(ys) or (np.ptp(ys) + 1) * (np.ptp(xs) + 1) < 0.07 * a.size
+    except Exception:                                        # noqa: BLE001 - not sure: the picture stays
+        return False
+
+
 def fetch_image(cand: dict, dest: Path, min_side: int = 300, paid: bool = False) -> Path:
     """Download one candidate as a JPEG; hosts that refuse us are asked for through Algrow's importer. `paid`: only
     Wagami's own copy of the picture (cand["fetch"], 3 credits) — for a candidate whose site already refused us."""
@@ -2514,7 +2528,7 @@ def fetch_image(cand: dict, dest: Path, min_side: int = 300, paid: bool = False)
         if g.status_code != 200 or len(g.content) < 2000:
             return None
         im = load_rgb(io.BytesIO(g.content))
-        return im if min(im.size) >= min_side else None
+        return im if min(im.size) >= min_side and not _speck(im) else None
 
     for url in urls:
         try:
@@ -3235,12 +3249,12 @@ def source_photo(mv, subject: str, query: str, folder: Path):
     return got[0]["photo"] if got else None
 
 
-def source_thing(mv, thing: str, folder: Path, cut_dir: Path, min_side: int = 360) -> dict:
+def source_thing(mv, thing: str, folder: Path, cut_dir: Path, min_side: int = 360, own: list = None) -> dict:
     """One object, cut out and trimmed: {png, thing, source, url} — cached in thing.json. A real photo
     first; when no photo of it cuts out cleanly (news photos of a product rarely do), a studio photo of
     the same object is drawn by the image service and cut out instead."""
     try:
-        return _source_thing(mv, thing, folder, cut_dir, min_side)
+        return _source_thing(mv, thing, folder, cut_dir, min_side, own)
     except ValueError as real_err:
         if not hasattr(mv, "image_gen") or not settings(getattr(mv, "_STYLE_NOW", "") or "", mv)["draw_objects"]:
             raise
@@ -3278,7 +3292,7 @@ def source_thing(mv, thing: str, folder: Path, cut_dir: Path, min_side: int = 36
         return out
 
 
-def _source_thing(mv, thing: str, folder: Path, cut_dir: Path, min_side: int = 360) -> dict:
+def _source_thing(mv, thing: str, folder: Path, cut_dir: Path, min_side: int = 360, own: list = None) -> dict:
     """A real photo of the object, cut out and trimmed. `min_side`: how many pixels its long side needs
     (a hero fills half the frame, an accent much less)."""
     meta = folder / "thing.json"
@@ -3290,7 +3304,7 @@ def _source_thing(mv, thing: str, folder: Path, cut_dir: Path, min_side: int = 3
                 return got
         except (OSError, ValueError):
             pass
-    known = neg_get("thing", thing, min_side)
+    known = "" if own else neg_get("thing", thing, min_side)   # own: photographs the caller already has (papers.library_things)
     if known:
         mv.log(f"    photofx: {thing!r} — {known} (remembered from an earlier search; FRONTIER_FAST_NEG_CACHE=0 looks again)")
         raise ValueError(known)
@@ -3301,7 +3315,7 @@ def _source_thing(mv, thing: str, folder: Path, cut_dir: Path, min_side: int = 3
                                          log=mv.log, trace=trace))[:10]
         return got
     trace = {}
-    got = search(trace)
+    got = [(dict(c, size=list(load_rgb(p).size)), p) for c, p in own] if own else search(trace)
     if not got and _live_again(trace, mv.log, thing):
         trace = {"live": True}
         got = search(trace)

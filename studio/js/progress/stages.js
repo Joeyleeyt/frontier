@@ -17,7 +17,7 @@ const hasPresenter = lines => lines.some(l => /^=+\s*Avatar\b/.test(l));
 export const STAGES = [
   { k: 'script', label: 'Script', on: /Script \(Claude\)|Claude: outline|^\s*outline: |writing full script|writing the script|script: part \d+\/|tightening/i,
     done: /^\s*script: \d+ words|cached: script/i },
-  { k: 'voice', label: 'Voice', on: /algrow voice|WaveSpeed voice|ai33|recording \d+ parts|voiceover/i,
+  { k: 'voice', label: 'Voice', on: /algrow voice|WaveSpeed voice|ai33|ai84|recording \d+ parts|voiceover/i,
     done: /voiceover: audio|cached: audio\.mp3|voice: [\d.]+s/i },
   { k: 'footage', label: 'Real footage', on: /YouTube|usable shots|Pexels|Stock footage \(|real footage each|footage judge/i,
     done: /YouTube: \d+ clips|cached: \d+ YouTube|(Pexels|Stock footage \(\w+\)): downloading|footage: .*skipped/i },

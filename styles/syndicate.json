@@ -1,0 +1,263 @@
+{
+ "name": "syndicate",
+ "order": 202,
+ "label": "SYNDICATE — the mob, hour by hour",
+ "description": "True stories of organised crime told like a case file at night: one day in the life of a mob soldier, a bookie or a boss, hour by hour, or a countdown of real cases. Archive film, police photographs and period streets, white typewriter on black wave paper, one blood red, black-and-white faces cut out before a red disc, prints pinned to a dark wall with red thread, a striped red clock. No captions, no presenter.",
+ "tagline": "A day inside the mob, told hour by hour from the court files",
+ "points": [
+  "A red clock that keeps the hour of the day",
+  "Evidence wall with pins and red thread",
+  "Black-and-white name cards before a red disc",
+  "Typewriter lines on black wave paper",
+  "Money cards, court pages, torn lists, desk maps"
+ ],
+ "script_craft": "story",
+ "cost": "about $0.15 a minute (the voice, footage watching); its graphics are drawn on the server",
+ "render_x": 3,
+ "language": "English",
+ "voice": {
+  "provider": "ai33",
+  "engine": "elevenlabs",
+  "model": "eleven_multilingual_v2",
+  "chunk_chars": 900,
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian - Deep, Resonant and Comforting",
+  "wavespeed_voice": "Brian",
+  "gender": "male",
+  "note": "Brian: a deep, even night-time storyteller. The reference reads 177 words a minute. Pick any other voice in the Voice step.",
+  "target_wpm": 176,
+  "speed": 1
+ },
+ "features": {
+  "offered": [
+   "ai_images",
+   "maps",
+   "motion",
+   "sound",
+   "stock",
+   "youtube"
+  ],
+  "on": [
+   "maps",
+   "motion",
+   "sound",
+   "youtube",
+   "stock"
+  ],
+  "prefer": "youtube"
+ },
+ "look": {
+  "title_font": "'Special Elite', monospace",
+  "title_weight": "400",
+  "accent": [
+   "#C3142D",
+   "#E2203A",
+   "#EDE8DD",
+   "#7A8085",
+   "#F4F2EE"
+  ],
+  "warn": "#C3142D",
+  "good": "#7A8085",
+  "skins": [
+   "paper"
+  ],
+  "caption_accent": "&H2D14C3&",
+  "captions": {
+   "off": true,
+   "font": "Inter SemiBold",
+   "size": 46,
+   "upper": false,
+   "karaoke": false,
+   "outline": 0.5,
+   "shadow": 0.5,
+   "line_chars": 44
+  },
+  "footage_grade": "eq=contrast=1.07:saturation=0.86:gamma=0.97",
+  "dust": false,
+  "vignette": true,
+  "leak": true,
+  "encode": {
+   "preset": "medium",
+   "tune": "film",
+   "crf": 19
+  },
+  "labels": {
+   "pos": "tr",
+   "font": "Special Elite",
+   "sub_font": "Special Elite",
+   "size": 84,
+   "sub_size": 50,
+   "colour": "#F4F2EE",
+   "rule": "#C3142D",
+   "enter": "type",
+   "upper": false
+  },
+  "cinema": {
+   "chapter_cards": true,
+   "title_card": false,
+   "year_cards": false,
+   "labels": false,
+   "dust_on_archive": true,
+   "framed_every": 0,
+   "tv_every": 0,
+   "pop_every": 9999,
+   "chapter_hold_s": 2.6,
+   "chapter_leak": true,
+   "pause_s": 0.9
+  },
+  "sound": {
+   "sfx_db": -12,
+   "music_rel_db": -8,
+   "duck_db": -4,
+   "moods": true,
+   "epidemic": {
+    "music": {
+     "tension": "sparse noir upright bass and brushed drums underscore",
+     "uneasy": "low dark ambient investigation underscore",
+     "hopeful": "slow melancholic jazz piano instrumental"
+    },
+    "sfx_flavor": "typewriter_key; paper_rustle; camera_shutter; film_burn; low_hit",
+    "avoid": [
+     "vocals",
+     "epic",
+     "trap"
+    ]
+   }
+  },
+  "graphics": "kit",
+  "kit": "copy_syndicate",
+  "director": true,
+  "footage_taste": "The real world of the story in its years: archive news film and home movies of the city, its casinos, clubs, diners, docks and streets; police surveillance film, courtrooms, arrests, trials; period cars, pay phones, cash, ledgers. Black and white or the faded colour of the time. Pictures of another shape stand whole over a blurred copy of themselves. Never another channel's graphics, logos or burned-in captions, never scenes from films or series, never a presenter talking to the camera.",
+  "youtube": {
+   "hook_s": 60,
+   "hook_window_s": 10,
+   "window_s": 18,
+   "candidates": 5,
+   "repeat": false,
+   "sources": [
+    "youtube",
+    "archive"
+   ],
+   "fit": "pillar",
+   "watcher": "gemini",
+   "skip_words": [
+    "reaction",
+    "reacts",
+    "mukbang",
+    "asmr",
+    "gameplay",
+    "podcast",
+    "AI generated",
+    "tier list",
+    "minecraft",
+    "roblox",
+    "cartoon",
+    "shorts compilation",
+    "unboxing",
+    "giveaway",
+    "karaoke",
+    "slideshow",
+    "top 10",
+    "ranked",
+    "movie clip",
+    "full movie",
+    "trailer",
+    "sopranos",
+    "goodfellas",
+    "casino scene",
+    "the godfather",
+    "gta",
+    "mafia definitive"
+   ],
+   "judge_rule": "THE REAL THING IN ITS OWN YEARS. Good: archive and news film of the named person, casino, club, street, court or city in the decade the sentence speaks of; police and FBI surveillance film; trials, arrests, funerals; home movies of that city; period cars, phones, money, kitchens; a present-day shot of the very building when the sentence says what stands there today. A sentence about a man who is a composite takes the place, the object or an anonymous person of the time from behind. \"replace\": a scene from a feature film, a series, a re-enactment with actors or a video game; a presenter, podcaster or interview guest talking to the camera; another channel's titles, captions or big text; a modern street for an old one; any face shown as somebody it is not; blood or a body."
+  },
+  "options_note": "SYNDICATE (2026-12-17): built from the study of one organised-crime channel: its clock, evidence wall, name cards, typed lines, cuts and light leaks. Its look, never its name, words or footage.",
+  "photofx": {
+   "draw_objects": false
+  },
+  "gapfill": {
+   "photos": true,
+   "photos_max": 90,
+   "photos_per_subject": 8,
+   "library": true,
+   "time_s": 1200,
+   "note": "Where the film runs out the gap gets a real, checked photograph of the person, place or thing the sentence names; a scene nobody photographed (a back booth, an envelope on a bar) is drawn without faces. Never a drawn picture of a real person.",
+   "maps": false,
+   "ai": true,
+   "ai_style": "A candid documentary photograph of the 1970s on grainy colour film, available light, deep shadows, muted colour, period objects only."
+  },
+  "real_stills": {
+   "between_film": true,
+   "rule": "Real photographs, police pictures, newspaper pages and documents of exactly what the sentence names, from its own years: the person (only when the picture's title or caption names him), the casino, club, street, court, car or object. Never a still from a film or a series, never an actor, never a wax figure, never an AI picture of a real person, no body, no picture with a watermark or big text over it."
+  },
+  "zoom_per_s": 0.008,
+  "director_off": [
+   "headline",
+   "spotlight",
+   "object"
+  ],
+  "maps": {
+   "skin": "investigator",
+   "every_s": 110,
+   "gap_s": 5
+  }
+ },
+ "pacing": {
+  "wpm": 176,
+  "cut_s": 3.3,
+  "punch": false,
+  "white_fade": 0,
+  "cold_open_s": 0,
+  "graphic_dur_s": 5.4,
+  "graphic_max_s": 14,
+  "graphic_every_min": 2,
+  "graphic_ratio": 0.26,
+  "scene_share_hook": 0.36,
+  "scene_share_body": 0.34,
+  "hook_s": 60,
+  "reframe_s": 4,
+  "body_notes": "The edit, measured on the reference: a cut about every 3.3 seconds, two graphics a minute that stand 4 to 8 seconds, pictures pushed in slowly, a light leak into every fourth or fifth graphic. Each hour of the day opens on its clock_tag, then the place in real pictures; the racket is explained over footage of the thing with ONE torn_list or money_card; the real case brings a name_card and, where several places or people hang together, an evidence_wall; the turn is a typed_line or a key_line. Text labels over the footage only for a date that matters (\"April 30\" / \"1982\"), at most one a minute.",
+  "hook_notes": "The first picture is the city at night in its year; the clock_tag comes on the first hour the narrator says. One typed_line on the news about the dead, one paper_label on the object that stays in the mind, one photo_reel where the film says what it will show, one key_line on the one idea to hold on to. Cuts every 2 to 4 seconds, dissolves between the quiet pictures.",
+  "no_lead": [
+   "chapter",
+   "typed_line",
+   "name_card",
+   "evidence_wall",
+   "photo_reel",
+   "money_card",
+   "growth_chart",
+   "record_page",
+   "wave_photo",
+   "object_card",
+   "quote_box"
+  ]
+ },
+ "stock_queries": [],
+ "script_parts": true,
+ "chapters": {
+  "pause_s": 0.9
+ },
+ "prompts": {
+  "outline": "You are the head writer of a true-crime history channel about organised crime in America. The narrator is a calm, dry night-time storyteller who has read the court files: he never shouts, he never admires anyone, and he lets one small detail do the work.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nThe narration runs at about 176 words a minute. Plan the whole video for LENGTH as numbered beats (BEAT 1, BEAT 2, ...), each with its word count; together they reach the full LENGTH. Write what the narrator TELLS, never what is on screen.\n\nFIRST DECIDE WHICH OF THE TWO SHAPES THE TITLE IS\nA) A DAY IN THE LIFE (\"What a mob soldier's day looked like in 1970s Las Vegas\"). One composite man, never named, called \"our man\", walks through one day hour by hour; every single thing he does is documented from the decade, and the real people and real cases he brushes against are named. Say plainly, once, in the first three minutes, that he is a composite and what he is built from.\nB) A LIST (\"10 things every made man had to do\"). Each item is one real, documented case or rule, told as a small story with its people, place and year; order them so that the strongest is last and the second strongest first.\n\nTHE SHAPE OF THE FILM\n- Cold open (about 4 %, no heading): a place, a month and year, an hour on the clock, three things you could smell or see, a man doing something ordinary. Then one line from the news that has nothing to do with him, with one object in it that stays in the mind (a cup of tea, a hat, a pair of glasses). Say that before the day is over the listener will know why it matters.\n- The promise (about 5 %): what people picture because of the films, and that it happened but was never the point; three ways the racket touched an ordinary person's own money; three questions; and ONE idea to hold on to, in under ten words.\n- The boss behind him (about 10 %): the real man at the top of this story, from a scene in his youth to his rise.\n- Six to nine hours of the day, or the items (about 70 %): each opens on the clock and a place, shows how ONE racket works step by step with the arithmetic done out loud in small round sums, then tells a real case where it went wrong, then closes on a line that leans into the next hour. At least one racket is worked out to the dollar for one victim.\n- The fall (about 8 %): how it came apart: the wiretap, the witness, the indictment, with dates.\n- The close (about 3 %): what became of each person, in one sentence each; back to the first scene and its object; the day in one breath as a list of things; the one idea again. No plug for anything.\n\nFACTS. Everything is real: people, places, dates, charges, sums and verdicts you are certain of. Keep what was proven, what was alleged and what was only suspected apart, every time (\"suspected\", \"reportedly\", \"never charged\"). Where accounts disagree, say so. Never invent dialogue, a quote, a name or a sum; leave out living private persons. Describe violence in a sentence, never in detail, and never explain how to commit a crime beyond what the court record shows.\n\nCHAPTERS: start each hour or item with a heading line '## <Title>' (2 to 5 words, like a case file: '## The Boss Behind the Soldier', '## Envelopes Before Noon'). The cold open and the promise have no heading.",
+  "script": "Write the complete narration for this video from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nLENGTH: [INSERT TARGET LENGTH]. Reach it: tell every beat in full.\n\nHOW IT SOUNDS\n- A low, even voice, about 176 words a minute. Present tense for our man's day, past tense for the real cases. Sentences of 6 to 18 words; three or four very short ones in a row when something lands: \"He tips well. He always tips well.\"\n- Concrete before abstract: the eggs, the racing page, a pocket full of change for the pay phone; then what it means.\n- Explain every racket as if to a friend: name it, say \"here's how it worked\", then one person, one sum, the arithmetic, and who ended up with the money.\n- Compare with ordinary life: a mortgage, a memo, a weather report, a receipt.\n- Give the hour at the start of each part of the day and say it the way people say it: \"It's eight fifteen.\"\n- Understatement instead of adjectives. No \"brutal\", \"ruthless\", \"notorious\"; let the facts be it. A dry line now and then, never about a victim.\n- End each chapter on a sentence that makes the next one necessary.\n\nNEVER\n- No stage directions, card texts, captions or lists. Never \"in this video\", never \"buckle up\", never \"little did he know\".\n- No invented quotes or dialogue, no guilt that was not proven, no glamour, no advice.\n- Never copy another channel's sentences.\n\nFORM: plain spoken text with the plan's '## ' headings on their own lines. Write dates, hours and numbers the way a narrator reads them aloud."
+ },
+ "thumbnail": {
+  "brief": "One black-and-white or faded-colour photograph of the world the title names (a man in a hat and coat from behind, a back booth, a casino sign at night), dark, with one blood-red element. Two to four words in heavy condensed capitals, white, one of them on a red bar; the decade small in typewriter. No blood, no weapon pointed at the viewer, no actor, no real person without a caption naming him, no logos.",
+  "accent": "#C3142D",
+  "note": "Send Claude five thumbnails you like and ask it to rewrite this brief."
+ },
+ "tab": "production",
+ "draft": false,
+ "copied": {
+  "source": "youtube",
+  "url": "https://www.youtube.com/watch?v=qASXMwA9ATQ",
+  "title": "What a Mob Soldier's Day Actually Looked Like in 1970s Las Vegas",
+  "created": 1797500000,
+  "depth": "hand-built from frames",
+  "shape": "footage_kit",
+  "engine": "kit",
+  "kit": "copy_syndicate",
+  "remote": false,
+  "state": "ready"
+ }
+}

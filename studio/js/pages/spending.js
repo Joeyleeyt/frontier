@@ -12,7 +12,7 @@ const RANGES = [{ d: 30, label: '30 days' }, { d: 90, label: '90 days' }, { d: 3
 const PART_LABEL = { voice: 'Voice', pictures: 'Pictures', footage: 'Footage', avatar: 'Presenter', other: 'Other' };
 // the env var each balance row needs (the server's "why" names it too; this is the fallback)
 const KEY_ENV = {
-  wavespeed: 'WAVESPEED_API_KEY', kie: 'KIE_API_KEY', algrow: 'ALGROW_API_KEY', ai33: 'AI33_API_KEY', elevenlabs: 'ELEVENLABS_API_KEY',
+  wavespeed: 'WAVESPEED_API_KEY', kie: 'KIE_API_KEY', algrow: 'ALGROW_API_KEY', ai33: 'AI33_API_KEY', ai84: 'AI84_API_KEY', elevenlabs: 'ELEVENLABS_API_KEY',
   openlux: 'OPENLUX_API_KEY', runpod: 'RUNPOD_API_KEY', anthropic: 'ANTHROPIC_API_KEY', gemini: 'GEMINI_API_KEY',
   pexels: 'PEXELS_API_KEY', pixabay: 'PIXABAY_API_KEY', siray: 'SIRAY_API_KEY', epidemic: 'EPIDEMIC_API_KEY',
   r2: 'FARM_BUCKET_KEY_ID',

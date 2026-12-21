@@ -1135,7 +1135,7 @@ def _clean_voice(v) -> dict:
     if not isinstance(v, dict) or not v.get("voice_id"):
         return {}
     prov = str(v.get("provider") or "elevenlabs").lower()
-    out = {"provider": prov if prov in ("elevenlabs", "ai33", "algrow", "wavespeed") else "elevenlabs",
+    out = {"provider": prov if prov in ("elevenlabs", "ai33", "ai84", "algrow", "wavespeed") else "elevenlabs",
            "voice_id": _text(v["voice_id"], 120), "name": _text(v.get("name"), 120),
            "preview": _text(v.get("preview"), 600)}
     if v.get("auto") is True:
@@ -2239,7 +2239,7 @@ def _voice(job: Path, script: dict, persona: dict, ledger, log, dry: bool, force
     vid = str(v.get("voice_id") or "").strip()
     try:
         import voices
-        eid = voices._eleven_id(vid) if provider in ("elevenlabs", "ai33", "algrow") else ""
+        eid = voices._eleven_id(vid) if provider in ("elevenlabs", "ai33", "ai84", "algrow") else ""
         if provider == "wavespeed":
             # a WaveSpeed preset ("Bella") is an ElevenLabs preset voice: with ELEVENLABS_API_KEY it is read by
             # ElevenLabs itself (v4), by its ElevenLabs id
@@ -2350,7 +2350,7 @@ def _voice(job: Path, script: dict, persona: dict, ledger, log, dry: bool, force
         # an ElevenLabs voice by its labelled id: Algrow takes it bare (_tts_one strips the label), ai33 wants it
         # labelled — so a WaveSpeed preset or a bare Algrow id still speaks on whichever service is there
         mv.STYLE_VOICE[st] = ("elevenlabs_" + eid) if eid else vid
-        if provider in ("ai33", "algrow", "wavespeed"):
+        if provider in ("ai33", "ai84", "algrow", "wavespeed"):
             mv.STYLE_VOICE_PROVIDER[st] = provider
         else:
             mv.STYLE_VOICE_PROVIDER.pop(st, None)

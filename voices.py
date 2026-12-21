@@ -7,6 +7,7 @@ before a whole video is spent on it. The app offers only the services whose key 
                or paste any ElevenLabs voice id. With its key it reads every channel whose voice is an ElevenLabs
                voice (make_video._voice_provider), unless VOICE_PROVIDER or a voice you picked names another service.
     ai33       ElevenLabs' public library (about 19,000 voices), MiniMax's voices, and the voices you cloned there
+    ai84       ElevenLabs' public library, paid in ai84 credits (ai84.py)
     Algrow     ElevenLabs' public library
     WaveSpeed  ElevenLabs' preset voices (assets/voices/elevenlabs_presets.json) — or paste any ElevenLabs voice id
 
@@ -57,6 +58,9 @@ PROVIDERS = {
     "ai33": {"label": "ai33", "key": "AI33_API_KEY", "where": "ai33.pro", "per_min": 0.006,
              "sources": [["elevenlabs", "ElevenLabs voices"], ["minimax", "MiniMax voices"],
                          ["clone", "Your cloned voices"]]},
+    # $12 a million credits (the smallest pack, 2026-12-16; bigger ones halve it): a credit a character, 15 % for captions
+    "ai84": {"label": "ai84", "key": "AI84_API_KEY", "where": "ai84.pro", "per_min": 0.0124,
+             "sources": [["elevenlabs", "ElevenLabs voices"]]},
     "algrow": {"label": "Algrow", "key": "ALGROW_API_KEY", "where": "go.algrow.online/tool", "per_min": 0.007,
                "sources": [["elevenlabs", "ElevenLabs voices"]]},
     "wavespeed": {"label": "WaveSpeed", "key": "WAVESPEED_API_KEY", "where": "wavespeed.ai", "per_min": 0.18,
@@ -69,7 +73,7 @@ PROVIDERS = {
                       "is read by your next voice service.",
               "sources": [["voices", "Kokoro voices"], ["clone", "Your cloned voices"]]},
 }
-ORDER = ("elevenlabs", "openrouter", "ai33", "algrow", "wavespeed", "local")
+ORDER = ("elevenlabs", "openrouter", "ai84", "ai33", "algrow", "wavespeed", "local")
 AI33_BASE = "https://api.ai33.pro"
 ELEVEN_BASE = "https://api.elevenlabs.io"
 
@@ -338,6 +342,9 @@ def library(provider: str, source: str = "", search: str = "", gender: str = "",
         raise RuntimeError(f"{PROVIDERS[provider]['key']} is not in .env")
     if provider == "ai33":
         out = _ai33(env, source, search.strip(), gender, language, page)
+    elif provider == "ai84":
+        import ai84
+        out = ai84.library(env["AI84_API_KEY"].strip(), search.strip(), gender, language, page)
     elif provider == "algrow":
         out = _algrow(env, search.strip(), gender, language, page)
     elif provider == "elevenlabs":
@@ -425,7 +432,7 @@ def describe(provider: str, voice_id: str, name: str = "") -> dict:
                     rows = library("ai33", "elevenlabs", search=eleven)["voices"]
                 else:
                     word = re.split(r"\s[-—–]\s", name or "")[0].strip()
-                    rows = library("algrow", search=word)["voices"] if word else []
+                    rows = library(p, search=word)["voices"] if word and p in ("algrow", "ai84") else []
                 found = next((r for r in rows if _eleven_id(r["id"]) == eleven), None)
                 if found:
                     break
@@ -640,7 +647,7 @@ def _lay(engine, style: str, v: dict) -> None:
     if v.get("voice_id") and isinstance(getattr(engine, "STYLE_VOICE", None), dict):
         engine.STYLE_VOICE[style] = v["voice_id"]
     prov = str(v.get("provider") or "").strip().lower()
-    if prov in ("algrow", "ai33", "wavespeed", "elevenlabs", "openrouter", "local") and \
+    if prov in ("algrow", "ai33", "ai84", "wavespeed", "elevenlabs", "openrouter", "local") and \
             isinstance(getattr(engine, "STYLE_VOICE_PROVIDER", None), dict):
         engine.STYLE_VOICE_PROVIDER[style] = prov
     eng = str(v.get("engine") or "").strip().lower()
@@ -759,7 +766,7 @@ def current(style: str, st: dict, engine=None) -> dict:
 #   - a job ai33 already took for the same text (a stopped run) is asked for again before a new one is paid for
 #     (<job>/.voice_tasks.json), and In Progress says what happened (<job>/voice_notice.json).
 
-READERS = ("custom", "openrouter", "elevenlabs", "algrow", "ai33", "wavespeed", "local")   # every service that reads a block
+READERS = ("custom", "openrouter", "elevenlabs", "ai84", "algrow", "ai33", "wavespeed", "local")   # every service that reads a block
 NOTICE = "voice_notice.json"
 TASKS = ".voice_tasks.json"
 OUTAGES_FILE = Path(os.environ.get("FRONTIER_VOICE_OUTAGES") or (Path.home() / ".frontier" / "voice_outages.json"))
@@ -793,6 +800,9 @@ MODELS = {
                                                  "Eleven v4 Turbo — $0.04 per 1,000, the same quality")]),
     "algrow": ("ALGROW_TTS_MODEL", "eleven_v3", [("eleven_v3", "Eleven v3"),
                                                  ("eleven_multilingual_v2", "Multilingual v2")]),
+    "ai84": ("AI84_MODEL", "eleven_v4", [("eleven_v4", "Eleven v4 — the most natural"),
+                                         ("eleven_v4_turbo", "Eleven v4 Turbo"), ("eleven_v3", "Eleven v3"),
+                                         ("eleven_multilingual_v2", "Multilingual v2 — the steadiest")]),
     "local": ("", "kokoro", [("kokoro", "Kokoro-82M — free, on this computer"),
                              ("chatterbox", "Chatterbox V3 — clones your voice (Apple Silicon Mac)")]),
 }
@@ -1073,6 +1083,7 @@ def _have(engine, style: str = "") -> dict:
         hk = getattr(engine, "_has_key", None)
         if callable(hk):
             have["elevenlabs"], have["wavespeed"] = bool(hk("ELEVENLABS_API_KEY")), bool(hk("WAVESPEED_API_KEY"))
+            have["ai84"] = bool(hk("AI84_API_KEY"))
         for p, fn in (("openrouter", "_openrouter_ok"), ("custom", "_custom_tts_ready"), ("local", "_local_voice_ready")):
             f = getattr(engine, fn, None)
             if callable(f):
@@ -1341,6 +1352,9 @@ def _read(engine, p: str, text: str, mp3: Path, srt: Path, vid: str, style: str,
         eng = "elevenlabs" if as_backup else ((getattr(engine, "STYLE_VOICE_ENGINE", {}) or {}).get(style)
                                               or getattr(engine, "ALGROW_TTS_ENGINE", "elevenlabs"))
         engine._algrow_tts_one(text, mp3, srt, bare, eng, style)
+    elif p == "ai84":
+        import ai84
+        ai84.tts_block(engine, text, mp3, srt, vid, "" if as_backup else style)
     elif p == "wavespeed":
         _wavespeed_block(engine, text, mp3, srt, vid)
     elif p == "local":

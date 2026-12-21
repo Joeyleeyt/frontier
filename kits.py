@@ -34,6 +34,7 @@ is identical on Windows, macOS and a rented Linux pod.
 """
 
 import base64
+import hashlib
 import io as _io
 import json
 import math
@@ -1228,6 +1229,13 @@ def _with_props(kit: str, sc: dict) -> dict:
         # its picture inlined with its size; a scene that cannot be drawn truthfully carries an error and throws
         import horizon
         sc = horizon.prep(sc)
+    if (KITS.get(kit) or {}).get("js_path") and sc.get("type") in (KITS[kit].get("map_types") or ()):
+        # kit.json "map_types" (HOMETOWN): the states, the lakes, the county lines and the checked pins (usmap.py)
+        import usmap
+        sc = usmap.prep(sc)
+    if (KITS.get(kit) or {}).get("js_path") and sc.get("type") in (KITS[kit].get("shape_types") or ()) and sc.get("state"):
+        import usmap                                    # kit.json "shape_types": the named state's outline (S.shape)
+        sc["shape"] = usmap.outline(sc["state"])
     if kit == "moments":                                # v6 MOMENTS: a mapping scene gets its map snippet
         import moments
         sc = moments.prep(sc)
@@ -1839,6 +1847,19 @@ def _workshop_marks(sc: dict) -> list:
     return [(0.0, "paper", -10.0)]
 
 
+def _item_times(sc: dict, d: float) -> list:
+    """The second each list item opens in a copied kit's item-by-item scene (S.item_at on its words, else evenly, the
+    last one never later than 1.7 s before the end) — the same sum as the kit's own JS (copy_ageless bPills)."""
+    n = len(list(sc.get("items") or [])[:6])
+    said = [float(x) for x in (sc.get("item_at") or [])][:n]
+    end = max(0.6, d - 1.7)
+    step = min(0.95, (end - 0.25) / max(1, n - 1))
+    at = said if len(said) == n else [0.25 + i * step for i in range(n)]
+    if n > 1 and at[-1] > end:
+        at = [0.1 + (a - at[0]) * (end - 0.1) / max(0.1, at[-1] - at[0]) for a in at]
+    return at
+
+
 def _sound_marks(kit: str, sc: dict) -> list:
     t, d = sc.get("type"), float(sc.get("duration", 6.0))
     k = kit
@@ -1856,7 +1877,16 @@ def _sound_marks(kit: str, sc: dict) -> list:
             at = d + at if at < 0 else at
             if 0.0 <= at < d and name:
                 out.append((round(at, 2), name, db))
+        more = (gen.get("item_sounds") or {}).get(t) if isinstance(gen.get("item_sounds"), dict) else None
+        if isinstance(more, list) and sc.get("items"):      # its opening sound AND one on every item (HOMETOWN)
+            out += [(round(a_ + float(m[0]), 2), str(m[1]), float(m[2])) for a_ in _item_times(sc, d) for m in more
+                    if 0.0 <= a_ + float(m[0]) < d]
         return out
+    per = (gen.get("item_sounds") or {}).get(t) if isinstance(gen.get("item_sounds"), dict) else None
+    if isinstance(per, list) and sc.get("items"):
+        # kit.json "item_sounds": {type: [[seconds after the item opens, sfx name, dB], ...]} — on every item's own second
+        return [(round(a + float(m[0]), 2), str(m[1]), float(m[2])) for a in _item_times(sc, d) for m in per
+                if 0.0 <= a + float(m[0]) < d]
     if k == "zimnawojna":
         return _zw_marks(sc)
     if k == "premium":
@@ -2516,6 +2546,128 @@ def _spoken_at(job: Path, at: float, words: list, window: float = 7.0) -> list:
     return out
 
 
+def icon_paths(sc: dict) -> list:
+    """kit.json "icon_types": the Font Awesome drawing {d, vb} of each item's icon name (S.icons), a tick where the
+    name is missing or unknown — the copied kit draws them in its own colour (S.icon_paths)."""
+    import motion
+    names = list(sc.get("icons") or []) if isinstance(sc.get("icons"), (list, tuple)) else []
+    out = []
+    for i in range(len(sc.get("items") or [])):
+        got = motion.fa_icon(str(names[i])) if i < len(names) and names[i] else None
+        out.append(got or motion.fa_icon("check"))
+    return out
+
+
+_ITEM_SMALL = {"the", "and", "with", "your", "for", "from", "into", "that", "this", "some", "add", "have", "take", "all"}
+
+
+def _items_at(job: Path, at: float, items: list, window: float = 14.0) -> list:
+    """For each list item (a short paraphrase of what is said: "Save the chicken carcass" of "Save your roast chicken
+    carcass"), the second relative to `at` its words begin — in words_heard.json, in order, each after the one before:
+    the earliest place where most of the item's own words come within 3 s. [] when fewer than half of them are heard
+    (the scene then spaces its items evenly); one that is not heard sits halfway to its neighbours."""
+    try:
+        heard = json.loads((Path(job) / "words_heard.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    # "ten-minute" / "10-minute", "sit-to-stands": the voice log writes digits and keeps or drops the hyphens
+    digits = {w: str(n) for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+    norm = lambda w: (lambda x: digits.get(x, x))(re.sub(r"[^a-z0-9]", "", str(w).lower()))
+    seq = []
+    for h in heard:
+        try:
+            if at - 3.5 <= float(h[1]) <= at + window:
+                seq += [(norm(x), float(h[1]) - at) for x in re.split(r"[\s\-–—]+", str(h[0])) if norm(x)]
+        except (TypeError, ValueError, IndexError):
+            continue
+    same = lambda a, b: a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b[:-1]) or b.startswith(a[:-1])))
+    out, last = [], -4.0            # the first item may be said a little before the words the director gave
+    for it in items:
+        txt = it.get("text") or it.get("label") or "" if isinstance(it, dict) else it
+        ws = [norm(w) for w in re.split(r"[\s\-–—]+", str(txt))]
+        keys = [w for w in ws if len(w) > 2 and w not in _ITEM_SMALL] or [w for w in ws if w]
+        best, score = None, 0
+        for w, t in seq:
+            if t <= last + 0.25 or not any(same(w, k) for k in keys):
+                continue
+            got = sum(1 for k in keys if any(same(w2, k) and t <= t2 <= t + 3.0 for w2, t2 in seq))
+            if got > score:
+                best, score = t, got
+        out.append(best)
+        last = best if best is not None else last
+    if sum(1 for o in out if o is not None) * 2 < len(out) or not out:
+        return []
+    for i, o in enumerate(out):
+        if o is None:
+            nxt = next(((j, v) for j, v in enumerate(out[i + 1:], 1) if v is not None), None)
+            prev = out[i - 1] if i else None
+            if prev is None:
+                out[i] = (nxt[1] if nxt else 0.9) - 0.9 * (nxt[0] if nxt else 1)
+            else:
+                out[i] = prev + ((nxt[1] - prev) / (nxt[0] + 1) if nxt else 0.9)
+    return [round(o - 0.1, 2) for o in out]
+
+
+POINT_PROMPT = """Look at the picture. For each named part below give the point in the middle of that part, as fractions of the
+picture's width and height (0,0 = top left, 1,1 = bottom right). null when the part cannot be seen in this picture.
+PARTS:
+[LIST]
+Answer with JSON only: {"points": [[0.42, 0.31], null]} — one entry per part, in this order."""
+
+
+def _points(engine, sc: dict, folder: Path, log=print) -> list:
+    """[[x, y] or None] for the labels of a card that points into its picture (S.cut, S.photo or S.frame)."""
+    names = [str(i.get("text") or i.get("label") or "") if isinstance(i, dict) else str(i) for i in sc.get("items") or []] or [str(sc.get("label") or "")]
+    uri = str(sc.get("cut") or sc.get("photo") or sc.get("frame") or "")
+    if "," not in uri or not any(names):
+        return []
+    raw = base64.b64decode(uri.split(",", 1)[1])
+    key = hashlib.sha1(raw + "|".join(names).encode("utf-8")).hexdigest()
+    memo = Path(folder) / "points.json"
+    try:
+        got = json.loads(memo.read_text(encoding="utf-8"))
+        if got.get("key") == key:
+            return got["points"]
+    except (OSError, ValueError, KeyError, AttributeError):
+        pass
+    try:
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(raw)).convert("RGBA")
+        flat = Image.new("RGB", im.size, (235, 235, 235))
+        flat.paste(im, mask=im.split()[3])
+        flat.thumbnail((1280, 1280))
+        memo.parent.mkdir(parents=True, exist_ok=True)
+        view = memo.with_name("view.jpg")
+        flat.save(view, "JPEG", quality=90)
+        ans = engine.claude_vision(POINT_PROMPT.replace("[LIST]", "\n".join(f"{i}. {n}" for i, n in enumerate(names, 1))), [view], max_tokens=400)
+        pts = json.loads(re.search(r"\{.*\}", ans, re.S).group(0)).get("points") or []
+        pts = [[min(1.0, max(0.0, float(p[0]))), min(1.0, max(0.0, float(p[1])))] if isinstance(p, list) and len(p) == 2 else None for p in pts]
+        pts = (pts + [None] * len(names))[:len(names)]
+        memo.write_text(json.dumps({"key": key, "points": pts}), encoding="utf-8")
+        return pts
+    except Exception as e:                                    # noqa: BLE001 - the card is left out then
+        log(f"  kits: nobody could say where {names[0]!r} is in the picture — {type(e).__name__}: {str(e)[:80]}")
+        return []
+
+
+def _card_photo(engine, kit: str, job: Path, who: str, query: str, folder: Path):
+    """A card's real photograph: kit.json "photo_library" looks on Wikimedia Commons first (reallib.one: free licences,
+    credited in the description), then the web's photo search as every kit."""
+    if KITS[kit].get("photo_library"):
+        try:
+            import photofx
+            import reallib
+            got = (reallib.from_film(engine, job, who, query, engine.log)
+                   or reallib.one(engine, job, who, query, folder, photofx._stills_rule(engine), engine.log))
+            if got:
+                return got
+        except Exception as e:                                # noqa: BLE001 - the web then
+            engine.log(f"  kits: the photo library did not answer for {who or query!r} — {type(e).__name__}: {str(e)[:90]}")
+    import photofx
+    return photofx.source_photo(engine, who, query, folder)
+
+
 def _truthful(kit: str, sc: dict, job: Path, log=print) -> bool:
     """A copied style's kit (stylecopy/build.py) names its publication devices' fields in kit.json: truth_fields
     {type: [field]} must be words the narration says (a quote, a headline, the outlet, the account) — at least 60 % of
@@ -2954,6 +3106,13 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
     if not specs:
         return []
     lengths = durations(kit)
+    if isinstance(specs, dict) and KITS[kit].get("js_path") and isinstance(KITS[kit].get("checks"), dict):
+        try:                                            # a copied kit's cards held against the narration (kitcheck.py)
+            import kitcheck
+            specs = dict(specs, items=kitcheck.check(engine, kit, KITS[kit]["checks"], specs.get("items") or [], job, total,
+                                                     title, lengths.get(str(KITS[kit]["checks"].get("quote")), 6.0), log))
+        except Exception as e:                          # noqa: BLE001 - the plan as the director made it
+            log(f"  kits: the cards were not checked against the narration — {type(e).__name__}: {str(e)[:120]}")
     placed, last_end = [], -3.0
     # HACKER says a number in nearly every sentence: spelled out in the script, digits on the voice ("a hundred and
     # fifty" / "150"), which _words_at cannot match — the engine's own finder reads both
@@ -2967,6 +3126,16 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
                 continue                                  # a copied kit's words / outlet the narration never says
             if kit in ("hacker", "zimnawojna") and sc["type"] == "chapter":     # the engine places the cards (cinema; hacker.arrange)
                 continue
+            if KITS[kit].get("js_path") and len(sc.get("items") or []) < int((KITS[kit].get("min_items") or {}).get(sc["type"], 0)):
+                log(f"  kits: a {sc['type']} with {len(sc.get('items') or [])} item(s) is left out")      # kit.json "min_items"
+                continue
+            if KITS[kit].get("js_path") and sc["type"] in (KITS[kit].get("map_types") or ()):
+                try:                                          # no state, no town inside it: no map (usmap.py)
+                    import usmap
+                    usmap.prep(sc)
+                except Exception as e:                        # noqa: BLE001
+                    log(f"  kits: a {sc['type']} is left out — {str(e)[:120]}")
+                    continue
             _ec = KITS[kit].get("engine_chapters")                            # a copied kit whose chapter cards cinema
             if _ec and sc["type"] in (_ec if isinstance(_ec, list) else ["chapter"]):   # places on the "## " lines:
                 continue                                                          # the director's own are dropped (AGELESS)
@@ -2982,6 +3151,7 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
             # scene is still running, that one is cut short (down to 2 s, or the kit's min_s); when even that is not
             # enough, the new scene is left out — a big word arriving five seconds after it was said reads as a mistake
             want = max(float(raw.get("at_s") or 0) - 0.15, 0.0)
+            _sync = sc["type"] in (KITS[kit].get("item_sync_types") or ())    # a copied kit's list opens item by item
             # the director's time is a cue's; the graphic belongs to its WORDS — whisper knows where they are said
             heard_at = _words_at(job, str(raw.get("words") or ""), float(raw.get("at_s") or 0))
             if heard_at is None and stream_h is not None and str(raw.get("words") or "").strip(" .") :
@@ -3002,6 +3172,15 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
                         last_end = p_at + p_sc["duration"]
                     else:
                         continue
+            if _sync and sc.get("items"):                     # … each on its words (S.item_at), and stays until the
+                ia = _items_at(job, at, sc["items"], window=max_s + 1.0)      # last one was said and read
+                if ia:
+                    # the scene opens with its first item: no empty list waiting for it, no item already said
+                    to = max(at + ia[0] - 0.2, (last_end + 0.1) if placed else 0.0)
+                    ia = [round(max(0.0, x - (to - at)), 2) for x in ia]
+                    at = to
+                    sc["item_at"] = ia
+                    dur = min(max_s, max(_min_s(kit, sc["type"]), ia[-1] + 2.2))
             if at + dur > total - 0.5:
                 # the video ends first: a kit that knows how short each scene still plays in full (min_s) shortens
                 # it down to that, else the scene is left out
@@ -3291,7 +3470,7 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
                                + (("file",) if kit == "zimnawojna" else ())
                                # a genkit (kit.json "photo_types"): its scenes that show a person's real photo
                                + (tuple(KITS[kit].get("photo_types") or ()) if KITS[kit].get("js_path") else ()))
-                got_photo = False
+                got_photo, clip_pick = False, pick
                 if sc["type"] in photo_types and (sc.get("subject") or sc.get("query")):
                     try:
                         import photofx
@@ -3299,9 +3478,19 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
                         # one face per video: a second scene about the same person picks
                         # a different picture rather than the one already on screen once
                         seen = _seen_faces.setdefault(str(job), {})
-                        photo = photofx.source_photo(engine, who, sc.get("query") or "",
-                                                     job / "photofx" / f"kit_{k:02d}")
-                        if photo and str(photo) in seen.get(who.lower(), set()):
+                        if KITS[kit].get("js_path") and KITS[kit].get("fresh_photos") and who:
+                            import kitcheck                   # kit.json "fresh_photos": another picture on every card
+                            photo = kitcheck.fresh_photo(engine, who, sc.get("query") or "", job / "photofx" / f"kit_{k:02d}",
+                                                         seen.setdefault(who.lower() + " prints", []))
+                        elif KITS[kit].get("js_path") and sc["type"] in (KITS[kit].get("document_types") or ()):
+                            import papers                     # kit.json "document_types": a real page or drawing
+                            photo = papers.find(engine, who, sc.get("query") or "", job / "photofx" / f"kit_{k:02d}_doc",
+                                                            str(sc.get("kind") or "page"))
+                        else:
+                            photo = (_card_photo(engine, kit, job, who, sc.get("query") or "", job / "photofx" / f"kit_{k:02d}")
+                                     if KITS[kit].get("js_path") else
+                                     photofx.source_photo(engine, who, sc.get("query") or "", job / "photofx" / f"kit_{k:02d}"))
+                        if photo and not KITS[kit].get("fresh_photos") and str(photo) in seen.get(who.lower(), set()):
                             photo = None
                         if photo:
                             seen.setdefault(who.lower(), set()).add(str(photo))
@@ -3352,7 +3541,9 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
                     if got_photo and str(pick[1]).lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
                         sc["photo"] = motion.image_data_uri(Path(pick[1]))
                     if sc["type"] in (KITS[kit].get("frame_types") or ()) and not sc.get("frame"):
-                        sc["frame"] = docgfx.ground_uri(pick[1], 0, 1.0, tmp, sat=1.0)
+                        # kit.json "clip_frame_types": photo on one side, the film on the other — never the photo twice
+                        sc["frame"] = docgfx.ground_uri((clip_pick if sc["type"] in (KITS[kit].get("clip_frame_types") or ())
+                                                         else pick)[1], 0, 1.0, tmp, sat=1.0)
                     # kit.json "cutout_types": the person cut out of that real photo as well (S.cut, an RGBA PNG) —
                     # AGELESS's quote card stands the star at the right edge with no box (2026-12-14)
                     if got_photo and sc["type"] in (KITS[kit].get("cutout_types") or ()):
@@ -3363,6 +3554,13 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
                                 sc["cut"] = motion.image_data_uri(Path(cut))
                         except Exception as e:                    # noqa: BLE001 - the whole photo still shows
                             log(f"  kits: {sc['type']} keeps the whole photo — no cutout ({str(e)[:90]})")
+                    # kit.json "point_types" (THROWBACK, 2026-12-17): where each named part lies in the picture that is
+                    # shown (S.points, [x, y] or null) — a wire never points at the wrong place
+                    if sc["type"] in (KITS[kit].get("point_types") or ()):
+                        sc["points"] = _points(engine, sc, job / "photofx" / f"kit_{k:02d}_points", log)
+                        if not any(sc["points"]):
+                            log(f"  kits: the {sc['type']} at {int(at) // 60}:{int(at) % 60:02d} is left out — its parts are not in the picture")
+                            continue
             if KITS[kit].get("js_path") and sc["type"] in (KITS[kit].get("need_photo") or ()) and not sc.get("photo"):
                 # kit.json "need_photo": a card that names a thing shows THAT thing or is left out — with no photo found
                 # it took the footage of the moment, and "MP40" stood over a shop interior (GUNMETAL, 2026-12-15)
@@ -3378,17 +3576,74 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
                     name = str(it.get("text") or it.get("label") or "") if isinstance(it, dict) else str(it)
                     name = re.sub(r"\*", "", name).strip()
                     uri = ""
-                    if name:
+                    if name and KITS[kit].get("item_photo_draw"):      # glossy studio pictures, drawn (kitcheck.py)
                         try:
+                            import kitcheck
+                            p_ = kitcheck.studio_item(engine, name, job)
+                            uri = motion.image_data_uri(Path(p_)) if p_ else ""
+                        except Exception as e:                    # noqa: BLE001 - that card shows the name
+                            log(f"  kits: {name!r} was not drawn for the {sc['type']} — {str(e)[:80]}")
+                    elif name:
+                        # a thing's real photo, once found, is the one every later card about it shows (2026-12-16: one
+                        # G36 card had the Commons photo and the next search for the same words drew a rifle)
+                        known_f = job / "photofx" / "things.json"
+                        try:
+                            known = json.loads(known_f.read_text(encoding="utf-8"))
+                        except (OSError, ValueError):
+                            known = {}
+                        png = str(known.get(name.lower()) or "")
+                        if png and Path(png).exists():
+                            uri = motion.image_data_uri(Path(png))
+                            shots.append(uri)
+                            continue
+                        try:
+                            own = None
+                            if KITS[kit].get("photo_library"):               # the film's own photo library first
+                                import papers
+                                own = papers.library_things(job, name, job / "photofx" / f"kit_{k:02d}_item{i}", log)
                             got = photofx.source_thing(engine, name, job / "photofx" / f"kit_{k:02d}_item{i}",
-                                                       job / "photofx" / "cut")
+                                                       job / "photofx" / "cut", **({"own": own} if own else {}))
                             if got and got.get("png") and Path(got["png"]).exists():
                                 uri = motion.image_data_uri(Path(got["png"]))
+                                if "drawn" not in str(got.get("source") or ""):
+                                    keep = job / "photofx" / ("real_" + (re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:50] or "thing") + ".png")
+                                    keep.write_bytes(Path(got["png"]).read_bytes())
+                                    known[name.lower()] = str(keep)
+                                    known_f.write_text(json.dumps(known, indent=1, ensure_ascii=False), encoding="utf-8")
                         except Exception as e:                    # noqa: BLE001 - that card shows the name
                             log(f"  kits: no photo of {name!r} for the {sc['type']} — {str(e)[:80]}")
                     shots.append(uri)
                 if any(shots):
                     sc["item_photos"] = shots
+                if sum(1 for s_ in shots if s_) < int((KITS[kit].get("need_item_photos") or {}).get(sc["type"], 0)):
+                    log(f"  kits: the {sc['type']} at {int(at) // 60}:{int(at) % 60:02d} is left out — no real photo of {str(sc.get('items'))[:70]}")
+                    continue
+            if KITS[kit].get("js_path") and sc["type"] in (KITS[kit].get("item_scene_types") or ()) and sc.get("items"):
+                # kit.json "item_scene_types": one real photograph, whole, per listed item that asks for one ("query") —
+                # HOMETOWN's taped timeline (the shop in 1912, the shop today) and its split screen. "" where none was found
+                shots, taken = [], set()
+                for i, it in enumerate(list(sc.get("items") or [])[:6]):
+                    uri, q_ = "", str(it.get("query") or "").strip() if isinstance(it, dict) else ""
+                    if q_:
+                        try:
+                            p_ = _card_photo(engine, kit, job, str(it.get("subject") or it.get("label") or q_), q_,
+                                             job / "photofx" / f"kit_{k:02d}_scene{i}")
+                            mark_ = hashlib.sha1(Path(p_).read_bytes()).hexdigest() if p_ else ""
+                            if p_ and mark_ not in taken:              # the same picture twice on one board says nothing
+                                taken.add(mark_)
+                                uri = motion.image_data_uri(Path(p_))
+                        except Exception as e:                    # noqa: BLE001 - that item stands without a picture
+                            log(f"  kits: no photograph of {q_!r} for the {sc['type']} — {str(e)[:80]}")
+                    shots.append(uri)
+                if any(shots):
+                    sc["item_photos"] = shots
+                if sum(1 for s_ in shots if s_) < int((KITS[kit].get("need_item_photos") or {}).get(sc["type"], 0)):
+                    log(f"  kits: the {sc['type']} at {int(at) // 60}:{int(at) % 60:02d} is left out — too few real photos")
+                    continue
+            if KITS[kit].get("js_path") and sc["type"] in (KITS[kit].get("word_sync_types") or ()) and sc.get("text"):
+                sc["word_at"] = _spoken_at(job, at, str(sc["text"]).split(), window=sc["duration"])     # word by word
+            if KITS[kit].get("js_path") and sc["type"] in (KITS[kit].get("icon_types") or ()) and sc.get("items"):
+                sc["icon_paths"] = icon_paths(sc)
             if kit == "kinetic" and sc["type"] == "bigword" and sc.get("words_big"):
                 sc["word_at"] = _spoken_at(job, at, [str(w) for w in sc["words_big"]])
             if kit == "hacker" and sc.get("beats"):
@@ -3547,6 +3802,8 @@ def samples(kit: str) -> list:
         sc = _normalise(kit, raw)
         if sc:
             sc["duration"] = KITS[kit]["types"][sc["type"]]
+            if sc["type"] in (KITS[kit].get("icon_types") or ()):
+                sc["icon_paths"] = icon_paths(sc)
             out.append(sc)
     return out
 

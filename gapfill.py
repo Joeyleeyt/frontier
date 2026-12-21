@@ -304,6 +304,29 @@ def photos_per_subject(engine, style: str) -> int:
         return 3
 
 
+def library_on(engine, style: str) -> bool:
+    """look.gapfill.library: true (GUNMETAL 2026-12-16) — the gaps take their photos from the film's own checked photo
+    library (reallib.py: Wikimedia Commons by thing, not one search per sentence)."""
+    return photos_on(engine, style) and _look_gap(engine, style).get("library") is True
+
+
+def _library(engine, job, style: str, total: float = 0.0, log=print) -> dict:
+    """reallib.build for this film; {} when it cannot be made — the searches per sentence then."""
+    try:
+        import photofx
+        import reallib
+        title = ""
+        try:
+            title = (Path(job) / "title.txt").read_text(encoding="utf-8").strip()
+        except OSError:
+            pass
+        return reallib.build(engine, job, title, sentences(engine, job, total), photofx._stills_rule(engine),
+                             seen=_scene_photos(job), log=log)
+    except (Exception, SystemExit) as e:                         # noqa: BLE001
+        log(f"  photo library: not made ({type(e).__name__}: {str(e)[:120]}) — one search per sentence then")
+        return {}
+
+
 def photo_subject(sent: dict) -> tuple:
     """(subject, search) a real photo of this sentence is searched for: the person it is about, else its subject
     (the "illustrative of ...:" lead left out, at most 10 words); ("", "") when it names neither."""
@@ -314,6 +337,9 @@ def photo_subject(sent: dict) -> tuple:
     subj = " ".join(subj.split()[:10])
     if subj.lower().strip(" .-") in ("none", "n/a", "na", "null", "nothing", "unknown", "no subject", ""):
         return "", ""                 # the planner's own "none" is no search: it found None, a town in Italy, nine times
+    if re.match(r"(the )?(calendar|timeline|passage of time|time passing|years? (from|between|passing)|dates? (card|on screen)|title card|"
+                r"text (card|on)|captions?\b|graphic\b|chart\b|numbers? (card|on|counting)|montage\b|transition\b)", subj, re.I):
+        return "", ""                 # nothing a camera can see ("calendar years 1918 to 1941" found a stranger)
     return subj, subj
 
 
@@ -394,6 +420,9 @@ def photo_items(engine, job, style: str, seq: list, have: list, stage: str = "4"
     left_n = max(0, photos_max(engine, style) - sum(1 for r in have if r.get("kind") == "photo"))
     per = photos_per_subject(engine, style)
     failed = _photo_failed(job)
+    # look.gapfill.photos_people_only (AGELESS, 2026-12-15): a web photo only of a real person; "person walking outdoors"
+    # or "daily self care routine" found strangers from anywhere — such a moment is drawn instead (gapfill.ai)
+    people_only = _look_gap(engine, style).get("photos_people_only") is True
     of_subj: dict = {}
     for r in have:
         if r.get("kind") == "photo" and r.get("slug"):
@@ -402,6 +431,9 @@ def photo_items(engine, job, style: str, seq: list, have: list, stage: str = "4"
     for s, v in seq:
         subj, query = photo_subject(s)
         slug = _slug(subj) if subj else ""
+        if people_only and not str(s.get("person") or "").strip():
+            rest.append((s, v))
+            continue
         if not subj or left_n <= 0 or of_subj.get(slug, 0) >= per or slug in failed:
             rest.append((s, v))
             continue
@@ -910,17 +942,40 @@ _PHOTO_SEM = threading.Semaphore(2)     # photo searches at once (each may open 
 _CLAIMED: dict = {}                     # str(job) -> source photos a gap photo already took (this run)
 
 
-def _fit169(src: Path, dest: Path) -> None:
+def _fit169(src: Path, dest: Path, closer: float = 0.0, ground: str = "") -> None:
     """The photo as a 1920x1080 still: a 16:9-ish photo as it is, a narrower one whole at full height on a blurred,
-    darkened copy of itself (as make_video._pillar_stills) — a portrait is never cropped to its chin."""
+    darkened copy of itself (as make_video._pillar_stills) — a portrait is never cropped to its chin. `closer`: that
+    share cut away (a photo of the library shown a second time), more from below than above. `ground` (look.gapfill.ground,
+    GUNMETAL, the boss 2026-12-17): a sheet in assets/kits/frames the narrower photo lies on instead, with a soft shadow; every
+    second 3:2 photo still fills the frame. The photo's place on the sheet goes to <dest>.box.json (make_video._reframe_photo)."""
     from PIL import Image, ImageEnhance, ImageFilter
     im = Image.open(src).convert("RGB")
+    if closer > 0 and min(im.size) >= 700:
+        cw, ch = im.width * min(closer, 0.4), im.height * min(closer, 0.4)
+        im = im.crop((int(cw / 2), int(ch * 0.35), int(im.width - cw / 2), int(im.height - ch * 0.65)))
     w, h = im.size
     if min(w, h) < 360:
         raise RuntimeError(f"only {w}x{h}")
     W, H = 1920, 1080
-    if w / max(1, h) >= 1.6:
+    sheet = Path(__file__).resolve().parent / "assets" / "kits" / "frames" / Path(ground).name if ground else None
+    side = dest.with_suffix(".box.json")
+    side.unlink(missing_ok=True)
+    if sheet is not None and sheet.exists() and 1.42 <= w / max(1, h) < 1.6 and sum(Path(src).name.encode()) % 2:
+        ch = int(w * 9 / 16)                                     # trimmed a little, it fills the frame
+        out = im.crop((0, int((h - ch) * 0.4), w, int((h - ch) * 0.4) + ch))
+    elif w / max(1, h) >= 1.6:
         out = im
+    elif sheet is not None and sheet.exists():
+        out = Image.open(sheet).convert("RGB").resize((W, H), Image.LANCZOS)
+        f = min(H / h, W / w, 2.0)                               # a small scan stays small enough to look sharp
+        fg = im.resize((max(1, int(w * f)), max(1, int(h * f))), Image.LANCZOS)
+        x, y = (W - fg.width) // 2, (H - fg.height) // 2
+        shade = Image.new("L", (W, H), 0)
+        shade.paste(150, (x - 6, y + 6, x + fg.width + 6, y + fg.height + 16))
+        out.paste(Image.new("RGB", (W, H), (52, 38, 18)), (0, 0), shade.filter(ImageFilter.GaussianBlur(26)))
+        out.paste(fg, (x, y))
+        side.parent.mkdir(parents=True, exist_ok=True)
+        side.write_text(json.dumps([x, y, fg.width, fg.height]), encoding="utf-8")
     else:
         k = max(W / w, H / h)
         bg = im.resize((int(w * k) + 1, int(h * k) + 1), Image.LANCZOS)
@@ -944,6 +999,9 @@ def make_photo(engine, job, style: str, it: dict) -> dict:
     dest = gdir(job) / it["id"] / f"{it['id']}.jpg"
     if _whole(dest):
         return {"path": str(dest), "src": it.get("src") or "", "why": f"real photo of {it['subject'][:60]}"}
+    if it.get("lib"):                                            # already found and looked at (reallib.py)
+        _fit169(Path(it["src"]), dest, closer=0.14 * int(it.get("again") or 0), ground=str(_look_gap(engine, style).get("ground") or ""))
+        return {"path": str(dest), "src": it["src"], "why": f"real photo of {it['subject'][:60]}: {str(it.get('shows') or '')[:60]}"}
     base = gdir(job) / "photos" / it["slug"]
     scenes = _scene_photos(job)
     try:
@@ -993,7 +1051,7 @@ def make_photo(engine, job, style: str, it: dict) -> dict:
             raise RuntimeError(f"no new real photo of {it['subject'][:40]!r} ({found} found"
                                + (f"; {'; '.join(errs)[:160]}" if errs else "") + ")")
     try:
-        _fit169(Path(src), dest)
+        _fit169(Path(src), dest, ground=str(_look_gap(engine, style).get("ground") or ""))
     except Exception:
         with _LOCK:
             _CLAIMED.get(str(job), set()).discard(src)
@@ -1637,6 +1695,9 @@ def ai_prompt(sent: dict, look: dict, people: list, variant: int = 0, vocab=()) 
     if not scene:
         return ""
     year, grade = _year(sent, look), str(look.get("grade") or "").lower()
+    if look.get("ai_style") and not 0 < _year(sent, {}) < 1990:       # look.gapfill.ai_style: a channel of today's things
+        return (f"{scene}. {look['ai_style']}{VARIANTS[variant % 3]} No recognisable faces: people only from behind, far "
+                f"away or as hands. No text, no lettering, no packages or brands, no watermark, no logo, no border.")
     decade = f"the {year // 10 * 10}s" if year else ""
     if "sepia" in grade or (year and year < 1940 and not grade):
         tone = "A sepia-toned black-and-white photograph"
@@ -1806,6 +1867,7 @@ def plan_items(engine, job, style: str, targets: list, need_n: int, allow_clips:
         return items
     people = _people(job)
     look = look_of(engine, job, style)
+    look["ai_style"] = str(_look_gap(engine, style).get("ai_style") or "")
     # look.gapfill.maps false (AGELESS 2026-12-14): no locator maps in the gaps — a one-word place guessed without
     # context put Bedford, New York in England, and the same two maps then filled six gaps
     known = {} if _look_gap(engine, style).get("maps") is False else known_places(engine, job)
@@ -1825,11 +1887,12 @@ def plan_items(engine, job, style: str, targets: list, need_n: int, allow_clips:
     clips_left = min(clips_max(), ai_left) if allow_clips else 0
     tag = tag_on(engine, style)
     ph_on = photos_on(engine, style)
+    lib = _library(engine, job, style) if ph_on and library_on(engine, style) else {}
     # only sentences something can be made for: a place the film's maps know, or (AI allowed) a concrete need, or
     # (look.gapfill.photos) a person or thing a real photo can show
     targets = [s for s in targets if (ai_left > 0 and drawable(s, people, vocab)) or
                (known and n_maps < maps_max() and _places(f"{s.get('text', '')} {s.get('subject', '')}", people, known))
-               or (ph_on and photo_subject(s)[0])]
+               or (ph_on and (lib or photo_subject(s)[0]))]
     if not targets:
         return items
     if keep_order:                                                # the exact pictures wanted (second angles included)
@@ -1874,7 +1937,11 @@ def plan_items(engine, job, style: str, targets: list, need_n: int, allow_clips:
         if not placed:
             rest.append((s, v))
     if ph_on and rest:                                            # a real photo of what is said, before a drawn one
-        ph_items, rest = photo_items(engine, job, style, rest, list(have) + items, stage)
+        if lib:
+            import reallib
+            ph_items, rest = reallib.items(lib, rest, list(have) + items, _spread)
+        else:
+            ph_items, rest = photo_items(engine, job, style, rest, list(have) + items, stage)
         items += ph_items
     if ai_left > 0:
         rest = [(s, v, ai_prompt(s, look, people, v, vocab)) for s, v in rest]
@@ -2065,6 +2132,16 @@ def start(engine, job, style: str, total: float, photos: list, ai_clips: list, p
     if est["need_n"] <= 0 and not ph_on:
         log(f"  gap fill (pre-check): {est['pool_s']:.0f} s of material for about {est['slot_s']:.0f} s of footage "
             f"slots — nothing new asked now (the plan's dry run checks again)")
+        return est
+    if library_on(engine, style):
+        # the film's photo library is collected beside the graphics; the plan's dry run then says where each one goes
+        stop = threading.Event()
+        th = threading.Thread(target=lambda: _library(engine, job, style, total, log), name="gapfill-library", daemon=True)
+        with _LOCK:
+            _RUNS[str(job)] = {"thread": th, "deadline": time.time() + max(time3_s(), 1500.0), "stop": stop}
+        th.start()
+        log(f"  gap fill (pre-check): {est['pool_s']:.0f} s of material for about {est['slot_s']:.0f} s of footage slots — "
+            f"the film's photo library is collected beside the graphics")
         return est
     targets = uncovered(job, sentences(engine, job, total), windows)
     why: list = []
@@ -2304,15 +2381,18 @@ def for_plan(engine, job, total: float, mm: list, photos: list, ai_clips: list, 
         if sents is None:
             sents = sentences(engine, job, total)
             people, look = _people(job), look_of(engine, job, style)
+            look["ai_style"] = str(_look_gap(engine, style).get("ai_style") or "")
             known = {} if _look_gap(engine, style).get("maps") is False else known_places(engine, job)
             vocab = name_vocab(job, known)
             ok_ai = ai_on(engine, style) and not state(job).get("no_ai")
             ok_ph = photos_on(engine, style)
+            ok_lib = bool(_library(engine, job, style, total, log)) if ok_ph and library_on(engine, style) else False
+            deadline = max(deadline, time.time() + 300.0) if ok_lib else deadline   # collecting it is not the gaps' time
 
             def usable(s_):
                 return bool((ok_ai and drawable(s_, people, vocab)) or
                             (known and _places(f"{s_.get('text', '')} {s_.get('subject', '')}", people, known)) or
-                            (ok_ph and photo_subject(s_)[0]))
+                            (ok_ph and (ok_lib or photo_subject(s_)[0])))
         targets = []
         for t, sec in missing:                                    # one picture per still-cap the fallback held
             for k in range(max(1, min(12, int(math.ceil(sec / cap - 0.15))))):

@@ -6900,6 +6900,8 @@ def _cut_clip_now(vid: str, start: float, end: float, dest: Path, work: Path, lo
                 cinema.unflash(dest)
             except Exception:                                  # noqa: BLE001 - the clip stays as it was cut
                 pass
+            if not info.get("fit"):
+                _trim_black_side(dest, got)
         if got > 0 and _too_dark(dest, got):
             dest.unlink(missing_ok=True)
             info["neg"] = "too dark"
@@ -6913,6 +6915,49 @@ def _cut_clip_now(vid: str, start: float, end: float, dest: Path, work: Path, lo
         sec.unlink(missing_ok=True)
         post_.__exit__(None, None, None)
         _cut_t("post_work", t_post)
+
+
+def _trim_black_side(path: Path, dur: float) -> bool:
+    """A black strip left at the side (or the top or the bottom) of a finished cut is cropped away and the picture filled
+    again: a vignetted still hides its bar from cropdetect, and a window pushed off a corner logo keeps the bar on the
+    other side (HOMETOWN, 2026-12-16: a Faygo bottle and an old shop with 250 black pixels on the left). Only a strip
+    that is black in every frame and ends in a hard edge counts, so a dark room stays as it is."""
+    w, h, frames = 192, 108, []
+    for t in (0.06, 0.28, 0.5, 0.72, 0.94):
+        p = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{dur * t:.2f}", "-i", str(path), "-frames:v", "1", "-vf",
+                            f"scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True)
+        if len(p.stdout) == w * h:
+            frames.append(np.frombuffer(p.stdout, np.uint8).reshape(h, w).astype(np.float32))
+    if len(frames) < 3:
+        return False
+    f = np.stack(frames)
+
+    def strip(lines) -> int:
+        """How many of these lines (frames x lines x pixels, from the edge inwards) are a black bar."""
+        dark = np.percentile(lines, 97, axis=2).max(0) < 14.0
+        n = int(np.argmin(dark)) if not dark.all() else 0
+        if n < 2 or n > lines.shape[1] * 0.22:
+            return 0
+        inner = lines[:, n + 1:n + 4].mean()                  # a hard edge: the picture starts at once
+        return n + 1 if inner > 34.0 else 0
+    cols, rows = f.transpose(0, 2, 1), f
+    l, r, t_, b = strip(cols), strip(cols[:, ::-1]), strip(rows), strip(rows[:, ::-1])
+    if not (l or r or t_ or b):
+        return False
+    pw, ph = W * (1 - (l + r) / w), H * (1 - (t_ + b) / h)
+    cw = min(pw, ph * W / H)
+    ch = cw * H / W
+    x, y = W * l / w + (pw - cw) / 2, H * t_ / h + (ph - ch) / 2
+    tmp = path.with_name(path.stem + "_edge.mp4")
+    enc_, kw_ = _nice(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-an", "-vf",
+                       f"crop={int(cw) // 2 * 2}:{int(ch) // 2 * 2}:{int(x)}:{int(y)},scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p",
+                       "-c:v", "libx264"] + _cut_enc() + ["-pix_fmt", "yuv420p", str(tmp)])
+    p = subprocess.run(enc_, capture_output=True, text=True, **kw_)
+    if p.returncode == 0 and tmp.exists() and abs(_probe(tmp)[2] - dur) < 0.3:
+        tmp.replace(path)
+        return True
+    tmp.unlink(missing_ok=True)
+    return False
 
 
 def _too_dark(path: Path, dur: float) -> bool:

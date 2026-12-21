@@ -6989,7 +6989,7 @@ def _voice_key(style: str) -> tuple:
         provider = _voice_provider(style)
     except Exception:                                 # noqa: BLE001 - the key does not need it
         provider = ""
-    vid = (STYLE_VOICE.get(style) or (ALGROW_VOICE_ID if provider in ("algrow", "elevenlabs", "") else AI33_VOICE_ID)
+    vid = (STYLE_VOICE.get(style) or (ALGROW_VOICE_ID if provider in ("algrow", "elevenlabs", "ai84", "") else AI33_VOICE_ID)
            or "").strip()
     vid = vid[len("elevenlabs_"):] if vid.startswith("elevenlabs_") else vid
     if provider == "local":                           # Kokoro's own voice paces the script, not the channel's
@@ -8338,7 +8338,7 @@ def generate_voiceover(script: str, job: Path, force: bool, avatar_min: float = 
             ws_voice = voices._preset_eleven(v.get("wavespeed_voice") or os.environ.get("WAVESPEED_VOICE") or "Brian")
             log(f"⚠ voice: WaveSpeed could not read the voice ({str(e)[:120]}) — the next voice service with a key "
                 f"reads it; WaveSpeed is skipped on this computer for {mins:.0f} min")
-    voice_id = ws_voice or STYLE_VOICE.get(style) or (ALGROW_VOICE_ID if provider in ("algrow", "elevenlabs")
+    voice_id = ws_voice or STYLE_VOICE.get(style) or (ALGROW_VOICE_ID if provider in ("algrow", "elevenlabs", "ai84")
                                                       else AI33_VOICE_ID)
     if provider == "openrouter" and not voice_id:          # engine v6: an OpenRouter voice NAME (callum by default)
         import voices_openrouter
@@ -10947,7 +10947,10 @@ _SCENE_WORK = ("director.json", "overlays.json", "motion", "maps", "headlines", 
                "plan.json", "plan_meta.json", "segments", "footage_again.json", "soundbites", "soundbites.json",
                # the short-footage re-plan (_replan_for_short_footage) and the timeline's last-resort replays
                "director.before_short.json", "director.before_redraft.json", "director_raw.before_short.json",
-               "director_redraft.tried", "footage_replays.json", "pictures_again.json", "director.replan.json")
+               "director_redraft.tried", "footage_replays.json", "pictures_again.json", "director.replan.json",
+               # the gap pictures of the run before: they answer the OLD script's sentences (2026-12-15: a stranger and
+               # a modern skyline came back in a redo whose new rules had refused them), and their close-ups
+               "gapfill", "reframed")
 _STYLE_NOW = ""                     # the channel a director plan is being made for (director.tools_on)
 
 
@@ -12407,9 +12410,9 @@ def _render_footage_segment(src: Path, dur: float, out: Path, clip_s: float, sty
     # Shown again: from later in the shot and pushed in on one side, so it reads as another angle.
     start, reframe = 0.0, ""
     if again and clip_s > 3.2:
-        start = min(clip_s * 0.4, clip_s - 2.4)
+        start = min(clip_s * (0.64 if again == 12 else 0.4), clip_s - 2.4)
         clip_s -= start
-        z = 1.25
+        z = 1.5 if again >= 10 else 1.25         # 10+: a long hold cut in two (_reframe_long) — clearly closer
         side = "0.12" if again % 2 else "0.88"
         reframe = (f"crop=iw/{z}:ih/{z}:(iw-iw/{z})*{side}:(ih-ih/{z})*0.45,"
                    f"scale={VIDEO_W}:{VIDEO_H}:flags=lanczos,")
@@ -12494,8 +12497,12 @@ def _fades_out(src: Path, src_dur: float) -> bool:
     end_l, before_l = sum(last) / len(last), sum(before) / len(before)
     if before_l > 40 and end_l < 0.6 * before_l:
         return True
-    d_before = detail(before)
-    return d_before > 3.0 and detail(last) < 0.5 * d_before
+    d_before, d_last = detail(before), detail(last)
+    # words on black (a quote, a title card, AGELESS 2026-12-15) are too dark for the first test and too bare for the
+    # second: what was on screen is simply gone in the last frame - held, the slot stood black for up to 2.5 s
+    if d_before > 0.06 and d_last < 0.2 * d_before:
+        return True
+    return d_before > 3.0 and d_last < 0.5 * d_before
 
 
 def _newer(src: Path, seg: Path) -> bool:
@@ -12516,6 +12523,17 @@ def _render_held_scene(src: Path, dur: float, out: Path, src_dur: float, hold_st
         lit = _first_lit(src)
         if lit > 0:
             tail = max(0.0, dur - src_dur - hold_start) + 0.1
+            if tail > 0.35 and src_dur > 1.6 + lit and _fades_out(src, src_dur):      # held before it fades, not after
+                cut = src_dur - 0.75
+                fc = (f"[0:v]split=2[x][y];[x]trim={lit:.3f}:{cut:.3f},setpts=PTS-STARTPTS,tpad=start_mode=clone:"
+                      f"start_duration={hold_start + lit:.3f}:stop_mode=clone:stop_duration={tail:.3f}[a];"
+                      f"[y]trim={cut:.3f},setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1,"
+                      f"scale={VIDEO_W}:{VIDEO_H}:force_original_aspect_ratio=increase,crop={VIDEO_W}:{VIDEO_H},"
+                      f"fps={FPS},setsar=1,format=yuv420p[v]")
+                subprocess.run(["ffmpeg", "-y", "-i", str(src), "-filter_complex", fc, "-map", "[v]", "-t", f"{dur:.3f}",
+                                "-an", "-c:v", "libx264", *_seg_vcodec(crf=16), "-pix_fmt", "yuv420p",
+                                "-color_range", "tv", "-r", str(FPS), str(out)], check=True, capture_output=True)
+                return
             vf = (f"trim={lit:.3f},setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration={hold_start + lit:.3f}"
                   f":stop_mode=clone:stop_duration={tail:.3f},scale={VIDEO_W}:{VIDEO_H}:force_original_aspect_ratio=increase,"
                   f"crop={VIDEO_W}:{VIDEO_H},fps={FPS},setsar=1,format=yuv420p")
@@ -17033,6 +17051,8 @@ def _overlay_ass_popup(job: Path, mute: list, style: str, items: list, cfg: dict
       kinds                {"date": {...}, "phrase": {...}}: any of these settings for one kind of label only, plus
                            left: <px> (the box starts there, instead of centred), box: false (the words alone, with a
                            shadow), bold: true, enter: "cut" (a short fade, instead of the pop)"""
+    if str(cfg.get("skin") or "").lower() == "tags":
+        return _overlay_ass_tags(job, mute, style, items, cfg, esc)
     kinds = cfg.get("kinds") if isinstance(cfg.get("kinds"), dict) else {}
     styles, looks = [], {}
 
@@ -17327,17 +17347,26 @@ def _item_bar_events(job: Path, cfg: dict) -> tuple:
               f"Style: IbBox,Arial,10,{_ass_hex(str(cfg.get('box') or '#0A0A0A'), '18')},&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1",
               f"Style: IbTab,Arial,10,{_ass_hex(str(cfg.get('accent') or '#39FF14'))},&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1"]
     ev = []
-    slots = {}                                       # the card's real slot: the timeline may hold a card past its end
+    slots, cards = {}, []                            # the card's real slot: the timeline may hold a card past its end
     try:
         t_ = 0.0
         for e_ in json.loads((Path(job) / "plan.json").read_text(encoding="utf-8")):
             nm_ = Path(str(e_[1])).name
             if nm_.startswith("chapter_"):
                 slots[nm_] = (t_, float(e_[3]))
+            elif nm_.startswith("kit_"):
+                cards.append((t_, t_ + float(e_[3])))
             t_ += float(e_[3])
     except (OSError, ValueError, TypeError, IndexError, KeyError):
-        slots = {}
+        slots, cards = {}, []
+    try:
+        import cinema
+        named = cinema.own_sections(chapters)        # "Section One: What Costco Actually Sells": the bar says the rest
+    except Exception:                                # noqa: BLE001
+        named = {}
     for i, c in enumerate(chapters):
+        if named.get(c.get("n")):
+            c = dict(c, title=named[c["n"]][1])
         stamp = Path(job) / "motion" / f"chapter_{int(c.get('n') or 0):02d}.json"
         if not stamp.exists():
             continue                                 # the hook and the closing: no item
@@ -17362,6 +17391,24 @@ def _item_bar_events(job: Path, cfg: dict) -> tuple:
         w = int(meas(name)) + 64
         meas = _font_measure(font, size)
         x = 1920 - tab - w
+        # a full-screen card owns the frame: the bar steps aside for it and comes back (the boss's cards, 2026-12-17)
+        spans, at_ = [], a
+        for s0_, s1_ in cards:
+            if s1_ <= at_ or s0_ >= b:
+                continue
+            if s0_ - 0.05 - at_ >= 1.5:
+                spans.append((at_, s0_ - 0.05))
+            at_ = max(at_, s1_ + 0.1)
+        if b - at_ >= 1.5:
+            spans.append((at_, b))
+        for a_, b_ in spans[1:]:
+            A, B = _ass_time(a_), _ass_time(b_)
+            ev.append(f"Dialogue: 4,{A},{B},IbBox,,0,0,0,,{{\\an7\\pos({x},{top})\\fad(150,150)\\p1}}m 0 0 l {w} 0 {w} {h} 0 {h}{{\\p0}}")
+            ev.append(f"Dialogue: 4,{A},{B},IbTab,,0,0,0,,{{\\an7\\pos({1920 - tab},{top})\\fad(150,150)\\p1}}m 0 0 l {tab} 0 {tab} {h} 0 {h}{{\\p0}}")
+            ev.append(f"Dialogue: 5,{A},{B},IbText,,0,0,0,,{{\\an6\\pos({1920 - tab - 30},{top + h // 2})\\fs{round(sz / em, 1)}\\fad(150,150)}}{name}")
+        if not spans:
+            continue
+        a, b = spans[0]
         A, B = _ass_time(a), _ass_time(b)
         mv_ = f"\\move({x + w + tab},{top},{x},{top},0,300)"
         ev.append(f"Dialogue: 4,{A},{B},IbBox,,0,0,0,,{{\\an7{mv_}\\fad(0,150)\\p1}}m 0 0 l {w} 0 {w} {h} 0 {h}{{\\p0}}")
@@ -17385,6 +17432,96 @@ def _ass_box(w: int, h: int, r: int = 0) -> str:
 def _popup_span(it: dict) -> tuple:
     """(start, length) of a pop-up box: a tenth of a second before its word, 2.4 to 4 seconds on screen."""
     return max(0.0, float(it.get("t") or 0) - 0.1), max(2.4, min(4.0, float(it.get("dur") or 3.4)))
+
+
+def _overlay_ass_tags(job: Path, mute: list, style: str, items: list, cfg: dict, esc) -> tuple:
+    """look.labels {"mode": "popup", "skin": "tags"} — HOMETOWN's three tags over the moving footage (measured on the
+    reference, 2026-12-16):
+      place, name     lower left, no box: a short rust dash and the note in spaced capitals, the name under it in cream Anton
+      number, date    lower left: a cream card with a rust edge — the figure in black Anton, a rust rule, the note in rust
+      phrase          lower right: one line of cream Anton on a rust bar
+    Which labels and how many a minute: _popup_pick, as every pop-up label."""
+    from PIL import ImageFont
+    fdir = Path(__file__).parent / "assets" / "fonts"
+    ink, rust, card, black = (str(cfg.get(k) or d) for k, d in (("colour", "#ECE4D9"), ("rule", "#B24A2B"), ("box", "#ECE4D9"), ("box_text", "#17181B")))
+
+    def em(file: str) -> float:
+        try:
+            from fontTools.ttLib import TTFont
+            t = TTFont(str(fdir / file), lazy=True)
+            return t["head"].unitsPerEm / max(1, t["OS/2"].usWinAscent + t["OS/2"].usWinDescent)
+        except Exception:                                   # noqa: BLE001 - a usual face's share
+            return 0.7
+    e_a, e_o = em("Anton-Regular.ttf"), em("Oswald-Bold.ttf")
+
+    def wide(file: str, px: int, s: str, spacing: float = 0.0) -> float:
+        try:
+            return ImageFont.truetype(str(fdir / file), px).getlength(s) + spacing * len(s)
+        except OSError:
+            return px * 0.5 * len(s)
+
+    def st(name: str, font: str, size: float, col: str, bold: int, spacing: float, shadow: bool, al: int) -> str:
+        edge = "2.2,3" if shadow else "0,0"
+        return (f"Style: {name},{font},{size:.1f},{_ass_hex(col)},&H000000FF,&H30101010,&H78000000,{bold},0,0,0,100,100,"
+                f"{spacing},0,1,{edge},{al},0,0,0,1")
+    styles = [st("TagBig", "Anton", 72 / e_a, ink, 0, 0.5, True, 4), st("TagKick", "Oswald", 32 / e_o, ink, -1, 4.5, True, 4),
+              st("TagFig", "Anton", 88 / e_a, black, 0, 0, False, 4), st("TagNote", "Oswald", 26 / e_o, rust, -1, 3.2, False, 4),
+              st("TagBar", "Anton", 56 / e_a, ink, 0, 0.5, False, 5), st("TagBox", "Arial", 10, card, 0, 0, False, 7)]
+    events, last_end = [], -9.0
+
+    def box(x: int, y: int, w: int, h: int, col: str, a: float, b: float, layer: int, grow: int = 260, late: float = 0.0):
+        """A filled rectangle that wipes open from its left edge and fades out."""
+        g0, g1 = int(late * 1000), int(late * 1000) + grow
+        events.append(f"Dialogue: {layer},{_ass_time(a)},{_ass_time(b)},TagBox,,0,0,0,,{{\\an7\\pos({x},{y})\\1c{_ass_hex(col)}\\fad(0,220)"
+                      f"\\clip({x - 2},{y - 8},{x - 2},{y + h + 8})\\t({g0},{g1},0.5,\\clip({x - 2},{y - 8},{x + w + 4},{y + h + 8}))\\p1}}"
+                      f"m 0 0 l {w} 0 {w} {h} 0 {h}{{\\p0}}")
+
+    def line(name: str, x: int, y: int, s: str, a: float, b: float, layer: int, late: int, extra: str = "", rise: int = 16):
+        events.append(f"Dialogue: {layer},{_ass_time(a + late / 1000)},{_ass_time(b)},{name},,0,0,0,,{{\\move({x},{y + rise},{x},{y},0,240)"
+                      f"\\fad(170,220){extra}}}{s}")
+    for it in _popup_pick(items, mute, cfg, job):
+        a, dur = _popup_span(it)
+        b = a + dur
+        if a < last_end + 0.25:
+            continue
+        kind = str(it.get("style") or "phrase").lower()
+        raw, note = str(it.get("text") or "").strip().upper(), str(it.get("sub") or "").strip().upper()
+        if not raw:
+            continue
+        last_end = b
+        text, sub = esc(raw), esc(note)
+        if kind in ("number", "date"):
+            size = 88
+            while wide("Anton-Regular.ttf", size, raw) > 1100 and size > 44:
+                size -= 4
+            w = int(max(wide("Anton-Regular.ttf", size, raw), wide("Oswald-Bold.ttf", 26, note, 3.2) if note else 0, 150)) + 66
+            h = 196 if note else 132
+            x, y = 84, 988 - h
+            box(x, y, w, h, card, a, b, 4)
+            box(x, y, 6, h, rust, a, b, 5, 120)
+            line("TagFig", x + 34, y + (66 if note else 64), text, a, b, 6, 130, f"\\fs{size / e_a:.1f}" if size != 88 else "")
+            if note:
+                box(x + 34, y + 124, min(170, w - 68), 5, rust, a, b, 6, 300, 0.25)
+                line("TagNote", x + 34, y + 158, sub, a, b, 6, 260, "", 8)
+        elif kind in ("place", "name"):
+            size, x = 72, 72
+            while wide("Anton-Regular.ttf", size, raw) > 1250 and size > 42:
+                size -= 4
+            if note:
+                box(x, 872, 42, 5, rust, a, b, 5, 220)
+                line("TagKick", x + 58, 874, sub, a, b, 6, 60, "", 8)
+            else:
+                box(x, 886, 64, 6, rust, a, b, 5, 260)
+            line("TagBig", x, 940, text, a, b, 6, 130, f"\\fs{size / e_a:.1f}" if size != 72 else "")
+        else:
+            size = 56
+            while wide("Anton-Regular.ttf", size, raw) > 1300 and size > 34:
+                size -= 4
+            w = int(wide("Anton-Regular.ttf", size, raw)) + 52
+            x, y = 1846 - w, 884
+            box(x, y, w, 92, rust, a, b, 4, 240)
+            line("TagBar", x + w // 2, y + 45, text, a, b, 6, 210, f"\\fs{size / e_a:.1f}" if size != 56 else "", 12)
+    return styles, events
 
 
 def _popup_pick(items: list, mute: list, cfg: dict, job: Path = None) -> list:
@@ -18996,6 +19133,103 @@ def _pace_version() -> str:
 def _plan_segs(mm: list) -> list:
     """Every graphic's start and file, the way plan_meta.json records them."""
     return [[round(float(s_[0]), 2), Path(s_[1]).name] for s_ in mm]
+
+
+def _reframe_photo(src: Path, job: Path, n: int) -> str:
+    """A second framing of a still: a 16:9 close-up cut from the picture itself ("" when it is too small for one)."""
+    try:
+        from PIL import Image, ImageOps
+        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        w, h = im.size
+        side = Path(src).with_suffix(".box.json")
+        if side.exists():                          # a photo lying on a sheet of paper: closer on the photo, never on the paper
+            bx, by, bw, bh = json.loads(side.read_text(encoding="utf-8"))
+            if bw < 860:
+                return ""                          # a portrait stays in one piece
+            im = im.crop((int(bx), int(by), int(bx + bw), int(by + bh)))
+            w, h = im.size
+        tall = h > w * 0.95
+        cw = w * (0.86 if tall else 0.72 if side.exists() else 0.56)
+        ch = min(h, cw * 9 / 16)
+        cw = ch * 16 / 9
+        if cw < 620:
+            return ""
+        cx, cy = w * (0.5 if tall else (0.45 if n % 2 else 0.55)), h * (0.33 if tall else 0.38)
+        x, y = min(max(0.0, cx - cw / 2), w - cw), min(max(0.0, cy - ch / 2), h - ch)
+        out = job / "reframed" / f"{Path(src).stem}_close.jpg"
+        out.parent.mkdir(exist_ok=True)
+        im.crop((int(x), int(y), int(x + cw), int(y + ch))).save(out, "JPEG", quality=93)
+        return str(out)
+    except Exception:                                            # noqa: BLE001 - the picture stays in one piece
+        return ""
+
+
+def _no_empty_lead(plan: list, style: str, clip_s: dict, holds: dict) -> tuple:
+    """pacing.no_lead (GUNMETAL 2026-12-17): the card types (and "chapter") whose first frame is an empty ground or the
+    colour burst of their entrance. Brought in early for want of footage they stood there 1-3 s with nothing on them:
+    that time goes to the picture before instead - a still, a scene's settled last frame, a real shot as far as it
+    reaches - and the card starts on its own words. -> (plan, holds); without the setting, as they were."""
+    names = ((STYLE_INFO.get(style) or {}).get("pacing") or {}).get("no_lead") or []
+    if not names or not holds:
+        return plan, holds
+    plan, holds, n, secs = [tuple(e) for e in plan], dict(holds), 0, 0.0
+    for k in sorted(holds, key=int):
+        i, h = int(k), float(holds[k] or 0)
+        m = re.match(r"(?:kit_\d+_(\w+)|(chapter)_\d+)\.mp4$", Path(str(plan[i][1])).name) if 0 < i < len(plan) else None
+        if not m or (m.group(1) or m.group(2)) not in names or h <= 0.05:
+            continue
+        j = None
+        for q in range(i - 1, max(-1, i - 5), -1):           # the nearest picture with room; those between move a little
+            kind, d = plan[q][0], float(plan[q][3])
+            have = float((clip_s or {}).get(Path(str(plan[q][1])).name, 0) or 0)
+            if kind in ("photo", "motion") or (kind == "video" and d + h <= have * YT_SLOW_MAX):
+                j = q
+                break
+        if j is None:
+            continue
+        a, b = plan[j], plan[i]
+        plan[j] = (a[0], a[1], a[2], round(float(a[3]) + h, 4))
+        plan[i] = (b[0], b[1], b[2], round(float(b[3]) - h, 4))
+        holds.pop(k)
+        n, secs = n + 1, secs + h
+    if n:
+        log(f"plan: {n} card(s) start on their words instead of waiting empty ({secs:.0f}s given to the picture before; pacing.no_lead)")
+    return plan, holds
+
+
+def _reframe_long(plan: list, job: Path, style: str, clip_s: dict, holds: dict, scene_len: dict) -> tuple:
+    """pacing.reframe_s (GUNMETAL 2026-12-15): no real shot and no still stands longer than about that many seconds in
+    one framing. A longer slot is cut in two (a long one in three): the same shot from later on and closer in, a still
+    as a close-up of itself - the cut the eye expects, with no extra footage. The words keep their picture and every
+    other slot its moment. -> (plan, holds, scene_len, {slot: framing}); without the setting, the plan as it was."""
+    try:
+        r = float((((STYLE_INFO.get(style) or {}).get("pacing") or {}).get("reframe_s") or 0) or 0)
+    except (TypeError, ValueError):
+        r = 0.0
+    if r <= 0:
+        return plan, holds, scene_len, {}
+    out, marks, at = [], {}, {}
+    for i, e in enumerate(plan):
+        at[i] = len(out)
+        kind, path, leak, d = e[0], e[1], e[2], float(e[3])
+        n = 3 if d >= 2.75 * r else 2 if d >= 1.5 * r else 1
+        have = float(clip_s.get(Path(str(path)).name, 0) or 0) if kind == "video" else 0.0
+        close = _reframe_photo(Path(str(path)), job, i) if kind == "photo" and n > 1 else ""
+        if n == 1 or kind not in ("video", "photo") or (kind == "video" and have < 3.3) or (kind == "photo" and not close):
+            out.append(e)
+            continue
+        if kind == "photo":
+            n = 2
+        first = round(d * (0.54 if n == 2 else 0.36), 3)
+        rest = [round((d - first) / (n - 1), 3)] * (n - 1)
+        rest[-1] = round(d - first - sum(rest[:-1]), 3)
+        out.append((kind, path, leak, first))
+        for k, x in enumerate(rest, 1):
+            if kind == "video":
+                marks[len(out)] = 10 + k
+            out.append((kind, close or path, False, x))
+    move = lambda m, cast: {cast(at[int(k)]): v for k, v in (m or {}).items() if int(k) in at}
+    return out, move(holds, str), move(scene_len, int), marks
 
 
 def _save_motion_plan(job: Path, plan: list, mm: list) -> None:
@@ -20884,6 +21118,11 @@ def _astro_motion_plan(job: Path, total: float, photos: list, ai_clips: list, pe
             plan, lead_holds = _xstills.pace2(plan, job, log, lead_holds)
         except Exception as e:                                   # noqa: BLE001 - the plan as it was
             say(f"  stills pace (XEDIT) skipped — {type(e).__name__}: {str(e)[:120]}")
+    plan, lead_holds = _no_empty_lead(plan, style, yt_len or {}, lead_holds)
+    _n0 = len(plan)
+    plan, lead_holds, scene_len, _refr = _reframe_long(plan, job, style, yt_len or {}, lead_holds, scene_len)
+    if len(plan) != _n0:
+        say(f"plan: {len(plan) - _n0} long hold(s) cut to a second framing of the same picture (pacing.reframe_s)")
     _save_motion_plan(job, plan, mm_asked)
     (job / "lead_holds.json").write_text(json.dumps(lead_holds), encoding="utf-8")
     if yt_len:
@@ -20891,11 +21130,13 @@ def _astro_motion_plan(job: Path, total: float, photos: list, ai_clips: list, pe
         shown, again = {}, {}
         for i_, e in enumerate(plan):
             n_ = Path(str(e[1])).name
+            if i_ in _refr:                     # the rest of the shot before it, closer in: not a repeat
+                continue
             if e[0] == "video" and n_ in yt_len:
                 if shown.get(n_):
                     again[str(i_)] = shown[n_]
                 shown[n_] = shown.get(n_, 0) + 1
-        (job / "footage_again.json").write_text(json.dumps(again), encoding="utf-8")
+        (job / "footage_again.json").write_text(json.dumps({**again, **{str(k): v for k, v in _refr.items()}}), encoding="utf-8")
         if again and no_repeat:
             say(f"⚠ plan: {len(again)} real shot(s) shown TWICE — nothing fresh was left (last resort, framed tighter;"
                 f" footage_replays.json): " + ", ".join(f"{r['clip']} at {r['at']:.0f}s" for r in replays[:6]))
@@ -21318,6 +21559,11 @@ def generate_youtube_meta(title: str, script: str, srt: Path, job: Path, style: 
         import stock
         cred += stock.credits_for(job)
     except Exception:                                    # noqa: BLE001 - a credit line is never worth the description
+        pass
+    try:                                                 # the photographers of the film's photo library (reallib.py)
+        import reallib
+        cred += [{"credit": c, "page": ""} for c in reallib.credit_lines(job)]
+    except Exception:                                    # noqa: BLE001
         pass
     # SOURCE_LINKS=0: the description names its sources and footage but links none of them (some channels' rule)
     links = os.environ.get("SOURCE_LINKS", "1").strip().lower() not in ("0", "false", "no", "off")
@@ -23204,12 +23450,14 @@ def _openrouter_ok() -> bool:
 
 
 def _voice_provider(style: str = "") -> str:
-    """"elevenlabs", "algrow", "wavespeed" or "ai33": the channel's choice, then .env — each only when its key is
+    """"elevenlabs", "algrow", "wavespeed", "ai33" or "ai84": the channel's choice, then .env — each only when its key is
     there — then the first service whose key is. A channel written for Algrow still speaks on a
     machine that only has WaveSpeed. With ELEVENLABS_API_KEY in .env, ElevenLabs itself (Eleven v4, the most natural
-    voice) reads every channel whose voice is an ElevenLabs voice, unless VOICE_PROVIDER names another service."""
+    voice) reads every channel whose voice is an ElevenLabs voice, unless VOICE_PROVIDER names another service.
+    VOICE_PROVIDER=ai84 (2026-12-16) reads every channel whose voice is an ElevenLabs voice too, whatever service the
+    channel's file names: the same voice, another bill."""
     have = {"algrow": bool(ALGROW_API_KEY), "wavespeed": _has_key("WAVESPEED_API_KEY"), "ai33": bool(AI33_API_KEY),
-            "elevenlabs": _has_key("ELEVENLABS_API_KEY")}
+            "elevenlabs": _has_key("ELEVENLABS_API_KEY"), "ai84": _has_key("AI84_API_KEY")}
     chosen = (STYLE_VOICE_PROVIDER.get(style) or "").lower()
     vp = VOICE_PROVIDER
     if (vp == "local" or chosen == "local") and _local_voice_ready(style):
@@ -23220,6 +23468,8 @@ def _voice_provider(style: str = "") -> str:
         chosen = ""
     if (vp == "custom" or chosen == "custom") and _custom_tts_ready():
         return "custom"          # your own voice API (Models & Keys → Voice → Your own) reads every channel
+    if have["ai84"] and (chosen == "ai84" or (vp == "ai84" and _eleven_voice(style))):
+        return "ai84"
     if "openrouter" in (chosen, "" if chosen else vp) and _openrouter_ok():
         return "openrouter"      # engine v6: before the ElevenLabs-id rule, or an OpenRouter pick would be read by ElevenLabs
     if have["elevenlabs"] and (chosen == "elevenlabs" or vp == "elevenlabs"
@@ -23232,7 +23482,7 @@ def _voice_provider(style: str = "") -> str:
         return "local"           # no voice key at all, and the local voice is installed (or picked): it reads
     if not any(have.values()) and _openrouter_ok():
         return "openrouter"      # only an OpenRouter key: it reads (never "algrow" without a key)
-    return next((p for p in ("algrow", "wavespeed", "ai33") if have[p]), "algrow")
+    return next((p for p in ("algrow", "wavespeed", "ai33", "ai84") if have[p]), "algrow")
 
 
 # R10 (Robin 10-16: "K L D R jsi přečetl jako kldr, musí to být rozdělené"): an acronym the voice would read as one
@@ -23320,7 +23570,8 @@ def _local_voice_ready(style: str = "") -> bool:
         named = "local" in [x.strip() for x in str(voices._env().get("VOICE_FALLBACK") or "").lower().split(",")]
         if VOICE_PROVIDER == "local" or (STYLE_VOICE_PROVIDER.get(style) or "").lower() == "local" or named:
             return True
-        keys = (ALGROW_API_KEY, AI33_API_KEY, _has_key("WAVESPEED_API_KEY"), _has_key("ELEVENLABS_API_KEY"))
+        keys = (ALGROW_API_KEY, AI33_API_KEY, _has_key("WAVESPEED_API_KEY"), _has_key("ELEVENLABS_API_KEY"),
+                _has_key("AI84_API_KEY"))
         return not any(keys) and not _openrouter_ok() and not _custom_tts_ready() and local_voice.installed()
     except Exception:                                        # noqa: BLE001
         return False

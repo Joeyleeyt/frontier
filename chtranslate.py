@@ -863,7 +863,7 @@ def build_style(p: dict) -> dict:
                                "male" if narr.get("gender") else v.get("gender") or "")
     if g:
         v["gender"] = g
-    if pick.get("voice_id") and pick.get("provider") in ("ai33", "algrow", "wavespeed", "elevenlabs", "openrouter"):
+    if pick.get("voice_id") and pick.get("provider") in ("ai33", "ai84", "algrow", "wavespeed", "elevenlabs", "openrouter"):
         v.update(provider=pick["provider"], voice_id=pick["voice_id"], voice_name=pick.get("name") or pick["voice_id"])
         if pick["provider"] == "elevenlabs":
             v["engine"] = "elevenlabs"
@@ -1123,7 +1123,7 @@ def voice_options(pid: str) -> dict:
     code = LANGS[p["language"]][0]
     nar = _narrator(p)
     out, errors = [], []
-    for prov in ("elevenlabs", "ai33", "algrow"):
+    for prov in ("elevenlabs", "ai84", "ai33", "algrow"):
         if not have.get(prov):
             continue
         try:
@@ -1202,7 +1202,7 @@ def _voice_pick(style_name_: str, pick: dict) -> None:
 
 def pick_voice(pid: str, provider: str, voice_id: str, name: str = "", gender: str = "", preview: str = "",
                auto: bool = False) -> dict:
-    if provider not in ("elevenlabs", "ai33", "algrow", "wavespeed", "openrouter") or \
+    if provider not in ("elevenlabs", "ai33", "ai84", "algrow", "wavespeed", "openrouter") or \
             not re.fullmatch(r"[\w.\- ]{1,100}", voice_id or ""):
         raise TranslateError("Pick one of the voices.")
 

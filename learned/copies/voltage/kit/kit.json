@@ -1,0 +1,124 @@
+{
+ "name": "copy_voltage",
+ "js": "kit.js",
+ "label": "VOLTAGE cards",
+ "fonts": [
+  [
+   "VK Sans",
+   "Montserrat-ExtraBold.ttf",
+   "600 800",
+   "normal"
+  ],
+  [
+   "VK Serif",
+   "Lora.ttf",
+   "400 700",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#121213",
+  "ink": "#F6F0F0",
+  "accent": "#E3262B",
+  "accent2": "#39FF14",
+  "accent3": "#F2D027",
+  "good": "#39FF14",
+  "bad": "#E3262B",
+  "muted": "#9AA3A8"
+ },
+ "types": {
+  "date_title": 4,
+  "split_list": 7,
+  "torn_panel": 7.5
+ },
+ "min_s": {
+  "date_title": 2.6,
+  "split_list": 3.6,
+  "torn_panel": 4.2
+ },
+ "item_sync_types": [
+  "split_list",
+  "torn_panel"
+ ],
+ "frame_types": [
+  "date_title",
+  "split_list",
+  "torn_panel"
+ ],
+ "photo_types": [
+  "torn_panel"
+ ],
+ "photo_library": true,
+ "min_items": {
+  "split_list": 2,
+  "torn_panel": 2
+ },
+ "grounds": {
+  "date_title": [
+   0,
+   1,
+   1
+  ],
+  "split_list": [
+   0,
+   1,
+   1
+  ],
+  "torn_panel": [
+   0,
+   1,
+   1
+  ]
+ },
+ "sounds": {
+  "date_title": [
+   [
+    0,
+    "whoosh",
+    -12
+   ],
+   [
+    0.42,
+    "click",
+    -15
+   ]
+  ],
+  "split_list": [
+   [
+    0,
+    "whoosh",
+    -13
+   ]
+  ],
+  "torn_panel": [
+   [
+    0,
+    "paper",
+    -10
+   ],
+   [
+    0.02,
+    "whoosh",
+    -15
+   ]
+  ]
+ },
+ "item_sounds": {
+  "split_list": [
+   [
+    0,
+    "click",
+    -16
+   ]
+  ],
+  "torn_panel": [
+   [
+    0,
+    "pop",
+    -13
+   ]
+  ]
+ },
+ "learned": true,
+ "prompt": "- graphic — one of this channel's three cards, cut full screen into the product footage. All text in the narration's language. One of:\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"...\", \"type\": \"date_title\", \"main\": \"January 1\", \"sub\": \"2027\"}\n  {\"tool\": \"graphic\", \"cue\": 12, \"words\": \"...\", \"type\": \"split_list\", \"items\": [\"Skip vehicle registration\", \"Ride without a driver's license\", \"No insurance requirement\"]}\n  {\"tool\": \"graphic\", \"cue\": 20, \"words\": \"...\", \"type\": \"torn_panel\", \"title\": \"Bicycle status at risk\", \"items\": [\"Motor can exceed the wattage limit\", \"Top speed exceeds the class limit\", \"Pedals do not function\"], \"subject\": \"a fat-tire electric trike\", \"query\": \"fat tire electric trike product photo side view\"}\ndate_title: a date, a price or a figure the whole sentence turns on — \"main\" = the date or the figure as it is written (1-3 words, always with a number in it: \"$1,499\", \"750 watts\", \"January 1\"), \"sub\" = the year or 1-4 words saying what it is. At least 60 s apart.\nsplit_list: the narration names 2-5 things one after another that are good, allowed or included (features, what the price includes, what a buyer gets) — the clip keeps playing on the left; each item 2-5 words, at most 32 characters, in spoken order, beginning with words the narration uses.\ntorn_panel: the narration names 2-5 risks, limits, catches or things to check — \"title\" 2-5 words naming the list, items as above, plus subject + query for ONE real photograph of the very vehicle or product it is about.\n\"words\" = the first words of the sentence that names the FIRST item; \"dur\" = the seconds from there until the last item has been said, plus 2 (5-14); a list whose items are more than 14 s apart in all is split into two cards, or shown as a torn_panel of the two or three said together.\nUse one about every 45 to 75 seconds wherever the script lists things or turns on a date or a figure, never two within 15 s, split_list and torn_panel in turn; every figure and every item is exactly what the narration says there, never one more."
+}

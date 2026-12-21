@@ -147,7 +147,7 @@ function _nextGrab() {
 // ── the stage a job is in, read off its last log line (the classic drawStages regexes) ──────────
 const STAGES = [
   { k: 'script', label: 'Writing the script', on: /Script \(Claude\)|outline|writing full script|tightening/i, done: /^\s*script: \d+ words|cached: script/i },
-  { k: 'voice', label: 'Recording the voice', on: /algrow voice|WaveSpeed voice|ai33|recording \d+ parts|voiceover/i, done: /voiceover: audio|cached: audio\.mp3|voice: [\d.]+s/i },
+  { k: 'voice', label: 'Recording the voice', on: /algrow voice|WaveSpeed voice|ai33|ai84|recording \d+ parts|voiceover/i, done: /voiceover: audio|cached: audio\.mp3|voice: [\d.]+s/i },
   { k: 'footage', label: 'Finding real footage', on: /YouTube|usable shots|Pexels|Stock footage \(|real footage each/i, done: /YouTube: \d+ clips|cached: \d+ YouTube|(Pexels|Stock footage \(\w+\)): downloading|footage: .*skipped/i },
   { k: 'edit', label: 'Planning the edit', on: /director/i, done: /director: \d+|  director: .* text labels/i },
   { k: 'scenes', label: 'Maps, pages, photos, collage', on: /maps:|headlines:|photofx:|vox:|collage|WaveSpeed: drawing/i, done: /vox: \d+ collage|vox: no moment|=== 4\// },

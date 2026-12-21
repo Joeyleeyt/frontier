@@ -506,6 +506,27 @@ def after_voice(mv, job: Path, mp3: Path, srt: Path, style: str) -> None:
         _log(mv, f"music: turns not placed — {type(e).__name__}: {str(e)[:100]}")
 
 
+def _chapter_times_back(mv, cj: Path, chapters: list, was: dict) -> None:
+    """A continued render splits the script again, and chapters.json came back without its times: the pauses are in the
+    voice already, so nobody looked for them and every chapter card was left out (AGELESS, 2026-12-15). The times are
+    kept with the pauses (chapters_applied.json "at"; an older file: the cuts, when there is one per chapter)."""
+    if not chapters or any(c.get("t") is not None for c in chapters):
+        return
+    at, acc = {str(k): v for k, v in (was.get("at") or {}).items()}, 0.0
+    cuts = was.get("cuts") or []
+    if not at and len(cuts) == len(chapters):
+        for c, (cut, p) in zip(chapters, cuts):
+            at[str(c.get("n"))] = [round(float(cut) + acc, 3), p]
+            acc += float(p)
+    for c in chapters:
+        c["t"], c["pause"] = (at.get(str(c.get("n"))) or [None, None])
+        if c["pause"] is None:
+            c.pop("pause")
+    if at:
+        cj.write_text(json.dumps(chapters, ensure_ascii=False, indent=1), encoding="utf-8")
+        _log(mv, f"cinema: {len(at)} chapter time(s) taken from the earlier run")
+
+
 def _chapter_pauses(mv, job: Path, mp3: Path, srt: Path, cfg: dict, xedit: bool = False) -> None:
     cj, done = job / "chapters.json", job / "chapters_applied.json"
     heard_f = job / "words_heard.json"
@@ -515,7 +536,9 @@ def _chapter_pauses(mv, job: Path, mp3: Path, srt: Path, cfg: dict, xedit: bool 
     sig = f"{mp3.stat().st_size}:{int(mp3.stat().st_mtime)}"
     if done.exists():
         try:
-            if json.loads(done.read_text(encoding="utf-8")).get("sig") == sig:
+            was = json.loads(done.read_text(encoding="utf-8"))
+            if was.get("sig") == sig:
+                _chapter_times_back(mv, cj, chapters, was)
                 return
         except (ValueError, OSError):
             pass
@@ -573,7 +596,8 @@ def _chapter_pauses(mv, job: Path, mp3: Path, srt: Path, cfg: dict, xedit: bool 
         acc += p
     cj.write_text(json.dumps(chapters, ensure_ascii=False, indent=1), encoding="utf-8")
     done.write_text(json.dumps({"sig": f"{mp3.stat().st_size}:{int(mp3.stat().st_mtime)}",
-                                "cuts": [[round(c, 3), p] for c, p, _ in cuts]}), encoding="utf-8")
+                                "cuts": [[round(c, 3), p] for c, p, _ in cuts],
+                                "at": {str(ch.get("n")): [ch["t"], ch["pause"]] for _, _, ch in cuts}}), encoding="utf-8")
     _log(mv, f"cinema: {len(cuts)} chapter pause(s) cut into the voice ({pause:.1f} s, between paragraphs)")
 
 
@@ -795,6 +819,57 @@ def _opener(mv, job: Path, title: str, cfg: dict, look: dict, out_dir: Path, for
     return (0.0, mp4, dur) if mp4.exists() else None
 
 
+# a pasted script that names its own parts ("## Section One: What Costco Actually Sells"): no countdown list
+SECTION = re.compile(r"^\W*(section|part|step|chapter|rule|lesson)\s+([a-z]+(?:-[a-z]+)?|\d{1,3})\s*[:.,\-\u2013\u2014]+\s*(\S.*)$", re.I)
+
+
+def own_sections(chapters: list) -> dict:
+    """{chapter number: ("SECTION 1", "What Costco Actually Sells")} when every heading of the script names itself that
+    way, in order from one; {} otherwise. VOLTAGE numbered such a script backwards, "NUMBER 8" over Section One
+    (2026-12-16), and drew a product for each heading."""
+    ones = [w.lower() for w in _ONES]
+    out = {}
+    for i, c in enumerate(chapters, 1):
+        m = SECTION.match(str(c.get("title") or ""))
+        if not m:
+            return {}
+        w = m.group(2).lower()
+        if (int(w) if w.isdigit() else ones.index(w) if w in ones else -1) != i:
+            return {}
+        out[c.get("n")] = (f"{m.group(1).upper()} {i}", m.group(3).strip())
+    return out if len(out) > 1 else {}
+
+
+def _item_photo(mv, job: Path, ch: dict, title: str):
+    """look.cinema.chapter_photo (HOMETOWN): a real photograph of the item a number card names — from the film's own
+    photo library (reallib.py) when one of its things carries the item's name, else asked of Commons once. None: the
+    card keeps the chapter's footage frame (number 5, Superman ice cream, stood on a bowl of milk)."""
+    name = re.split(r"\s+[\u2013\u2014|]\s+", str(ch.get("title") or ""))[0].strip()
+    if not name:
+        return None
+    words = lambda s: {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", str(s).lower())}      # noqa: E731
+    want = words(name)
+    try:
+        import reallib
+        lib = reallib.load(job)
+        things = lib.get("things") or []
+        best = None
+        for p in lib.get("photos") or []:
+            hit = max((len(want & words((things[k] if k < len(things) else {}).get("name"))) for k in p.get("things") or []), default=0)
+            if want and hit >= max(1, len(want) - (1 if len(want) > 2 else 0)) and Path(p["path"]).exists():
+                score = (hit, float(p.get("q") or 0))
+                if best is None or score > best[0]:
+                    best = (score, Path(p["path"]))
+        if best:
+            return best[1]
+        import photofx
+        return reallib.one(mv, job, f"{name} (one item of the list: {title})", name, job / "photofx" / f"item_{int(ch.get('n') or 0):02d}",
+                           photofx._stills_rule(mv), lambda m: _log(mv, m), min_q=4.0)
+    except Exception as e:                            # noqa: BLE001 - never worth the card
+        _log(mv, f"cinema: no photograph for {name!r} — {type(e).__name__}: {str(e)[:90]}")
+        return None
+
+
 def _dish_ground(mv, job: Path, ch: dict, title: str, cfg: dict, pics: list, t0: float) -> str:
     """The "boxes" card's picture (VINTAGE, 2026-11-17): the item itself, bright and full frame — a food photograph of
     the dish drawn once per item (motion/dish_NN.jpg, cached), else the item's own first footage, sharp. A data URI."""
@@ -904,12 +979,17 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
             if str(cfg.get("chapter_items")) == "place":
                 items_ = [c for c in _all if PLACE_LEAD.match(str(c.get("lead") or ""))]
             else:
-                items_ = [c for c in _all if re.match(r"\s*number\b", str(c.get("lead") or ""), re.I)]
+                # look.cinema.chapter_lead ("number|rule", AGELESS 2026-12-15): other words an item may open on
+                _lead = "|".join(re.escape(w) for w in str(cfg.get("chapter_lead") or "number").split("|") if w.strip())
+                items_ = [c for c in _all if re.match(rf"\s*(?:{_lead})\b", str(c.get("lead") or ""), re.I)]
             if items_:
                 item_rank = {c.get("n"): i + 1 for i, c in enumerate(items_)}
                 n_all = len(items_)
+        named = own_sections(_all)                        # the script's own "Section One: ..." headings count up
         for ch in chapters:
             t0 = float(ch["t"])
+            if named.get(ch.get("n")):
+                ch["title"] = named[ch["n"]][1]
             if item_rank is not None and ch.get("n") not in item_rank:
                 continue                              # the hook or the closing: no card
             _own = bool(kit) and bool(_kits.KITS.get(kit, {}).get("engine_chapters"))     # a copied kit's own section cards
@@ -919,14 +999,16 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
                 continue                              # on black): XEDIT draws no chapter cards — the chapters stay
                 #                                       in the YouTube list (chapters_youtube.txt), not on screen
             first = ch.get("n") == 1 and cfg.get("title_card", True)
-            dur = round(float(ch.get("pause", cfg["pause_s"])) + (2.6 if first else 2.1), 2)
+            # look.cinema.chapter_hold_s: how long a card stays up once the voice goes on (HOMETOWN: the number stands
+            # over its own footage while the item is introduced)
+            dur = round(float(ch.get("pause", cfg["pause_s"])) + float(cfg.get("chapter_hold_s") or (2.6 if first else 2.1)), 2)
             ground = ""
             n_ch = int(ch.get("n") or 1)
             if cfg.get("chapter_layout") == "boxes":  # VINTAGE: the item itself, bright, under the two boxes
                 ground = _dish_ground(mv, job, ch, title, cfg, pics, t0)
             neon_photo = ""
             if cfg.get("chapter_layout") == "neon":   # VOLTAGE: the item's own product photo in the tilted frame
-                neon_photo = _dish_ground(mv, job, ch, title, cfg, pics, t0)
+                neon_photo = _dish_ground(mv, job, ch, title, dict(cfg, chapter_dish=False) if named else cfg, pics, t0)
             if not ground and photos and (not kit or creative):      # a kit card sits on the chapter's own footage, not a portrait
                 src = photos[(n_ch - 1) % len(photos)]
                 try:
@@ -947,6 +1029,13 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
                     sc["frame"] = docgfx.ground_uri(Path(min(pics, key=lambda p: abs(p[0] - (t0 + 6.0)))[1]), 0, 0.95, tmp)
                 except Exception:                     # noqa: BLE001 - the soft ground stays
                     pass
+                if cfg.get("chapter_photo") and not named:      # the item itself, not the shot that happens to follow
+                    it_ = _item_photo(mv, job, ch, title)
+                    if it_ is not None:
+                        try:
+                            sc["frame"] = docgfx.ground_uri(it_, 0, 0.98, tmp)
+                        except Exception:             # noqa: BLE001 - the footage frame stays
+                            pass
             # a numbered list (HEARTH, 2026-11-16 — "25 Poor Man's Muffin-Tin Meals"): chapter_count "down" numbers
             # the items from the top (the first recipe is Number Twenty-Five), chapter_kicker "number_words" says it in
             # words, chapter_layout "countdown" draws the number hollow behind the typed name (docgfx)
@@ -993,6 +1082,12 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
                     if cfg.get("chapter_box"):
                         sc["box"] = str(cfg["chapter_box"])
                     sc["numeral"] = str(num) if cfg.get("chapter_numeral", True) else ""
+                    if _own:
+                        sc["of"] = n_all                      # a copied kit may draw how far down the list this is
+            if named.get(ch.get("n")):
+                sc["kicker"] = named[ch["n"]][0]
+                if sc.get("numeral"):
+                    sc["numeral"] = sc["kicker"].split()[-1]
             if kit:
                 sc["kit"] = kit
             mp4 = out_dir / f"chapter_{int(ch.get('n') or 0):02d}.mp4"
@@ -1011,6 +1106,8 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
                                   len(sc.get("photo") or "")]
             if _own:                                  # drawn before the footage was cut, it has no picture yet: drawn
                 kd["pic"] = bool(sc.get("frame"))     # again once there is one (GUNMETAL's titles stood on black)
+                if cfg.get("chapter_photo"):
+                    kd["photo"] = len(sc.get("frame") or "")
             if xedit:                                 # an XEDIT card is drawn without the light leak (stamp: redrawn)
                 kd["leak"] = False
             if look.get("fx") or creative:            # autostyle v2: the look is part of the card (stamp unchanged
@@ -1042,7 +1139,7 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
                 _kits.render(kit, jobs, workers=1, look=look)
                 for _sc, mp4 in jobs:
                     Path(mp4).with_suffix(".sfx.json").write_text("[]", encoding="utf-8")
-                    if look.get("leak") and _kits.KITS.get(kit, {}).get("engine_chapters"):      # it burns into its sections
+                    if look.get("leak") and cfg.get("chapter_leak", True) and _kits.KITS.get(kit, {}).get("engine_chapters"):      # it burns into its sections
                         _leak_in(Path(mp4))
             else:
                 docgfx.render(jobs, workers=max(1, min(2, workers)), look=look)
@@ -1078,7 +1175,11 @@ def add_to_timeline(segs: list, srt: Path, job: Path, style: str, force: bool, w
     placed = moved
     # a scene the card lands on (a map, a page, a strip) goes right behind the card or right in front of it — by
     # worth, so a map keeps its gap before a graphic does; a scene with no room either side is dropped by name
-    kept = _make_room(mv, segs, [(a, a + d) for a, _, d in placed], "cinema")
+    try:
+        _copied = bool((_kits.KITS.get(_kits.kit_of(look)) or {}).get("js_path"))
+    except Exception:                                 # noqa: BLE001
+        _copied = False
+    kept = _make_room(mv, segs, [(a, a + d) for a, _, d in placed], "cinema", keep_side=_copied)
     _log(mv, f"cinema: {len(placed)} chapter card(s) on the timeline")
     return sorted(kept + placed, key=lambda x: float(x[0]))
 
@@ -1094,7 +1195,7 @@ def _look_hash(look: dict) -> str:
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
 
-def _make_room(mv, segs: list, blocks: list, who: str) -> list:
+def _make_room(mv, segs: list, blocks: list, who: str, keep_side: bool = False) -> list:
     """The scenes settled around fixed `blocks` [(start, end)] — chapter cards, interview clips — that own their
     seconds. A scene a block lands on moves just behind it, or just in front of it, whichever is free; the scenes
     are settled by worth (a map or a page before a strip before a graphic), so when two want the same gap the one
@@ -1122,6 +1223,15 @@ def _make_room(mv, segs: list, blocks: list, who: str) -> list:
             continue
         hit = next(((a, b) for a, b in taken if s0 < b + 0.4 and s0 + d0 > a - 0.4), None)
         options = [round(hit[1] + 0.35, 3), round(hit[0] - d0 - 0.35, 3)] if hit else []   # clear of the 0.3 s margin
+        if keep_side and hit and s0 < hit[0] - 0.3:
+            # a copied kit's card belongs to the item it was said in: never shown behind the NEXT item's number card
+            # (HOMETOWN: the line about the chips stood over the coney). It plays shorter up to the card, or not at all
+            short = round(hit[0] - 0.35 - s0, 2)
+            if short >= min(d0, 2.8) and not any(s0 < b + 0.3 and s0 + short > a - 0.3 for a, b in taken):
+                settled.append((s0, s[1], short))
+                taken.append((s0, s0 + short))
+                continue
+            options = options[1:]
         t = next((o for o in options if free(o)), None)
         if t is None:
             dropped.append(f"{Path(str(s[1])).name} at {int(s0) // 60}:{int(s0) % 60:02d}")

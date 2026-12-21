@@ -44,6 +44,18 @@
    "EB-Garamond.ttf",
    "400",
    "normal"
+  ],
+  [
+   "GM Courier",
+   "CourierPrime-Bold.ttf",
+   "700",
+   "normal"
+  ],
+  [
+   "GM Script",
+   "Gelasio-SemiBoldItalic.ttf",
+   "700",
+   "italic"
   ]
  ],
  "palette": {
@@ -57,55 +69,70 @@
   "muted": "#3A3A3A"
  },
  "types": {
-  "split_circle_card": 5.0,
+  "split_circle_card": 5,
   "paper_photo_card": 5.2,
-  "label_chip_pair": 5.0,
-  "typewriter_pull_text": 6.0,
+  "label_chip_pair": 5,
+  "typewriter_pull_text": 6,
   "chapter_title_bar": 3.4,
   "typed_keyword_label": 3.4,
-  "blur_fill_frame": 4.0,
-  "contour_line_ground": 4.0,
+  "blur_fill_frame": 4,
+  "contour_line_ground": 4,
   "film_texture_overlay": 3.6,
   "archive_scan_full": 4.6,
   "red_hud_alert": 4.4,
   "graph_paper_photo_board": 5.2,
-  "window_on_contour": 4.0,
-  "red_stencil_heading": 5.0,
-  "framed_inset_chip": 5.0,
-  "data_chart_minimal": 7.0,
+  "window_on_contour": 4,
+  "red_stencil_heading": 5,
+  "framed_inset_chip": 5,
+  "data_chart_minimal": 7,
   "year_scramble_counter": 3.6,
   "cutout_on_contour": 4.4,
   "chapter": 3.4,
-  "span_timeline": 5.0
+  "span_timeline": 5,
+  "tan_object_board": 5.4,
+  "spec_callout": 5.4,
+  "highlight_text": 5.2,
+  "torn_bullet_list": 6,
+  "document_page": 4.6,
+  "photo_row": 5.2
  },
  "min_s": {
-  "split_circle_card": 3.0,
+  "split_circle_card": 3,
   "paper_photo_card": 3.2,
-  "label_chip_pair": 3.0,
+  "label_chip_pair": 3,
   "typewriter_pull_text": 3.6,
   "chapter_title_bar": 2.4,
-  "typed_keyword_label": 2.0,
-  "blur_fill_frame": 2.0,
+  "typed_keyword_label": 2,
+  "blur_fill_frame": 2,
   "contour_line_ground": 2.4,
-  "film_texture_overlay": 2.0,
+  "film_texture_overlay": 2,
   "archive_scan_full": 2.2,
-  "red_hud_alert": 3.0,
+  "red_hud_alert": 3,
   "graph_paper_photo_board": 3.2,
-  "window_on_contour": 2.0,
-  "red_stencil_heading": 3.0,
-  "framed_inset_chip": 3.0,
+  "window_on_contour": 2,
+  "red_stencil_heading": 3,
+  "framed_inset_chip": 3,
   "data_chart_minimal": 4.5,
   "year_scramble_counter": 2.6,
   "cutout_on_contour": 2.4,
   "chapter": 2.2,
-  "span_timeline": 3.4
+  "span_timeline": 3.4,
+  "tan_object_board": 3.8,
+  "spec_callout": 3.8,
+  "highlight_text": 3.2,
+  "torn_bullet_list": 4.2,
+  "document_page": 2.8,
+  "photo_row": 3.4
  },
  "photo_types": [
   "paper_photo_card",
   "cutout_on_contour",
   "framed_inset_chip",
   "red_hud_alert",
-  "archive_scan_full"
+  "archive_scan_full",
+  "torn_bullet_list",
+  "highlight_text",
+  "document_page"
  ],
  "frame_types": [
   "split_circle_card",
@@ -122,300 +149,410 @@
   "red_stencil_heading",
   "framed_inset_chip",
   "year_scramble_counter",
-  "cutout_on_contour"
+  "cutout_on_contour",
+  "torn_bullet_list",
+  "highlight_text"
  ],
  "grounds": {
   "split_circle_card": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "paper_photo_card": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "label_chip_pair": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "chapter_title_bar": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "typed_keyword_label": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "blur_fill_frame": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "film_texture_overlay": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "archive_scan_full": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "red_hud_alert": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "graph_paper_photo_board": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "window_on_contour": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "red_stencil_heading": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "framed_inset_chip": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
   ],
   "year_scramble_counter": [
-   0.0,
+   0,
    0.8,
    0.9
   ],
   "cutout_on_contour": [
-   0.0,
-   1.0,
-   1.0
+   0,
+   1,
+   1
+  ],
+  "torn_bullet_list": [
+   0,
+   1,
+   1
+  ],
+  "highlight_text": [
+   0,
+   1,
+   1
+  ],
+  "document_page": [
+   0,
+   1,
+   1
   ]
  },
  "sounds": {
   "split_circle_card": [
    [
-    0.0,
-    "whoosh",
-    -12.0
+    0.02,
+    "static",
+    -17
    ],
    [
-    1.0,
+    0,
+    "whoosh",
+    -12
+   ],
+   [
+    1,
     "pop",
-    -12.0
+    -12
    ]
   ],
   "paper_photo_card": [
    [
-    0.0,
+    0,
     "paper",
-    -10.0
+    -10
    ],
    [
     0.5,
     "typekey",
-    -14.0
+    -14
    ],
    [
     0.9,
     "typekey",
-    -15.0
+    -15
    ],
    [
     1.3,
     "typekey",
-    -15.0
+    -15
    ]
   ],
   "label_chip_pair": [
    [
     0.05,
     "whoosh",
-    -15.0
+    -15
    ],
    [
     0.9,
     "click",
-    -14.0
+    -14
    ]
   ],
   "typewriter_pull_text": [
    [
-    0.0,
+    0,
     "crackle",
-    -20.0
+    -20
    ]
   ],
   "chapter_title_bar": [
    [
     0.15,
     "whoosh",
-    -12.0
+    -12
    ]
   ],
   "typed_keyword_label": [
    [
     0.15,
     "typekey",
-    -14.0
+    -14
    ],
    [
     0.45,
     "typekey",
-    -15.0
+    -15
    ],
    [
     0.75,
     "typekey",
-    -15.0
+    -15
    ]
   ],
   "film_texture_overlay": [
    [
-    0.0,
+    0,
     "crackle",
-    -16.0
+    -16
    ]
   ],
   "archive_scan_full": [
    [
-    0.0,
+    0,
     "paper",
-    -16.0
+    -16
    ]
   ],
   "red_hud_alert": [
    [
-    0.0,
+    0.02,
+    "static",
+    -17
+   ],
+   [
+    0,
     "whoosh",
-    -11.0
+    -11
    ],
    [
     0.3,
     "servo",
-    -16.0
+    -16
    ],
    [
-    1.0,
+    1,
     "teletype",
-    -16.0
+    -16
    ]
   ],
   "graph_paper_photo_board": [
    [
-    0.0,
+    0,
     "paper",
-    -14.0
+    -14
    ],
    [
     1.4,
     "shutter",
-    -14.0
+    -14
    ]
   ],
   "window_on_contour": [
    [
-    0.0,
+    0,
     "film_burn",
-    -18.0
+    -18
    ]
   ],
   "red_stencil_heading": [
    [
+    0.02,
+    "static",
+    -17
+   ],
+   [
     0.3,
     "teletype",
-    -15.0
+    -15
    ]
   ],
   "framed_inset_chip": [
    [
-    0.0,
+    0,
     "glitch",
-    -16.0
+    -16
    ],
    [
     0.6,
     "typekey",
-    -14.0
+    -14
    ],
    [
-    1.0,
+    1,
     "typekey",
-    -15.0
+    -15
    ]
   ],
   "data_chart_minimal": [
    [
-    0.0,
+    0,
     "whoosh",
-    -16.0
+    -16
    ],
    [
     1.3,
     "scribble",
-    -18.0
+    -18
    ]
   ],
   "year_scramble_counter": [
    [
     0.15,
     "clock_tick",
-    -14.0
+    -14
    ],
    [
     2.1,
     "tap",
-    -12.0
+    -12
    ]
   ],
   "cutout_on_contour": [
    [
-    0.0,
+    0,
     "paper",
-    -16.0
+    -16
    ]
   ],
   "chapter": [
    [
     0.15,
     "whoosh",
-    -12.0
+    -12
    ]
   ],
   "span_timeline": [
    [
     0.1,
     "pop",
-    -15.0
+    -15
    ],
    [
     0.6,
     "clock_tick",
-    -15.0
+    -15
    ],
    [
     1.9,
     "pop",
-    -13.0
+    -13
+   ]
+  ],
+  "tan_object_board": [
+   [
+    0.05,
+    "whoosh",
+    -15
+   ],
+   [
+    0.5,
+    "typekey",
+    -14
+   ],
+   [
+    0.9,
+    "typekey",
+    -15
+   ],
+   [
+    1.3,
+    "typekey",
+    -15
+   ]
+  ],
+  "spec_callout": [
+   [
+    0.02,
+    "whoosh",
+    -14
+   ],
+   [
+    0.5,
+    "paper",
+    -14
+   ],
+   [
+    1.8,
+    "paper",
+    -15
+   ]
+  ],
+  "highlight_text": [
+   [
+    0.02,
+    "whoosh",
+    -16
+   ],
+   [
+    0.3,
+    "scribble",
+    -17
+   ]
+  ],
+  "torn_bullet_list": [
+   [
+    0,
+    "paper",
+    -11
+   ],
+   [
+    0.02,
+    "whoosh",
+    -16
+   ]
+  ],
+  "document_page": [
+   [
+    0,
+    "paper",
+    -13
+   ]
+  ],
+  "photo_row": [
+   [
+    0.05,
+    "paper",
+    -13
    ]
   ]
  },
- "prompt": "- graphic — a GUNMETAL (copied) scene: an austere evidence-file graphic cut into the archive footage — typewriter type on a black wavy-line ground, crimson/charcoal split circles, red-framed photos on crumpled paper, translucent chips with a dashed link, a Didone chapter title with a red bar, all text 1-14 words taken from the sentence being spoken, in the narration's language. One of:\n  {\"tool\": \"graphic\", \"cue\": 6, \"words\": \"...\", \"type\": \"paper_photo_card\", \"subject\": \"John C. Garand\", \"query\": \"John C. Garand inventor M1 rifle Springfield Armory\", \"label\": \"John C. Garand\"}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"...\", \"type\": \"split_circle_card\", \"items\": [\".276 Pedersen cartridge\", \".30-06 Springfield cartridge\"], \"a\": \".276 Pedersen\", \"b\": \".30-06\", \"second_at\": 1.6}\n  {\"tool\": \"graphic\", \"cue\": 11, \"words\": \"...\", \"type\": \"label_chip_pair\", \"a\": \"Five rounds\", \"b\": \"Eight rounds\", \"second_at\": 1.2}\n  {\"tool\": \"graphic\", \"cue\": 14, \"words\": \"...\", \"type\": \"typewriter_pull_text\", \"text\": \"The Army did not want a better bolt. It wanted the bolt gone.\"}\n  {\"tool\": \"graphic\", \"cue\": 7, \"words\": \"...\", \"type\": \"typed_keyword_label\", \"label\": \"Springfield Armory\", \"sub\": \"Massachusetts\", \"pos\": \"center\"}\n  {\"tool\": \"graphic\", \"cue\": 8, \"words\": \"...\", \"type\": \"blur_fill_frame\", \"shape\": \"4:3\"}\n  {\"tool\": \"graphic\", \"cue\": 17, \"words\": \"...\", \"type\": \"contour_line_ground\", \"lines\": [\"Eight rounds.\", \"Then the clip flies out.\"]}\n  {\"tool\": \"graphic\", \"cue\": 19, \"words\": \"...\", \"type\": \"film_texture_overlay\", \"label\": \"Normandy, 1944\"}\n  {\"tool\": \"graphic\", \"cue\": 10, \"words\": \"...\", \"type\": \"archive_scan_full\", \"subject\": \"John C. Garand rifle patent 1934\", \"query\": \"Garand semi-automatic rifle patent drawing US 1892141\"}\n  {\"tool\": \"graphic\", \"cue\": 16, \"words\": \"...\", \"type\": \"red_hud_alert\", \"subject\": \"M1 Garand en-bloc clip\", \"query\": \"M1 Garand en bloc clip 8 rounds close up\", \"caption\": \"En-bloc clip: 8 rounds\"}\n  {\"tool\": \"graphic\", \"cue\": 12, \"words\": \"...\", \"type\": \"graph_paper_photo_board\", \"items\": [\"M1 Garand rifle\", \"T1 Pedersen rifle\"], \"a\": \"M1 Garand\", \"b\": \"T1 Pedersen\", \"second_at\": 1.5}\n  {\"tool\": \"graphic\", \"cue\": 13, \"words\": \"...\", \"type\": \"window_on_contour\", \"shape\": \"4:3\", \"leak\": true}\n  {\"tool\": \"graphic\", \"cue\": 15, \"words\": \"...\", \"type\": \"red_stencil_heading\", \"items\": [\".276 Pedersen cartridge\", \".30-06 Springfield cartridge\"], \"heading\": \"Not the .276 Pedersen\", \"sub\": \"The Army kept the .30-06 it already had in its depots.\"}\n  {\"tool\": \"graphic\", \"cue\": 18, \"words\": \"...\", \"type\": \"framed_inset_chip\", \"subject\": \"M1 Garand gas trap muzzle\", \"query\": \"early M1 Garand gas trap front end photo\", \"label\": \"Gas trap muzzle\"}\n  {\"tool\": \"graphic\", \"cue\": 20, \"words\": \"...\", \"type\": \"data_chart_minimal\", \"title\": \"Rounds before reloading\", \"points\": [[\"M1903\", 5], [\"M1 Garand\", 8], [\"M14\", 20]], \"unit\": \"\", \"x_label\": \"Service rifle\", \"y_label\": \"Rounds\"}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"...\", \"type\": \"year_scramble_counter\", \"year\": \"1936\"}\n  {\"tool\": \"graphic\", \"cue\": 21, \"words\": \"...\", \"type\": \"span_timeline\", \"from\": \"1919\", \"from_label\": \"First trials\", \"to\": \"1936\", \"to_label\": \"Rifle adopted\", \"span\": \"17 years\"}\n  {\"tool\": \"graphic\", \"cue\": 22, \"words\": \"...\", \"type\": \"cutout_on_contour\", \"subject\": \"George S. Patton\", \"query\": \"George S. Patton general portrait 1945\", \"note\": \"\\\"The greatest battle implement ever devised.\\\"\"}\nRules: the ENGINE puts the section title card on every section of the script — never plan chapter_title_bar yourself. paper_photo_card (or cutout_on_contour) on the FIRST naming of a person, place or model; typed_keyword_label / framed_inset_chip / red_hud_alert when the narration names a place, term, part or piece of kit (red_hud_alert at most 3 per film). split_circle_card, label_chip_pair, graph_paper_photo_board and red_stencil_heading serve contrast sentences (A vs B, not A but B): a / b are the two terms, second_at = seconds into the scene when the second term is spoken; at most one contrast card per paragraph.\ntypewriter_pull_text carries the payoff or thesis sentence of a paragraph (max 14 words, the spoken words verbatim), about once a minute; red_stencil_heading: items = the 1-3 physical objects the sentence is about, each the plain searchable name of a thing that can be photographed alone (a cartridge, a magazine, the rifle itself), never a person or an idea; at most 3 per film. span_timeline when the narration spans two dated events (both years said or certain), at most 2 per film. cutout_on_contour only for a real person who was photographed. split_circle_card and graph_paper_photo_board: items = the two physical things compared (plain searchable names of exact models or parts, never a person, a date or an idea); for two ideas use label_chip_pair (1-3 short words a side). Every card with a subject needs subject AND query naming the exact model, part, person or document; without a real photo of it the card is dropped, so never name something no photo exists of. span_timeline: at least 3 years apart, both labels 2-4 words saying what happened, never the year again. data_chart_minimal: at least 3 points, all exact numbers the narration says. data_chart_minimal only for a series of real numbers the narration states; year_scramble_counter on a specific year turn. blur_fill_frame, window_on_contour, archive_scan_full and film_texture_overlay dress archive clips (off-aspect clips, documents, archive montage) with no or one label.\nThe cutout_on_contour note and any quoted line are used only for words the narration quotes or reports as said or published by that real person — never invented text or accounts. Never two scenes of the same type in a row; keep ~30 % of shots as graphics and the rest as plain footage.\nTruth rule: a scene that shows someone's words or a publication (a post, chat, quote, speech bubble, note, headline, document or page) carries ONLY words the narration itself quotes or reports as published, from the real account or outlet — never invented text, accounts, handles or figures, never slurs; when the narration quotes nothing, choose another type or leave the bubbles out.\nCredit rule: credit / source / courtesy fields name only the real source of the very clip or page on screen when the narration itself names it — otherwise leave the field out (never a platform, uploader or outlet you were not given).",
+ "prompt": "- graphic — a GUNMETAL (copied) scene: an austere evidence-file graphic cut into the archive footage — typewriter type on a black wavy-line ground, crimson/charcoal split circles, red-framed photos on crumpled paper, translucent chips with a dashed link, a Didone chapter title with a red bar, all text 1-14 words taken from the sentence being spoken, in the narration's language. One of:\n  {\"tool\": \"graphic\", \"cue\": 6, \"words\": \"...\", \"type\": \"paper_photo_card\", \"subject\": \"John C. Garand\", \"query\": \"John C. Garand inventor M1 rifle Springfield Armory\", \"label\": \"John C. Garand\"}\n  {\"tool\": \"graphic\", \"cue\": 9, \"words\": \"...\", \"type\": \"split_circle_card\", \"items\": [\".276 Pedersen cartridge\", \".30-06 Springfield cartridge\"], \"a\": \".276 Pedersen\", \"b\": \".30-06\", \"second_at\": 1.6}\n  {\"tool\": \"graphic\", \"cue\": 11, \"words\": \"...\", \"type\": \"label_chip_pair\", \"a\": \"Five rounds\", \"b\": \"Eight rounds\", \"second_at\": 1.2}\n  {\"tool\": \"graphic\", \"cue\": 14, \"words\": \"...\", \"type\": \"typewriter_pull_text\", \"text\": \"The Army did not want a better bolt. It wanted the bolt gone.\"}\n  {\"tool\": \"graphic\", \"cue\": 7, \"words\": \"...\", \"type\": \"typed_keyword_label\", \"label\": \"Springfield Armory\", \"sub\": \"Massachusetts\", \"pos\": \"center\"}\n  {\"tool\": \"graphic\", \"cue\": 17, \"words\": \"...\", \"type\": \"contour_line_ground\", \"lines\": [\"Eight rounds.\", \"Then the clip flies out.\"]}\n  {\"tool\": \"graphic\", \"cue\": 16, \"words\": \"...\", \"type\": \"red_hud_alert\", \"subject\": \"M1 Garand en-bloc clip\", \"query\": \"M1 Garand en bloc clip 8 rounds close up\", \"caption\": \"En-bloc clip: 8 rounds\"}\n  {\"tool\": \"graphic\", \"cue\": 12, \"words\": \"...\", \"type\": \"graph_paper_photo_board\", \"items\": [\"M1 Garand rifle\", \"T1 Pedersen rifle\"], \"a\": \"M1 Garand\", \"b\": \"T1 Pedersen\", \"second_at\": 1.5}\n  {\"tool\": \"graphic\", \"cue\": 13, \"words\": \"...\", \"type\": \"window_on_contour\", \"shape\": \"4:3\", \"leak\": true}\n  {\"tool\": \"graphic\", \"cue\": 15, \"words\": \"...\", \"type\": \"red_stencil_heading\", \"items\": [\".276 Pedersen cartridge\", \".30-06 Springfield cartridge\"], \"heading\": \"Not the .276 Pedersen\", \"sub\": \"The Army kept the .30-06 it already had in its depots.\"}\n  {\"tool\": \"graphic\", \"cue\": 18, \"words\": \"...\", \"type\": \"framed_inset_chip\", \"subject\": \"M1 Garand gas trap muzzle\", \"query\": \"early M1 Garand gas trap front end photo\", \"label\": \"Gas trap muzzle\"}\n  {\"tool\": \"graphic\", \"cue\": 3, \"words\": \"...\", \"type\": \"year_scramble_counter\", \"year\": \"1936\"}\n  {\"tool\": \"graphic\", \"cue\": 21, \"words\": \"...\", \"type\": \"span_timeline\", \"from\": \"1919\", \"from_label\": \"First trials\", \"to\": \"1936\", \"to_label\": \"Rifle adopted\", \"span\": \"17 years\"}\n  {\"tool\": \"graphic\", \"cue\": 22, \"words\": \"...\", \"type\": \"cutout_on_contour\", \"subject\": \"George S. Patton\", \"query\": \"George S. Patton general portrait 1945\", \"note\": \"\\\"The greatest battle implement ever devised.\\\"\"}\n  {\"tool\": \"graphic\", \"cue\": 4, \"words\": \"...\", \"type\": \"tan_object_board\", \"items\": [\"M1911 pistol\", \"M1911A1 arched mainspring housing\"], \"heading\": \"A reliable pistol. A poor fit.\", \"sub\": \"The A1 reshaped the trigger and the grip, not the mechanism.\", \"second_at\": 2.4}\n  {\"tool\": \"graphic\", \"cue\": 5, \"words\": \"...\", \"type\": \"highlight_text\", \"text\": \"It changed almost everything about how the pistol met a human hand.\", \"marks\": [\"changed almost everything\", \"human hand\"], \"subject\": \"M1911 pistol\", \"query\": \"M1911 pistol held in hand close up\"}\n  {\"tool\": \"graphic\", \"cue\": 20, \"words\": \"...\", \"type\": \"spec_callout\", \"items\": [\".45 ACP cartridge\"], \"a_value\": \"230 gr\", \"a_label\": \"Bullet weight\", \"b_value\": \"830 fps\", \"b_label\": \"Muzzle velocity\", \"second_at\": 1.8}\n  {\"tool\": \"graphic\", \"cue\": 23, \"words\": \"...\", \"type\": \"torn_bullet_list\", \"items\": [\"Revise the technical drawings\", \"Recalibrate inspection gauges\", \"Adapt production tooling\"], \"subject\": \"M1911 pistol\", \"query\": \"M1911 pistol Springfield Armory slide close up\"}\n  {\"tool\": \"graphic\", \"cue\": 24, \"words\": \"...\", \"type\": \"document_page\", \"kind\": \"page\", \"subject\": \"1911 report of the board of officers on automatic pistols\", \"query\": \"1911 War Department report board of officers automatic pistols document scan\"}\n  {\"tool\": \"graphic\", \"cue\": 25, \"words\": \"...\", \"type\": \"document_page\", \"kind\": \"drawing\", \"subject\": \"M1911 pistol cutaway drawing\", \"query\": \"M1911 pistol cross section technical drawing field manual\"}\n  {\"tool\": \"graphic\", \"cue\": 26, \"words\": \"...\", \"type\": \"photo_row\", \"items\": [{\"label\": \"the trenches\", \"subject\": \"American soldiers in the trenches 1918\", \"query\": \"American soldiers trench 1918 photograph\"}, {\"label\": \"the factory\", \"subject\": \"Colt factory workers 1918\", \"query\": \"Colt factory Hartford workers 1918 photograph\"}, {\"label\": \"the range\", \"subject\": \"soldiers pistol training 1918\", \"query\": \"US Army pistol training 1918 photograph\"}]}\nRules: the ENGINE puts the section title card on every section of the script — never plan chapter_title_bar yourself. paper_photo_card (or cutout_on_contour) on the FIRST naming of a person, place or model; typed_keyword_label / framed_inset_chip / red_hud_alert when the narration names a place, term, part or piece of kit (red_hud_alert at most 3 per film). split_circle_card, label_chip_pair, graph_paper_photo_board and red_stencil_heading serve contrast sentences (A vs B, not A but B): a / b are the two terms, second_at = seconds into the scene when the second term is spoken; at most one contrast card per paragraph.\ntypewriter_pull_text carries the payoff or thesis sentence of a paragraph (max 14 words, the spoken words verbatim), about once a minute; red_stencil_heading: items = the 1-3 physical objects the sentence is about, each the plain searchable name of a thing that can be photographed alone (a cartridge, a magazine, the rifle itself), never a person or an idea; at most 3 per film. span_timeline when the narration spans two dated events (both years said or certain), at most 2 per film. cutout_on_contour only for a real person who was photographed. split_circle_card and graph_paper_photo_board: items = the two physical things compared (plain searchable names of exact models or parts, never a person, a date or an idea); for two ideas use label_chip_pair (1-3 short words a side). Every card with a subject needs subject AND query naming the exact model, part, person or document; without a real photo of it the card is dropped, so never name something no photo exists of. span_timeline: at least 3 years apart, both labels 2-4 words saying what happened, never the year again. year_scramble_counter on a specific year turn. blur_fill_frame, window_on_contour, archive_scan_full and film_texture_overlay dress archive clips (off-aspect clips, documents, archive montage) with no or one label.\nThe cutout_on_contour note and any quoted line are used only for words the narration quotes or reports as said or published by that real person — never invented text or accounts. Never two scenes of the same type in a row; keep ~30 % of shots as graphics and the rest as plain footage.\nTHE CHANNEL'S MAIN CARDS (the boss 2026-12-17: these seven carry the film, the others are the exception; each is written as {\"tool\": \"graphic\", \"type\": \"<its name>\", …}). Every stretch you plan uses at least four DIFFERENT ones of them, and more of them than of all other types together:\ntan_object_board — 1 or 2 real things cut out on tan graph paper with a typed line under them: items = plain searchable names of exact models, parts or cartridges (never a person or an idea); heading = 2-6 words, sub = one short sentence, both from what is said there; second_at = when the second thing is said.\nhighlight_text — a strong sentence of the narration, word for word, 8-18 words, over a dark picture; marks = the 1-2 phrases of 1-4 words in it that matter, copied exactly from text; subject / query = the thing in the picture.\nspec_callout — ONE cartridge, part or weapon inside a drawn circle with one or two figures the narrator SAYS at that moment; the value short with its unit (\"5.56 mm\", \"3.6 kg\", \"90°\"), the label 1-3 words.\ntorn_bullet_list — 2 to 5 things the narration lists there (demands, steps, faults, rivals), each 2-5 words in the order they are said; subject / query = the thing in the picture beside the list.\ndocument_page — a REAL document or drawing that exists and bears on the sentence: a report, a parliament paper, a court ruling, a contract notice, a manual or brochure page, a patent (kind \"page\"), a cutaway, an exploded view or a patent drawing (kind \"drawing\"). subject says exactly which one, query is what a person would type to find its scan. Without a real one the card is dropped, so name documents that can be found: the maker's manual, the patent drawing, the parts diagram, the official report's cover.\nphoto_row — three real photographs laid side by side for a sentence that names or sums up three things, places or moments: each item its own label (the words said), subject and query.\npaper_photo_card — one real photograph on crumpled paper with its name under it: whenever a person, a place, a unit, a model or a firm is named for the first time.\nFact rule: a label, a sub line or a heading never adds a fact the narration does not give at that moment (which court, which office, a year, a verdict) and never turns its verdict round.\nTruth rule: a scene that shows someone's words or a publication (a post, chat, quote, speech bubble, note, headline, document or page) carries ONLY words the narration itself quotes or reports as published, from the real account or outlet — never invented text, accounts, handles or figures, never slurs; when the narration quotes nothing, choose another type or leave the bubbles out.\nCredit rule: credit / source / courtesy fields name only the real source of the very clip or page on screen when the narration itself names it — otherwise leave the field out (never a platform, uploader or outlet you were not given).",
  "learned": true,
  "truth_fields": {},
  "blank_fields": {},
  "engine_chapters": [
   "chapter",
-  "chapter_title_bar"
+  "chapter_title_bar",
+  "data_chart_minimal"
  ],
  "cutout_types": [
   "cutout_on_contour"
@@ -423,13 +560,94 @@
  "item_photo_types": [
   "red_stencil_heading",
   "split_circle_card",
-  "graph_paper_photo_board"
+  "graph_paper_photo_board",
+  "tan_object_board",
+  "spec_callout"
  ],
  "need_photo": [
   "paper_photo_card",
   "cutout_on_contour",
   "framed_inset_chip",
   "red_hud_alert",
-  "archive_scan_full"
- ]
+  "archive_scan_full",
+  "document_page"
+ ],
+ "checks": {
+  "year": "year_scramble_counter",
+  "span": "span_timeline",
+  "limit": {
+   "red_stencil_heading": 3,
+   "typed_keyword_label": 5,
+   "typewriter_pull_text": 7,
+   "label_chip_pair": 4,
+   "split_circle_card": 3,
+   "year_scramble_counter": 4,
+   "red_hud_alert": 2,
+   "contour_line_ground": 1,
+   "window_on_contour": 1,
+   "graph_paper_photo_board": 2,
+   "framed_inset_chip": 2,
+   "tan_object_board": 7,
+   "spec_callout": 5,
+   "highlight_text": 7,
+   "torn_bullet_list": 6,
+   "document_page": 8,
+   "photo_row": 6,
+   "paper_photo_card": 9
+  },
+  "figure": "spec_callout",
+  "swap": {
+   "red_stencil_heading": {
+    "to": "tan_object_board",
+    "keep": 1
+   }
+  },
+  "mark": {
+   "typewriter_pull_text": {
+    "to": "highlight_text",
+    "keep": 3
+   }
+  }
+ },
+ "item_scene_types": [
+  "photo_row"
+ ],
+ "need_item_photos": {
+  "photo_row": 2,
+  "tan_object_board": 1,
+  "spec_callout": 1
+ },
+ "item_sync_types": [
+  "torn_bullet_list",
+  "photo_row"
+ ],
+ "word_sync_types": [
+  "highlight_text"
+ ],
+ "min_items": {
+  "torn_bullet_list": 2,
+  "photo_row": 2,
+  "tan_object_board": 1,
+  "spec_callout": 1
+ },
+ "document_types": [
+  "document_page"
+ ],
+ "photo_library": true,
+ "item_sounds": {
+  "torn_bullet_list": [
+   [
+    0,
+    "click",
+    -17
+   ]
+  ],
+  "photo_row": [
+   [
+    0,
+    "paper",
+    -15
+   ]
+  ]
+ }
 }

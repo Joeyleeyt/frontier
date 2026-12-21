@@ -20,14 +20,14 @@
   "engine": "elevenlabs",
   "model": "eleven_multilingual_v2",
   "chunk_chars": 900,
-  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
-  "voice_name": "Roger - Laid-Back, Casual, Resonant",
-  "wavespeed_voice": "Roger",
+  "voice_id": "ynUcJpglne1SRSNHFg1k",
+  "voice_name": "Bill Adult Professional",
+  "wavespeed_voice": "Bill",
   "gender": "male",
-  "note": "Picked from the voice library for the reference narrator's character (conversational, dry and slightly sceptical explainer with wry asides, continuous from frame 1). The reference's own voice is never copied — pick any voice in the Voice step.",
-  "speed": 1.294,
+  "note": "The boss's pick for this channel (2026-12-15), a professional ElevenLabs voice on ai33. It reads ~188 words a minute by itself, so it plays at its natural speed (Roger had to be sped up 1.29x). Pick any other voice in the Voice step.",
+  "speed": 1.0,
   "target_wpm": 180,
-  "measured_wpm": 139.1
+  "measured_wpm": 188
  },
  "features": {
   "offered": [
@@ -91,7 +91,8 @@
    "pop_every": 9999,
    "chapter_items": "number",
    "chapter_kicker": "number_words",
-   "chapter_word": "Number"
+   "chapter_word": "Number",
+   "chapter_lead": "number|rule"
   },
   "sound": {
    "sfx_db": -12,
@@ -161,11 +162,14 @@
   },
   "gapfill": {
    "photos": true,
-   "photos_max": 30,
-   "photos_per_subject": 3,
+   "photos_max": 45,
+   "photos_per_subject": 9,
    "time_s": 600,
-   "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11. AGELESS 2026-12-14: no locator maps in the gaps (a guessed 'Bedford' landed in England).",
-   "maps": false
+   "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11. AGELESS 2026-12-14: no locator maps in the gaps (a guessed 'Bedford' landed in England). 2026-12-15: web photos only of real people; every other gap is drawn (food, walking, a kitchen), never a real person.",
+   "maps": false,
+   "ai": true,
+   "photos_people_only": true,
+   "ai_style": "A glossy contemporary lifestyle photograph, bright natural daylight, clean kitchen or outdoor setting, rich true colours, crisp focus."
   },
   "real_stills": {
    "rule": "Real photographs of exactly what the sentence names: portraits, press and event photos of the real person it names, and real photos of the food, place or object it names (a bowl of blueberries, her farm, a hive). Never a drawing, fan art, a collage, a meme, a photo with a watermark or big text over it, or a different person.",
@@ -175,6 +179,7 @@
  "pacing": {
   "wpm": 180,
   "cut_s": 3.8,
+  "no_lead": ["chapter", "quote_card", "label_chip_split", "pill_list", "timeline_bar", "red_number_tiles", "keyword_caption", "numbered_tile_carousel", "paper_grid_collage"],
   "punch": false,
   "white_fade": 0.0,
   "cold_open_s": 0,
@@ -186,7 +191,8 @@
   "scene_share_body": 0.25,
   "hook_s": 66,
   "body_notes": "Transitions: hard cut — default, ~82 % of transitions, on clause boundaries within 0.5 s before the illustrated; dip fade (0.4 s) — into and out of chapter, quote and toggle cards; glitch dissolve (0.5 s) — entering a template card or the cut-out hero (second half); light leak dissolve (0.5 s) — first transition of the video, a time hop, entering a template insert; old film burn (0.4 s) — rare, out of a science figure; quick flick cut — rhythm gags: 1-3 inserts of 0.3-0.7 s; zoom through (1 s) — once, out of the hook carousel into item 1. Camera: fully still 50 % of the time; stills get a linear push of 1.5-3 %/s (0.3-0.5 %/s on 10-14 s holds), ~30 % locked; pan <= 20 px/s; roll 0 (measured median 0.02 deg/s, swings come from source footage); built cards dead still after their build; moves: still push (4 s) — every still photo; graphic entry pullback (0.8 s) — first frame of a built graphic scene: 125-140 % to 100 %; chapter scale breath (1.5 s) — chapter card: -5 % then +13-15 % after the letters land; carousel truck (6 s) — once, list preview in the hook: truck along tiles #5 to #1 with motion; motion blur on fast moves. Copied style — when each device appears (measured on the reference): chapter_title: each numbered list item; quote_card: 'he told <outlet>' + direct quote; keyword_caption: the hook quote or a thesis/punch line, <= 8 words; paper_grid_collage: two-person comparison or good-vs-bad contrast; timeline_bar: a spoken year or origin date; label_chip_split: A vs B, before vs after, and the closing beat; wave_line_ground: any non-16:9 source; stock_montage_literal: every concrete noun or example; archive_native: biography lines, 'he said', stage; red_number_tiles: list of 2-3 habits, closing recap; bullet_list: a sentence listing 3 items; numbered_tile_carousel: once in the hook; cutout_hero_on_wave: a summary line about the person; blur_fill_band: wide or odd-cropped clips; science_figure_insert: 'studies show', a compound name; glitch_dissolve: entering template cards in the second half. CHANNEL MUST-HAVES: a quote_card on every quote of the person's own words; red_number_tiles exactly once, in the last 90 seconds, as the recap; never two template cards within 8 s; never plan chapter_title (the engine places the item cards).",
-  "hook_notes": "The reference's hook: Open on the subject's quoted answer typed on screen, state age and feat, list the expensive things he does NOT do, reveal the plain twist, preview the N items on a 3D tile row. Transitions: hard cut — default, ~82 % of transitions, on clause boundaries within 0.5 s before the illustrated; dip fade (0.4 s) — into and out of chapter, quote and toggle cards; glitch dissolve (0.5 s) — entering a template card or the cut-out hero (second half); light leak dissolve (0.5 s) — first transition of the video, a time hop, entering a template insert; old film burn (0.4 s) — rare, out of a science figure; quick flick cut — rhythm gags: 1-3 inserts of 0.3-0.7 s; zoom through (1 s) — once, out of the hook carousel into item 1. CHANNEL MUST-HAVES: numbered_tile_carousel once in the hook on the sentence that previews the list; a keyword_caption on the opening quote; a quote_card on every quote of the person's own words."
+  "hook_notes": "The reference's hook: Open on the subject's quoted answer typed on screen, state age and feat, list the expensive things he does NOT do, reveal the plain twist, preview the N items on a 3D tile row. Transitions: hard cut — default, ~82 % of transitions, on clause boundaries within 0.5 s before the illustrated; dip fade (0.4 s) — into and out of chapter, quote and toggle cards; glitch dissolve (0.5 s) — entering a template card or the cut-out hero (second half); light leak dissolve (0.5 s) — first transition of the video, a time hop, entering a template insert; old film burn (0.4 s) — rare, out of a science figure; quick flick cut — rhythm gags: 1-3 inserts of 0.3-0.7 s; zoom through (1 s) — once, out of the hook carousel into item 1. CHANNEL MUST-HAVES: numbered_tile_carousel once in the hook on the sentence that previews the list; a keyword_caption on the opening quote; a quote_card on every quote of the person's own words.",
+  "reframe_s": 4.6
  },
  "stock_queries": [],
  "prompts": {

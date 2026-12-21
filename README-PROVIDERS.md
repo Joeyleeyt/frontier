@@ -14,7 +14,7 @@ under **API keys**, press **Test**, then **Restart now**.
 | **Footage watching** | Footage watcher → Watcher → *Your own* | Any **Gemini-compatible** API at your own address (a Gemini relay) |
 
 You can also simply pick another of the built-in services in each group (HeyGen, Pruna on WaveSpeed or Kling on kie.ai
-for the presenter; ElevenLabs, Algrow, WaveSpeed, ai33 or OpenRouter for the voice; Algrow, Siray, WaveSpeed or kie for
+for the presenter; ElevenLabs, Algrow, WaveSpeed, ai33, ai84 or OpenRouter for the voice; Algrow, Siray, WaveSpeed or kie for
 pictures).
 
 ## How each one works

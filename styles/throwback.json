@@ -1,0 +1,261 @@
+{
+ "name": "throwback",
+ "order": 203,
+ "label": "THROWBACK — old ways to live cheap",
+ "description": "A nostalgic countdown of the cheap, clever homes people made from old motorhomes, bread vans, school buses, small boats, sheds and cabins. Faded family film, brochures and real photographs, worn typewriter prices, graph paper with dashed red frames, a ruler of years, parts named on cut-outs and a cream slip that adds up the cost. Warm light leaks, no captions, no presenter.",
+ "tagline": "The old vans, boats and cabins people made a home of, counted down",
+ "points": [
+  "Hollow countdown numbers, \"Number Fourteen\"",
+  "Rolling typewriter prices and cost slips",
+  "A ruler of years with the real model on it",
+  "Parts named on a cut-out of the thing",
+  "Graph-paper pairs, old adverts, warm light leaks"
+ ],
+ "script_craft": "story",
+ "cost": "about $0.15 a minute (the voice, footage watching); its graphics are drawn on the server",
+ "render_x": 3,
+ "language": "English",
+ "voice": {
+  "provider": "ai33",
+  "engine": "elevenlabs",
+  "model": "eleven_multilingual_v2",
+  "chunk_chars": 900,
+  "voice_id": "pqHfZKP75CvOlQylNhV4",
+  "voice_name": "Bill - Wise, Mature, Balanced",
+  "wavespeed_voice": "Bill",
+  "gender": "male",
+  "note": "Bill: an older, dry American voice. The reference reads 170 to 176 words a minute. Pick any other voice in the Voice step.",
+  "target_wpm": 173,
+  "speed": 1
+ },
+ "features": {
+  "offered": [
+   "ai_images",
+   "motion",
+   "sound",
+   "stock",
+   "youtube"
+  ],
+  "on": [
+   "motion",
+   "sound",
+   "youtube",
+   "stock"
+  ],
+  "prefer": "youtube"
+ },
+ "look": {
+  "title_font": "'Special Elite', monospace",
+  "title_weight": "400",
+  "accent": [
+   "#C8142F",
+   "#841B33",
+   "#F1EDE1",
+   "#A9CBEA",
+   "#F4F2EE"
+  ],
+  "warn": "#C8142F",
+  "good": "#A9CBEA",
+  "skins": [
+   "paper"
+  ],
+  "caption_accent": "&H2F14C8&",
+  "captions": {
+   "off": true,
+   "font": "Inter SemiBold",
+   "size": 46,
+   "upper": false,
+   "karaoke": false,
+   "outline": 0.5,
+   "shadow": 0.5,
+   "line_chars": 44
+  },
+  "footage_grade": "eq=contrast=1.03:saturation=0.97,colorbalance=rs=0.02:bs=-0.02",
+  "dust": false,
+  "vignette": false,
+  "leak": true,
+  "encode": {
+   "preset": "medium",
+   "tune": "film",
+   "crf": 19
+  },
+  "labels": {
+   "pos": "bl",
+   "font": "Special Elite",
+   "sub_font": "Special Elite",
+   "size": 84,
+   "sub_size": 50,
+   "colour": "#F4F2EE",
+   "rule": "#C8142F",
+   "enter": "type",
+   "upper": false
+  },
+  "cinema": {
+   "chapter_cards": true,
+   "title_card": false,
+   "year_cards": false,
+   "labels": false,
+   "dust_on_archive": true,
+   "framed_every": 0,
+   "tv_every": 0,
+   "pop_every": 9999,
+   "chapter_items": "number",
+   "chapter_count": "down",
+   "chapter_kicker": "number_words",
+   "chapter_word": "Number",
+   "chapter_layout": "countdown",
+   "chapter_hold_s": 2.4,
+   "chapter_leak": false,
+   "pause_s": 0.7
+  },
+  "sound": {
+   "sfx_db": -12,
+   "music_rel_db": -8,
+   "duck_db": -4,
+   "moods": true,
+   "epidemic": {
+    "music": {
+     "curious": "warm slide guitar americana documentary underscore",
+     "hopeful": "gentle acoustic folk instrumental",
+     "wistful": "lofi nostalgic rhodes and tape hiss instrumental"
+    },
+    "sfx_flavor": "typewriter_key; paper_rustle; slide_projector; film_burn; pop",
+    "avoid": [
+     "vocals",
+     "christmas",
+     "epic"
+    ]
+   }
+  },
+  "graphics": "kit",
+  "kit": "copy_throwback",
+  "director": true,
+  "footage_taste": "The exact thing the sentence names, outside and inside: that model of motorhome, van, bus, boat, trailer, shed or cabin; people building, sleeping, cooking and parking in it; auctions, marinas, campgrounds, driveways; family film, adverts and brochures of its own years for the past, plain daylight video for today. Pictures of another shape stand whole over a blurred copy of themselves. Never another channel's graphics, logos or burned-in captions, never a presenter talking to the camera, never a luxury build where the sentence is about a cheap one.",
+  "youtube": {
+   "hook_s": 60,
+   "hook_window_s": 10,
+   "window_s": 18,
+   "candidates": 5,
+   "repeat": false,
+   "sources": [
+    "youtube",
+    "archive"
+   ],
+   "fit": "pillar",
+   "watcher": "gemini",
+   "skip_words": [
+    "reaction",
+    "reacts",
+    "mukbang",
+    "asmr",
+    "gameplay",
+    "podcast",
+    "AI generated",
+    "tier list",
+    "minecraft",
+    "roblox",
+    "cartoon",
+    "shorts compilation",
+    "unboxing",
+    "giveaway",
+    "karaoke",
+    "slideshow",
+    "top 10",
+    "ranked",
+    "luxury",
+    "million dollar",
+    "for sale walkaround",
+    "gta",
+    "toy"
+   ],
+   "judge_rule": "THE EXACT THING, OUTSIDE OR IN. Good: the model and years the sentence names; the part it names (roof seam, bunk, vent, hull number); hands doing that job; an auction lot, a marina, a campground, a driveway; home movies, dealer film and adverts of the time for the past. \"replace\": a vlogger or salesman talking to the camera; another channel's titles, captions or big text; a different kind of vehicle or boat; a showroom or luxury build for a cheap one; a homeless person whose face can be recognised; a cartoon, a game, an AI-made clip."
+  },
+  "options_note": "THROWBACK (2026-12-17): built from the study of one channel about cheap old homes: its countdown cards, typewriter prices, graph paper, year ruler, call-outs, cost slips and light leaks. Its look, never its name, words or footage.",
+  "photofx": {
+   "draw_objects": false
+  },
+  "gapfill": {
+   "photos": true,
+   "photos_max": 90,
+   "photos_per_subject": 8,
+   "library": true,
+   "time_s": 1200,
+   "note": "Where the film runs out the gap gets a real, checked photograph of the thing the sentence names; a scene nobody photographed (an extension cord through a hatch, foam boards on a van wall) is drawn, people only from behind.",
+   "maps": false,
+   "ai": true,
+   "ai_style": "A plain amateur snapshot on late-1980s colour film, natural daylight, slightly faded, an ordinary modest place, nothing glossy."
+  },
+  "real_stills": {
+   "between_film": true,
+   "rule": "Real photographs, brochures, adverts and documents of exactly what the sentence names: that model in its own years, its inside, the part, the place. A past year takes an old photograph. Never a different model, a toy, a render, a luxury conversion, a sales picture with a price or a watermark over it, or a homeless person's recognisable face."
+  },
+  "zoom_per_s": 0.008,
+  "director_off": [
+   "headline",
+   "map",
+   "spotlight",
+   "object"
+  ]
+ },
+ "pacing": {
+  "wpm": 173,
+  "cut_s": 3.5,
+  "punch": false,
+  "white_fade": 0,
+  "cold_open_s": 0,
+  "graphic_dur_s": 5,
+  "graphic_max_s": 12,
+  "graphic_every_min": 2,
+  "graphic_ratio": 0.26,
+  "scene_share_hook": 0.36,
+  "scene_share_body": 0.32,
+  "hook_s": 60,
+  "reframe_s": 4.2,
+  "body_notes": "The edit, measured on the reference: a cut about every 3.5 seconds, two graphics a minute of 4 to 6 seconds, stills pushed in slowly under warm light leaks, hard cuts inside a story and a dissolve or a leak between stories. Vary the cards from item to item: two items running never use the same pair. Text labels over the footage only for a place or a year the picture really shows, at most one a minute.",
+  "hook_notes": "The film opens ON a card: price_line on the first price or year_dial on the first year, over the place. Then real pictures of the thing, a stat_box on what the neighbours pay, a versus or split_circles for then against now, and a split_list for what the whole list has in common. Cuts every 2 to 4 seconds.",
+  "no_lead": [
+   "chapter",
+   "price_line",
+   "graph_pair",
+   "photo_caption",
+   "split_list",
+   "split_circles",
+   "money_card",
+   "callout_shot",
+   "callout_item",
+   "year_dial",
+   "versus",
+   "card_slide",
+   "year_ruler",
+   "old_ad"
+  ]
+ },
+ "stock_queries": [],
+ "script_parts": true,
+ "chapters": {
+  "pause_s": 0.7
+ },
+ "prompts": {
+  "outline": "You are the head writer of a nostalgia channel about the cheap, clever and half-forgotten ways people made a home: old motorhomes, retired buses and bread vans, small boats, sheds, cabins, garages, the things everybody's parents had in the driveway. The narrator is dry, practical and fond of old machines; he talks to people who remember them and to people who can't afford rent.\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 15 minutes, 20 minutes, 25 minutes]\n\nThe narration runs at about 173 words a minute. Plan the whole video for LENGTH as numbered beats (BEAT 1, BEAT 2, ...), each with its word count; together they reach the full LENGTH. Write what the narrator TELLS, never what is on screen.\n\nTHE SHAPE\n- The opening (about 7 %, no heading): a year, a town and a price. One kind of person, one old thing bought for little, what was wrong with it, how long it served, and what the neighbours were paying meanwhile. Then the turn: it is not unusual, it is just not talked about. Why these things were built better than they needed to be, and why they are cheap now. What every entry on the list has in common, in three short sentences. A fair warning about which number surprised him.\n- The items (about 85 %), counting down to number one, all about the same length. Each has five moves: what it is and who remembers it, with its years and makers; why they ended up cheap (the fleet changed, the kids grew up, the route closed); how people live in one: the bed, the heat, the roof, in plain building terms with sums; the one line of the rules that makes it possible, and where it does not hold; a dry last sentence. One honest drawback per item, always.\n- The close (about 6 %): what they all really have in common, which is never the obvious thing; the two phone calls anybody should make first; and back to the figure from the opening.\n\nFACTS. Models, makers, years and how things were built must be right. Prices are ranges people really pay (\"seven to fifteen hundred\") and are said to vary. Laws differ from place to place: say \"in most rural counties\", \"in many states\", and always tell the listener to ask the county and the state first; never promise that something is legal. Owners' stories are typical cases: \"a couple in Oregon\", \"a retired teacher\", never a name, and never presented as news. Nothing about hiding from the police, breaking in or living where it is forbidden. Fire, carbon monoxide and cold are named wherever somebody sleeps next to a heater.\nNo sponsor read and no plug for anything.\n\nNUMBERED ITEMS (the channel's countdown cards depend on this):\n- A list video counts DOWN: the first item is the highest number, the last one is number one.\n- Each item is its own chapter: a heading line '## <Item>' (2 to 5 words, the item's plain name, no number — '## The Converted Bread Van'), and its narration starts with the number and the name as one short spoken line: 'Number fourteen, the converted bread van.'\n- The opening comes before the first heading and has no heading. Nothing else ever starts with the word 'Number'.\n- When the title is no list (one machine, one town, one way of living), write four to seven chapters with plain headings and no numbers.",
+  "script": "Write the complete narration for this video from the plan below.\n\nTHE PLAN:\n[INSERT OUTLINE HERE]\n\nLENGTH: [INSERT TARGET LENGTH]. Reach it: tell every beat in full.\n\nHOW IT SOUNDS\n- A man leaning on a fence, about 173 words a minute. Sentences of 8 to 24 words, with a short one that lands after two long ones: \"The chassis is fine. The engine is fine. It's always the ceiling corners.\"\n- He remembers things out loud: what was parked in every driveway, what it smelled like, what it was called. \"If you were alive then, you remember these.\"\n- Every item has numbers a listener can add up: what it cost, what went into it, what the whole thing came to.\n- Plain building words: two-by-fours, marine plywood, roof seams, a vent, a water pump.\n- One dry joke an item, about the thing, never about the people who live in it.\n- Say what doesn't work: standing height, damp, parking, winter. He is trusted because he says it.\n\nNEVER\n- No stage directions, card texts, captions or lists. Never \"in this video\", never \"let's dive in\", never \"you won't believe\".\n- No promise that something is legal everywhere, no names for the owners, no invented statistics.\n- Never copy another channel's sentences.\n\nFORM: plain spoken text. Write dates, prices and numbers the way a narrator reads them aloud.\n\nNUMBERED ITEMS (the channel's countdown cards depend on this):\n- Each item is its own chapter: a heading line '## <Item>' (2 to 5 words, the item's plain name, no number), and its narration starts with the number and the name as one short spoken line: 'Number fourteen, the converted bread van.'\n- The opening comes before the first heading and has no heading. Nothing else ever starts with the word 'Number'. Count down to number one."
+ },
+ "thumbnail": {
+  "brief": "One real, slightly faded photograph of the strangest old vehicle, boat or hut on the list, lived in, a light on inside, filling most of the frame, evening or snow. Two to four words in heavy condensed capitals, white with a hard shadow, the price on a yellow or red tag. No faces, no logos, no arrows unless one points at the door.",
+  "accent": "#C8142F",
+  "note": "Send Claude five thumbnails you like and ask it to rewrite this brief."
+ },
+ "tab": "production",
+ "draft": false,
+ "copied": {
+  "source": "youtube",
+  "url": "https://www.youtube.com/watch?v=rM2usjqc9kU",
+  "title": "15 Boat Homes People Live In for Less Than $4,000 That Are Completely Legal",
+  "created": 1797500000,
+  "depth": "hand-built from frames",
+  "shape": "footage_kit",
+  "engine": "kit",
+  "kit": "copy_throwback",
+  "remote": false,
+  "state": "ready"
+ }
+}

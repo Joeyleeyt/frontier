@@ -1732,7 +1732,7 @@ def _hist_row(slug: str, j: dict) -> dict:
 _EST_STAGES = [
     ("script", re.compile(r"Script \(Claude\)|Claude: outline|^\s*outline: |writing full script|writing the script|script: part \d+/|tightening", re.I),
      re.compile(r"^\s*script: \d+ words|cached: script", re.I)),
-    ("voice", re.compile(r"algrow voice|WaveSpeed voice|ai33|recording \d+ parts|voiceover", re.I),
+    ("voice", re.compile(r"algrow voice|WaveSpeed voice|ai33|ai84|recording \d+ parts|voiceover", re.I),
      re.compile(r"voiceover: audio|cached: audio\.mp3|voice: [\d.]+s", re.I)),
     ("footage", re.compile(r"YouTube|usable shots|Pexels|Stock footage \(|real footage each|footage judge", re.I),
      re.compile(r"YouTube: \d+ clips|cached: \d+ YouTube|(Pexels|Stock footage \(\w+\)): downloading|footage: .*skipped",

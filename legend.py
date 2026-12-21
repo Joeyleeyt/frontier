@@ -260,7 +260,7 @@ def prepare(mv, title: str, job: Path, style: str) -> dict:
     own = ((getattr(mv, "STYLE_INFO", {}) or {}).get(style) or {}).get("voice") or {}
     if own.get("voice_id"):
         mv.STYLE_VOICE[style] = own["voice_id"]
-    for table, key, allowed in ((mv.STYLE_VOICE_PROVIDER, "provider", ("algrow", "ai33", "wavespeed")),
+    for table, key, allowed in ((mv.STYLE_VOICE_PROVIDER, "provider", ("algrow", "ai33", "ai84", "wavespeed")),
                                 (mv.STYLE_VOICE_ENGINE, "engine", ("elevenlabs", "stealth", "minimax")),
                                 (mv.STYLE_VOICE_MODEL, "model", None)):
         v = str(own.get(key) or "").strip().lower() if key != "model" else str(own.get(key) or "").strip()

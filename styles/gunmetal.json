@@ -6,14 +6,14 @@
  "tagline": "Weapon history as an evidence file: old film, close-ups, typewriter cards",
  "points": [
   "Archive film, manuals and museum close-ups, a cut every 2.5 s",
-  "Maroon and charcoal split screens, photos on crumpled paper",
-  "Typewriter thesis lines on a black wave ground",
-  "Big serif section titles with a red bar",
+  "Real photos on parchment and crumpled paper, moving slowly",
+  "Cut-out weapons on tan graph paper, figures around a drawn circle",
+  "Highlighted lines, torn lists, real documents and drawings",
   "Film burns, dust and a dark ticking score"
  ],
  "script_craft": "story",
  "cost": "about $0.19 a minute (the voice, footage watching); its graphics are drawn on the server",
- "render_x": 3.0,
+ "render_x": 3,
  "language": "English",
  "voice": {
   "provider": "ai33",
@@ -24,8 +24,9 @@
   "voice_name": "Bill - Wise, Mature, Balanced",
   "wavespeed_voice": "Bill",
   "gender": "male",
-  "note": "Bill reads this channel's kind of sentence at 172 words a minute by himself (measured 2026-12-15), so nothing is sped up; Daniel, the copier's pick, reached only 130 at his fastest. Pick any voice in the Voice step.",
-  "target_wpm": 175
+  "note": "Bill, read a little quicker: over a whole film with its pauses he makes 150 words a minute by himself (measured 2026-12-15), the reference 175. Pick any voice in the Voice step.",
+  "target_wpm": 172,
+  "speed": 1.14
  },
  "features": {
   "offered": [
@@ -91,7 +92,7 @@
   "sound": {
    "sfx_db": -12,
    "music_rel_db": -3.4,
-   "duck_db": -4.0,
+   "duck_db": -4,
    "moods": true,
    "epidemic": {
     "music": {
@@ -144,37 +145,51 @@
     "minecraft",
     "cosplay"
    ],
-   "judge_rule": "REAL HISTORY OF THE REAL WEAPON. Good: archive film and newsreels of the period, museum and collection close-ups of the exact model, its parts, markings and ammunition, demonstrations where the weapon fills the picture, factory film, patents and manuals, documentary or period-drama shots of soldiers of the right army and years. \"replace\": a presenter talking to the camera, a YouTuber's range vlog or face, a video game, airsoft or a toy, a shop advert, another channel's title cards, captions or big text, and a DIFFERENT weapon than the sentence names - a sentence about one model never shows another."
+   "judge_rule": "REAL HISTORY OF THE REAL WEAPON. Good: archive film and newsreels of the period, museum and collection close-ups of the exact model, its parts, markings and ammunition, demonstrations where the weapon fills the picture, factory film, patents and manuals, documentary or period-drama shots of soldiers of the right army and years. \"replace\": a presenter talking to the camera, a YouTuber's range vlog or face, a video game, airsoft or a toy, a shop advert, another channel's title cards, captions or big text, and a DIFFERENT weapon than the sentence names - a sentence about one model never shows another. Also \"replace\": burned-in subtitles or captions, a modern optic, rail or red-dot sight on a historical gun (a modern service rifle keeps the sights it was issued with), and any person the sentence does not name or describe."
   },
   "options_note": "Copied style (footage kit): A brisk narrated evidence file: mixed-grade archive footage, scans and museum macros on slow pushes, cut every ~2.5 s, punctuated by austere typewriter cards. Made by the style copier from your reference — refine it with Claude Code.",
+  "photofx": {
+   "draw_objects": false
+  },
   "gapfill": {
    "photos": true,
-   "photos_max": 60,
-   "photos_per_subject": 4,
-   "time_s": 600,
+   "photos_max": 90,
+   "photos_per_subject": 9,
+   "library": true,
+   "time_s": 1200,
    "note": "Where the film runs out (no clip left for the words, no scene on them) the gap gets a real, checked photograph of the person or thing the sentence names, searched then with the look.real_stills rule - never a frozen shot or a page held for 20 s. Boss 2026-11-11.",
-   "maps": false
+   "maps": false,
+   "ground": "gunmetal_parchment.jpg"
   },
   "real_stills": {
-   "rule": "Real photographs, scans and documents of exactly what the sentence names: the real person at the age he was in the story, the exact model of the weapon or the part named, its patent drawing, manual page or advertisement, the factory, the unit, the place. Never a different model, a toy, airsoft, a video game, a modern custom build, a shop listing with a price, a drawing by a fan, or a picture with a watermark or big text over it.",
+   "rule": "Real photographs, scans and documents of exactly what the sentence names: the real person at the age he was in the story, the exact model of the weapon or the part named, its patent drawing, manual page or advertisement, the factory, the unit, the place. Never a different model, a toy, airsoft, a video game, a modern custom build, a shop listing with a price, a drawing by a fan, or a picture with a watermark or big text over it. The picture belongs to the story's time: a city, a street or a harbour is shown as it was in those years, never today's skyline or a modern colour photo of the place; a historical gun never wears a modern sight (a modern service rifle keeps the sights it was issued with; a story of the 1990s to today takes pictures of those years). A person is taken only when the picture's own title or caption names him.",
    "between_film": false
-  }
+  },
+  "zoom_per_s": 0.008,
+  "director_off": [
+   "headline",
+   "map",
+   "spotlight",
+   "object"
+  ]
  },
  "pacing": {
   "wpm": 175,
   "cut_s": 2.8,
+  "no_lead": ["chapter", "typewriter_pull_text", "spec_callout", "split_circle_card", "paper_photo_card", "tan_object_board", "photo_row", "red_stencil_heading", "framed_inset_chip"],
   "punch": false,
-  "white_fade": 0.0,
+  "white_fade": 0,
   "cold_open_s": 0,
   "graphic_dur_s": 4.8,
   "graphic_max_s": 13.7,
   "graphic_every_min": 1.04,
   "graphic_ratio": 0.32,
-  "scene_share_hook": 0.42,
-  "scene_share_body": 0.32,
+  "scene_share_hook": 0.45,
+  "scene_share_body": 0.38,
   "hook_s": 60,
-  "body_notes": "Transitions: hard cut — default between all shots (~80 %, ~20/min); quick fade black (0.3 s) — into and out of every pull-text card and into chapter titles; light leak burn (0.5 s) — scene change inside archive passages or entering a card, ~1/min; film glitch (0.6 s) — a hard turn ('not X, but Y') or a card entrance, rare; slow dissolve (0.7 s) — a sketch becoming a photo, rare. Camera: linear Ken-Burns push 1-3 %/s on every still, scan, card and title (title +3 %/s, parented to the photo); pans <= 45 px/s; no added roll; measured still 46 % of the time, median zoom 0.18 %/s, p90 4.7 %/s; moves: ken burns push (4 s) — every still shot, whole shot length; card scale settle (0.45 s) — paper card 0.75->1.0 or chart/graph photo 1.12-1.25->1.0 on entrance; inset push (1 s) — a quick push inside a footage inset or poster. Copied style — when each device appears (measured on the reference): split_circle_card: a contrast sentence: A vs B, not A but B; paper_photo_card: first naming of a person, place or model; a moral one-liner; label_chip_pair: cause -> effect, before -> after, this vs that; typewriter_pull_text: the payoff or thesis sentence of a paragraph, ~every 40-60 s; chapter_title_bar: chapter start; typed_keyword_label: a place, organisation, term or model name; blur_fill_frame: any non-16:9 archive clip; contour_line_ground: any designed card that is not paper; film_texture_overlay: archive montage; archive_scan_full: a document-backed claim (order, table, manual, map); red_hud_alert: naming a specific piece of kit or ammo; graph_paper_photo_board: setting up two sides / an A-or-B choice; window_on_contour: colour period or modern 4:3/vertical clips; red_stencil_heading: a NOT/BUT correction or an object tagline; framed_inset_chip: naming a physical feature or a weapon model; data_chart_minimal: a stated series of numbers or percentages; year_scramble_counter: a specific year turn in the story; cutout_on_contour: introducing a person or the hero object. CHANNEL MUST-HAVES: paper_photo_card or cutout_on_contour when a person enters the story (real photo, once per person); a contrast card (split_circle_card, label_chip_pair, graph_paper_photo_board or red_stencil_heading) about once a section, a different one each time; typewriter_pull_text at most once a minute; red_hud_alert at most 3 in the film; never two cards within 7 s; never chapter_title_bar (the engine places the section titles).",
-  "hook_notes": "The reference's hook: open mid-fact on a year with no title, state the received wisdom, puncture it ('the record says otherwise'), set the thesis on a pull-text card, then the first chapter title Transitions: hard cut — default between all shots (~80 %, ~20/min); quick fade black (0.3 s) — into and out of every pull-text card and into chapter titles; light leak burn (0.5 s) — scene change inside archive passages or entering a card, ~1/min; film glitch (0.6 s) — a hard turn ('not X, but Y') or a card entrance, rare; slow dissolve (0.7 s) — a sketch becoming a photo, rare. Camera: linear Ken-Burns push 1-3 %/s on every still, scan, card and title (title +3 %/s, parented to the photo); pans <= 45 px/s; no added roll; measured still 46 % of the time, median zoom 0.18 %/s, p90 4.7 %/s; moves: ken burns push (4 s) — every still shot, whole shot length; card scale settle (0.45 s) — paper card 0.75->1.0 or chart/graph photo 1.12-1.25->1.0 on entrance; inset push (1 s) — a quick push inside a footage inset or poster. CHANNEL MUST-HAVES in the opening: a split_circle_card or label_chip_pair on the first contrast, a typewriter_pull_text on the thesis line, a year_scramble_counter or paper_photo_card on the first date or person. Never chapter_title_bar."
+  "body_notes": "Transitions: hard cut — default between all shots (~80 %, ~20/min); quick fade black (0.3 s) — into and out of every pull-text card and into chapter titles; light leak burn (0.5 s) — scene change inside archive passages or entering a card, ~1/min; film glitch (0.6 s) — a hard turn ('not X, but Y') or a card entrance, rare; slow dissolve (0.7 s) — a sketch becoming a photo, rare. Camera: a very slow push, under 1 %/s, on every still, scan and card; pans <= 45 px/s; no added roll; measured still 46 % of the time, median zoom 0.18 %/s, p90 4.7 %/s; moves: ken burns push (4 s) — every still shot, whole shot length; card scale settle (0.45 s) — paper card 0.75->1.0 or chart/graph photo 1.12-1.25->1.0 on entrance; inset push (1 s) — a quick push inside a footage inset or poster. Copied style — when each device appears (measured on the reference): split_circle_card: a contrast sentence: A vs B, not A but B; paper_photo_card: first naming of a person, place or model; a moral one-liner; label_chip_pair: cause -> effect, before -> after, this vs that; typewriter_pull_text: the payoff or thesis sentence of a paragraph, ~every 40-60 s; chapter_title_bar: chapter start; typed_keyword_label: a place, organisation, term or model name; blur_fill_frame: any non-16:9 archive clip; contour_line_ground: any designed card that is not paper; film_texture_overlay: archive montage; archive_scan_full: a document-backed claim (order, table, manual, map); red_hud_alert: naming a specific piece of kit or ammo; graph_paper_photo_board: setting up two sides / an A-or-B choice; window_on_contour: colour period or modern 4:3/vertical clips; red_stencil_heading: a NOT/BUT correction or an object tagline; framed_inset_chip: naming a physical feature or a weapon model; data_chart_minimal: a stated series of numbers or percentages; year_scramble_counter: a specific year turn in the story; cutout_on_contour: introducing a person or the hero object. CHANNEL MUST-HAVES: paper_photo_card or cutout_on_contour when a person enters the story (real photo, once per person); a contrast card (split_circle_card, label_chip_pair, graph_paper_photo_board or red_stencil_heading) about once a section, a different one each time; typewriter_pull_text at most once a minute; red_hud_alert at most 3 in the film; never two cards within 7 s; never chapter_title_bar (the engine places the section titles). THE BOSS'S NOTES (2026-12-17, they win over everything above): the seven main cards tan_object_board, highlight_text, spec_callout, torn_bullet_list, document_page, photo_row and paper_photo_card carry the film; typewriter_pull_text, label_chip_pair, split_circle_card, red_stencil_heading, year_scramble_counter and typed_keyword_label are the exception, at most one of each in a stretch. In every stretch of about two and a half minutes: one document_page, one highlight_text, one tan_object_board or spec_callout, one paper_photo_card, and a torn_bullet_list or a photo_row wherever the words list or sum up things; about two graphics a minute, never two of one type in a row, never two cards within 6 s.",
+  "hook_notes": "The reference's hook: open mid-fact on a year with no title, state the received wisdom, puncture it ('the record says otherwise'), set the thesis on a pull-text card, then the first chapter title Transitions: hard cut — default between all shots (~80 %, ~20/min); quick fade black (0.3 s) — into and out of every pull-text card and into chapter titles; light leak burn (0.5 s) — scene change inside archive passages or entering a card, ~1/min; film glitch (0.6 s) — a hard turn ('not X, but Y') or a card entrance, rare; slow dissolve (0.7 s) — a sketch becoming a photo, rare. Camera: a very slow push, under 1 %/s, on every still, scan and card; pans <= 45 px/s; no added roll; measured still 46 % of the time, median zoom 0.18 %/s, p90 4.7 %/s; moves: ken burns push (4 s) — every still shot, whole shot length; card scale settle (0.45 s) — paper card 0.75->1.0 or chart/graph photo 1.12-1.25->1.0 on entrance; inset push (1 s) — a quick push inside a footage inset or poster. THE BOSS'S NOTES (2026-12-17, they win over everything above): the seven main cards tan_object_board, highlight_text, spec_callout, torn_bullet_list, document_page, photo_row and paper_photo_card carry the film; typewriter_pull_text, label_chip_pair, split_circle_card, red_stencil_heading, year_scramble_counter and typed_keyword_label are the exception, at most one of each in a stretch. The opening minute has a tan_object_board on the weapon it names, a document_page or a photo_row, and a highlight_text on the thesis line; at most one other type. Never chapter_title_bar.",
+  "reframe_s": 3.3
  },
  "stock_queries": [],
  "prompts": {
@@ -198,16 +213,16 @@
   "shape": "footage_kit",
   "engine": "kit",
   "kit": "copy_gunmetal",
-  "fidelity": 3.0,
+  "fidelity": 3,
   "fidelity_devices": 5.39,
   "fidelity_note": "the finished sample beside the reference",
   "remote": false,
   "state": "ready",
   "published": 1797311514.9,
-  "fidelity_sample": 3.0
+  "fidelity_sample": 3
  },
  "chapters": {
-  "pause_s": 1.0
+  "pause_s": 1
  },
  "script_parts": true
 }

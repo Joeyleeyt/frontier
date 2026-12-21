@@ -215,7 +215,7 @@ def check_voice(mv, style: str) -> tuple:
     order = list(voices.failover_order(mv, style, first))
     if not order:
         return ("stop", "no voice service has a key — the narration cannot be read",
-                "Add a voice key in Models & Keys → Voice (ai33, Algrow, ElevenLabs, OpenRouter or WaveSpeed)")
+                "Add a voice key in Models & Keys → Voice (ai84, ai33, Algrow, ElevenLabs, OpenRouter or WaveSpeed)")
     rows = {}
     try:
         import studio_api

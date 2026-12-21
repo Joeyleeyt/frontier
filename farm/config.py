@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent.parent
 # the image and not in the bucket.
 RENDER_KEYS = (
     "ALGROW_API_KEY", "WAVESPEED_API_KEY", "KIE_API_KEY", "GEMINI_API_KEY",
-    "PEXELS_API_KEY", "AI33_API_KEY", "AI33_VOICE_ID", "ANTHROPIC_API_KEY",
+    "PEXELS_API_KEY", "AI33_API_KEY", "AI33_VOICE_ID", "AI84_API_KEY", "AI84_MODEL", "ANTHROPIC_API_KEY",
     "ALGROW_VOICE_ID", "ALGROW_TTS_MODEL", "ALGROW_IMAGE_MODEL",
     "WAVESPEED_VOICE", "WAVESPEED_IMAGE_MODEL", "VOICE_PROVIDER", "IMAGE_PROVIDER",
     "CLAUDE_SCRIPT_MODEL", "CLAUDE_SCRIPT_BODY_MODEL", "CLAUDE_UTILITY_MODEL",
@@ -210,7 +210,8 @@ class Config:
              "how": "console.anthropic.com → API Keys. A rented machine has no Claude Code "
                     "login, so the calls it makes have to be bought"},
             {"key": "render", "label": "A voice and a picture service",
-             "ok": bool(_env("ALGROW_API_KEY") or _env("WAVESPEED_API_KEY") or _env("AI33_API_KEY")),
+             "ok": bool(_env("ALGROW_API_KEY") or _env("WAVESPEED_API_KEY") or _env("AI33_API_KEY")
+                        or _env("AI84_API_KEY")),
              "env": "ALGROW_API_KEY or WAVESPEED_API_KEY",
              "how": "the same keys you already render with locally"},
         ]
@@ -230,7 +231,7 @@ class Config:
         out = []
         if not _env("ANTHROPIC_API_KEY") and not _env("KIE_API_KEY"):
             out.append("ANTHROPIC_API_KEY (or KIE_API_KEY) — the pod has no Claude Code to fall back on")
-        if not any(_env(k) for k in ("ALGROW_API_KEY", "WAVESPEED_API_KEY", "AI33_API_KEY")):
+        if not any(_env(k) for k in ("ALGROW_API_KEY", "WAVESPEED_API_KEY", "AI33_API_KEY", "AI84_API_KEY")):
             out.append("ALGROW_API_KEY or WAVESPEED_API_KEY — nothing can speak the narration")
         return out
 

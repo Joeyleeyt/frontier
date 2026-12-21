@@ -9,7 +9,8 @@
   "Real product and riding footage, fast cuts",
   "Item name bar top right, neon keyword captions",
   "Big green figures in the hook",
-  "Upbeat electronic bed, glitch hits"
+  "Upbeat electronic bed, glitch hits",
+  "Split-screen lists, torn red-on-black panels, big date cards"
  ],
  "script_craft": "teaching",
  "script_parts": true,
@@ -46,26 +47,26 @@
   "prefer": "youtube"
  },
  "pacing": {
-  "graphic_every_min": 99,
-  "graphic_ratio": 0.0,
-  "graphic_dur_s": 6.0,
-  "graphic_max_s": 8.0,
+  "graphic_every_min": 1,
+  "graphic_ratio": 0.12,
+  "graphic_dur_s": 6,
+  "graphic_max_s": 14,
   "cold_open_s": 0,
-  "white_fade": 0.0,
+  "white_fade": 0,
   "punch": false,
   "wpm": 150,
   "cut_s": 2.6,
   "hook_s": 45,
-  "scene_share_hook": 0.0,
-  "scene_share_body": 0.0,
+  "scene_share_hook": 0.16,
+  "scene_share_body": 0.17,
   "scene_share_local": true,
   "same_tool_penalty": 0.6,
   "short_redraft": false,
-  "hook_notes": "The opening is a fast montage of the products on the list in action, cut every one to two seconds. The number cards and the title card are placed by the engine (never add one). Text labels carry the hook: about one every five to eight seconds, on the figures, prices, dates and the one or two punch words the narration hits (\"$30\", \"2027\", \"ILLEGAL\", \"YES\") - one to three words each. No other scenes.",
-  "body_notes": "Each item opens on its own number card (the engine places it). Inside an item: real footage of that product working carries everything. Text labels about two a minute: a two-to-four-word key phrase or a figure the narration stresses (\"CONTINUOUS GLOWING RING\", \"UNDER $20\", \"2019 AND 2023\"). No other scenes: no graphics, no maps, no headlines, no photos."
+  "hook_notes": "The opening is a fast montage of the products on the list in action, cut every one to two seconds. The number cards and the title card are placed by the engine (never add one). Text labels carry the hook: about one every five to eight seconds, on the figures, prices, dates and the one or two punch words the narration hits (\"$30\", \"2027\", \"ILLEGAL\", \"YES\") - one to three words each. One date_title card at most, on the date or the price the whole video turns on. No other scenes.",
+  "body_notes": "Each item opens on its own number card (the engine places it). Inside an item: real footage of that product working carries everything. Text labels about two a minute: a two-to-four-word key phrase or a figure the narration stresses (\"CONTINUOUS GLOWING RING\", \"UNDER $20\", \"2019 AND 2023\"). The channel's three cards (boss 2026-12-16): a split_list where the narration names what you get, a torn_panel where it names risks, limits or things to check, a date_title on a date, a price or a figure a whole sentence turns on - about one card a minute, the two lists in turn. No maps, no headlines, no other scenes."
  },
  "look": {
-  "graphics": "documentary",
+  "graphics": "kit",
   "director": true,
   "title_font": "'Oswald', 'Arial Narrow', sans-serif",
   "title_weight": "700",
@@ -278,7 +279,6 @@
    "rule": "Real product photographs of the exact kind of item the sentence names, or of the vehicle or place it is about. Never a screenshot of a shop page, a photo with big text over it, or a watermark."
   },
   "director_off": [
-   "graphic",
    "map",
    "headline",
    "spotlight",
@@ -290,7 +290,8 @@
    "textcut"
   ],
   "zoom": "alternate",
-  "zoom_per_s": 0.03
+  "zoom_per_s": 0.03,
+  "kit": "copy_voltage"
  },
  "prompts": {
   "outline": "You are the head writer of an energetic tech channel that makes long countdown lists about gadgets, e-bikes, electric vehicles and the gear around them (\"25 Cheap E-Bike Accessories That Feel Illegal\", \"13 E-Trike Habits That Save You Money\", \"New E-Bike Rules Coming in 2027\").\n\nTITLE: [INSERT TITLE HERE]\nLENGTH: [INSERT LENGTH — e.g., 20 minutes]\n\nHow many items: the number in the title. Without one: one item for about every 50-60 seconds of the length (at least five).\n\nPlan the episode in plain prose, labelled BEAT 1, BEAT 2 and so on.\n- BEAT 1 is the hook (40-60 seconds before the first item): open on a sharp contrast the viewer recognises (\"most owners spend thousands on the machine and nothing on the things that make it safe\"), then the promise of the list with its one concrete hook (a price ceiling, a date, a rule), then what the viewer loses by clicking away. End the hook by moving straight into the countdown.\n- Then one beat per item, in countdown order: the first item is the highest number, the last is number one. Save the most useful or most surprising item for number one; put a strong one in the middle.\n- For every item plan: its NAME (2-5 words, the way a shopper would search it, no brand names unless the brand IS the item); what it does in one plain line; how it works; what it really costs (real price ranges, rounded, \"about\"); the honest catch or limit (\"does it replace a real light? No - but...\"); and the reframe that makes it stick (\"the real value is not X, it is Y\").\n- Everything true: real products of this kind that exist today, real price ranges, real rules and dates only when they are real. Where a rule differs by country or state, say so. No invented statistics, studies or quotes.\n- The last beat closes after number one: a short wrap-up of the list's point, a question for the comments, and one line pointing to another video on the channel's topic.\nFor each beat write the facts it states and the concrete things on screen that show them: the gadget mounted and working, a rider using it, a close-up, the road, the price.",

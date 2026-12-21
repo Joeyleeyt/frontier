@@ -264,7 +264,7 @@ def apply_to_engine(make_video, motion) -> list:
         # Which service speaks, and — on Algrow — which engine. Cleared when a
         # style drops the field, so an edited file cannot leave a stale choice.
         prov = (v.get("provider") or "").strip().lower()
-        if prov in ("algrow", "ai33", "wavespeed", "elevenlabs", "openrouter", "local"):   # openrouter: engine v6
+        if prov in ("algrow", "ai33", "ai84", "wavespeed", "elevenlabs", "openrouter", "local"):   # openrouter: engine v6
             make_video.STYLE_VOICE_PROVIDER[name] = prov
         else:
             make_video.STYLE_VOICE_PROVIDER.pop(name, None)

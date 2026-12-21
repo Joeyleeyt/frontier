@@ -1,0 +1,320 @@
+{
+ "name": "copy_hometown",
+ "js": "kit.js",
+ "label": "HOMETOWN",
+ "fonts": [
+  [
+   "HT Anton",
+   "Anton-Regular.ttf",
+   "400",
+   "normal"
+  ],
+  [
+   "HT Oswald",
+   "Oswald.ttf",
+   "200 700",
+   "normal"
+  ],
+  [
+   "HT Mono",
+   "CourierPrime.ttf",
+   "400",
+   "normal"
+  ]
+ ],
+ "palette": {
+  "ground": "#15191F",
+  "ink": "#ECE4D9",
+  "accent": "#B24A2B",
+  "accent2": "#D9774F",
+  "accent3": "#F0BFA0",
+  "good": "#535C6D",
+  "bad": "#B24A2B",
+  "muted": "#8A8F98"
+ },
+ "types": {
+  "chapter": 4.2,
+  "state_map": 8,
+  "region_map": 8,
+  "taped_timeline": 12,
+  "paper_flow": 8,
+  "quote_card": 6,
+  "side_list": 7,
+  "bar_compare": 6.5,
+  "big_line": 4.6,
+  "record_card": 6.5,
+  "taped_photo": 4.4,
+  "grid_photo": 4.2,
+  "split_photos": 5,
+  "name_row": 6
+ },
+ "min_s": {
+  "chapter": 2.6,
+  "state_map": 4.5,
+  "region_map": 4.5,
+  "taped_timeline": 6,
+  "paper_flow": 4.5,
+  "quote_card": 3.8,
+  "side_list": 4,
+  "bar_compare": 4,
+  "big_line": 3,
+  "record_card": 4.6,
+  "taped_photo": 2.6,
+  "grid_photo": 2.6,
+  "split_photos": 3,
+  "name_row": 3.6
+ },
+ "engine_chapters": [
+  "chapter"
+ ],
+ "map_types": [
+  "state_map",
+  "region_map"
+ ],
+ "shape_types": [
+  "big_line"
+ ],
+ "item_sync_types": [
+  "state_map",
+  "region_map",
+  "taped_timeline",
+  "paper_flow",
+  "side_list",
+  "bar_compare",
+  "name_row",
+  "split_photos"
+ ],
+ "item_scene_types": [
+  "taped_timeline",
+  "split_photos"
+ ],
+ "need_item_photos": {
+  "split_photos": 2
+ },
+ "word_sync_types": [
+  "quote_card"
+ ],
+ "photo_types": [
+  "side_list",
+  "taped_photo",
+  "grid_photo"
+ ],
+ "need_photo": [
+  "taped_photo",
+  "grid_photo"
+ ],
+ "photo_library": true,
+ "min_items": {
+  "taped_timeline": 2,
+  "paper_flow": 2,
+  "side_list": 2,
+  "bar_compare": 2,
+  "split_photos": 2,
+  "name_row": 3
+ },
+ "frame_types": [
+  "chapter",
+  "quote_card",
+  "side_list"
+ ],
+ "grounds": {
+  "chapter": [
+   0,
+   1,
+   1
+  ],
+  "quote_card": [
+   0,
+   1,
+   1
+  ],
+  "side_list": [
+   0,
+   1,
+   1
+  ]
+ },
+ "sounds": {
+  "chapter": [
+   [
+    0,
+    "whoosh",
+    -9
+   ],
+   [
+    0.46,
+    "click",
+    -13
+   ]
+  ],
+  "state_map": [
+   [
+    0,
+    "whoosh",
+    -17
+   ],
+   [
+    1.05,
+    "pop",
+    -14
+   ]
+  ],
+  "region_map": [
+   [
+    0,
+    "whoosh",
+    -17
+   ],
+   [
+    1.05,
+    "pop",
+    -14
+   ]
+  ],
+  "taped_timeline": [
+   [
+    0,
+    "film_burn",
+    -16
+   ]
+  ],
+  "paper_flow": [
+   [
+    0,
+    "paper",
+    -15
+   ]
+  ],
+  "quote_card": [
+   [
+    0.05,
+    "whoosh",
+    -18
+   ]
+  ],
+  "side_list": [
+   [
+    0,
+    "whoosh",
+    -15
+   ]
+  ],
+  "bar_compare": [
+   [
+    0.3,
+    "whoosh",
+    -15
+   ]
+  ],
+  "big_line": [
+   [
+    0,
+    "film_burn",
+    -16
+   ],
+   [
+    0.5,
+    "click",
+    -15
+   ]
+  ],
+  "record_card": [
+   [
+    0,
+    "paper",
+    -12
+   ],
+   [
+    0.5,
+    "typekey",
+    -15
+   ],
+   [
+    0.8,
+    "typekey",
+    -16
+   ],
+   [
+    1.1,
+    "typekey",
+    -16
+   ],
+   [
+    1.4,
+    "typekey",
+    -16
+   ]
+  ],
+  "taped_photo": [
+   [
+    0,
+    "paper",
+    -11
+   ]
+  ],
+  "grid_photo": [
+   [
+    0,
+    "paper",
+    -14
+   ]
+  ],
+  "split_photos": [
+   [
+    0,
+    "shutter",
+    -14
+   ]
+  ],
+  "name_row": [
+   [
+    0,
+    "film_burn",
+    -17
+   ]
+  ]
+ },
+ "item_sounds": {
+  "paper_flow": [
+   [
+    0,
+    "pop",
+    -13
+   ]
+  ],
+  "side_list": [
+   [
+    0,
+    "click",
+    -17
+   ]
+  ],
+  "taped_timeline": [
+   [
+    0,
+    "click",
+    -15
+   ],
+   [
+    0.2,
+    "paper",
+    -13
+   ]
+  ]
+ },
+ "truth_fields": {
+  "quote_card": [
+   "text"
+  ]
+ },
+ "blank_fields": {},
+ "checks": {
+  "limit": {
+   "name_row": 1,
+   "record_card": 2,
+   "region_map": 3
+  }
+ },
+ "learned": true,
+ "prompt": "- graphic — a HOMETOWN scene: the boards of a local-history countdown — cream Anton capitals and one rust accent on navy, dark county maps with pinned towns, timelines of taped torn photographs, boxes and arrows on beige graph paper, the line worth remembering word by word over dimmed footage. All text in the narration's language. One of:\n  {\"tool\":\"graphic\",\"cue\":7,\"words\":\"...\",\"type\":\"state_map\",\"title\":\"Holmes County · Amish Country\",\"state\":\"Ohio\",\"county\":\"Holmes\",\"items\":[{\"text\":\"Trail\",\"lat\":40.593,\"lon\":-81.729}]}\n  {\"tool\":\"graphic\",\"cue\":9,\"words\":\"...\",\"type\":\"region_map\",\"title\":\"Made here, loved there\",\"states\":[\"Ohio\",\"Indiana\",\"Kentucky\"],\"hot_states\":[\"Indiana\"],\"items\":[{\"text\":\"Cincinnati\",\"state\":\"Ohio\",\"lat\":39.1,\"lon\":-84.51},{\"text\":\"Evansville\",\"state\":\"Indiana\",\"lat\":37.97,\"lon\":-87.57}]}\n  {\"tool\":\"graphic\",\"cue\":11,\"words\":\"...\",\"type\":\"taped_timeline\",\"title\":\"Troyer's of Trail\",\"items\":[{\"text\":\"1912\",\"label\":\"Michael Troyer buys the meat market\",\"subject\":\"an American village butcher shop, 1910s\",\"query\":\"1910s butcher shop interior photograph Ohio\"},{\"text\":\"1924\",\"label\":\"Passed to his son\",\"subject\":\"an American butcher shop, 1920s\",\"query\":\"1920s butcher shop interior photograph\"},{\"text\":\"Today\",\"label\":\"The name still on the sign\",\"subject\":\"Troyer's Trail Bologna store\",\"query\":\"Troyer's Trail Bologna store Trail Ohio\"}],\"dur\":12}\n  {\"tool\":\"graphic\",\"cue\":14,\"words\":\"...\",\"type\":\"paper_flow\",\"kicker\":\"Where it really started\",\"items\":[\"1940s · Cleveland\",\"Akron loves it more\",\"1964 · Sold frozen\"]}\n  {\"tool\":\"graphic\",\"cue\":16,\"words\":\"...\",\"type\":\"quote_card\",\"text\":\"Before the 1940s, chicken was the treat.\",\"hot\":\"chicken was the treat\",\"by\":\"Pork and veal cost less\"}\n  {\"tool\":\"graphic\",\"cue\":18,\"words\":\"...\",\"type\":\"side_list\",\"title\":\"Cincinnati mock turtle\",\"items\":[\"lean beef\",\"chopped hard-boiled egg\",\"lemon and ketchup\"],\"subject\":\"a bowl of mock turtle soup\",\"query\":\"mock turtle soup bowl Cincinnati\"}\n  {\"tool\":\"graphic\",\"cue\":20,\"words\":\"...\",\"type\":\"bar_compare\",\"kicker\":\"Median household income\",\"title\":\"Mariemont vs Ohio\",\"items\":[{\"label\":\"Mariemont\",\"value\":152000,\"show\":\"$152K\"},{\"label\":\"Ohio\",\"value\":71000,\"show\":\"$71K\"}]}\n  {\"tool\":\"graphic\",\"cue\":22,\"words\":\"...\",\"type\":\"big_line\",\"top\":\"At its peak\",\"main\":\"Hundreds of stores\",\"hot\":\"of stores\",\"sub\":\"Across the Midwest\",\"state\":\"Ohio\"}\n  {\"tool\":\"graphic\",\"cue\":24,\"words\":\"...\",\"type\":\"record_card\",\"source\":\"U.S. Census Bureau\",\"head\":\"U.S. Census · Household income\",\"line\":\"Median household income:\",\"figure\":\"$200,000+\"}\n  {\"tool\":\"graphic\",\"cue\":26,\"words\":\"...\",\"type\":\"taped_photo\",\"kicker\":\"The first shop · 1921\",\"subject\":\"the first White Castle, Wichita 1921\",\"query\":\"first White Castle restaurant Wichita 1921 photograph\"}\n  {\"tool\":\"graphic\",\"cue\":28,\"words\":\"...\",\"type\":\"grid_photo\",\"label\":\"Mary Emery\",\"subject\":\"Mary Emery, founder of Mariemont\",\"query\":\"Mary Emery Mariemont founder portrait\"}\n  {\"tool\":\"graphic\",\"cue\":30,\"words\":\"...\",\"type\":\"split_photos\",\"items\":[{\"text\":\"Red Barn\",\"subject\":\"a Red Barn restaurant, 1970s\",\"query\":\"Red Barn restaurant 1970s photograph\"},{\"text\":\"Sohio\",\"subject\":\"a Sohio gas station, 1970s\",\"query\":\"Sohio gas station 1970s photograph\"}]}\n  {\"tool\":\"graphic\",\"cue\":33,\"words\":\"...\",\"type\":\"name_row\",\"kicker\":\"The first five\",\"items\":[\"Trail bologna\",\"Sauerkraut balls\",\"City chicken\",\"Johnny Marzetti\",\"Barberton chicken\"]}\nRules: the ENGINE puts the countdown card (NUMBER / 15 / the item) on every \"## \" item of the script — never plan type \"chapter\" yourself.\nWHAT EACH ONE IS FOR\nstate_map: the first time the story lands in a named town or county — title = the place in 1-4 words, at most 28 characters (\"Holmes County · Amish Country\", \"The coney capital\"), state = the full state name, county only when the narration names it or it is certain, items = the 1-5 towns said there, each with its real latitude and longitude (decimal degrees, west is negative). The pins open on the words that name them. region_map instead when the sentence spans two or more states (states = all of them, hot_states = the one it is about).\ntaped_timeline: a paragraph that walks through 2-4 dates in order (founded, passed on, closed, today) — \"text\" = the year or \"Today\" exactly as said, \"label\" = 2-6 words saying what happened, never the year again, and NEVER with one date alone (a single year is a \"date\" text label, or a big_line); subject + query = ONE real photograph that belongs to that date (the real shop, person or product; when none can exist, the same kind of place in those years). \"words\" = the first words of the sentence that holds the FIRST date; \"dur\" = the seconds from there until the last date has been said, plus 2 (7-16).\npaper_flow: a cause-and-effect or an origin in 3 short steps (2-5 words each, in spoken order); the last box is the outcome.\nquote_card: the one line of an item worth remembering, 5-14 words exactly as the narrator says them, \"hot\" = its last half, \"by\" = a 2-5 word note that explains it or, for a real quotation, who said it.\nside_list: 2-4 ingredients, parts or rules named one after another (each 1-5 words, in spoken order) beside a photo of the thing itself.\nbar_compare: two to four figures of the same kind the narration gives in one or two sentences; \"value\" = the plain number, \"show\" = how it is written.\nbig_line: a figure or a turn that deserves the whole screen (\"main\" 2-5 words, \"hot\" = the words inside it that go rust; \"state\" = the state whose outline stands behind it).\nrecord_card: only for an official record the narration itself cites (a census, a court file, a law, a patent): head, line and figure are what it says.\ntaped_photo: a real, findable photograph of an old place, shop, sign or advert the sentence names. grid_photo: the portrait of a real named person (once each), or one product by itself.\nsplit_photos: two or three things named side by side in one sentence, each with a subject and a query.\nname_row: once in a long list, at the halfway mark, recapping the items so far — and only when the narration recaps them.\nRHYTHM: an item runs card → footage → one map or one board → footage → one line worth keeping → footage. One or two graphics an item beside its countdown card, never two in a row without at least 5 s of real footage between them, never the same type twice in a row; in a video of five minutes or more use at least seven different types, with a state_map and a taped_timeline in at least every third item. Text on a graphic is 1-6 words a line; a title is at most 28 characters.\nEvery photo asked for names the exact place, product, person or dish; without a real photo the card is dropped, so never ask for a picture that cannot exist.\nFact rule: a label, a note or a figure never adds a fact the narration does not give at that moment, and never turns it round. No map for a place whose position you are not sure of.\nTruth rule: words shown as a quotation, a record or a headline are ONLY words the narration itself quotes or reports, from the real person or source — never invented."
+}
