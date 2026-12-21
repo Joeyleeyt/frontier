@@ -202,6 +202,7 @@
  "pacing": {
   "wpm": 172,
   "cut_s": 4,
+  "no_lead": ["chapter", "big_line", "quote_card", "side_list", "paper_flow"],
   "punch": false,
   "white_fade": 0,
   "cold_open_s": 0,

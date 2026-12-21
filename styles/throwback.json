@@ -187,6 +187,7 @@
   },
   "real_stills": {
    "between_film": true,
+   "keep_graphics": true,
    "rule": "Real photographs, brochures, adverts and documents of exactly what the sentence names: that model in its own years, its inside, the part, the place. A past year takes an old photograph. Never a different model, a toy, a render, a luxury conversion, a sales picture with a price or a watermark over it, or a homeless person's recognisable face."
   },
   "zoom_per_s": 0.008,

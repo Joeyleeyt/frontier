@@ -28,6 +28,7 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import wait as futures_wait
 from pathlib import Path
 
 API = "https://commons.wikimedia.org/w/api.php"
@@ -296,7 +297,7 @@ def _sheet(files: list, dest: Path) -> Path:
     return dest
 
 
-def _judge(engine, k: int, thing: dict, rule: str, folder: Path, log) -> list:
+def _judge(engine, k: int, thing: dict, rule: str, folder: Path, log, until: float = 0.0) -> list:
     kept_f = folder / "kept" / f"{hashlib.md5(json.dumps([thing, rule], sort_keys=True).encode()).hexdigest()[:14]}.json"
     try:                                                         # looked at already (a run stopped half way)
         got = json.loads(kept_f.read_text(encoding="utf-8"))
@@ -304,6 +305,8 @@ def _judge(engine, k: int, thing: dict, rule: str, folder: Path, log) -> list:
             return [dict(r, thing=k) for r in got]
     except (OSError, ValueError, TypeError, KeyError):
         pass
+    if until and time.time() > until:                            # the search's time is up: the others' photos count
+        return []
     try:
         cands = candidates(thing)
     except Exception as e:                                       # noqa: BLE001 - this thing has no photos then
@@ -335,6 +338,9 @@ def _judge(engine, k: int, thing: dict, rule: str, folder: Path, log) -> list:
     parts = [(n, both[i:i + SHEET]) for n, i in enumerate(range(0, len(both), SHEET))]
     failed = 0
     for p in parts:
+        if until and time.time() > until:
+            failed += 1                                          # not seen to the end: looked at again next time
+            break
         try:
             out += look(p)
         except (Exception, SystemExit) as e:                     # noqa: BLE001 - that sheet's pictures are not known
@@ -351,8 +357,10 @@ def _judge(engine, k: int, thing: dict, rule: str, folder: Path, log) -> list:
 
 
 # ── building it ─────────────────────────────────────────────────────────────────────────────────────────────────────
-def build(engine, job, title: str, sents: list, rule: str, seen: list = (), log=print) -> dict:
-    """The library of this film (from library.json when its narration is the same one). {} when it cannot be made."""
+def build(engine, job, title: str, sents: list, rule: str, seen: list = (), log=print, budget_s: float = 0.0) -> dict:
+    """The library of this film (from library.json when its narration is the same one). {} when it cannot be made.
+    budget_s: the search stops then and the library is what was found so far, the things most sentences are about
+    searched first (2026-12-17: 13 of 34 things in 22 minutes, the wait ran out and all 60 photos were lost)."""
     job = Path(job)
     with _LOCK:
         lock = _LOCKS.setdefault(str(job), threading.Lock())
@@ -383,8 +391,26 @@ def build(engine, job, title: str, sents: list, rule: str, seen: list = (), log=
                 t["cands"] = min(CANDS_MAIN, 3 * n)
                 t["want"] = max(int(t.get("want") or 8), min(60, n // 3))
         log(f"  photo library: {len(things)} things to find real photographs of — " + ", ".join(str(t["name"]) for t in things)[:300])
-        with ThreadPoolExecutor(max_workers=4) as ex:
-            found = list(ex.map(lambda kt: _judge(engine, kt[0], kt[1], rule, folder, log), enumerate(things)))
+        weight = {k: 0.0 for k in range(len(things))}
+        for w, v in plan["fits"].items():                        # its first choice counts most, the opening a little more
+            for n, k in enumerate(v if isinstance(v, list) else [v]):
+                if k in weight:
+                    weight[k] += (3.0 if n == 0 else 1.0) * (1.5 if str(w).isdigit() and int(w) < 12 else 1.0)
+        until = t0 + budget_s if budget_s > 0 else 0.0
+        found, late = [[] for _ in things], 0
+        ex = ThreadPoolExecutor(max_workers=4)
+        try:
+            jobs = {ex.submit(_judge, engine, k, things[k], rule, folder, log, until): k
+                    for k in sorted(weight, key=lambda k: -weight[k])}
+            done, open_ = futures_wait(jobs, timeout=max(1.0, until + 45.0 - time.time()) if until else None)
+            for f in done:
+                found[jobs[f]] = f.result()
+            late = len(open_)
+        finally:
+            ex.shutdown(wait=False, cancel_futures=True)
+        if until and time.time() > until:
+            log(f"  photo library: the {budget_s:.0f} s for the search are over — {sum(1 for x in found if x)} of {len(things)} "
+                f"things have photos, the film uses those" + (f" ({late} still asked)" if late else ""))
         # one photograph once, whichever things found it: the best mark keeps it, the other things point to it
         import photofx
         photos, hashes = [], []
@@ -434,13 +460,17 @@ def build(engine, job, title: str, sents: list, rule: str, seen: list = (), log=
 
 
 # ── the gaps ────────────────────────────────────────────────────────────────────────────────────────────────────────
-def items(lib: dict, seq: list, have: list, spread) -> tuple:
+def items(lib: dict, seq: list, have: list, spread, zones: dict = None) -> tuple:
     """([photo items], [(sentence, v) left]): a photo of the library for each (sentence, v), most fitting first:
       1. one not shown yet, of a thing the sentence itself is about;
       2. one of those shown before, at least AGAIN_W sentences away, cropped closer (at most USES times in the film);
       3. the same two for the things its neighbours are about, then for the film's own main things;
     never of just anything that is left: the G36 test showed a range visitor's AR-15 on "a German infantryman" and the
-    minister on soldiers firing, because the fitting pictures had run out and the leftovers had not."""
+    minister on soldiers firing, because the fitting pictures had run out and the leftovers had not.
+    zones {sentence: its item}: a countdown of places. A neighbour, a "main thing" and a second showing then come from the
+    same item only (2026-12-17: the castle of number four stood under the cellar of number one), and a photo of the
+    item comes back sooner, for there is no other."""
+    zones = zones or {}
     used: dict = {}                                              # path -> the sentences it was shown on
     for r in have:
         if r.get("kind") == "photo" and r.get("src"):
@@ -460,13 +490,19 @@ def items(lib: dict, seq: list, have: list, spread) -> tuple:
         for n, x in enumerate(fits[int(k)]):
             count[x] = count.get(x, 0) + (2 if n == 0 else 1)
     main = [k for k in sorted(count, key=lambda k: -count[k]) if by.get(k)][:4]
+    in_zone: dict = {}                                           # item -> its things, the ones it is most about first
+    for w_, ks in fits.items():
+        for n, x in enumerate(ks):
+            z = in_zone.setdefault(zones.get(w_), {})
+            z[x] = z.get(x, 0) + (2 if n == 0 else 1)
+    again_w = 12 if zones else AGAIN_W
 
     def fresh(k):
         return next((p for p in by.get(k, []) if p["path"] not in used), None)
 
     def again(k, w):
         rows = [p for p in by.get(k, []) if 0 < len(used.get(p["path"], [])) < USES
-                and min(abs(w - x) for x in used[p["path"]]) >= AGAIN_W]
+                and min(abs(w - x) for x in used[p["path"]]) >= again_w]
         return min(rows, key=lambda p: (len(used[p["path"]]), -min(abs(w - x) for x in used[p["path"]])), default=None)
 
     out, rest, last = [], [], []
@@ -474,7 +510,14 @@ def items(lib: dict, seq: list, have: list, spread) -> tuple:
         s, _v = pair
         w = int(s["w"])
         own = [k for k in fits.get(w, []) if by.get(k)]
-        near = [k for d in (1, -1, 2, -2, 3, -3) for k in fits.get(w + d, []) if by.get(k) and k not in own]
+        if zones:                                                # the list itself may name another item's thing here
+            z = in_zone.get(zones.get(w)) or {}
+            own = [k for k in own if 2 * z.get(k, 0) >= max([x.get(k, 0) for x in in_zone.values()] or [0])]
+        near = [k for d in (1, -1, 2, -2, 3, -3) for k in fits.get(w + d, []) if by.get(k) and k not in own
+                and (not zones or zones.get(w + d) == zones.get(w))]
+        if zones:
+            main = [k for k in sorted(z, key=lambda k: -z[k]) if by.get(k)
+                    and 2 * z[k] >= max(x.get(k, 0) for x in in_zone.values())]
         tired = last[-1] if len(last) >= 2 and last[-1] == last[-2] else None    # two in a row: its second thing now
         hit = None
         for keys in (own, list(dict.fromkeys(near)), [k for k in main if k not in own and k not in near]):

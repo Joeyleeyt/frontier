@@ -176,6 +176,7 @@
    "draw_objects": false
   },
   "gapfill": {
+   "own_chapters": true,
    "photos": true,
    "photos_max": 90,
    "photos_per_subject": 8,
@@ -188,6 +189,7 @@
   },
   "real_stills": {
    "between_film": true,
+   "keep_graphics": true,
    "rule": "Real photographs, police pictures, newspaper pages and documents of exactly what the sentence names, from its own years: the person (only when the picture's title or caption names him), the casino, club, street, court, car or object. Never a still from a film or a series, never an actor, never a wax figure, never an AI picture of a real person, no body, no picture with a watermark or big text over it."
   },
   "zoom_per_s": 0.008,

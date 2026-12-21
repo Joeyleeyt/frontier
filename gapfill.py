@@ -321,7 +321,8 @@ def _library(engine, job, style: str, total: float = 0.0, log=print) -> dict:
         except OSError:
             pass
         return reallib.build(engine, job, title, sentences(engine, job, total), photofx._stills_rule(engine),
-                             seen=_scene_photos(job), log=log)
+                             seen=_scene_photos(job), log=log,
+                             budget_s=float(_look_gap(engine, style).get("library_s") or 900))
     except (Exception, SystemExit) as e:                         # noqa: BLE001
         log(f"  photo library: not made ({type(e).__name__}: {str(e)[:120]}) — one search per sentence then")
         return {}
@@ -1842,6 +1843,19 @@ def make_ai_clip(engine, job, style: str, it: dict, pay=None) -> dict:
     return {"path": str(clip), "why": "drawn and animated for its sentence", "prompt": it["prompt"], "paid": True}
 
 
+def _item_of(engine, job, style: str) -> dict:
+    """{sentence: number of its item} for a countdown look (look.cinema.chapter_count) and for a look whose chapters are
+    each about somebody else (look.gapfill.own_chapters: one man's face never under another man's story), {} for a film
+    about one thing."""
+    if not ((_info(engine, style).get("look") or {}).get("cinema") or {}).get("chapter_count") \
+            and not _look_gap(engine, style).get("own_chapters"):
+        return {}
+    at = sorted(float(c["t"]) for c in (_rj(Path(job) / "chapters.json", []) or []) if isinstance(c, dict) and c.get("t") is not None)
+    if len(at) < 2:
+        return {}
+    return {s["w"]: sum(s["t0"] + 0.5 >= t for t in at) for s in sentences(engine, job)}
+
+
 # ── what to ask for ──────────────────────────────────────────────────────────────────────────────────────────────────
 def plan_items(engine, job, style: str, targets: list, need_n: int, allow_clips: bool, have: list = None,
                frames: bool = True, keep_order: bool = False, stage: str = "3", why: list = None,
@@ -1939,7 +1953,7 @@ def plan_items(engine, job, style: str, targets: list, need_n: int, allow_clips:
     if ph_on and rest:                                            # a real photo of what is said, before a drawn one
         if lib:
             import reallib
-            ph_items, rest = reallib.items(lib, rest, list(have) + items, _spread)
+            ph_items, rest = reallib.items(lib, rest, list(have) + items, _spread, _item_of(engine, job, style))
         else:
             ph_items, rest = photo_items(engine, job, style, rest, list(have) + items, stage)
         items += ph_items
@@ -2352,6 +2366,8 @@ def for_plan(engine, job, total: float, mm: list, photos: list, ai_clips: list, 
         budget = look_s
     deadline = time.time() + budget
     wait_stage3(job, log, until=deadline)
+    if library_on(engine, style):            # waiting for the photo library is not the gaps' own time
+        deadline = max(deadline, time.time() + 300.0)
     if not any(r.get("kind") == "real" for r in fills(job)):
         _add(job, real_rows(job, photos))                        # a run resumed past stage 3
     pool = Pool(engine, job, total)

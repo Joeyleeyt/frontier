@@ -3180,7 +3180,8 @@ def generate(engine, srt: Path, job: Path, total: float, force: bool, style: str
                     ia = [round(max(0.0, x - (to - at)), 2) for x in ia]
                     at = to
                     sc["item_at"] = ia
-                    dur = min(max_s, max(_min_s(kit, sc["type"]), ia[-1] + 2.2))
+                    planned = dur if raw.get("dur") and str(sc.get("total") or "").strip() else 0.0   # its sum is said
+                    dur = min(max_s, max(_min_s(kit, sc["type"]), ia[-1] + 2.2, planned))             # after the last row
             if at + dur > total - 0.5:
                 # the video ends first: a kit that knows how short each scene still plays in full (min_s) shortens
                 # it down to that, else the scene is left out
