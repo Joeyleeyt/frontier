@@ -14,6 +14,7 @@ const NAV = [
   { id: 'makestyle', label: 'Make a style', icon: 'wand', path: '/makestyle' },
   { id: 'translate', label: 'Translate a channel', icon: 'globe', path: '/translate' },
   { id: 'avatars', label: 'AI Avatars', icon: 'avatar', path: '/avatars' },
+  { id: 'mystery', label: 'Mystery Engine', icon: 'search', path: '/mystery' },
   { id: 'shorts', label: 'Short-form', icon: 'zap', path: '/shorts' },
   { id: 'voices', label: 'Voices', icon: 'voice', path: '/voices' },
   { id: 'brands', label: 'Brand Profiles', icon: 'brand', path: '/brands' },

@@ -12,3 +12,5 @@ uploads/
 *.pyc
 Start Frontier.bat
 tests/
+# the MYSTERY engine is a beta that is not passed on: it lives on the helper's volume only
+mystery-engine-beta/

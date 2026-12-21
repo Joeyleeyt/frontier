@@ -1210,7 +1210,7 @@ export const notify = {
 };
 
 // ── router ────────────────────────────────────────────────────────────────────────────────────
-export const PAGES = ['home', 'ideation', 'workflows', 'styles', 'avatars', 'shorts', 'voices', 'brands', 'models', 'projects', 'progress', 'cloud', 'products', 'spending', 'learn', 'makestyle', 'translate', 'desk', 'logointro']; // extra
+export const PAGES = ['home', 'ideation', 'workflows', 'styles', 'avatars', 'shorts', 'voices', 'brands', 'models', 'projects', 'progress', 'cloud', 'products', 'spending', 'learn', 'makestyle', 'translate', 'desk', 'logointro', 'mystery']; // extra
 const _r = { started: false, cleanup: null, name: null, mod: null, token: 0, title: 'Frontier', route: null };
 
 function _parse(hash = location.hash) {

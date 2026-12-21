@@ -51,7 +51,35 @@ def _from_inside() -> bool:
     FRONTIER_AUTH_EVERYONE=1 treats this machine as outside too (to try the sign-in on a computer)."""
     if os.environ.get("FRONTIER_AUTH_EVERYONE"):
         return False
-    return flask.request.remote_addr in LOCAL and "Fly-Client-IP" not in flask.request.headers
+    return flask.request.remote_addr in LOCAL and "Fly-Client-IP" not in flask.request.headers and not _is_director()
+
+
+def _director_uid() -> int:
+    try:
+        import pwd
+        return pwd.getpwnam("mystery").pw_uid
+    except (ImportError, KeyError):
+        return -1
+
+
+_DIRECTOR = _director_uid()
+
+
+def _is_director() -> bool:
+    """The Mystery Engine's director (mysteryweb/runner.py) runs on this machine as a user of its own and reads the web: it
+    gets no door into the app. Its calls are told by the user that owns the other end of the connection."""
+    if _DIRECTOR < 0:
+        return False
+    try:
+        port = f":{int(flask.request.environ.get('REMOTE_PORT') or 0):04X}"
+        for f in ("/proc/net/tcp", "/proc/net/tcp6"):
+            for row in Path(f).read_text(encoding="ascii").splitlines()[1:]:
+                c = row.split()
+                if c[1].endswith(port) and int(c[7]) == _DIRECTOR:
+                    return True
+    except (OSError, ValueError, IndexError):
+        pass
+    return False
 
 
 def _peer_ok() -> bool:
@@ -230,13 +258,22 @@ def _queue_busy() -> bool:
     return bool(d.get("busy") or any(j.get("state") in ("running", "queued") for j in d.get("jobs", [])))
 
 
+def _mystery_busy() -> bool:
+    """A Mystery Engine film is being made here (mysteryweb/): the machine stays on, also when nobody looks."""
+    try:
+        from mysteryweb import paths
+        return paths.busy()
+    except Exception:                                            # noqa: BLE001
+        return False
+
+
 def _idle_watch() -> None:
     while True:
         time.sleep(60)
         if IDLE_MIN <= 0 or time.time() - _last_visit[0] < IDLE_MIN * 60:
             continue
         kids = _descendants()
-        if kids or _queue_busy():
+        if kids or _queue_busy() or _mystery_busy():
             continue
         print(f"  fly: nobody for {IDLE_MIN:g} min and nothing running — switching the machine off", flush=True)
         os._exit(0)

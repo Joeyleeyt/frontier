@@ -108,6 +108,12 @@ def _authed(request) -> bool:
 def _capacity(a) -> int:
     g = getattr(a, "guard", None)
     try:
+        from mysteryweb import paths as _mp              # a Mystery Engine film renders here: no other video meanwhile
+        if _mp.heavy():
+            return 0
+    except Exception:                                    # noqa: BLE001
+        pass
+    try:
         return 1 + (int(g.pipeline_slots()) if g is not None and g.pipeline_on() else 0)
     except Exception:                                    # noqa: BLE001
         return 1

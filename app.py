@@ -3626,6 +3626,14 @@ try:
 except Exception as _e:                                          # noqa: BLE001
     print(f"  (Logo intro API not loaded: {_e})")
 
+# Mystery Engine (mysteryweb/): documentary films directed one by one on the helper machine; the engine itself is not part of
+# this code (it lives on the helper's volume). The main machine passes the page's calls on, the helper answers them.
+try:
+    from mysteryweb import api as _mystery
+    _mystery.register(app, _same_origin)
+except Exception as _e:                                          # noqa: BLE001
+    print(f"  (Mystery Engine not loaded: {_e})")
+
 
 def _open_browser():
     time.sleep(0.8)
