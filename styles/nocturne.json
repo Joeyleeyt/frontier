@@ -65,7 +65,7 @@
    "map_max_s": 3,
    "review_rounds": 3,
    "sub": 6,
-   "model": "claude-opus-5-5"
+   "model": "claude-opus-5-6"
   },
   "title_font": "'EB Garamond', Georgia, serif",
   "title_weight": "500",

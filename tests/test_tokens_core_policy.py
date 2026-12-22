@@ -269,7 +269,7 @@ class TestPolicyEnv(_Case):
         self.assertNotIn("MAX_THINKING_TOKENS", env)
         self.assertNotIn("CLAUDE_CODE_MAX_OUTPUT_TOKENS", env)            # thinking still counts: no cap
         self.assertEqual(env["DISABLE_PROMPT_CACHING"], "1")              # the cache still applies
-        for m in ("claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5", "opus"):
+        for m in ("claude-sonnet-5-5", "claude-opus-5-5", "claude-opus-5-6", "claude-haiku-5-5", "opus"):
             self.assertNotIn("MAX_THINKING_TOKENS", mv._cc_env("pick", m, "text", 1000), m)
         self.assertEqual(mv._cc_env("pick", "claude-sonnet-5-20260514", "text", 1)["MAX_THINKING_TOKENS"], "0")
         os.environ["FRONTIER_TOKEN_CLI_VERSION"] = "0"                    # version unknown: an alias is not guessed
@@ -471,6 +471,11 @@ class TestCliVersion(_Case):
         os.environ["FRONTIER_TOKEN_CLI_VERSION"] = "2.1.293"
         self.assertEqual([mv._cc_resolve(a) for a in ("sonnet", "haiku", "opusplan")],
                          ["claude-sonnet-5-5", "claude-haiku-5-5", ""])
+        os.environ["FRONTIER_TOKEN_CLI_VERSION"] = "2.1.353"
+        self.assertEqual([mv._cc_resolve(a) for a in ("sonnet", "opus")], ["claude-sonnet-5-5", "claude-opus-5-5"])
+        os.environ["FRONTIER_TOKEN_CLI_VERSION"] = "2.1.354"
+        self.assertEqual([mv._cc_resolve(a) for a in ("sonnet", "haiku", "opus")],
+                         ["claude-sonnet-5-6", "claude-haiku-5-5", "claude-opus-5-6"])
 
     @unittest.skipIf(os.name == "nt", "a #! script is a POSIX thing")
     def test_fake_claude_on_disk_writes_down_argv_and_env(self):

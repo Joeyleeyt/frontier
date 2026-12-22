@@ -38,7 +38,7 @@ class ThinkingOff(unittest.TestCase):
         self.assertEqual(mv._thinking_off({"model": "claude-sonnet-5"})["thinking"], {"type": "disabled"})
         self.assertEqual(mv._thinking_off({"model": "claude-haiku-5-5"})["thinking"], {"type": "disabled"})
         self.assertEqual(mv._thinking_off({"model": "claude-sonnet-5-5"})["thinking"], {"type": "between_tools"})
-        for m in ("claude-opus-5-5", "claude-fable-5-1", "claude-fable-5"):
+        for m in ("claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5", "claude-fable-5-1", "claude-fable-5"):
             self.assertEqual(mv._thinking_off({"model": m})["thinking"], {"type": "adaptive", "display": "summarized"})
             self.assertEqual(mv._thinking_off({"model": m}, stream=False)["thinking"], {"type": "adaptive"})
 

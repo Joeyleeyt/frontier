@@ -38,7 +38,7 @@ FLAG_SRC = [Path.home() / "frontier_mapmotion" / "assets" / "flags" / "package" 
             FR / "assets" / "flags" / "4x3"]
 CACHE = Path(os.environ.get("TERRA_CACHE", str(Path.home() / ".frontier" / "terra")))
 PACKS = CACHE / "packs"
-MODEL = os.environ.get("TERRA_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("TERRA_MODEL", "claude-opus-5-6")
 PART_S = float(os.environ.get("TERRA_PART_S", "150"))       # narration seconds per Claude call
 ICON_CAP = int(os.environ.get("TERRA_ICONS_MAX", "6"))      # new library icons one video may make ($0.024 each)
 ICON_PRICE = 0.024

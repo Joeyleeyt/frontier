@@ -518,7 +518,7 @@ class SettingsTests(_StudioCase):
         raise AssertionError(f"{env} not in the settings")
 
     def test_heavy_models(self):
-        table = {"claude-opus-5-5": "opus", "claude-opus-5": "opus", "opus": "opus", "claude-sonnet-5-5": "5.5",
+        table = {"claude-opus-5-6": "opus", "claude-sonnet-5-6": "5.5", "claude-opus-5-5": "opus", "claude-opus-5": "opus", "opus": "opus", "claude-sonnet-5-5": "5.5",
                  "claude-sonnet-5-5-20261001": "5.5", "claude-sonnet-5": "", "sonnet": "", "claude-haiku-5-5": "",
                  "haiku": "", "claude-fable-5-1": "fable", "": "", None: "", "claude-sonnet-4-6": ""}
         for v, want in table.items():

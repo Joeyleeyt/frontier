@@ -1241,6 +1241,7 @@ _R2 = _Slow(_r2_size, 600)
 # again 2026-10-09)
 CLAUDE_PRICES = {
     "claude-fable-5-1": (10, 12.5, 20, 0.25, 50), "claude-fable-5": (10, 12.5, 20, 1, 50),
+    "claude-opus-5-6": (4, 5, 8, 0.20, 20), "claude-sonnet-5-6": (2, 2.5, 4, 0.10, 10),
     "claude-opus-5-5": (4, 5, 8, 0.20, 20), "claude-opus-5": (5, 6.25, 10, 0.5, 25),
     "claude-opus-4-8": (5, 6.25, 10, 0.5, 25), "claude-opus-4-7": (5, 6.25, 10, 0.5, 25),
     "claude-opus-4-6": (5, 6.25, 10, 0.5, 25),
@@ -2331,7 +2332,7 @@ def _heavy_model(v) -> str:
         return "opus"
     if "fable" in s:
         return "fable"
-    if "5.5" in s or re.search(r"(?:^|[-_])5[-_]5(?:$|[-_])", s):
+    if re.search(r"5\.[56]", s) or re.search(r"(?:^|[-_])5[-_][56](?:$|[-_])", s):      # 5.6 costs as 5.5
         return "5.5"
     return ""
 
@@ -2983,7 +2984,8 @@ def api_refs_parse():
 # never a key's value. POST writes .env in place (comments and order kept) through a temp file + replace; no copy or
 # backup of .env is ever written. make_video reads these once at start, so a change applies after a restart.
 
-_CLAUDE_MODELS = [("claude-sonnet-5", "Sonnet 5"), ("claude-sonnet-5-5", "Sonnet 5.5"),
+_CLAUDE_MODELS = [("claude-sonnet-5", "Sonnet 5"), ("claude-sonnet-5-6", "Sonnet 5.6"),
+                  ("claude-sonnet-5-5", "Sonnet 5.5"), ("claude-opus-5-6", "Opus 5.6"),
                   ("claude-opus-5-5", "Opus 5.5"), ("claude-opus-5", "Opus 5"), ("claude-haiku-5-5", "Haiku 5.5")]
 _CLAUDE_PROV = [("claudecode", "Claude Code — your plan", "claude"), ("anthropic", "Anthropic API", "ANTHROPIC_API_KEY"),
                 ("openlux", "OpenLux relay", "OPENLUX_API_KEY"), ("kie", "kie.ai", "KIE_API_KEY"),
@@ -3372,11 +3374,11 @@ _FIELD_GROUPS = [
     ]},
     {"key": "threed", "label": "3D & Claude-directed styles",
      "help": "3D, FOLIO and style learning use a stronger Claude model.", "fields": [
-        {"env": "THREED_MODEL", "label": "3D director", "kind": "select", "default": "claude-opus-5-5",
+        {"env": "THREED_MODEL", "label": "3D director", "kind": "select", "default": "claude-opus-5-6",
          "options": _opts(_CLAUDE_MODELS), "custom": True, "help": "A style's look.threed.model wins."},
-        {"env": "FOLIO_MODEL", "label": "FOLIO artist", "kind": "select", "default": "claude-opus-5-5",
+        {"env": "FOLIO_MODEL", "label": "FOLIO artist", "kind": "select", "default": "claude-opus-5-6",
          "options": _opts(_CLAUDE_MODELS), "custom": True, "help": "Draws every FOLIO scene."},
-        {"env": "REFLEARN_MODEL", "label": "Style learner", "kind": "select", "default": "claude-opus-5-5",
+        {"env": "REFLEARN_MODEL", "label": "Style learner", "kind": "select", "default": "claude-opus-5-6",
          "options": _opts(_CLAUDE_MODELS), "custom": True, "help": "Writes the kit when ✨ AI Style learns a look."},
     ]},
     {"key": "farm", "label": "Cloud render", "help": "Rented machines that render while your computer is off.",

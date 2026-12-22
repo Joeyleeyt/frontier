@@ -22,7 +22,7 @@ drone shots, FPV, cuts ... the quality check has to notice the water in the room
 Nothing before the final render is ever shown as the video: previews live in job/threed/review/ only.
 
 Settings: the style's `look.threed` — {"share": 0.85, "min_share": 0.8, "max_share": 0.9, "review_rounds": 3,
-"sub": 6, "model": "claude-opus-5-5"}. With the Claude Code login every call runs through the `claude` CLI with the
+"sub": 6, "model": "claude-opus-5-6"}. With the Claude Code login every call runs through the `claude` CLI with the
 chosen model (the review opens the sheets with its Read tool, like FOLIO) and its token use is counted in
 job/threed/usage.json; otherwise Frontier's claude() / claude_vision() with their fallbacks.
 
@@ -71,7 +71,7 @@ def _claude_kind(engine, kind: str, job=None):
     return contextlib.nullcontext()
 
 
-MODEL = os.environ.get("THREED_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("THREED_MODEL", "claude-opus-5-6")
 DEFAULTS = {"share": 0.85, "min_share": 0.80, "max_share": 0.90, "review_rounds": 3, "sub": 6, "model": MODEL,
             "moment_min_s": 4.0, "moment_max_s": 24.0, "moment_pref_s": 14.0, "section_s": 50.0,
             "preview_w": 640, "preview_h": 360, "preview_frac": "0.04,0.27,0.5,0.73,0.96", "pass_score": 8.0,

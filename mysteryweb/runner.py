@@ -26,12 +26,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paths as P                                                                                # noqa: E402
 
 KIT = Path(__file__).resolve().parent / "kit"
-MODEL = os.environ.get("MYSTERY_MODEL") or "claude-opus-5-5"
+MODEL = os.environ.get("MYSTERY_MODEL") or "claude-opus-5-6"
 TRIES = 5                          # how often a sitting that stopped early is asked to go on
 LIMIT_RETRY_S = 20 * 60
 SITTING_MAX_S = 9 * 3600           # a sitting longer than this is stuck
 KEEP_SOURCES_DAYS = 5              # then a finished film's clips go (gigabytes); the film and its notes stay
 MIN_FREE_GB = 12
+MOVIE_ONLY = ("MOVIE.md", "shots.py")          # Movie mode's page and check: a normal film never sees them
 TOOLS = "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,TodoWrite"
 LIMIT = re.compile(r"(usage|session|weekly|5-hour|opus)\s+limit|limit (reached|will reset)|hit your .{0,24}limit"
                    r"|out of (extra )?usage", re.I)
@@ -49,6 +50,7 @@ class Film:
         self.inp, self.work, self.drop = (P.SITE / k / jid for k in ("in", "work", "drop"))
         self.ws = self.work / "ws"
         self.job = P.read(self.inp / "job.json") or {}
+        self.movie = self.job.get("mode") == "movie"
         self.s = P.state(jid)
         self.lock = threading.RLock()
         self.proc = None
@@ -114,10 +116,15 @@ class Film:
         if led.exists():
             with open(self.ws / "engine/ledger.jsonl", "a", encoding="utf-8") as f:
                 f.write(led.read_text(encoding="utf-8"))
-        shutil.copytree(KIT, self.ws / "site", dirs_exist_ok=True)
+        shutil.copytree(KIT, self.ws / "site", dirs_exist_ok=True,
+                        ignore=None if self.movie else shutil.ignore_patterns(*MOVIE_ONLY))
+        if self.movie:                                           # the brief with Movie mode's own page behind it
+            with open(self.ws / "site/ONLINE.md", "a", encoding="utf-8") as f:
+                f.write("\n\n" + (KIT / "MOVIE.md").read_text(encoding="utf-8"))
         (self.ws / "site/script_given.txt").write_text(str(self.job.get("script") or ""), encoding="utf-8")
         P.write(self.ws / "site/order.json", {k: self.job.get(k) for k in
-                                              ("title", "minutes", "identity", "voice", "voice_id", "look", "notes")})
+                                              ("title", "minutes", "identity", "voice", "voice_id", "look", "notes") +
+                                              (("mode",) if self.movie else ())})
         (self.ws / ".ready").write_text("1")
 
     def env(self) -> dict:
@@ -327,7 +334,21 @@ class Film:
         want = float(self.job.get("minutes") or 1) * 60
         if dur < want * 0.5:
             return f"the film is only {dur:.0f} seconds long, about {want:.0f} were asked for."
-        return ""
+        return self.row_kept(f) if self.movie else ""
+
+    def row_kept(self, film: Path) -> str:
+        """Movie mode: clip, still, clip, clip, still, still, clip, still, no clip over 4 seconds (kit/shots.py, run from
+        the engine's side: a film nobody checked is never shown)."""
+        lst = P.inside(self.ws / "site/shots.json", self.ws)
+        if lst is None:
+            return "site/shots.json (every shot of the film, see Movie mode) is not there."
+        try:
+            q = subprocess.run([str(P.ENGINE / ".venv/bin/python"), str(KIT / "shots.py"), str(film), "--list", str(lst), "--no-sheet"],
+                               cwd="/", capture_output=True, text=True, timeout=900, env={"PATH": os.environ.get("PATH", ""), "HOME": "/tmp"})
+        except (OSError, subprocess.SubprocessError) as e:
+            return f"the check of the shots did not run ({type(e).__name__})."
+        return "" if q.returncode == 0 else ("site/shots.py does not say CLEAR (Movie mode: the row of clips and stills, no clip over 4 "
+                                             "seconds): " + (q.stdout + q.stderr)[-900:])
 
     def publish(self) -> None:
         r = P.read(self.ws / "site/done.json", self.ws) or {}
@@ -398,6 +419,7 @@ class Film:
                 self.save(state="building", approved=True, error=None, fixing=again, step=5 if again else max(2, int(self.s.get("step") or 0)))
                 if st == "done":
                     (self.ws / "site/done.json").unlink(missing_ok=True)
+                    (self.ws / "site/shots.json").unlink(missing_ok=True)
                     ask = f"The person watched the finished film and asks for this:\n\n{text}\n\nTake the note as narrowly as it was said, render only the seconds that change (--range), join, run the checks of sitting 2 again and write site/done.json again."
                 elif st == "review":
                     ask = "Sitting 2: the script is approved" + (f", with this note: {text}" if text else "") + \

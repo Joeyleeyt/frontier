@@ -20,7 +20,7 @@ sys.path.insert(0, str(FRONTIER))
 
 W, H = 1920, 1080
 PART_S = 150.0
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 
 # ── colour roles (STYLE_BIBLE §colour; measured on the reference) ─────────────────────────────────────────────────────
 ROLES = {

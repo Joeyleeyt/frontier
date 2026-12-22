@@ -2542,6 +2542,9 @@ CLAUDE_PRICES = {
     "claude-sonnet-5-5": (2.0, 10.0),
     "claude-haiku-5-5": (0.10, 0.50),
     "claude-opus-5-5": (4.0, 20.0),
+    # the 5.6 pair, list prices 2026-12-22
+    "claude-opus-5-6": (4.0, 20.0),
+    "claude-sonnet-5-6": (2.0, 10.0),
 }
 # in / out / usd / calls / models: what the paid API was asked for (farm/farm.py reads it back from a pod's log);
 # kinds: every metered call per kind (token diet); sub: the Claude Code subscription calls at the API-list-price
@@ -2936,10 +2939,10 @@ def claude_report(job, before: dict = None, t0: float = None, say=None) -> dict:
 
 
 # models whose thinking cannot be switched off on the API ("thinking: disabled" is a 400 at every effort): Claude Opus
-# 5.5, Claude Fable 5 / 5.1, Claude Mythos. Their thinking is "omitted" by default — a streamed reply sends a thinking
+# 5.5 / 5.6, Claude Sonnet 5.6, Claude Fable 5 / 5.1, Claude Mythos. Their thinking is "omitted" by default — a streamed reply sends a thinking
 # block and then NOTHING while it thinks, so the stall watchdog below ended it as stuck. 6.1 launch test 10-25: the ✨ AI
 # Style kit writer (Opus 5.5) was cut at 330 s, then Claude Code at 900 s, then again — 39.8 min, no learned style.
-_THINK_ALWAYS = re.compile(r"opus-5-5|fable|mythos", re.I)
+_THINK_ALWAYS = re.compile(r"opus-5-[56]|sonnet-5-6|fable|mythos", re.I)
 _THINK_BETWEEN_TOOLS = re.compile(r"sonnet-5-5", re.I)        # Sonnet 5.5: "between_tools" is its thinking off
 
 
@@ -4341,8 +4344,8 @@ def cc_features() -> dict:
 
 def _cc_resolve(model: str) -> str:
     """The model id a `--model` value means on this CLI: a claude-… id as it is; the aliases by the CLI's version
-    (`sonnet` = Sonnet 5 from 2.1.197, Sonnet 5.5 from 2.1.284; `haiku` = Haiku 5.5 from 2.1.293, else 4.5; `opus` =
-    Opus 5.5 from 2.1.280). "" when it cannot be told."""
+    (`sonnet` = Sonnet 5 from 2.1.197, Sonnet 5.5 from 2.1.284, 5.6 from 2.1.354; `haiku` = Haiku 5.5 from 2.1.293, else 4.5; `opus` =
+    Opus 5.5 from 2.1.280, 5.6 from 2.1.354). "" when it cannot be told."""
     m = re.sub(r"\[.*?\]", "", str(model or "")).strip().lower()
     if m.startswith("claude-"):
         return m
@@ -4351,6 +4354,8 @@ def _cc_resolve(model: str) -> str:
     v = claude_cli_version()
     if v is None:
         return ""
+    if m in ("sonnet", "opus") and v >= (2, 1, 354):
+        return f"claude-{m}-5-6"
     if m == "sonnet":
         return "claude-sonnet-5-5" if v >= (2, 1, 284) else "claude-sonnet-5" if v >= (2, 1, 197) else ""
     if m == "haiku":

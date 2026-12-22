@@ -325,7 +325,7 @@ def stills(program: str, scene: dict, times: list, out_dir: Path, prefix: str = 
 # ════════════════════════════════════════════════════════════════════════════════════════
 # THE FILM — director, illustrator, editor
 # ════════════════════════════════════════════════════════════════════════════════════════
-MODEL = os.environ.get("FOLIO_MODEL", "claude-opus-5-5")       # the illustrator: it draws every shot in code
+MODEL = os.environ.get("FOLIO_MODEL", "claude-opus-5-6")       # the illustrator: it draws every shot in code
 LEAD_IN = 0.8          # seconds of picture before the first word (the reference speaks at 0.96 s)
 TAIL = 3.0             # music and the end title after the last word
 WPM = 162              # the reference's pace, for estimates before the voice exists

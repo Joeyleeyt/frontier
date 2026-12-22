@@ -17,7 +17,7 @@ TEXT_CLS = ("graphic", "map", "headline", "card", "vox", "object", "photofx")
 CODES = ("wrong_picture", "burned_text", "text_clip", "text_wrong", "unreadable", "blank", "black", "glitch",
          "3d_artefact", "fake_look")
 PER_CALL = 10
-MODEL = os.environ.get("SELFREVIEW_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("SELFREVIEW_MODEL", "claude-opus-5-6")
 # FRONTIER_FAST_SR_EARLY (S4-4, 10-23, default on; =0 as before: 3 calls at once, max_tokens 4000, unmetered): the
 # judge's calls FRONTIER_SR_JUDGE_WORKERS (8) at once instead of 3 (Concorde 10-22: round 1's six calls started at
 # 0/0/0/+9.9/+14/+36 s and the look took 67 s), a reply room of FRONTIER_SR_JUDGE_MAX_TOKENS (8000; claude-sonnet-5

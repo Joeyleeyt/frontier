@@ -295,7 +295,7 @@ def terra_notes(spec: dict) -> str:
 
 def terra_cfg(spec: dict, frames: list, world: dict = None) -> dict:
     tg = targets(spec, frames)
-    cfg = {"on": True, "model": "claude-opus-5-5", "icons_max": 6, "chunk_s": 60, "shutter": 3, "scale": 1.0,
+    cfg = {"on": True, "model": "claude-opus-5-6", "icons_max": 6, "chunk_s": 60, "shutter": 3, "scale": 1.0,
            "part_s": 150, "farm_cpu": False, "world": world if world is not None else terra_world(tg)}
     notes = terra_notes(spec)
     if notes:
@@ -322,7 +322,7 @@ def meridian_cfg(spec: dict) -> dict:
         share = 60
     chap = "chapter" in _s((spec.get("script") or {}).get("chapter_shape"))
     imagery = "eox" if "sentinel" in _s(maps) else "esri"
-    return {"on": True, "model": "claude-opus-5-5", "share": share, "imagery": imagery, "shutter": 2,
+    return {"on": True, "model": "claude-opus-5-6", "share": share, "imagery": imagery, "shutter": 2,
             "part_s": 150, "chapters": chap}
 
 

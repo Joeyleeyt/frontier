@@ -248,6 +248,7 @@ class TestPrices(unittest.TestCase):
         self.assertEqual(mv.CLAUDE_PRICES["claude-sonnet-5-5"], (2.0, 10.0))
         self.assertEqual(mv.CLAUDE_PRICES["claude-haiku-5-5"], (0.10, 0.50))
         self.assertEqual(mv.CLAUDE_PRICES["claude-opus-5-5"], (4.0, 20.0))
+        self.assertEqual(mv.CLAUDE_PRICES["claude-opus-5-6"], (4.0, 20.0))
         self.assertEqual(mv._price_for("claude-sonnet-5-5-20261001"), (2.0, 10.0))
         self.assertEqual(mv._price_for("claude-opus-5-5[1m]"), (4.0, 20.0))
         self.assertEqual(mv._price_for("claude-sonnet-5-20260601"), (2.0, 10.0))

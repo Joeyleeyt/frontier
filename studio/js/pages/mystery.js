@@ -8,7 +8,7 @@ import { $, $$, h, esc, ls, api, ui, icon, router, copyText } from '../core.js';
 const GDOC = /^https?:\/\/docs\.google\.com\/document\/\S+$/;
 const DRAFT = 'fs.mysteryDraft';
 const BUSY = ['queued', 'writing', 'building'];
-const EMPTY = { title: '', script: '', minutes: 5, identity: '', identity_new: '', look: '', voice: 'Brian', notes: '' };
+const EMPTY = { title: '', script: '', minutes: 5, identity: '', identity_new: '', look: '', voice: 'Brian', notes: '', mode: '' };
 let S = null;
 
 const STATE = {
@@ -46,7 +46,11 @@ function orderHtml() {
   const d = S.draft, I = S.info;
   const opt = (rows, v) => rows.map(r => `<option value="${esc(r.id)}"${r.id === v ? ' selected' : ''}>${esc(r.label)}</option>`).join('');
   const words = d.script.trim() ? d.script.trim().split(/\s+/).length : 0;
+  const modes = I.modes || [], mode = modes.find(m => m.id === (d.mode || '')) || modes[0];
   return `<section class="card pad my-order">
+    ${modes.length ? `<div class="field"><span class="field-label">Mode</span>
+      <div class="chips my-mode">${modes.map(m => `<button type="button" class="chip" data-mode="${esc(m.id)}" aria-pressed="${m === mode}">${esc(m.label)}</button>`).join('')}</div>
+      <span class="field-hint my-modehint">${esc(mode.about)}</span></div>` : ''}
     <label class="field"><span class="field-label">Title</span>
       <input class="input my-title" maxlength="200" placeholder="Merle Haggard's Ranch: The Place He Never Left" value="${esc(d.title)}"></label>
     <label class="field"><span class="field-label">Script <span class="opt">— paste the text, or a Google Docs link</span></span>
@@ -86,7 +90,7 @@ function rowHtml(f) {
   return `<a class="card interactive my-row" href="#/mystery/${esc(f.id)}" data-id="${esc(f.id)}">
     <span class="my-thumb">${poster}</span>
     <span class="my-mid"><b>${esc(f.title)}</b><span class="muted my-line">${esc(line || '')}</span>${BUSY.includes(f.state) || f.state === 'review' || f.state === 'limit' ? stepsHtml(f) : ''}</span>
-    <span class="my-end">${badge(f)}<span class="muted">${esc(f.minutes)} min · ${esc(ago(f.created))}</span></span></a>`;
+    <span class="my-end">${badge(f)}<span class="muted">${f.mode === 'movie' ? 'Movie mode · ' : ''}${esc(f.minutes)} min · ${esc(ago(f.created))}</span></span></a>`;
 }
 function listHtml() {
   const L = S.info.films || [];
@@ -138,7 +142,7 @@ function filmHtml(f) {
     : f.state === 'failed' ? f.error : f.state === 'queued' ? 'Waiting for its turn. One film is made at a time.' : busy ? (f.step_text || f.last) : '';
   return `<div class="my-filmhead"><a class="btn ghost sm" href="#/mystery">${icon('chevron-left', 16)}<span>All films</span></a>
       <div class="my-filmtitle"><h1>${esc(f.title)}</h1>${badge(f)}</div>
-      <p class="muted">${esc(f.minutes)} min · ${esc(f.voice || '')} · ordered ${esc(ago(f.created))}</p></div>
+      <p class="muted">${f.mode === 'movie' ? 'Movie mode · ' : ''}${esc(f.minutes)} min · ${esc(f.voice || '')} · ordered ${esc(ago(f.created))}</p></div>
     ${busy || f.state === 'limit' || f.state === 'failed' ? `<section class="card pad my-panel">${stepsHtml(f, true)}
       <p class="my-now${f.state === 'failed' ? ' bad' : ''}">${busy ? '<i class="my-spin"></i>' : ''}${esc(say || '')}</p>
       <div class="my-actions">${f.state === 'failed' || f.state === 'limit' ? ((f.sent || []).length ? '<span class="muted">Sent. It starts in a moment.</span>' : `<button type="button" class="btn primary" data-do="continue">${icon('refresh', 16)}<span>${f.state === 'limit' ? 'Try now' : 'Continue'}</span></button>`) : ''}
@@ -179,6 +183,11 @@ function wireOrder() {
   for (const c of $$('.my-min .chip', r)) c.addEventListener('click', () => {
     d.minutes = +c.dataset.m; keep();
     for (const x of $$('.my-min .chip', r)) x.setAttribute('aria-pressed', x === c);
+  });
+  for (const c of $$('.my-mode .chip', r)) c.addEventListener('click', () => {
+    d.mode = c.dataset.mode; keep();
+    for (const x of $$('.my-mode .chip', r)) x.setAttribute('aria-pressed', x === c);
+    $('.my-modehint', r).textContent = (S.info.modes.find(m => m.id === d.mode) || {}).about || '';
   });
   $('.my-start', r).addEventListener('click', start);
 }

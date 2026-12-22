@@ -1,7 +1,7 @@
 """api.py — the routes of Studio → Mystery Engine.
 
     GET    /api/mystery/films                      every film: what was asked, its state, step, log's last line
-    POST   /api/mystery/films                      order one: {title, script, minutes, identity | identity_new, look, voice, notes}
+    POST   /api/mystery/films                      order one: {title, script, minutes, identity | identity_new, look, voice, notes, mode}
     GET    /api/mystery/films/<id>                 one film with its log, the script to approve, the stills, the hand-over
     POST   /api/mystery/films/<id>/<what>          approve | change | continue | cancel   {text}
     DELETE /api/mystery/films/<id>                 the film and everything made for it
@@ -30,6 +30,8 @@ from flask import Response, jsonify, request, send_file
 from . import paths as P
 
 MINUTES = (1, 2, 3, 5, 8, 10)
+MODES = [{"id": "", "label": "Normal", "about": "Documentary films about people, places and events."},
+         {"id": "movie", "label": "Movie", "about": "Films about movies and TV. Clips of 4 seconds at most, always with still pictures in between."}]
 LOOKS = {"": "Let the director choose", "ink": "Ink: a newspaper, a court, politics", "light": "Light: night, fame, a stage",
          "window": "Window: a place, a journey", "cut": "Cut: cloth, paper, a banknote", "pressed": "Pressed: steel, leather, wood",
          "paint": "Paint: a road, a wall, a truck", "board": "Board: a stadium, a station", "beam": "Beam: a memory, smoke"}
@@ -64,7 +66,7 @@ def _row(jid: str, full: bool = False) -> dict:
     s = P.state(jid)
     log = s.get("log") or []
     r = {"id": jid, "title": j.get("title"), "minutes": j.get("minutes"), "created": j.get("created"), "voice": j.get("voice"),
-         "identity": j.get("identity") or j.get("identity_new"), "look": j.get("look"),
+         "identity": j.get("identity") or j.get("identity_new"), "look": j.get("look"), "mode": j.get("mode") or "",
          **{k: s.get(k) for k in ("state", "step", "step_text", "error", "started", "finished", "updated", "duration", "size",
                                   "version", "limit_until", "closed", "approved", "cost")}}
     seen = set(s.get("seen") or [])
@@ -88,7 +90,7 @@ def _films() -> dict:
     up = (P.ENGINE / "CLAUDE.md").exists()
     line = [_row(j) for j in reversed(P.jobs())]
     return {"films": line, "ready": up, "identities": _identities(), "looks": [{"id": k, "label": v} for k, v in LOOKS.items()],
-            "voices": [{"name": n, "about": a} for n, _, a in VOICES], "minutes": list(MINUTES), "steps": P.STEPS}
+            "voices": [{"name": n, "about": a} for n, _, a in VOICES], "minutes": list(MINUTES), "steps": P.STEPS, "modes": MODES}
 
 
 def _order(d: dict):
@@ -117,7 +119,8 @@ def _order(d: dict):
     P.write(P.SITE / "in" / jid / "job.json", {
         "title": title, "script": script, "minutes": minutes, "identity": ident if ident in ids else "", "identity_new": "" if ident in ids else new,
         "look": d.get("look") if d.get("look") in LOOKS else "", "voice": voice[0], "voice_id": voice[1],
-        "notes": str(d.get("notes") or "").strip()[:4000], "created": _now()})
+        "notes": str(d.get("notes") or "").strip()[:4000], "created": _now(),
+        **({"mode": "movie"} if d.get("mode") == "movie" else {})})
     (P.SITE / "drop" / jid).mkdir(parents=True, exist_ok=True)
     return {"id": jid}, 200
 
@@ -250,7 +253,7 @@ def _list_from_main():
         t.start()
         t.join(3.0)
     age = time.time() - _CACHE["t"]
-    d = dict(_CACHE["rows"] or {"films": [], "ready": True, "identities": [], "looks": [], "voices": [], "minutes": list(MINUTES), "steps": P.STEPS})
+    d = dict(_CACHE["rows"] or {"films": [], "ready": True, "identities": [], "looks": [], "voices": [], "minutes": list(MINUTES), "steps": P.STEPS, "modes": MODES})
     d["waking"] = age > 30
     return jsonify(d)
 

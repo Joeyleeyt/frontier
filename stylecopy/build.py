@@ -38,7 +38,7 @@ from stylecopy.job import Job, Stopped, fast, write_json             # noqa: E40
 
 STYLES = FR / "styles"
 COPIES = FR / "learned" / "copies"
-KIT_MODEL = os.environ.get("STYLECOPY_KIT_MODEL", "claude-opus-5-5")
+KIT_MODEL = os.environ.get("STYLECOPY_KIT_MODEL", "claude-opus-5-6")
 KIT_MIN = {"quick": 22, "standard": 35, "deep": 55}                 # the kit agent's budget (minutes)
 FIX_MIN = {"quick": 10, "standard": 14, "deep": 20}
 FIX_MIN_FAST = {"quick": 7, "standard": 9, "deep": 13}             # FAST FIX_BUDGET (2026-10-23, measured below)

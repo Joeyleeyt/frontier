@@ -60,7 +60,8 @@ RUN python -c "from faster_whisper import WhisperModel; WhisperModel('base', dev
 
 # Claude Code through Anthropic's own installer, put where every user finds it. It signs in with
 # CLAUDE_CODE_OAUTH_TOKEN (a Fly secret) — nothing about the account is in the image.
-RUN curl -fsSL https://claude.ai/install.sh | HOME=/opt/cc bash \
+# The version is named here: Opus 5.6 and Sonnet 5.6 need 2.1.354 or later, and a new number makes Fly install it again.
+RUN curl -fsSL https://claude.ai/install.sh | HOME=/opt/cc bash -s 2.1.355 \
  && ln -sf "$(readlink -f /opt/cc/.local/bin/claude)" /usr/local/bin/claude \
  && chmod -R a+rX /opt/cc \
  && claude --version

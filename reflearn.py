@@ -50,7 +50,7 @@ from a reference that works on YouTube — the technique only, never the channel
                 tried again by autostyle.relearn_if_due on a later render once the cause may be gone.
 
 Switches: AUTOSTYLE_LEARN = 1 (default) | 0 (off) | library (reuse only, no research) | fresh (research even when the
-library fits). REFLEARN_BUDGET_MIN (22), REFLEARN_MODEL (the kit writer, default claude-opus-5-5, then the engine's
+library fits). REFLEARN_BUDGET_MIN (22), REFLEARN_MODEL (the kit writer, default claude-opus-5-6, then the engine's
 script model), REFLEARN_LIB_MIN (0.62, the library fit that is reused), REFLEARN_LOCK_WAIT_S (90),
 REFLEARN_MIN_DISK_GB (20), REFLEARN_MIN_MEM_LEVEL (40), REFLEARN_LOCK_HELD=1 (the caller already holds the render lock;
 a lock held by this job's own launcher, gpurun.py, is recognised by itself), REFLEARN_WATCH=remote (never download or
@@ -2048,14 +2048,14 @@ def _num_ok(v) -> bool:
 
 
 BUILD_TOKENS = 32000
-OPUS_WRITER = "claude-opus-5-5"
+OPUS_WRITER = "claude-opus-5-6"
 # models whose API route cannot turn thinking off (make_video._claude_try6 drops "thinking: disabled" when it is
 # refused): their thinking is spent out of max_tokens (memory sonnet5-thinking-eats-max-tokens)
-THINKERS = r"opus-5-5|sonnet-5-5|haiku-5-5|fable"
+THINKERS = r"opus-5-[56]|sonnet-5-[56]|haiku-5-5|fable"
 
 
 def writers(engine) -> list:
-    """The kit writers, in order: REFLEARN_MODEL (claude-opus-5-5), then the engine's script model. Speed 10-23 (Fr-P1,
+    """The kit writers, in order: REFLEARN_MODEL (claude-opus-5-6), then the engine's script model. Speed 10-23 (Fr-P1,
     REFLEARN_MODEL=claude-sonnet-5): the script model asked first leaves ONE writer (the list is de-duplicated), as
     before; REFLEARN_BACKUP_WRITER=1 (default 0 until the A/B: a creator who picked the Style learner chose its cost)
     adds Opus as the second writer then, as Sonnet was Opus's."""

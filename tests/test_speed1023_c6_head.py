@@ -464,20 +464,20 @@ class TestFailFast(unittest.TestCase):
 class TestWriters(unittest.TestCase):
     def test_order(self):
         eng = types.SimpleNamespace(SCRIPT_MODEL="claude-sonnet-5")
-        self.assertEqual(R.writers(eng), ["claude-opus-5-5", "claude-sonnet-5"])          # as before
+        self.assertEqual(R.writers(eng), ["claude-opus-5-6", "claude-sonnet-5"])          # as before
         with Env(REFLEARN_MODEL="claude-sonnet-5"):
             self.assertEqual(R.writers(eng), ["claude-sonnet-5"])                         # one writer, as before
             with Env(REFLEARN_BACKUP_WRITER="1"):
-                self.assertEqual(R.writers(eng), ["claude-sonnet-5", "claude-opus-5-5"])  # Opus as the backup
-        self.assertEqual(R.writers(types.SimpleNamespace(SCRIPT_MODEL="claude-opus-5-5")), ["claude-opus-5-5"])
+                self.assertEqual(R.writers(eng), ["claude-sonnet-5", "claude-opus-5-6"])  # Opus as the backup
+        self.assertEqual(R.writers(types.SimpleNamespace(SCRIPT_MODEL="claude-opus-5-6")), ["claude-opus-5-6"])
 
     def test_tokens_and_cut(self):
-        self.assertEqual(R.build_tokens("claude-opus-5-5"), 32000)
+        self.assertEqual(R.build_tokens("claude-opus-5-6"), 32000)
         with Env(REFLEARN_THINK_ROOM="24000"):
-            self.assertEqual(R.build_tokens("claude-opus-5-5"), 56000)
+            self.assertEqual(R.build_tokens("claude-opus-5-6"), 56000)
             self.assertEqual(R.build_tokens("claude-sonnet-5"), 32000)        # turns its thinking off: no room
         with Env(REFLEARN_THINK_ROOM="90000"):
-            self.assertEqual(R.build_tokens("claude-opus-5-5"), 64000)
+            self.assertEqual(R.build_tokens("claude-opus-5-6"), 64000)
         self.assertTrue(R._cut_short("=== kit.json ===\n```json\n{}\n```\n=== kit.js ===\n```js\nconst a"))
         self.assertFalse(R._cut_short("```json\n{}\n```"))
         self.assertFalse(R._cut_short(""))
