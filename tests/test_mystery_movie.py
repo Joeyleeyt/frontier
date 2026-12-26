@@ -105,11 +105,77 @@ class Api(unittest.TestCase):
         from mysteryweb import api as A
         with tempfile.TemporaryDirectory() as d, mock.patch.object(A.P, "SITE", Path(d)), \
                 mock.patch.object(A, "_identities", return_value=[{"id": "food", "label": "Food"}]):
+            script = " ".join(["word"] * 400)
             for sent, kept in ((None, None), ("", None), ("movie", "movie"), ("nonsense", None)):
-                r, code = A._order({"title": "A film", "minutes": 5, "identity": "food", "mode": sent})
+                r, code = A._order({"title": "A film", "minutes": 5, "identity": "food", "mode": sent, "script": script})
                 self.assertEqual(code, 200)
                 self.assertEqual(json.loads((Path(d) / "in" / r["id"] / "job.json").read_text()).get("mode"), kept)
                 self.assertEqual(A._row(r["id"])["mode"], kept or "")
+
+    def test_movie_has_no_length_the_script_is_the_film(self):
+        from mysteryweb import api as A
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(A.P, "SITE", Path(d)), \
+                mock.patch.object(A, "_identities", return_value=[{"id": "food", "label": "Food"}]):
+            job = lambda r: json.loads((Path(d) / "in" / r["id"] / "job.json").read_text())
+            # a 30-minute script: no length is asked for, none of the picker's lengths is forced on it
+            r, code = A._order({"title": "A film", "identity": "food", "mode": "movie", "script": " ".join(["word"] * 4680)})
+            self.assertEqual(code, 200)
+            self.assertEqual((job(r)["minutes"], job(r)["length"]), (30, "script"))
+            # a length sent anyway is ignored
+            r, code = A._order({"title": "A film", "identity": "food", "mode": "movie", "minutes": 2, "script": " ".join(["w"] * 400)})
+            self.assertEqual((code, job(r)["minutes"]), (200, 3))
+            # no script, or only a link: refused
+            for script in ("", "a few words", "https://docs.google.com/document/d/x/edit"):
+                _, code = A._order({"title": "A film", "identity": "food", "mode": "movie", "script": script})
+                self.assertEqual(code, 400)
+            # a normal film still needs one of the lengths
+            self.assertEqual(A._order({"title": "A film", "identity": "food", "minutes": 7})[1], 400)
+            self.assertNotIn("length", job(A._order({"title": "A film", "identity": "food", "minutes": 5})[0]))
+
+
+class WholeScript(Runner):
+    SCRIPT = " ".join(["word"] * 1000)
+
+    def test_order_and_brief_say_the_whole_script(self):
+        R, f = self.made({"mode": "movie", "length": "script", "minutes": 7, "script": self.SCRIPT})
+        self.assertTrue(f.whole)
+        self.assertEqual(json.loads((f.ws / "site/order.json").read_text())["length"], "script")
+        self.assertIn("Length — the whole script", (f.ws / "site/ONLINE.md").read_text(encoding="utf-8"))
+        self.assertEqual(f.max_s, R.SITTING_MAX_S)                       # 7 minutes of film: the usual nine hours
+        _, g = self.made({"mode": "movie", "length": "script", "minutes": 60, "script": self.SCRIPT})
+        self.assertEqual(g.max_s, 60 * R.SITTING_S_PER_MIN)              # an hour of film gets more time
+
+    def test_a_cut_narration_is_sent_back(self):
+        _, f = self.made({"mode": "movie", "length": "script", "minutes": 7, "script": self.SCRIPT})
+        n = f.ws / "n.txt"
+        n.write_text(" ".join(["word"] * 600) + " [CLIP: Joe: " + "x " * 400 + "]")
+        self.assertIn("WHOLE given script", f.script_whole(n))           # the words inside a clip are not narration
+        n.write_text(" ".join(["word"] * 950))
+        self.assertEqual(f.script_whole(n), "")
+
+    def test_an_older_movie_order_keeps_its_length(self):
+        _, f = self.made({"mode": "movie", "minutes": 5, "script": self.SCRIPT})
+        self.assertFalse(f.whole)
+        self.assertNotIn("length", json.loads((f.ws / "site/order.json").read_text()))
+
+
+class Broker(unittest.TestCase):
+    def test_a_long_script_gets_a_voice_budget_to_match(self):
+        from mysteryweb import broker as B
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(B.P, "SITE", Path(d)):
+            for jid, job, spent, ok in (("a", {"length": "script", "script": "x" * 60_000}, 170_000, True),
+                                        ("b", {"length": "script", "script": "x" * 60_000}, 181_000, False),
+                                        ("c", {"mode": "movie", "script": "x" * 60_000}, 89_000, False)):
+                (Path(d) / "in" / jid).mkdir(parents=True); (Path(d) / "drop" / jid).mkdir(parents=True)
+                (Path(d) / "in" / jid / "job.json").write_text(json.dumps(job))
+                (Path(d) / "drop" / jid / "spent.json").write_text(json.dumps({"chars": spent}))
+                fake = mock.MagicMock()
+                with mock.patch.dict(sys.modules, {"ai84": fake, "make_video": mock.MagicMock(_audio_dur=lambda p: 1.0)}):
+                    if ok:
+                        self.assertEqual(B.voice(jid, "t1", {"text": "y" * 5000})["file"], "t1.mp3")
+                    else:
+                        with self.assertRaises(ValueError):
+                            B.voice(jid, "t1", {"text": "y" * 5000})
 
 
 if __name__ == "__main__":

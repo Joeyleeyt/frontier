@@ -55,8 +55,8 @@ function orderHtml() {
       <input class="input my-title" maxlength="200" placeholder="Merle Haggard's Ranch: The Place He Never Left" value="${esc(d.title)}"></label>
     <label class="field"><span class="field-label">Script <span class="opt">— paste the text, or a Google Docs link</span></span>
       <textarea class="textarea my-script" rows="9" placeholder="Paste the script here. A Google Docs link works too, when the doc is shared as &quot;Anyone with the link&quot;.">${esc(d.script)}</textarea>
-      <span class="field-hint my-words">${wordsLine(words)}</span></label>
-    <div class="field"><span class="field-label">Length of the film</span>
+      <span class="field-hint my-words">${wordsLine(words, d.mode)}</span></label>
+    <div class="field my-len"${d.mode === 'movie' ? ' hidden' : ''}><span class="field-label">Length of the film</span>
       <div class="chips my-min">${(I.minutes || []).map(m => `<button type="button" class="chip" data-m="${m}" aria-pressed="${m === d.minutes}">${m} min</button>`).join('')}</div></div>
     <div class="field-row">
       <label class="field"><span class="field-label">Channel look</span>
@@ -76,11 +76,15 @@ function orderHtml() {
       <span class="muted">First you get the checked script to approve. The film is made after that.</span></div>
   </section>`;
 }
-function wordsLine(n) {
-  if (!n) return 'No script? Then the film is researched and written from the title alone.';
-  const m = n / 156;
-  return `${n.toLocaleString()} words, about ${m < 1.2 ? '1 minute' : Math.round(m) + ' minutes'} when read. It is cut to the length you pick.`;
+function wordsLine(n, mode) {
+  const movie = mode === 'movie';
+  if (!n) return movie ? 'Movie mode makes the film from your whole script, so paste the script.'
+    : 'No script? Then the film is researched and written from the title alone.';
+  const m = n / 156, about = m < 1.2 ? '1 minute' : Math.round(m) + ' minutes';
+  return movie ? `${n.toLocaleString()} words: the whole script becomes the film, about ${about} long.`
+    : `${n.toLocaleString()} words, about ${about} when read. It is cut to the length you pick.`;
 }
+const countWords = t => t.trim() ? t.trim().split(/\s+/).length : 0;
 
 // ── a film in the list ──
 function rowHtml(f) {
@@ -176,7 +180,7 @@ function wireOrder() {
   const box = $('.my-script', r), hint = $('.my-words', r);
   box.addEventListener('input', () => {
     d.script = box.value; keep();
-    hint.textContent = wordsLine(box.value.trim() ? box.value.trim().split(/\s+/).length : 0);
+    hint.textContent = wordsLine(countWords(box.value), d.mode);
     if (GDOC.test(box.value.trim())) fetchDoc(box, hint);
   });
   $('.my-ident', r).addEventListener('change', e => { d.identity = e.target.value; keep(); $('.my-newident', r).hidden = d.identity !== '+'; });
@@ -188,6 +192,8 @@ function wireOrder() {
     d.mode = c.dataset.mode; keep();
     for (const x of $$('.my-mode .chip', r)) x.setAttribute('aria-pressed', x === c);
     $('.my-modehint', r).textContent = (S.info.modes.find(m => m.id === d.mode) || {}).about || '';
+    $('.my-len', r).hidden = d.mode === 'movie';
+    hint.textContent = wordsLine(countWords(d.script), d.mode);
   });
   $('.my-start', r).addEventListener('click', start);
 }
@@ -201,13 +207,14 @@ async function fetchDoc(box, hint) {
     const t = $('.my-title', S.root);
     if (!t.value.trim() && g.title) { t.value = g.title; S.draft.title = g.title; }
     keep();
-    hint.textContent = wordsLine(box.value.trim().split(/\s+/).length);
+    hint.textContent = wordsLine(countWords(box.value), S.draft.mode);
   } catch (e) { hint.textContent = e.message; }
 }
 async function start() {
   const d = S.draft, btn = $('.my-start', S.root);
   if (d.title.trim().length < 4) { ui.toast('Give the film a title.', { kind: 'err' }); $('.my-title', S.root).focus(); return; }
   if (GDOC.test(d.script.trim())) { ui.toast('The Google Doc could not be read yet. Share it as "Anyone with the link", or paste the text.', { kind: 'err' }); return; }
+  if (d.mode === 'movie' && countWords(d.script) < 40) { ui.toast('Movie mode makes the film from your whole script: paste the script.', { kind: 'err' }); $('.my-script', S.root).focus(); return; }
   if (!d.identity) { ui.toast('Pick the channel look.', { kind: 'err' }); $('.my-ident', S.root).focus(); return; }
   if (d.identity === '+' && !d.identity_new.trim()) { ui.toast('Name the new channel look.', { kind: 'err' }); $('.my-identname', S.root).focus(); return; }
   btn.classList.add('loading');

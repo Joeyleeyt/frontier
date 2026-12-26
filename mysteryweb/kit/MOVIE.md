@@ -3,6 +3,14 @@
 The order says `"mode": "movie"`. Everything in the online brief holds; **where this page says something else, this page wins.**
 Film studios guard their pictures. So this film never stays on a movie clip, and still pictures stand between the clips.
 
+## Length — the whole script
+When the order also says `"length": "script"`, the film has **no length of its own: it is the person's whole script, read aloud.**
+`minutes` in the order is only an estimate of that (2.6 words a second), never a target to cut to.
+- Narrate the given script **in full**, in its order and in its words. Never shorten it, summarise it or drop a part to fit a length.
+- Change a sentence only where a fact is wrong, a line cannot be said aloud, or a name needs its right spelling; say each change in
+  `changes`. Chapters of 45 to 80 seconds still apply, as many as the script needs.
+- The page counts the words: a narration with less than nine tenths of the given script's words is sent back.
+
 ## The sequence
 Every shot of the film, from its first frame to its last and across the chapters, takes the next place in this row of eight.
 After the eighth the row starts again:
@@ -21,7 +29,7 @@ After the eighth the row starts again:
 - The film ends wherever the row happens to be. The row is never bent for a sentence: move the cut, or find another picture.
 
 ## Sitting 1
-- Half of the shots are stills: a film of five minutes needs about 40 of them. Look for them now, and say in `footage` of the review what
+- Half of the shots are stills: a film of five minutes needs about 40 of them, a longer film more in proportion. Look for them now, and say in `footage` of the review what
   is there and what is thin.
 - `[CLIP: who: words]` only for words that are said in under 4 seconds.
 

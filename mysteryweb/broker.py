@@ -79,10 +79,11 @@ def voice(jid: str, name: str, d: dict) -> dict:
     text = re.sub(r"\s+", " ", str(d.get("text") or "")).strip()
     if not 2 <= len(text) <= 9000:
         raise ValueError("a take is between 2 and 9,000 characters; record long films chapter by chapter")
-    if _spent(jid, "chars") + len(text) > MAX_CHARS:
+    job = P.read(P.SITE / "in" / jid / "job.json") or {}
+    cap = max(MAX_CHARS, 3 * len(str(job.get("script") or ""))) if job.get("length") == "script" else MAX_CHARS
+    if _spent(jid, "chars") + len(text) > cap:
         raise ValueError("this film's voice budget is used up: work with the takes there are")
     _spend(jid, "chars", len(text))
-    job = P.read(P.SITE / "in" / jid / "job.json") or {}
     out = P.SITE / "drop" / jid / f"{name}.mp3"
     ai84.tts_block(mv, text, out, out.with_suffix(".srt"), voice_id=str(job.get("voice_id") or "nPczCjzI2devNBz1zQrb"))
     return {"file": out.name, "seconds": round(mv._audio_dur(out), 2)}

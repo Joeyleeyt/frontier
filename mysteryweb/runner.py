@@ -30,6 +30,8 @@ MODEL = os.environ.get("MYSTERY_MODEL") or "claude-opus-5-6"
 TRIES = 5                          # how often a sitting that stopped early is asked to go on
 LIMIT_RETRY_S = 20 * 60
 SITTING_MAX_S = 9 * 3600           # a sitting longer than this is stuck
+SITTING_S_PER_MIN = 15 * 60        # ...or, for a Movie film as long as its whole script, 15 minutes per minute of film
+SCRIPT_KEPT = 0.9                  # Movie mode: the narration keeps at least this share of the given script's words
 KEEP_SOURCES_DAYS = 5              # then a finished film's clips go (gigabytes); the film and its notes stay
 MIN_FREE_GB = 12
 MOVIE_ONLY = ("MOVIE.md", "shots.py")          # Movie mode's page and check: a normal film never sees them
@@ -51,6 +53,8 @@ class Film:
         self.ws = self.work / "ws"
         self.job = P.read(self.inp / "job.json") or {}
         self.movie = self.job.get("mode") == "movie"
+        self.whole = self.movie and self.job.get("length") == "script"      # no length picked: the whole script is the film
+        self.max_s = max(SITTING_MAX_S, float(self.job.get("minutes") or 0) * SITTING_S_PER_MIN) if self.whole else SITTING_MAX_S
         self.s = P.state(jid)
         self.lock = threading.RLock()
         self.proc = None
@@ -124,7 +128,7 @@ class Film:
         (self.ws / "site/script_given.txt").write_text(str(self.job.get("script") or ""), encoding="utf-8")
         P.write(self.ws / "site/order.json", {k: self.job.get(k) for k in
                                               ("title", "minutes", "identity", "voice", "voice_id", "look", "notes") +
-                                              (("mode",) if self.movie else ())})
+                                              (("mode",) if self.movie else ()) + (("length",) if self.whole else ())})
         (self.ws / ".ready").write_text("1")
 
     def env(self) -> dict:
@@ -174,7 +178,7 @@ class Film:
                 self.step()
                 if self.cancelled():
                     end["how"] = "cancel"
-                elif time.time() - started > SITTING_MAX_S:
+                elif time.time() - started > self.max_s:
                     end["how"] = "stuck"
                 if end["how"]:
                     self.kill()
@@ -313,6 +317,18 @@ class Film:
             return ""
         if q.returncode:
             return "tools/research/storycheck.py does not say clear on this script and plan: " + (q.stdout + q.stderr)[-500:]
+        return self.script_whole(vo / f"{film}_script.txt") if self.whole else ""
+
+    def given_words(self) -> int:
+        return len(str(self.job.get("script") or "").split())
+
+    def script_whole(self, f: Path) -> str:
+        """Movie mode without a length: the narration is the person's whole script, never cut down to a length."""
+        got = len(re.sub(r"\[CLIP:[^\]]*\]", " ", f.read_text(encoding="utf-8", errors="replace")).split())
+        want = self.given_words()
+        if got < want * SCRIPT_KEPT:
+            return (f"the narration has {got} words and the given script {want}: this Movie film has no length, it reads the "
+                    "WHOLE given script (MOVIE.md, Length). Put back what was cut; change only what is wrong.")
         return ""
 
     def film_there(self) -> str:
@@ -331,7 +347,7 @@ class Film:
             return "the film named in site/done.json cannot be played."
         if not {"video", "audio"} <= kinds:
             return "the film has no " + ("sound." if "audio" not in kinds else "picture.")
-        want = float(self.job.get("minutes") or 1) * 60
+        want = self.given_words() / 2.6 if self.whole else float(self.job.get("minutes") or 1) * 60
         if dur < want * 0.5:
             return f"the film is only {dur:.0f} seconds long, about {want:.0f} were asked for."
         return self.row_kept(f) if self.movie else ""
@@ -435,7 +451,7 @@ class Film:
             if how == "cancel":
                 return
             if how:
-                self.save(state="failed", error={"stuck": "The film took longer than nine hours and was stopped."}.get(how, how)[:400])
+                self.save(state="failed", error={"stuck": f"The film took longer than {self.max_s / 3600:.0f} hours and was stopped."}.get(how, how)[:400])
                 self.log(f"Stopped: {self.s['error']}", "sys")
         except Exception as e:                                                       # noqa: BLE001 - the next film goes on
             self.save(state="failed", error=f"{type(e).__name__}: {str(e)[:300]}")

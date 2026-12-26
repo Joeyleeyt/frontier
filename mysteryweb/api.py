@@ -16,6 +16,7 @@ list, so the page opens at once while a sleeping helper wakes. The helper answer
 from __future__ import annotations
 
 import json
+import math
 import re
 import secrets
 import shutil
@@ -31,7 +32,10 @@ from . import paths as P
 
 MINUTES = (1, 2, 3, 5, 8, 10)
 MODES = [{"id": "", "label": "Normal", "about": "Documentary films about people, places and events."},
-         {"id": "movie", "label": "Movie", "about": "Films about movies and TV. Clips of 4 seconds at most, always with still pictures in between."}]
+         {"id": "movie", "label": "Movie", "about": "Films about movies and TV. Clips of 4 seconds at most, always with still pictures in between. "
+                                                    "No length to pick: your whole script becomes the film."}]
+WORDS_PER_MIN = 156                # 2.6 words a second, the brief's reading pace: a Movie film's minutes are its script's
+MOVIE_MIN_WORDS = 40               # Movie mode reads the given script whole, so it needs one
 LOOKS = {"": "Let the director choose", "ink": "Ink: a newspaper, a court, politics", "light": "Light: night, fame, a stage",
          "window": "Window: a place, a journey", "cut": "Cut: cloth, paper, a banknote", "pressed": "Pressed: steel, leather, wood",
          "paint": "Paint: a road, a wall, a truck", "board": "Board: a stadium, a station", "beam": "Beam: a memory, smoke"}
@@ -100,12 +104,20 @@ def _order(d: dict):
         return {"error": "Give the film a title."}, 400
     if len(script) > 120_000:
         return {"error": "The script is longer than 120,000 characters."}, 400
-    try:
-        minutes = int(d.get("minutes") or 5)
-    except (TypeError, ValueError):
-        minutes = 0
-    if minutes not in MINUTES:
-        return {"error": "Pick a length."}, 400
+    movie = d.get("mode") == "movie"
+    if movie:                                            # no length to pick: the film is as long as the whole script read aloud
+        words = len(script.split())
+        if words < MOVIE_MIN_WORDS or re.match(r"^https?://\S+$", script):
+            return {"error": "Movie mode makes the film from your whole script: paste the script (at least "
+                             f"{MOVIE_MIN_WORDS} words)."}, 400
+        minutes = max(1, math.ceil(words / WORDS_PER_MIN))
+    else:
+        try:
+            minutes = int(d.get("minutes") or 5)
+        except (TypeError, ValueError):
+            minutes = 0
+        if minutes not in MINUTES:
+            return {"error": "Pick a length."}, 400
     voice = next((v for v in VOICES if v[0] == d.get("voice")), VOICES[0])
     ids = {i["id"] for i in _identities()}
     ident = str(d.get("identity") or "")
@@ -120,7 +132,7 @@ def _order(d: dict):
         "title": title, "script": script, "minutes": minutes, "identity": ident if ident in ids else "", "identity_new": "" if ident in ids else new,
         "look": d.get("look") if d.get("look") in LOOKS else "", "voice": voice[0], "voice_id": voice[1],
         "notes": str(d.get("notes") or "").strip()[:4000], "created": _now(),
-        **({"mode": "movie"} if d.get("mode") == "movie" else {})})
+        **({"mode": "movie", "length": "script"} if movie else {})})
     (P.SITE / "drop" / jid).mkdir(parents=True, exist_ok=True)
     return {"id": jid}, 200
 
