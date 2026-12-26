@@ -1,0 +1,66 @@
+# The "Deploy to Fly" button: GitHub → Actions → Deploy to Fly → Run workflow (works from the GitHub phone app).
+# It checks that nothing is generating (fly/pending.py), then builds Frontier once and deploys it to the main app and
+# the helper. Needs the repository secret FLY_API_TOKEN (Settings → Secrets and variables → Actions).
+name: Deploy to Fly
+
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: Which apps to deploy
+        type: choice
+        options: [both, main app only, helper only]
+        default: both
+      force:
+        description: Deploy even if something is generating (it would be interrupted)
+        type: boolean
+        default: false
+
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      APPS: ${{ inputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Check the Fly token is there
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "::error::Add your Fly token as the repository secret FLY_API_TOKEN (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+      - name: Check nothing is generating
+        if: ${{ !inputs.force }}
+        run: python3 fly/pending.py
+
+      - name: Deploy the main app (frontier-studio)
+        if: ${{ inputs.apps != 'helper only' }}
+        run: flyctl deploy --remote-only -a frontier-studio --image-label "gh-${GITHUB_SHA::12}"
+
+      - name: Deploy the helper (frontier-helper)
+        if: ${{ inputs.apps != 'main app only' }}
+        run: |
+          if [ "$APPS" = "both" ] && flyctl deploy -a frontier-helper -c fly.helper.toml \
+               --image "registry.fly.io/frontier-studio:gh-${GITHUB_SHA::12}"; then
+            exit 0                                  # the image just built for the main app: same Dockerfile, no second build
+          fi
+          flyctl deploy --remote-only -a frontier-helper -c fly.helper.toml
+
+      - name: What is live now
+        if: ${{ always() }}
+        run: |
+          flyctl releases -a frontier-studio | head -3 || true
+          flyctl releases -a frontier-helper | head -3 || true
